@@ -1,0 +1,6 @@
+# Chaves de assinatura: ficam só nos Secrets do GitHub
+*.keystore
+*.jks
+android-gestor/.gradle/
+android-gestor/build/
+android-gestor/app/build/

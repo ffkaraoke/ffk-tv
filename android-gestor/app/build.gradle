@@ -3,7 +3,15 @@ android {
     namespace 'ao.ffkaraoke.gestor'
     compileSdk 34
     defaultConfig { applicationId 'ao.ffkaraoke.gestor'; minSdk 24; targetSdk 34; versionCode 1; versionName '1.0' }
-    signingConfigs { ffk { storeFile file('ffk.keystore'); storePassword 'ffkgestor'; keyAlias 'ffk'; keyPassword 'ffkgestor' } }
+    // A chave vem dos Secrets do GitHub (ver .github/workflows/apk-gestor.yml); nunca fica no repositório.
+    signingConfigs {
+        ffk {
+            storeFile file(System.getenv('FFK_KEYSTORE_FILE') ?: 'ffk.keystore')
+            storePassword System.getenv('FFK_KEYSTORE_PASSWORD')
+            keyAlias System.getenv('FFK_KEY_ALIAS') ?: 'ffk'
+            keyPassword System.getenv('FFK_KEY_PASSWORD') ?: System.getenv('FFK_KEYSTORE_PASSWORD')
+        }
+    }
     buildTypes { debug { signingConfig signingConfigs.ffk } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
