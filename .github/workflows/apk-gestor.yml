@@ -1,0 +1,42 @@
+name: Criar APK do Gestor
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android-gestor/**'
+      - '.github/workflows/apk-gestor.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Aceitar licenças do Android
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: Chave de assinatura fixa (o app actualiza sempre por cima)
+        run: |
+          if [ ! -f android-gestor/app/ffk.keystore ]; then
+            keytool -genkeypair -keystore android-gestor/app/ffk.keystore -storepass ffkgestor -keypass ffkgestor -alias ffk -keyalg RSA -keysize 2048 -validity 36500 -dname "CN=FF Gestor,O=FF,C=AO"
+            git config user.name "github-actions"
+            git config user.email "actions@github.com"
+            git add android-gestor/app/ffk.keystore
+            git commit -m "Chave de assinatura do Gestor"
+            git push origin HEAD:main
+          fi
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+      - run: gradle assembleDebug --no-daemon
+        working-directory: android-gestor
+      - name: Publicar o APK numa Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp android-gestor/app/build/outputs/apk/debug/app-debug.apk FF-Gestor.apk
+          gh release delete gestor-apk --yes --cleanup-tag -R "${{ github.repository }}" || true
+          gh release create gestor-apk FF-Gestor.apk -R "${{ github.repository }}" --title "Gestor FF (Android)" --notes "Descarregue o FF-Gestor.apk e instale."

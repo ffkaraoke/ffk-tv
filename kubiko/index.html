@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<title>FF-KARAOKEKUBIKO · Gestor</title>
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gestor FF">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:#fff;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif}
+body{background:radial-gradient(ellipse at 50% -10%,#3a0f25 0,#12060c 45%,#000 80%) fixed;min-height:100vh}
+.w{max-width:980px;margin:0 auto;padding:18px}
+.top{display:flex;align-items:center;margin-bottom:14px}
+.top img{height:52px;margin-right:12px}.top h1{margin:0;font-size:22px;color:#ff4f93;flex:1;letter-spacing:.5px}.top small{display:block;color:#FFD400;font-size:13px;font-weight:600}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,79,147,.35);border-radius:14px;padding:16px;margin-bottom:12px}
+img.cp{max-width:100%;border-radius:10px;margin-top:8px;border:1px solid #555}
+label{display:block;color:#FFD400;font-weight:700;font-size:14px;margin:12px 0 5px}
+input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:9px;border:2px solid #555;background:#0b0b0b;color:#fff;outline:none}
+input:focus{border-color:#FFD400}
+button,.bt{font:inherit;font-weight:800;border:0;border-radius:99px;padding:9px 16px;font-size:14px;cursor:pointer;background:#ff4f93;color:#000;text-decoration:none;display:inline-block;margin:3px 4px 3px 0}
+button.s,.bt.s{background:#222;color:#fff;border:1px solid #666}
+button.g{background:#7fe38a}button.r{background:#222;color:#ff9a9a;border:1px solid #7a2a2a}button.y{background:#FFD400}
+button[disabled]{opacity:.5}
+.er{color:#ff7a7a;min-height:20px;margin-top:8px;font-weight:600}.ok{color:#7fe38a}
+.tabs{display:flex;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{background:#1a1a1a;color:#fff;border:1px solid #444}.tabs button.on{background:#FFD400;color:#000;border-color:#FFD400}
+.b{display:inline-block;background:#ff4f93;color:#000;border-radius:99px;padding:0 8px;font-size:12px;margin-left:6px}
+.row{display:flex;flex-wrap:wrap;align-items:center}
+.row .x{flex:1;min-width:210px}
+h3{margin:0 0 4px;font-size:18px}
+.m{color:#bbb;font-size:13px;line-height:1.5}
+.chip{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12px;font-weight:800;background:#333;margin-right:6px}
+.chip.a{background:#1d5c2c;color:#bff5c9}.chip.s{background:#6b1d1d;color:#ffd0d0}.chip.n{background:#FFD400;color:#000}.chip.f{background:#2a2a2a;color:#9a9a9a}
+.hid{display:none}
+.hint{font-size:13px;color:#aaa;margin-top:8px;line-height:1.5}
+</style></head><body><div class="w">
+
+<div class="top"><img src="icon-192.png" alt=""><h1>FF-KARAOKEKUBIKO<small>Gestor do Grupo FF</small></h1><button class="s hid" id="bSair">Sair</button></div>
+
+<!-- LOGIN -->
+<div id="vLogin" class="card" style="max-width:480px;margin:30px auto">
+ <h3>Entrar</h3>
+ <div class="m">Só os gestores do Grupo FF entram aqui. O dono usa o email; os gestores usam o WhatsApp.</div>
+ <label for="lE">Email (dono) ou WhatsApp (gestor)</label><input id="lE" type="text" autocomplete="username" autocapitalize="off" placeholder="email ou 9 números">
+ <label for="lP">Senha</label><input id="lP" type="password" autocomplete="current-password">
+ <details id="boxKey" style="margin-top:14px"><summary class="hint" style="cursor:pointer;margin:0">Avançado</summary><label for="lK">Chave da API Web do Firebase <span class="m">(só se o FF pedir para mudar)</span></label><input id="lK" type="text" autocapitalize="off" spellcheck="false" placeholder="deixe vazio"></details>
+ <button id="bEntrar" style="margin-top:14px">Entrar</button><button class="s" id="bEsq" style="margin-top:14px">Esqueci a senha</button>
+ <div class="er" id="lEr"></div>
+ 
+</div>
+
+<!-- GESTOR -->
+<div id="vMain" class="hid">
+ <div class="tabs"><button class="on" data-t="tvs">📺 TVs</button><button data-t="pac">📦 Pedidos de pacote<span class="b hid" id="nPac">0</span></button><button data-t="mus">🎵 Pedidos de música<span class="b hid" id="nMus">0</span></button><button data-t="ges">👥 Gestores</button><button class="s" id="bAct">↻ Actualizar</button></div>
+ <div class="er" id="gEr"></div>
+ <div id="tTvs"></div><div id="tPac" class="hid"></div><div id="tMus" class="hid"></div><div id="tGes" class="hid"></div>
+</div>
+</div>
+<script>
+if("serviceWorker"in navigator&&/^https?:/.test(location.protocol)){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+(function(){
+var DB='https://pedidosdemusicas-5bbe6-default-rtdb.europe-west1.firebasedatabase.app';
+function $(i){return document.getElementById(i)}
+function sv(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function hms(s){s=Math.max(0,Math.floor(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h+' h '+(m<10?'0':'')+m+' min'}
+function dt(t){var d=new Date(t);return d.toLocaleDateString('pt-PT')+' '+d.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})}
+/* ---------- autenticação ---------- */
+var A=null;try{A=JSON.parse(sv('kb_auth')||'null')}catch(e){A=null}
+var KEY_PADRAO='AIzaSyDXy9MLpUDmwRr4Bf7ynyK4O1UgOMAoueg';
+function chave(){return sv('kb_key_v2')||KEY_PADRAO}
+var DOM='@gestor.ffkaraoke.invalid';
+function paraEmail(v){v=String(v||'').trim();if(v.indexOf('@')>=0)return v.toLowerCase();var d=v.replace(/\D/g,'');if(d.length===12&&d.indexOf('244')===0)d=d.slice(3);return /^9\d{8}$/.test(d)?d+DOM:v.toLowerCase()}
+function guarda(r){A={t:r.idToken||r.id_token,r:r.refreshToken||r.refresh_token,x:Date.now()+(+(r.expiresIn||r.expires_in||3600)-120)*1000,e:r.email||(A&&A.e)||'',u:r.localId||r.user_id||(A&&A.u)||''};sv('kb_auth',JSON.stringify(A))}
+function entrar1(email,senha){return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(chave()),{method:'POST',body:JSON.stringify({email:email,password:senha,returnSecureToken:true})})
+  .then(function(r){return r.json().then(function(j){if(!r.ok){var m=(j.error&&j.error.message)||'';throw new Error(m)}return j})}).then(function(j){guarda(j);return j})}
+function token(){if(!A)return Promise.reject(new Error('SEM_LOGIN'));if(Date.now()<A.x)return Promise.resolve(A.t);
+  return fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(chave()),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(A.r)})
+  .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error('SEM_LOGIN');return j})}).then(function(j){guarda(j);return A.t})}
+function db(met,path,body){return token().then(function(t){var p=path.split('?'),u=DB+'/'+p[0]+'.json?'+(p[1]?p[1]+'&':'')+'auth='+encodeURIComponent(t),o={method:met};if(body!==undefined)o.body=JSON.stringify(body);
+  return fetch(u,o).then(function(r){return r.text().then(function(x){var j=null;try{j=x?JSON.parse(x):null}catch(e){}if(!r.ok)throw new Error(r.status===401||r.status===403?'SEM_PERMISSAO':'ERRO '+r.status);return j})})})}
+function msgErro(e){var m=String(e&&e.message||e);
+  if(m==='SEM_LOGIN'){mostra(false);return'A sessão acabou. Entre outra vez.'}
+  if(m==='SEM_PERMISSAO')return'Sem permissão. As regras do Firebase ainda não foram actualizadas, ou este email não é o do gestor.';
+  if(/EMAIL_NOT_FOUND|INVALID_PASSWORD|INVALID_LOGIN_CREDENTIALS/.test(m))return'Email/WhatsApp ou senha errados.';
+  if(/API key not valid|API_KEY_INVALID|INVALID_API_KEY|API_KEY_HTTP_REFERRER_BLOCKED|REFERRER|PERMISSION_DENIED|API_KEY_SERVICE_BLOCKED/.test(m))return'A chave da API não é aceite ('+m.slice(0,60)+'). Confirme que copiou só o texto AIza… da app web deste projecto, sem aspas nem espaços.';
+  if(/TOO_MANY_ATTEMPTS/.test(m))return'Muitas tentativas. Espere uns minutos.';
+  if(/OPERATION_NOT_ALLOWED|PASSWORD_LOGIN_DISABLED/.test(m))return'O login por email e senha não está activado no Firebase (Authentication → Método de início de sessão).';
+  if(/^(Este utilizador|Esta senha)/.test(m))return m;return'Erro: '+m.slice(0,80)}
+function mostra(on){$('vLogin').className=on?'card hid':'card';$('vMain').className=on?'':'hid';$('bSair').className=on?'s':'s hid'}
+$('lK').value=sv('kb_key_v2')||'';
+$('bEntrar').onclick=function(){var e=paraEmail($('lE').value),p=$('lP').value,k=$('lK').value.replace(/[\s"',;]/g,''),er=$('lEr');er.className='er';er.textContent='';if(k&&k!==KEY_PADRAO)sv('kb_key_v2',k);else if(!k)sv('kb_key_v2',null);
+  if(!e||!p){er.textContent='Escreva o email e a senha.';return}
+  $('bEntrar').disabled=true;entrar(e,p).then(function(){$('lP').value='';return arranque()}).catch(function(x){er.textContent=msgErro(x)}).then(function(){$('bEntrar').disabled=false})};
+$('lP').onkeydown=function(e){if(e.key==='Enter')$('bEntrar').onclick()};
+$('bEsq').onclick=function(){var e=$('lE').value.trim(),er=$('lEr');er.className='er';
+  if(e.indexOf('@')<0){er.textContent='Gestor: peça ao dono para lhe criar uma senha nova (aba Gestores → Nova senha). O dono escreve aqui o seu email e carrega em «Esqueci a senha».';return}
+  fetch('https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key='+encodeURIComponent(chave()),{method:'POST',body:JSON.stringify({requestType:'PASSWORD_RESET',email:e.toLowerCase()})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||'ERRO');return j})})
+    .then(function(){er.className='er ok';er.textContent='✔ Enviámos um email para '+e+' com o link para escolher uma senha nova. Veja também o spam.'}).catch(function(x){er.textContent=/EMAIL_NOT_FOUND/.test(String(x.message))?'Esse email não tem conta.':msgErro(x)})};
+$('bSair').onclick=function(){A=null;sv('kb_auth',null);mostra(false)};
+/* ---------- separadores ---------- */
+var tab='tvs',D={regs:{},uso:{},cred:{}};
+var tabs=document.querySelectorAll('.tabs button[data-t]');
+function vai(t){tab=t;var i;for(i=0;i<tabs.length;i++)tabs[i].className=tabs[i].getAttribute('data-t')===t?'on':'';$('tTvs').className=t==='tvs'?'':'hid';$('tPac').className=t==='pac'?'':'hid';$('tMus').className=t==='mus'?'':'hid';$('tGes').className=t==='ges'?'':'hid'}
+for(var i=0;i<tabs.length;i++)tabs[i].onclick=function(){vai(this.getAttribute('data-t'))};
+$('bAct').onclick=function(){carrega()};
+function erro(x){var e=$('gEr');e.className='er';e.textContent=msgErro(x)}
+function okmsg(t){var e=$('gEr');e.className='er ok';e.textContent=t;setTimeout(function(){if(e.textContent===t)e.textContent=''},4000)}
+/* ---------- catálogo, correspondência e músicas disponíveis ---------- */
+function norm(t){t=String(t).toLowerCase();try{t=t.normalize('NFD')}catch(e){}return t.replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
+function lev(a,b){var m=a.length,n=b.length,i,j,p=[],c;if(!m)return n;if(!n)return m;for(j=0;j<=n;j++)p[j]=j;for(i=1;i<=m;i++){var u=[i];for(j=1;j<=n;j++){c=a[i-1]===b[j-1]?0:1;u[j]=Math.min(p[j]+1,u[j-1]+1,p[j-1]+c)}p=u}return p[n]}
+function tokSc(q,tk){var best=0,i,t,s2,ql=q.length;for(i=0;i<tk.length;i++){t=tk[i];if(t===q)return 1;if(ql>=2&&t.indexOf(q)===0)s2=.85;else if(ql>=4&&t.indexOf(q)>=0)s2=.65;else if(ql>=4){var mx=Math.max(ql,t.length),lim=Math.max(1,Math.floor(mx/3));if(Math.abs(ql-t.length)>lim)s2=0;else{var d=lev(q,t);s2=d<=lim?1-d/mx:0}}else s2=0;if(s2>best)best=s2}return best}
+function achata(o,k,out,d){if(!o||typeof o!=='object'||d>3)return;if(typeof o.t==='string'){out[k]=o;return}var c;for(c in o)achata(o[c],k?k+'_'+c:c,out,d+1)}
+function melhor(txt){var nq=norm(txt),qs=nq.split(' ').filter(function(x){return x}),k,it,sc,i,best=null;if(!qs.length||!CATL)return null;
+  for(k in CATL){it=CATL[k];sc=0;for(i=0;i<qs.length;i++)sc+=tokSc(qs[i],it.tk);sc/=qs.length;if(it.nm.indexOf(nq)>=0)sc=Math.max(sc,.95);
+    if(DISP.set[k])sc+=.02;if(sc>=.6&&(!best||sc>best.sc))best={k:k,t:it.t,sc:sc}}return best}
+function carregaCat(){if(CATL)return Promise.resolve();return fetch(DB+'/tv/catalogo.json').then(function(r){return r.ok?r.json():null}).then(function(j){var o={},k,n,out={};if(j)achata(j,'',o,0);for(k in o){n=norm(o[k].t+' '+(o[k].a||''));out[k]={t:o[k].t,nm:n,tk:n.split(' ')}}CATL=out}).catch(function(){CATL={}})}
+function lerDisp(){return Promise.all([fetch(LISTA_URL+'?t='+Math.floor(Date.now()/60000)).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),db('GET','tv/disponiveis').catch(function(){return null})]).then(function(R){
+  var j=R[0],fb=R[1]||{},set={},ex={},i,m,k,e,b=(j&&typeof j.base==='string'&&/^https:\/\//.test(j.base))?j.base:'',enc=function(f){return b+encodeURIComponent(f).replace(/%20/g,'+')};
+  if(j&&j.musicas){for(i=0;i<j.musicas.length;i++){m=j.musicas[i];if(typeof m==='string'){if(b)set[m]=b+m+'.mp4'}else if(m&&m.k){if(typeof m.u==='string')set[m.k]=m.u;else if(b&&m.f)set[m.k]=enc(m.f);if(m.t)ex[m.k]=m.t}}}
+  for(k in fb){e=fb[k];if(e&&e.f&&b){set[k]=enc(e.f);if(e.t)ex[k]=e.t}}
+  DISP={base:b,set:set,ex:ex,fb:fb}}).catch(function(){})}
+function carrega(){$('gEr').textContent='';
+  return Promise.all([db('GET','tv/regs'),db('GET','tv/uso'),db('GET','tv/cred'),db('GET','tv/pacotes?orderBy=%22ts%22&limitToLast=60'),db('GET','tv/pedidos?orderBy=%22ts%22&limitToLast=80'),db('GET','tv/gestores'),carregaCat(),lerDisp()]).then(function(r){
+    D.regs=r[0]||{};D.uso=r[1]||{};D.cred=r[2]||{};D.pac=r[3]||{};D.mus=r[4]||{};D.ges=r[5]||{};
+    return autoPronta().then(function(){pintaTvs();pintaPac();pintaMus();pintaGes()})}).catch(erro)}
+function autoPronta(){if(sv('kb_auto')==='0')return Promise.resolve();var ps=[],k,p,m;
+  for(k in D.mus){p=D.mus[k];if(p.estado!=='novo')continue;m=melhor(p.texto);if(m&&m.sc>=.8&&DISP.set[m.k]){(function(kk){ps.push(db('PUT','tv/pedidos/'+kk+'/estado','pronto').then(function(){D.mus[kk].estado='pronto';D.mus[kk].auto=1}).catch(function(){}))})(k)}}
+  return Promise.all(ps)}
+/* ---------- TVs ---------- */
+function resta(id){var g=D.regs[id]||{};return(g.teste||3600)+(+D.cred[id]||0)-(+D.uso[id]||0)}
+function pintaTvs(){var ids=Object.keys(D.regs).sort(function(a,b){return(D.regs[b].criado||0)-(D.regs[a].criado||0)}),h='',i,id,g,r;
+  if(!ids.length)h='<div class="card m">Ainda não há TVs registadas.</div>';
+  for(i=0;i<ids.length;i++){id=ids[i];g=D.regs[id];r=resta(id);
+    h+='<div class="card"><div class="row"><div class="x"><h3>'+esc(g.nome)+' <span class="chip '+(g.estado==='ativo'?'a':'s')+'">'+esc(g.estado)+'</span>'+(r<=0?'<span class="chip n">sem tempo</span>':'')+'</h3>'
+      +'<div class="m">📞 <a style="color:#FFD400" href="https://wa.me/244'+esc(g.tel)+'" target="_blank" rel="noopener">'+esc(g.tel)+'</a> · ✉ '+esc(g.email)+'<br>Registada em '+dt(g.criado)+' · Código <b>'+esc(id.slice(0,6).toUpperCase())+'</b><br>Usado: '+hms(D.uso[id]||0)+' · Total: '+hms((g.teste||3600)+(+D.cred[id]||0))+' · <b style="color:'+(r>0?'#7fe38a':'#ff9a9a')+'">Resta: '+hms(r)+'</b></div></div>'
+      +'<div><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="5">+5 h</button><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="10">+10 h</button><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="20">+20 h</button><button class="s" data-a="o" data-i="'+esc(id)+'">+ Outro…</button>'
+      +'<button class="'+(g.estado==='ativo'?'r':'y')+'" data-a="e" data-i="'+esc(id)+'">'+(g.estado==='ativo'?'Suspender':'Reactivar')+'</button></div></div></div>'}
+  $('tTvs').innerHTML=h;liga($('tTvs'))}
+function darTempo(id,horas){return db('GET','tv/cred/'+id).then(function(c){return db('PUT','tv/cred/'+id,(+c||0)+Math.round(horas*3600))})}
+function liga(el){var bs=el.querySelectorAll('button[data-a]'),i;for(i=0;i<bs.length;i++)bs[i].onclick=function(){acao(this)}}
+function acao(b){var a=b.getAttribute('data-a'),id=b.getAttribute('data-i'),h=+b.getAttribute('data-h'),g=D.regs[id]||{};b.disabled=true;var p;
+  if(a==='t')p=darTempo(id,h).then(function(){okmsg('✔ '+h+' horas dadas a '+(g.nome||'a TV')+'.')});
+  else if(a==='o'){var x=prompt('Quantas horas quer dar a '+(g.nome||'esta TV')+'? (pode usar decimais, ex.: 1.5)','5');x=parseFloat(String(x||'').replace(',','.'));if(!(x>0&&x<=1000)){b.disabled=false;return}p=darTempo(id,x).then(function(){okmsg('✔ '+x+' horas dadas a '+(g.nome||'a TV')+'.')})}
+  else if(a==='e'){var novo=g.estado==='ativo'?'suspenso':'ativo';if(novo==='suspenso'&&!confirm('Suspender '+(g.nome||'esta TV')+'? A TV deixa de funcionar até a reactivar.')){b.disabled=false;return}p=db('PUT','tv/regs/'+id+'/estado',novo).then(function(){okmsg('✔ '+(g.nome||'TV')+': '+novo+'.')})}
+  else if(a==='at'){p=db('PUT','tv/pacotes/'+id+'/gestor',ME.e).then(function(){return Promise.all([db('PUT','tv/pacotes/'+id+'/gnome',ME.nome),db('PUT','tv/pacotes/'+id+'/gtel',ME.tel||'')])}).then(function(){okmsg('🙋 Pedido atendido por si. Os outros gestores já não o vêem.')})
+    .catch(function(x){if(String(x.message)==='SEM_PERMISSAO'){return carrega().then(function(){var e=$('gEr');e.className='er';e.textContent='Outro gestor já atendeu este pedido. Ele desapareceu da sua lista.';throw new Error('JA')})}throw x})}
+  else if(a==='ver'){db('GET','tv/comprovativos/'+id).then(function(c){var el=$('cp_'+id);var h=c?'<a href="'+c+'" target="_blank" rel="noopener"><img class="cp" alt="Comprovativo" src="'+c+'"></a>':'<div class="m">Ainda não há comprovativo.</div>';CP[id]=h;if(el)el.innerHTML=h;b.disabled=false}).catch(function(x){b.disabled=false;erro(x)})}
+  else if(a==='ok'){var pk2=D.pac[id]||{},rc='FF-'+Math.random().toString(36).slice(2,8).toUpperCase();if(!confirm('Confirmar o pagamento e dar '+pk2.horas+' horas a '+pk2.nome+'?')){b.disabled=false;return}
+    p=db('PUT','tv/pacotes/'+id+'/recibo',rc).then(function(){return darTempo(pk2.tvid,pk2.horas)}).then(function(){return db('PUT','tv/pacotes/'+id+'/estado','feito')}).then(function(){okmsg('✔ Confirmado. Recibo '+rc+'. A TV desbloqueia sozinha.')})}
+  else if(a==='pr'){if(!confirm('Recusar este pedido?')){b.disabled=false;return}p=db('PUT','tv/pacotes/'+id+'/estado','recusado').then(function(){okmsg('Pedido recusado.')})}
+  else if(a==='lg'){p=db('DELETE','tv/pacotes/'+id+'/gestor').then(function(){okmsg('Pedido largado: volta a aparecer aos outros gestores.')})}
+  else if(a==='gr'){var nm=$('gN').value.trim(),tl=$('gT').value.replace(/\D/g,'').replace(/^244/,''),em=tl+DOM,pw=$('gP').value;
+    if(nm.length<2||!/^9\d{8}$/.test(tl)||pw.length<6){b.disabled=false;$('gEr').className='er';$('gEr').textContent='Preencha o nome, o WhatsApp (9 números) e uma senha de 6 ou mais caracteres.';return}
+    p=fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+encodeURIComponent(chave()),{method:'POST',body:JSON.stringify({email:em,password:pw,returnSecureToken:false})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||'ERRO');return j})})
+      .then(function(j){return db('PUT','tv/gestores/'+j.localId,{nome:nm,tel:tl,email:em})}).then(function(){okmsg('✔ Gestor '+nm+' adicionado. Entra com o WhatsApp '+tl+' e a senha que escolheu.')}).catch(function(x){var m=String(x.message);throw new Error(/EMAIL_EXISTS/.test(m)?'Esse WhatsApp já é de outro gestor.':/WEAK_PASSWORD/.test(m)?'Senha fraca (mínimo 6 caracteres).':m==='SEM_PERMISSAO'?'Só o dono pode adicionar gestores.':m)})}
+  else if(a==='gx'){if(!confirm('Remover este gestor?')){b.disabled=false;return}p=db('DELETE','tv/gestores/'+id).then(function(){okmsg('Gestor removido.')}).catch(function(x){throw new Error(String(x.message)==='SEM_PERMISSAO'?'Só o dono pode remover gestores.':x.message)})}
+  else if(a==='sn'){var sa=$('sA').value,sn=$('sN').value;if(sn.length<6){b.disabled=false;$('gEr').className='er';$('gEr').textContent='A senha nova precisa de 6 ou mais caracteres.';return}
+    p=entrar1(A.e,sa).then(function(j){return fetch('https://identitytoolkit.googleapis.com/v1/accounts:update?key='+encodeURIComponent(chave()),{method:'POST',body:JSON.stringify({idToken:j.idToken,password:sn,returnSecureToken:true})})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||'ERRO');return j})})
+      .then(function(j){j.email=A.e;guarda(j);$('sA').value='';$('sN').value='';okmsg('✔ Senha mudada. Use a senha nova da próxima vez.')}).catch(function(x){throw new Error(/INVALID_PASSWORD|INVALID_LOGIN/.test(String(x.message))?'A senha actual está errada.':/WEAK_PASSWORD/.test(String(x.message))?'Senha fraca (mínimo 6 caracteres).':String(x.message))})}
+  else if(a==='gs'){var gg=(D.ges||{})[id]||{},em0=String(gg.email||''),mm=/^(\d{9})(?:\.v(\d+))?@gestor\.ffkaraoke\.invalid$/.exec(em0);
+    if(!mm){b.disabled=false;$('gEr').className='er';$('gEr').textContent='Este gestor usa um email real: pode usar «Esqueci a senha» no ecrã de entrada.';return}
+    var np=prompt('Senha nova para '+(gg.nome||'o gestor')+' (mínimo 6 caracteres):','');if(!np||np.length<6){b.disabled=false;return}
+    var ver=(+mm[2]||1),tent=0;function nova(){ver++;tent++;var ne=mm[1]+'.v'+ver+DOM;return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+encodeURIComponent(chave()),{method:'POST',body:JSON.stringify({email:ne,password:np,returnSecureToken:false})}).then(function(r){return r.json().then(function(j){if(!r.ok){if(/EMAIL_EXISTS/.test((j.error&&j.error.message)||'')&&tent<6)return nova();throw new Error((j.error&&j.error.message)||'ERRO')}return{uid:j.localId,email:ne}})})}
+    p=nova().then(function(n){return db('PUT','tv/gestores/'+n.uid,{nome:gg.nome,tel:gg.tel,email:n.email})}).then(function(){return db('DELETE','tv/gestores/'+id)}).then(function(){okmsg('✔ Senha nova dada a '+gg.nome+'. Entra com o WhatsApp '+gg.tel+' e a senha nova.')}).catch(function(x){throw new Error(String(x.message)==='SEM_PERMISSAO'?'Só o dono pode mudar a senha de um gestor.':x.message)})}
+  else if(a==='pf'){var n2=$('mN').value.trim(),t2=$('mT').value.replace(/\D/g,'').replace(/^244/,'');if(n2.length<2||!/^9\d{8}$/.test(t2)){b.disabled=false;$('gEr').className='er';$('gEr').textContent='Escreva o seu nome e o seu WhatsApp (9 números).';return}
+    p=db('PUT','tv/gestores/'+ME.u,{nome:n2,tel:t2,email:ME.e}).then(function(){ME.nome=n2;ME.tel=t2;okmsg('✔ Perfil guardado.')})}
+  else if(a==='cl'){var pm=D.mus[id]||{},mt=melhor(pm.texto);var fn=prompt('Nome EXACTO do ficheiro que carregou no Backblaze (por exemplo: Nome da música.mp4):','');if(!fn){b.disabled=false;return}fn=fn.trim();
+    if(!/\.(mp4|webm|m4v)$/i.test(fn)||fn.length>200){b.disabled=false;$('gEr').className='er';$('gEr').textContent='O nome tem de acabar em .mp4 (ou .webm) e ser igual ao do ficheiro no Backblaze.';return}
+    if(!DISP.base){b.disabled=false;$('gEr').className='er';$('gEr').textContent='A lista de músicas não tem o endereço do Backblaze (campo base). Peça ao FF para o pôr.';return}
+    var tit=prompt('Título a mostrar aos cantores:',(mt&&mt.sc>=.75)?mt.t:pm.texto);if(!tit){b.disabled=false;return}tit=tit.trim().slice(0,120);var kk=mt&&mt.sc>=.75?mt.k:('p'+id.slice(0,12));
+    p=db('PUT','tv/disponiveis/'+kk,{f:fn,t:tit}).then(function(){return db('PUT','tv/pedidos/'+id+'/estado','pronto')}).then(function(){okmsg('✔ «'+tit+'» já está na nuvem e o cantor foi avisado. Abra o vídeo para confirmar que toca.')})}
+  else if(a==='dx'){if(!confirm('Tirar esta música da nuvem? Deixa de poder ser cantada.')){b.disabled=false;return}p=db('DELETE','tv/disponiveis/'+id).then(function(){okmsg('Música retirada.')})}
+  else if(a==='mp'){p=db('PUT','tv/pedidos/'+id+'/estado','pronto').then(function(){okmsg('✔ Marcado como pronto: o cantor recebe o aviso.')})}
+  else if(a==='mr'){if(!confirm('Remover este pedido?')){b.disabled=false;return}p=db('PUT','tv/pedidos/'+id+'/estado','removido').then(function(){okmsg('Pedido removido.')})}
+  if(p)p.then(carrega).catch(function(x){b.disabled=false;if(String(x.message)==='JA')return;var m=String(x.message);if(!/SEM_LOGIN|SEM_PERMISSAO|ERRO |OPERATION|API/.test(m)&&!/Email|chave/.test(m)){var e=$('gEr');e.className='er';e.textContent=m;return}erro(x)})}
+/* ---------- pacotes (vários gestores) ---------- */
+function bip(){try{var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.15;o.start();setTimeout(function(){o.stop();c.close()},350)}catch(e){}}
+function pintaPac(){var ks=Object.keys(D.pac).sort(function(a,b){return(D.pac[b].ts||0)-(D.pac[a].ts||0)}),i,k,p,tv,abertos='',meus='',hist='',nAb=0,novos=0;
+  for(i=0;i<ks.length;i++){k=ks[i];p=D.pac[k];tv=D.regs[p.tvid]||{};var tel=String(p.tel||tv.tel||'').replace(/\D/g,'');
+    var cab='<div class="card"><div class="row"><div class="x"><h3>'+esc(p.nome||tv.nome||'?')+' <span class="chip '+(p.estado==='comprovativo'?'n':p.estado==='feito'?'a':p.estado==='recusado'?'s':'f')+'">'+(p.estado==='novo'?'à espera do comprovativo':p.estado==='comprovativo'?'comprovativo recebido':esc(p.estado))+'</span></h3><div class="m"><b>'+esc(p.horas)+' horas</b> · '+dt(p.ts)+'<br>📞 '+esc(tel)+' · Código TV '+esc(String(p.tvid||'').slice(0,6).toUpperCase())+(p.recibo?' · Recibo <b>'+esc(p.recibo)+'</b>':'')+'</div></div>';
+    if(!p.gestor&&(p.estado==='novo'||p.estado==='comprovativo')){nAb++;if(SEEN&&!SEEN[k])novos++;
+      abertos+=cab+'<div><button class="y" data-a="at" data-i="'+esc(k)+'">🙋 Atender</button></div></div></div>'}
+    else if(p.gestor===ME.e&&(p.estado==='novo'||p.estado==='comprovativo')){
+      meus+=cab+'<div><a class="bt s" target="_blank" rel="noopener" href="https://wa.me/244'+esc(tel)+'?text='+encodeURIComponent('Olá '+(p.nome||'')+'! Sou '+ME.nome+' do FF KARAOKE TV. Sobre o seu pedido de '+p.horas+' horas.')+'">💬 WhatsApp do cliente</a>'
+        +(p.estado==='comprovativo'?'<button class="s" data-a="ver" data-i="'+esc(k)+'">📎 Ver comprovativo</button><button class="g" data-a="ok" data-i="'+esc(k)+'">✔ Confirmar pagamento</button>':'<span class="m">O cliente ainda não enviou o comprovativo.</span>')
+        +'<button class="r" data-a="pr" data-i="'+esc(k)+'">✖ Recusar</button><button class="s" data-a="lg" data-i="'+esc(k)+'">↩ Largar</button></div></div><div id="cp_'+esc(k)+'"></div></div>'}
+    else if(p.gestor===ME.e&&hist.split('class="card"').length<=15){hist+=cab+'</div></div>'}}
+  if(SEEN&&novos){bip();document.title='('+novos+') FF-KARAOKEKUBIKO'}else if(!nAb)document.title='FF-KARAOKEKUBIKO · Gestor';
+  SEEN={};for(i=0;i<ks.length;i++)SEEN[ks[i]]=1;
+  $('tPac').innerHTML='<h3 style="margin:4px 0 8px">🙋 Pedidos novos'+(nAb?' ('+nAb+')':'')+'</h3><div class="hint" style="margin:0 0 8px">Todos os gestores vêem estes pedidos ao mesmo tempo. Quem carregar primeiro em «Atender» fica com o pedido, e ele desaparece para os outros.</div>'+(abertos||'<div class="card m">Sem pedidos novos.</div>')
+    +'<h3 style="margin:16px 0 8px">📌 Os meus pedidos</h3>'+(meus||'<div class="card m">Não tem pedidos em curso.</div>')+(hist?'<h3 style="margin:16px 0 8px">🗂 Histórico</h3>'+hist:'');
+  liga($('tPac'));for(k in CP){var el=$('cp_'+k);if(el)el.innerHTML=CP[k]}var b=$('nPac');b.textContent=nAb;b.className=nAb?'b':'b hid'}
+/* ---------- gestores ---------- */
+function pintaGes(){var ids=Object.keys(D.ges||{}),h='',i,g;
+  h+='<div class="card"><h3>O meu perfil</h3><div class="m">O cliente vê o seu nome e o seu WhatsApp quando atende o pedido dele.</div><label for="mN">O seu nome</label><input id="mN" value="'+esc(ME.nome)+'"><label for="mT">O seu WhatsApp (9 números)</label><input id="mT" inputmode="tel" value="'+esc(ME.tel)+'" placeholder="923456789"><button style="margin-top:10px" data-a="pf">Guardar perfil</button></div>';
+  h+='<div class="card"><h3>🔑 Mudar a minha senha</h3><label for="sA">Senha actual</label><input id="sA" type="password" autocomplete="current-password"><label for="sN">Senha nova (mínimo 6 caracteres)</label><input id="sN" type="password" autocomplete="new-password"><button style="margin-top:10px" data-a="sn">Mudar senha</button></div>';
+  h+='<h3 style="margin:14px 0 8px">Gestores</h3>';
+  for(i=0;i<ids.length;i++){g=D.ges[ids[i]];h+='<div class="card"><div class="row"><div class="x"><h3>'+esc(g.nome)+(ids[i]===ME.u?' <span class="chip a">você</span>':'')+'</h3><div class="m">📞 '+esc(g.tel||'sem WhatsApp')+(String(g.email||'').indexOf(DOM)>0?' · entra com o WhatsApp':' · ✉ '+esc(g.email))+'</div></div>'+(ids[i]!==ME.u?'<div><button class="s" data-a="gs" data-i="'+esc(ids[i])+'">🔑 Nova senha</button><button class="r" data-a="gx" data-i="'+esc(ids[i])+'">Remover</button></div>':'')+'</div></div>'}
+  h+='<div class="card"><h3>➕ Adicionar gestor</h3><div class="m">Só o dono pode adicionar. O gestor entra com o seu <b>WhatsApp</b> e esta senha.</div><label for="gN">Nome</label><input id="gN"><label for="gT">WhatsApp (9 números)</label><input id="gT" inputmode="tel" placeholder="923456789"><label for="gP">Senha (mínimo 6 caracteres)</label><input id="gP" type="text" autocapitalize="off"><button style="margin-top:12px" data-a="gr">Adicionar gestor</button></div>';
+  var sg=JSON.stringify(D.ges)+ME.nome+ME.tel;if(sg===LG&&$('tGes').innerHTML)return;LG=sg;
+  $('tGes').innerHTML=h;liga($('tGes'))}
+/* ---------- pedidos de música ---------- */
+function pintaMus(){var ks=Object.keys(D.mus).sort(function(a,b){return(D.mus[b].ts||0)-(D.mus[a].ts||0)}),h='',i,k,p,n=0,tv,m,url,tt;
+  for(i=0;i<ks.length;i++){k=ks[i];p=D.mus[k];if(p.estado==='removido')continue;tv=D.regs[p.tvid]||{};if(p.estado==='novo')n++;m=melhor(p.texto);url=m&&DISP.set[m.k]||'';tt=(m&&m.sc>=.75)?m.t:p.texto;
+    h+='<div class="card"><div class="row"><div class="x"><h3>'+esc(p.texto)+' <span class="chip '+(p.estado==='novo'?'n':'a')+'">'+(p.estado==='novo'?'novo':'pronto')+(p.auto?' (automático)':'')+'</span></h3><div class="m">Pedido por <b>'+esc(p.nome)+'</b> na TV «'+esc(tv.nome||'?')+'» · '+dt(p.ts)+'</div>'
+      +(m?'<div class="m" style="margin-top:4px">🎯 Parece ser «<b>'+esc(m.t)+'</b>» <span class="chip '+(url?'a':'f')+'">'+(url?'✔ já na nuvem':'sem vídeo ainda')+'</span></div>':'<div class="m" style="margin-top:4px">🎯 Não está na lista de 11 mil músicas.</div>')
+      +'<div style="margin-top:6px">'+(url?'<a class="bt g" target="_blank" rel="noopener" href="'+esc(url)+'">▶ Abrir vídeo</a>':'')
+      +'<a class="bt s" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent('karaoke '+tt)+'">▶ YouTube: karaoke</a><a class="bt s" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(tt+' instrumental')+'">▶ YouTube: instrumental</a><a class="bt s" target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(tt+' karaoke letra')+'">🔎 Google</a></div></div>'
+      +'<div>'+(p.estado==='novo'?'<button class="y" data-a="cl" data-i="'+esc(k)+'">☁️ Adicionar à nuvem</button><button class="g" data-a="mp" data-i="'+esc(k)+'">✔ Está pronta</button>':'')+'<button class="r" data-a="mr" data-i="'+esc(k)+'">🗑 Remover</button></div></div></div>'}
+  var fb=DISP.fb||{},fk=Object.keys(fb),hf='';for(i=0;i<fk.length;i++)hf+='<div class="card"><div class="row"><div class="x"><h3>'+esc(fb[fk[i]].t||fk[i])+'</h3><div class="m">Ficheiro: '+esc(fb[fk[i]].f)+' · código '+esc(fk[i])+'</div></div><div><button class="r" data-a="dx" data-i="'+esc(fk[i])+'">Tirar da nuvem</button></div></div></div>';
+  $('tMus').innerHTML='<div class="card"><label style="margin:0;display:flex;align-items:center;cursor:pointer"><input type="checkbox" id="aut" style="width:auto;margin-right:10px"'+(sv('kb_auto')==='0'?'':' checked')+'> Marcar automaticamente como «pronta» quando a música já está na nuvem</label><div class="hint">O programa compara cada pedido com as 11 mil músicas da lista e com as que já estão no Backblaze, e mostra os links para a procurar. «☁️ Adicionar à nuvem»: depois de carregar o vídeo no Backblaze, escreva o nome exacto do ficheiro e a música passa a poder ser cantada, sem mexer em mais nada.</div></div>'+(h||'<div class="card m">Ainda não há pedidos de música.</div>')+(hf?'<h3 style="margin:16px 0 8px">☁️ Adicionadas por si à nuvem</h3>'+hf:'');
+  liga($('tMus'));$('aut').onchange=function(){sv('kb_auto',this.checked?'1':'0');if(this.checked)carrega()};var b=$('nMus');b.textContent=n;b.className=n?'b':'b hid'}
+/* ---------- arranque ---------- */
+function entrar(email,senha){var m=/^(\d{9})(?:\.v\d+)?@gestor\.ffkaraoke\.invalid$/.exec(email);if(!m)return entrar1(email,senha);
+  var lista=[m[1]+DOM,m[1]+'.v2'+DOM,m[1]+'.v3'+DOM,m[1]+'.v4'+DOM,m[1]+'.v5'+DOM],i=0,ult=null;
+  function tenta(){if(i>=lista.length)return Promise.reject(ult);var e=lista[i++];return entrar1(e,senha).catch(function(x){if(/TOO_MANY/.test(String(x.message)))throw x;if(!ult||!/INVALID_PASSWORD|INVALID_LOGIN/.test(String(ult.message)))ult=x;return tenta()})}
+  return tenta()}
+var ME=null,SEEN=null,CP={},LG='',LISTA_URL='https://ffkaraoke.github.io/ffk-musicas/disponiveis.json',CATL=null,DISP={base:'',set:{},ex:{}};
+function arranque(){return db('GET','tv/gestores/'+A.u).catch(function(x){if(String(x.message)==='SEM_PERMISSAO')return null;throw x}).then(function(g){
+    if(g)return g;
+    return db('PUT','tv/gestores/'+A.u,{nome:'Gestor principal',tel:'',email:A.e}).catch(function(x){if(String(x.message)==='SEM_PERMISSAO'){var e2=new Error('REGRAS');throw e2}throw x})}).then(function(g){ME={u:A.u,e:A.e,nome:g.nome||'Gestor',tel:g.tel||''};mostra(true);carrega();autoOn()})
+  .catch(function(x){if(String(x.message)==='REGRAS'){var em=A.e;A=null;sv('kb_auth',null);if(em.indexOf(DOM)>0)throw new Error('Esta senha já não vale (senha antiga ou conta removida). Use a senha nova que o dono lhe deu, ou peça-lhe uma nova.');throw new Error('Este utilizador ('+em+') não é o dono nem foi adicionado como gestor. Se é o dono, as regras do Firebase ainda não foram publicadas com este email: abra Regras, procure o seu email (Ctrl+F) e publique o ficheiro mais recente.')}throw x})}
+var tm=null;function autoOn(){if(!tm)tm=setInterval(function(){if(A&&!document.hidden)carrega()},30000)}
+if(A&&chave())arranque().catch(function(x){mostra(false);$('lEr').textContent=msgErro(x)});
+else mostra(false);
+})();
+</script></body></html>
