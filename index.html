@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -56,6 +57,40 @@ button{font:inherit;font-weight:800;border:0;border-radius:99px;cursor:pointer}
 .qc{display:flex;align-items:center}
 .qc .qr{margin-right:2.4vmin;flex:none}
 .qc p{margin:0;font-size:2.2vmin;color:#ddd;line-height:1.35}
+
+/* painéis laterais sem moldura; fosco e pequeno durante o karaoke */
+.side .card{background:none;border:0;padding:0 1vmin}
+.side{transition:flex .6s,opacity .6s,filter .6s}
+.side .lst h3,.side .qc h3,.side .it{text-shadow:0 .2vmin .8vmin #000}
+.main.kar .side{flex:.4;opacity:.5;filter:blur(.7px) saturate(.6)}
+.main.kar .side .qc p,.main.kar .side .qc h3,.main.kar .side .lst h3{display:none}
+.main.kar .it .f{width:4vmin;height:4vmin;margin-right:1vmin}
+.main.kar .it b{font-size:1.8vmin}.main.kar .it span{font-size:1.4vmin}.main.kar .it .n{font-size:2vmin;width:3vmin}
+.main.kar .it .tg{font-size:1.3vmin;white-space:nowrap;padding:.2vmin .8vmin}
+#sSub{max-width:50%!important}
+.main.kar .qr canvas{width:12vmin;height:12vmin}.main.kar .qr{padding:.8vmin}
+#sSub:empty{display:none}
+/* cena: ecrã ao fundo, plateia e cantoras */
+#stIdle{position:relative;width:100%;height:100%;justify-content:center}
+#cena{position:absolute;left:0;right:0;top:0;bottom:0;z-index:0;pointer-events:none;overflow:hidden}
+#tela{position:absolute;left:9%;right:9%;top:3%;height:54%;width:82%;border-radius:2vmin;box-shadow:0 0 4vmin rgba(255,79,147,.45);opacity:.9}
+#plat{position:absolute;left:0;right:0;bottom:0;height:15vmin;display:flex;justify-content:center;align-items:flex-end;z-index:1}
+#plat svg{width:11vmin;height:15vmin;margin:0 -1.2vmin;flex:none}
+#plat svg.bk{filter:brightness(.62);transform:translateY(-1.6vmin) scale(.9)}
+#cantL,#cantR{position:absolute;bottom:10vmin;width:17vmin;height:24vmin;z-index:1;transition:opacity .5s}
+#cantL{left:1.5%}#cantR{right:1.5%}
+#cantL svg,#cantR svg{width:100%;height:100%;animation:cbob 1.1s ease-in-out infinite alternate}
+#mcBox,#sTit,#sSub,#mcB{position:relative;z-index:2}
+@keyframes cbob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-1.4vmin) rotate(2deg)}}
+@keyframes pbob{from{transform:translateY(0)}to{transform:translateY(-1.8vmin)}}
+@keyframes wvL{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes wvR{from{transform:rotate(14deg)}to{transform:rotate(-16deg)}}
+@keyframes mo{from{transform:scaleY(.4)}to{transform:scaleY(1.7)}}
+#plat svg,#cantL svg,#cantR svg{animation-name:pbob;animation-duration:.55s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+#cantL svg,#cantR svg{animation-name:cbob;animation-duration:1.1s}
+.bL{transform-origin:30px 112px;animation:wvL .5s ease-in-out infinite alternate}
+.bR{transform-origin:90px 112px;animation:wvR .5s ease-in-out infinite alternate}
+.mo{transform-origin:60px 69px;animation:mo .45s ease-in-out infinite alternate}
 /* bloqueio */
 .pks{display:flex;margin:2vmin 0}
 .pk{font-size:3vmin;padding:1.4vmin 3vmin;margin:0 1vmin;background:#222;color:#fff;border:.3vmin solid #555}
@@ -133,7 +168,7 @@ button{font:inherit;font-weight:800;border:0;border-radius:99px;cursor:pointer}
 <section class="v" id="vMain">
  <div class="top"><img src="logo.png" alt=""><h1>FF KARAOKE · TV<small id="mNome"></small></h1><button class="upd" id="uMain" type="button">🔄 Actualizar</button><div class="tm" id="mTm">⏱ --:--:--</div></div>
  <div class="main">
-  <div class="stage" id="stage"><div id="stIdle" style="display:flex;flex-direction:column;align-items:center"><div id="mcB"></div><div id="mcBox"><svg viewBox="0 0 540 540" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <div class="stage" id="stage"><div id="stIdle" style="display:flex;flex-direction:column;align-items:center"><div id="cena"><canvas id="tela" width="480" height="270"></canvas><div id="cantL"></div><div id="cantR"></div><div id="plat"></div></div><div id="mcB"></div><div id="mcBox"><svg viewBox="0 0 540 540" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
 <defs>
 <radialGradient id="mc_bg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#7a1a52"/><stop offset=".6" stop-color="#33092a"/><stop offset="1" stop-color="#12040f"/></radialGradient>
 <linearGradient id="mc_cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient>
@@ -200,7 +235,7 @@ button{font:inherit;font-weight:800;border:0;border-radius:99px;cursor:pointer}
  </g>
 </g>
 
-</svg></div><h2 id="sTit">Peça a sua música</h2><p class="s" id="sSub" style="font-size:2.8vmin;max-width:70%">Aponte a câmara do telemóvel ao QR, escreva o seu nome, tire uma foto e peça a música.</p></div>
+</svg></div><h2 id="sTit">Peça a sua música</h2><p class="s" id="sSub" style="font-size:2.8vmin;max-width:70%"></p></div>
    <div id="stPlay"><video id="pv" playsinline preload="auto"></video><div id="pOv"></div><div id="pMsg"></div></div></div>
   <div class="side">
    <div class="card lst"><h3>🎤 Lista de pedidos</h3><div id="lst"></div></div>
@@ -232,7 +267,7 @@ button{font:inherit;font-weight:800;border:0;border-radius:99px;cursor:pointer}
 <!-- ===== TV: SUSPENSO ===== -->
 <section class="v" id="vBad">
  <div class="top"><img src="logo.png" alt=""><h1>FF KARAOKE · TV</h1></div>
- <div class="mid"><div class="ok">⛔</div><h2>Acesso suspenso</h2><p class="s" id="bTx"></p></div>
+ <div class="mid"><div class="ok">⛔</div><h2>Acesso suspenso</h2><p class="s" id="bTx"></p><div><button class="go" id="bPed" type="button">🛒 Solicitar activação com pacote</button></div></div>
 </section>
 
 <!-- ===== TELEMÓVEL: CANTOR ===== -->
@@ -2587,9 +2622,9 @@ var qrcode = function() {
 (function(){
 /* ============ CONFIGURAÇÃO ============ */
 var CFG={DB:'https://pedidosdemusicas-5bbe6-default-rtdb.europe-west1.firebasedatabase.app',
-  SITE:'https://ffkaraoke.github.io/ffk-tv/',WA:'244921204050',WA_TXT:'921204050',
+  SITE:(function(){try{if(location.protocol==='https:'&&/\.github\.io$/.test(location.hostname))return location.origin+location.pathname.replace(/[^\/]*$/,'')}catch(e){}return 'https://ffkaraoke.github.io/ffk-tv/'})(),WA:'244921204050',WA_TXT:'921204050',
   TESTE:3600,                 /* segundos de teste ao registar (1 hora) */
-  PACOTES:[5,10,20],          /* horas dos pacotes que a pessoa pode pedir */
+  PACOTES:[2,4],PRECOS:{2:'10 000 Kz',4:'15 000 Kz'},          /* horas dos pacotes que a pessoa pode pedir */
   SYNC:30,POLL:6,ESPERA:60,ESTILO:'br',FUNDO:'musica-fundo.mp3',VOZ:false,FUNDO_VOL:0.8,FUNDO_DUCK:0.25,
   LISTA:'https://ffkaraoke.github.io/ffk-musicas/disponiveis.json',
   PAGAMENTO:'Faça o pagamento do pacote e envie aqui a fotografia do comprovativo. Se precisar dos dados de pagamento, o gestor envia-os pelo WhatsApp.'};
@@ -2649,7 +2684,7 @@ if(PCP&&okId(PCP)){
     $('pcSt').textContent=t;
     if(p.gestor&&p.gtel&&p.estado!=='feito'){a.style.display='block';a.href='https://wa.me/244'+String(p.gtel).replace(/\D/g,'').replace(/^244/,'')+'?text='+encodeURIComponent('Olá! Sou '+p.nome+'. Enviei o comprovativo do pacote de '+p.horas+' horas na FF KARAOKE TV (pedido '+PCP.slice(-6).toUpperCase()+').')}else a.style.display='none'})}
   api('GET','tv/pacotes/'+PCP).then(function(g){if(!g.ok||!g.j){$('pcH').textContent='Pedido não encontrado';show('vPac');return}pcP=g.j;
-    $('pcTv').textContent=pcP.nome;$('pcH').textContent='Pacote de '+pcP.horas+' horas';$('pcPag').textContent=CFG.PAGAMENTO;show('vPac');
+    $('pcTv').textContent=pcP.nome;$('pcH').textContent='Pacote de '+pcP.horas+' horas'+(CFG.PRECOS[pcP.horas]?' · '+CFG.PRECOS[pcP.horas]:'');$('pcPag').textContent=CFG.PAGAMENTO;show('vPac');
     if(pcP.estado!=='novo')pcStatus()}).catch(function(){$('pcH').textContent='Sem ligação ao servidor';show('vPac')});
   $('pcFb').onclick=function(){$('pcFi').click()};
   $('pcFi').onchange=function(){var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){
@@ -2826,21 +2861,24 @@ function registar(d){var er=$('fEr'),b=$('fGo');b.disabled=true;er.textContent='
       return api('PUT','tv/regs/'+ID,d).then(function(r){if(!r.ok){if(!t.ok)throw{m:'Este telefone já tem registo noutra TV. Fale com o FF pelo WhatsApp '+CFG.WA_TXT+'.'};throw{m:'Não foi possível registar ('+r.st+'). Tente outra vez.'}}return{ok:true,j:d}})})})
   .then(function(r){b.disabled=false;er.textContent='';entra(r.j||d)})
   .catch(function(e){b.disabled=false;er.textContent=e&&e.m?e.m:'Sem ligação ao servidor. Carregue em «Testar ligação» para ver o motivo. (Detalhe: '+String(e&&e.message?e.message:e).slice(0,80)+')'})}
-function entra(reg){R=reg;if(R.estado!=='ativo'){$('bTx').textContent='Fale com o FF pelo WhatsApp '+CFG.WA_TXT+'.';show('vBad');return}
+var susp=false;
+function mostraSusp(){susp=true;if(!MC.sp)MC.sp=setInterval(function(){if(susp)poll()},2500);$('bTx').textContent='O acesso desta TV está suspenso. Peça a activação com um pacote ou fale com o FF pelo WhatsApp '+CFG.WA_TXT+'.';if(!sv('ffktv_pac')){show('vBad');try{$('bPed').focus()}catch(e){}}else mostraBloqueio()}
+function voltaActiva(){var was=arr;susp=false;if(R)R.estado='ativo';entra(R);if(was&&resta()>0){bloq=false;show('vMain')}}
+function entra(reg){R=reg;if(R.estado!=='ativo'){mostraSusp();return}
   $('mNome').textContent=R.nome;$('sTit').textContent='Bem-vindo, '+R.nome;qrTv();
   Promise.all([api('GET','tv/uso/'+ID),api('GET','tv/cred/'+ID)]).then(function(r){var su=r[0].ok&&r[0].j?+r[0].j:0,lu=+(sv('ffktv_uso')||0);uso=Math.max(su,lu);cred=r[1].ok&&r[1].j?+r[1].j:0;arranca()}).catch(function(){uso=+(sv('ffktv_uso')||0);arranca()})}
 var arr=false;
 function arranca(){if(arr){atualiza();return}arr=true;lastTick=Date.now();if(resta()>0){show('vMain');mcSaudacao()}atualiza();setInterval(tick,1000);setInterval(sync,CFG.SYNC*1000);setInterval(poll,CFG.POLL*1000);poll()}
 function resta(){return(R.teste||CFG.TESTE)+cred-uso}
 var bt=0;
-function tick(){if(bloq&&R&&(++bt%2===0))poll();var n=Date.now(),d=Math.min(5,(n-lastTick)/1000);lastTick=n;if(!bloq)uso+=d;atualiza()}
+function tick(){if((bloq||susp)&&R&&(++bt%2===0))poll();var n=Date.now(),d=Math.min(5,(n-lastTick)/1000);lastTick=n;if(!bloq)uso+=d;atualiza()}
 function atualiza(){var r=resta(),t=$('mTm');if(r<300&&r>0&&!MC.avisou){MC.avisou=true;mcDiz(mcT('tempo'),true)}else if(r>600)MC.avisou=false;t.textContent='⏱ '+hms(r);t.className='tm'+(r<300?' w':'');
-  if(r<=0&&!bloq){bloq=true;try{pv.pause()}catch(e){}mostraBloqueio()}else if(r>0&&bloq){bloq=false;show('vMain');if(cur&&pv.src)tentaPlay()}}
+  if(r<=0&&!bloq){bloq=true;try{pv.pause()}catch(e){}mostraBloqueio()}else if(r>0&&bloq&&!susp){bloq=false;show('vMain');if(cur&&pv.src)tentaPlay()}}
 function sync(){sv('ffktv_uso',String(Math.floor(uso)));api('GET','tv/uso/'+ID).then(function(g){var su=g.ok&&g.j?+g.j:0,alvo=Math.floor(uso);if(alvo>su){return api('PUT','tv/uso/'+ID,Math.min(alvo,su+3600))}}).catch(function(){})}
 function poll(){if(!R)return;
   api('GET','tv/cred/'+ID).then(function(g){if(g.ok){var c=g.j?+g.j:0;if(c!==cred){cred=c;atualiza()}}}).catch(function(){});
-  api('GET','tv/regs/'+ID+'/estado').then(function(g){if(g.ok&&g.j&&g.j!=='ativo'){R.estado=g.j;$('bTx').textContent='Fale com o FF pelo WhatsApp '+CFG.WA_TXT+'.';show('vBad')}}).catch(function(){});
-  if(bloq)pacEstado();
+  api('GET','tv/regs/'+ID+'/estado').then(function(g){if(!g.ok||!g.j)return;if(g.j!=='ativo'){if(!susp||R.estado==='ativo'){R.estado=g.j;mostraSusp()}}else if(susp){voltaActiva()}}).catch(function(){});
+  if(bloq||susp)pacEstado();
   if(!bloq)api('GET','tv/fila/'+ID+'?orderBy=%22$key%22&limitToFirst=10').then(function(g){if(g.ok)lista(g.j||{})}).catch(function(){})}
 function lista(f){var ks=Object.keys(f).sort(),h='',i,k;
   for(i=0;i<ks.length;i++){k=ks[i];if(!(k in fotos)&&!vistos[k]){vistos[k]=1;(function(kk){api('GET','tv/fotos/'+ID+'/'+kk).then(function(g){fotos[kk]=g.ok&&g.j?g.j:'';repinta()}).catch(function(){})})(k)}}
@@ -2851,11 +2889,11 @@ function repinta(){var f=window.__fila||{},ks=Object.keys(f).sort(),h='',i,k;
 /* ---------- PLAYER ---------- */
 var cur=null,pv=$('pv'),esperaGesto=false,skipT=null,pvAvanca=false;
 function pOver(t,s){$('pOv').innerHTML=esc(t)+'<span>'+esc(s)+'</span>'}
-function palco(tocando){$('stIdle').style.display=tocando?'none':'flex';$('stPlay').style.display=tocando?'block':'none';$('stage').className='stage'+(tocando?' tocando':'');$('stage').style.flex=tocando?'2.6':'1.7'}
+function palco(tocando){try{$('stage').parentNode.className='main'+(tocando?' kar':'')}catch(e){}$('stIdle').style.display=tocando?'none':'flex';$('stPlay').style.display=tocando?'block':'none';$('stage').className='stage'+(tocando?' tocando':'');$('stage').style.flex=tocando?'2.6':'1.7'}
 function msg(t){$('pMsg').textContent=t||''}
 function videoOk(u){return typeof u==='string'&&(/^https:\/\//.test(u)||/^http:\/\/localhost[:\/]/.test(u))}
 function tentaPlay(){var p=pv.play();if(p&&p.catch)p.catch(function(){esperaGesto=true;msg('▶ Carregue em OK no comando para começar')})}
-function comeca(pid,it){try{mcMatch(it.nome,fotos[pid]);[1200,3500,8000].forEach(function(d){setTimeout(function(){try{if(cur&&cur.pid===pid&&fotos[pid]&&!MC.look)mcMatch(it.nome,fotos[pid])}catch(e){}},d)})}catch(e){}cur={pid:pid,it:it};clearTimeout(skipT);esperaGesto=false;msg('');pOver('🎤 '+it.nome+' — '+it.t,it.a||'');palco(!!it.go);
+function comeca(pid,it){if(!FB.pvBg){try{pv.pause()}catch(e){}}try{mcMatch(it.nome,fotos[pid]);[1200,3500,8000].forEach(function(d){setTimeout(function(){try{if(cur&&cur.pid===pid&&fotos[pid]&&!MC.look)mcMatch(it.nome,fotos[pid])}catch(e){}},d)})}catch(e){}cur={pid:pid,it:it};clearTimeout(skipT);esperaGesto=false;msg('');pOver('🎤 '+it.nome+' — '+it.t,it.a||'');palco(!!it.go);
   api('GET','tv/catalogo/'+it.k).then(function(g){var u=g.ok&&g.j&&g.j.u;if(videoOk(u))return u;
     return lerLista().then(function(l){return l.set[it.k]||''})}).then(function(u){if(!cur||cur.pid!==pid)return;
     if(videoOk(u)){cur.u=u;cur.wait=true;if(it.go)inicia();else{mcChama(it.nome,it.t);espera()}}
@@ -2868,6 +2906,7 @@ function avanca(){if(!cur||pvAvanca)return;pvAvanca=true;var c=cur;cur=null;clea
 function seguePlayer(f){var ks=Object.keys(f).sort(),h=ks[0];if(cur&&cur.wait&&f[cur.pid]&&f[cur.pid].go)inicia();
   if(!h){if(cur&&!pvAvanca){cur=null;try{pv.pause()}catch(e){}palco(false);mcTitulo();if(!bloq)fundoPv()}else if(!cur)palco(false);return}
   if(pvAvanca)return;
+  if(cur&&!cur.wait&&!f[cur.pid]){cur=null;try{pv.pause();pv.removeAttribute('src');pv.load()}catch(e){}palco(false)}
   if(!cur||cur.pid!==h){comeca(h,f[h])}}
 pv.onended=function(){var c=cur;if(c&&c.it&&!c.wait)mcFim(c.it.nome,fotos[c.pid]);avanca()};
 /* ---------- MESTRE FF · apresentador do karaoke ---------- */
@@ -2906,7 +2945,7 @@ function mcProx(){if(MC.fala||!MC.q.length)return;var it=MC.q.shift(),tok=++MC.t
   function fim(){if(feito||tok!==MC.tok)return;feito=true;MC.fala=false;MC.ult=Date.now();setTimeout(function(){if(tok!==MC.tok||MC.fala)return;if(!MC.q.length){mcBolha('');setTimeout(function(){if(!MC.fala&&!MC.q.length)mcFotoOff()},2500)}else mcProx()},900)}
   try{if(CFG.VOZ&&window.speechSynthesis&&MC.v&&typeof SpeechSynthesisUtterance!=='undefined'){var u=new SpeechSynthesisUtterance(it.t);u.voice=MC.v;u.lang=MC.v.lang||'pt-PT';u.rate=CFG.ESTILO==='ao'?1:1.08;u.pitch=CFG.ESTILO==='ao'?1.15:0.9;u.onend=fim;u.onerror=fim;window.speechSynthesis.speak(u);usou=true}}catch(e){}
   setTimeout(fim,Math.max(3500,it.t.length*75)+(usou?9000:0))}
-function mcTitulo(a,b){var t=$('sTit'),s=$('sSub');if(!t||!s)return;if(a){t.textContent=a;s.textContent=b||''}else{t.textContent='Bem-vindo, '+(R?R.nome:'');s.textContent='Aponte a câmara do telemóvel ao QR, escreva o seu nome, tire uma foto e peça a música.'}}
+function mcTitulo(a,b){var t=$('sTit'),s=$('sSub');if(!t||!s)return;if(a){t.textContent=a;s.textContent=b||''}else{t.textContent='Bem-vindo, '+(R?R.nome:'');s.textContent=''}}
 function mcSaudacao(){if(MC.saudou)return;MC.saudou=true;mcRoupa();var h=new Date().getHours(),s=h<12?'Bom dia':h<19?'Boa tarde':'Boa noite';
   mcDiz(CFG.ESTILO==='ao'?s+', família '+(R?R.nome:'')+'! Bem-vindos ao FF Karaoke! Eu sou o Mestre FF, o vosso apresentador. Hoje o palco é vosso, malta, e vai ser bué de animação!':s+', meus amigos do '+(R?R.nome:'')+'! Bem-vindos ao FF Karaokê! Eu sou o Mestre FF, o seu apresentador. Hoje o palco é de vocês, e vai ser uma festa!',true);if(!cur&&!Object.keys(window.__fila||{}).length)mcDiz(mcT('conv'))}
 function mcFim(nome,foto){palco(false);try{mcMatch(nome,foto)}catch(e){}mcRoupa();if(foto)mcFoto(foto);mcDiz(mcT('elogio',nome));mcDiz(mcT('piada'))}
@@ -2945,6 +2984,38 @@ function mcAplica(){try{var g=function(i){return document.getElementById('mc_'+i
   g('sk').setAttribute('fill',tr)}catch(e){}}
 function mcMatch(nome,foto){MC.fem=mcFem(nome);MC.look=null;mcAplica();if(foto)mcCores(foto,function(o){MC.look=o;mcAplica()})}
 function mcReset(){if(!MC.fem&&!MC.look)return;MC.fem=false;MC.look=null;mcAplica();mcRoupa()}
+
+/* ---------- CENA: ecrã ao fundo, plateia a vibrar e cantoras ---------- */
+var CN_PELE=['#8a5535','#6b4128','#a9704a','#c98a5e','#4e2f1c','#e0b08a'],CN_CAB=['#1a120c','#2b1a10','#3a2412','#101010','#5a3a1c','#6b1d2a'],CN_ROP=['#ff4f93','#FFD400','#1f9d55','#6b3fa0','#d92c3a','#14234f','#f6f6f6','#ff8a1f','#1fa5d9'];
+function cnR(a){return a[Math.floor(Math.random()*a.length)]}
+function cnFig(o){var s='<svg viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg"'+(o.cl?' class="'+o.cl+'"':'')+(o.dl?' style="animation-delay:'+o.dl+'s"':'')+'>';
+  if(o.t==='f'&&o.cb!=='curto')s+='<path d="M30 62 Q22 10 60 8 Q98 10 90 62 L98 124 Q60 138 22 124 Z" fill="'+o.cab+'"/>';
+  if(o.cb==='afro')s+='<circle cx="60" cy="40" r="38" fill="'+o.cab+'"/>';
+  if(o.bracos==='alto')s+='<g class="bL" style="animation-delay:'+(o.dl||0)+'s"><path d="M30 116 Q6 92 14 56" stroke="'+o.rop+'" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="14" cy="52" r="8" fill="'+o.pele+'"/></g><g class="bR" style="animation-delay:'+((o.dl||0)+.2)+'s"><path d="M90 116 Q114 92 106 56" stroke="'+o.rop+'" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="106" cy="52" r="8" fill="'+o.pele+'"/></g>';
+  s+='<path d="M20 170 Q20 104 60 100 Q100 104 100 170 Z" fill="'+o.rop+'"/><rect x="52" y="82" width="16" height="22" rx="6" fill="'+o.pele+'"/>';
+  s+='<ellipse cx="60" cy="54" rx="26" ry="30" fill="'+o.pele+'"/>';
+  if(o.cb!=='afro')s+='<path d="M33 52 Q34 18 60 18 Q86 18 87 52 Q72 34 60 36 Q48 34 33 52 Z" fill="'+o.cab+'"/>';
+  s+='<circle cx="50" cy="54" r="2.8" fill="#111"/><circle cx="70" cy="54" r="2.8" fill="#111"/><path d="M44 47 Q50 43 56 47 M64 47 Q70 43 76 47" stroke="#111" stroke-width="1.8" fill="none"/>';
+  if(o.t==='f')s+='<circle cx="33" cy="64" r="3.2" fill="#FFD400"/><circle cx="87" cy="64" r="3.2" fill="#FFD400"/>';
+  s+=o.canta?'<ellipse class="mo" cx="60" cy="69" rx="8" ry="4" fill="'+(o.t==='f'?'#9c1233':'#4a0d1f')+'"/>':'<path d="M50 68 Q60 77 70 68" stroke="#4a0d1f" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  if(o.mic)s+='<path d="M92 130 Q112 104 80 84" stroke="'+o.rop+'" stroke-width="13" fill="none" stroke-linecap="round"/><g transform="translate(76,80) rotate(-40)"><rect x="-3.5" y="-2" width="7" height="28" rx="3.5" fill="#2a2a32"/><circle cx="0" cy="-7" r="9" fill="#cfcfd6"/></g><circle cx="82" cy="88" r="7" fill="'+o.pele+'"/>';
+  return s+'</svg>'}
+function cnPlateia(){var h='',i,o;for(i=0;i<9;i++){o={t:Math.random()<.5?'f':'m',pele:cnR(CN_PELE),cab:cnR(CN_CAB),rop:cnR(CN_ROP),cb:cnR(['curto','longo','afro']),bracos:'alto',dl:(Math.random()*.5).toFixed(2),cl:(i%2?'bk':'')};if(o.t==='m'&&o.cb==='longo')o.cb='curto';h+=cnFig(o)}var e=$('plat');if(e)e.innerHTML=h}
+function cnCantoras(){var l=$('cantL'),r=$('cantR');if(!l||!r)return;[l,r].forEach(function(e){e.style.opacity=0});setTimeout(function(){[l,r].forEach(function(e){e.innerHTML=cnFig({t:'f',pele:cnR(CN_PELE),cab:cnR(CN_CAB),rop:cnR(CN_ROP),cb:cnR(['longo','longo','afro']),canta:true,mic:true});e.style.opacity=1})},550)}
+var TL={x:null,s:0,p:-1,f:1,ch:Date.now()};
+var TL_S=[function(x,t,W,H){var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2a0a3a');g.addColorStop(1,'#0b0412');x.fillStyle=g;x.fillRect(0,0,W,H);var n=28,bw=W/n,i,h,gg;for(i=0;i<n;i++){h=(0.25+0.65*Math.abs(Math.sin(t*2.2+i*.55)*Math.cos(t*1.3+i*.31)))*H*.8;gg=x.createLinearGradient(0,H-h,0,H);gg.addColorStop(0,'#FFD400');gg.addColorStop(1,'#ff4f93');x.fillStyle=gg;x.fillRect(i*bw+2,H-h,bw-4,h)}},
+function(x,t,W,H){x.fillStyle='#12041e';x.fillRect(0,0,W,H);var i,a,c=['255,79,147','255,212,0','120,200,255','180,120,255','255,255,255'];for(i=0;i<5;i++){a=Math.sin(t*.8+i*1.3)*.7;x.save();x.translate(W*(i+.5)/5,-10);x.rotate(a);x.fillStyle='rgba('+c[i]+',.3)';x.beginPath();x.moveTo(-6,0);x.lineTo(6,0);x.lineTo(70,H*1.4);x.lineTo(-70,H*1.4);x.closePath();x.fill();x.restore()}},
+function(x,t,W,H){x.fillStyle='#0c0518';x.fillRect(0,0,W,H);var i,r,k,N=['♪','♫','♬'];for(i=0;i<6;i++){k=((t*.35+i/6)%1);r=k*W*.55;x.strokeStyle='rgba('+(i%2?'255,212,0':'255,79,147')+','+((1-k)*.8).toFixed(2)+')';x.lineWidth=6*(1-k)+1;x.beginPath();x.arc(W/2,H/2,r,0,6.283);x.stroke()}x.fillStyle='#fff';x.font='bold 56px sans-serif';x.textAlign='center';for(i=0;i<6;i++){x.fillText(N[i%3],40+i*80+Math.sin(t+i)*14,H-((t*30+i*60)%(H+40)))}},
+function(x,t,W,H){x.fillStyle='#08030f';x.fillRect(0,0,W,H);var p=.75+.25*Math.sin(t*3);x.textAlign='center';x.shadowColor='#ff4f93';x.shadowBlur=24*p;x.fillStyle='#ff4f93';x.font='bold 70px sans-serif';x.fillText('FF KARAOKE',W/2,H/2);x.shadowColor='#FFD400';x.fillStyle='#FFD400';x.font='bold 28px sans-serif';x.fillText('♪ Cante comigo ♪',W/2,H/2+50);x.shadowBlur=0},
+function(x,t,W,H){var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1a0630');g.addColorStop(1,'#3a0a2a');x.fillStyle=g;x.fillRect(0,0,W,H);var j,i,y,c=['255,79,147','255,212,0','120,200,255'];for(j=0;j<3;j++){x.strokeStyle='rgba('+c[j]+',.75)';x.lineWidth=4;x.beginPath();for(i=0;i<=W;i+=6){y=H/2+Math.sin(i*.02+t*(1.5+j*.5)+j)*(40+j*14)*Math.sin(t*.6+j);if(i)x.lineTo(i,y);else x.moveTo(i,y)}x.stroke()}}];
+function tlDraw(){try{if(!TL.x){var c=$('tela');if(!c||!c.getContext)return;TL.x=c.getContext('2d')}
+  if($('stIdle').style.display==='none'||$('vMain').className.indexOf('on')<0)return;
+  var x=TL.x,W=480,H=270,t=(Date.now()-MC.t0)/1000;TL.f=Math.min(1,TL.f+0.05);
+  x.globalAlpha=1;x.fillStyle='#0b0412';x.fillRect(0,0,W,H);
+  if(TL.f<1&&TL.p>=0){x.globalAlpha=1-TL.f;TL_S[TL.p](x,t,W,H)}
+  x.globalAlpha=TL.f;TL_S[TL.s](x,t,W,H);x.globalAlpha=1;
+  if(Date.now()-TL.ch>14000){TL.p=TL.s;TL.s=(TL.s+1+Math.floor(Math.random()*(TL_S.length-1)))%TL_S.length;TL.f=0;TL.ch=Date.now()}}catch(e){}}
+cnPlateia();cnCantoras();setInterval(tlDraw,66);setInterval(cnCantoras,30000);setInterval(cnPlateia,60000);
 /* roupas e óculos do Mestre FF */
 var MC_R=[
  {tr:'#f6f6f6',ma:'#f4f4f4',pa:'#2b2b3a',ff:'#16163a',st:'#ff4f93',hat:'bone',c:['#14234f','#0c1636','#0c1636','#0c1636'],gl:0,bow:0},
@@ -2975,7 +3046,7 @@ function pvBgBloq(){return false}
 function fundoPv(){try{FB.pvBg=true;pv.loop=true;pv.muted=false;pv.volume=0;pv.src=CFG.FUNDO;pv.load();var p=pv.play();if(p&&p.catch)p.catch(function(){FB.pvBg=false;try{pv.loop=false;pv.removeAttribute('src');pv.load()}catch(e){}})}catch(e){FB.pvBg=false}}
 function fundoPvOff(){FB.pvBg=false;try{pv.loop=false;pv.volume=1}catch(e){}}
 function fundoVol(el,alvo){var v=el.volume,pass=alvo<v?0.12:0.05;el.volume=Math.max(0,Math.min(1,Math.abs(alvo-v)<=pass?alvo:(alvo>v?v+pass:v-pass)))}
-function fundoLoop(){try{var a=FB.a;if(!a){a=document.createElement('video');a.id='fundoA';a.setAttribute('playsinline','');a.style.cssText='position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0';a.src=CFG.FUNDO;a.loop=true;a.preload='auto';a.volume=0;a.muted=!FB.ok;document.body.appendChild(a);FB.a=a}
+function fundoLoop(){try{if(fundoQuer()&&!FB.pvBg&&!pv.paused){pv.pause();try{pv.removeAttribute('src');pv.load()}catch(e){}}var a=FB.a;if(!a){a=document.createElement('video');a.id='fundoA';a.setAttribute('playsinline','');a.style.cssText='position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0';a.src=CFG.FUNDO;a.loop=true;a.preload='auto';a.volume=0;a.muted=!FB.ok;document.body.appendChild(a);FB.a=a}
   var alvo=MC.fala?CFG.FUNDO_DUCK:CFG.FUNDO_VOL,q=fundoQuer();
   if(FB.pvBg){if(!a.paused)a.pause();
     if(q){if(pv.src.indexOf(CFG.FUNDO)<0){fundoPv();return}if(pv.paused&&Date.now()-FB.t>1500){FB.t=Date.now();var p0=pv.play();if(p0&&p0.catch)p0.catch(function(){})}if(!pv.paused)fundoVol(pv,alvo)}
@@ -3037,19 +3108,20 @@ document.addEventListener('keydown',function(e){var k=e.key||'';
   else if(k==='ArrowRight'||e.keyCode===417||k==='MediaTrackNext'){if(cur&&document.activeElement===document.body){avanca();e.preventDefault()}}});
 document.addEventListener('click',function(){if(esperaGesto){esperaGesto=false;msg('');tentaPlay()}});
 function mostraBloqueio(){var h='',i,pid0=sv('ffktv_pac');$('lCod').textContent=ID.slice(0,6).toUpperCase();$('lZap').textContent=CFG.WA_TXT;
-  for(i=0;i<CFG.PACOTES.length;i++)h+='<button class="pk'+(CFG.PACOTES[i]===pacSel?' on':'')+'" data-h="'+CFG.PACOTES[i]+'">'+CFG.PACOTES[i]+' horas</button>';
+  for(i=0;i<CFG.PACOTES.length;i++)h+='<button class="pk'+(CFG.PACOTES[i]===pacSel?' on':'')+'" data-h="'+CFG.PACOTES[i]+'">'+CFG.PACOTES[i]+' horas'+(CFG.PRECOS[CFG.PACOTES[i]]?' · '+CFG.PRECOS[CFG.PACOTES[i]]:'')+'</button>';
   $('pks').innerHTML=h;var bs=$('pks').querySelectorAll('button'),j;for(j=0;j<bs.length;j++)bs[j].onclick=function(){pacSel=+this.getAttribute('data-h');mostraBloqueio()};
   $('lEsc').style.display=pid0?'none':'block';$('lPx').style.display=pid0?'block':'none';$('lPs').textContent='';
   show('vLock');if(pid0)pacEstado();else{try{bs[0].focus()}catch(e){}}}
 function pacEstado(){var pid0=sv('ffktv_pac');if(!pid0||!R)return;
   api('GET','tv/pacotes/'+pid0).then(function(g){if(!g.ok)return;if(!g.j){sv('ffktv_pac',null);mostraBloqueio();return}var p=g.j,t='',b=$('lOut');
-    if(p.estado==='novo')t='1) Pague o pacote de '+p.horas+' horas.  2) Aponte a câmara ao QR e envie o comprovativo.';
+    if(p.estado==='novo')t='1) Pague o pacote de '+p.horas+' horas'+(CFG.PRECOS[p.horas]?' ('+CFG.PRECOS[p.horas]+')':'')+'.  2) Aponte a câmara ao QR e envie o comprovativo.';
     else if(p.estado==='comprovativo'&&!p.gestor)t='✔ Comprovativo recebido. A aguardar que um gestor o analise…';
     else if(p.estado==='comprovativo')t='O gestor '+(p.gnome||'')+' está a analisar o seu comprovativo'+(p.gtel?'. WhatsApp: '+p.gtel:'')+'.';
     else if(p.estado==='feito')t='✔ Pagamento confirmado! Recibo '+(p.recibo||'')+'. Esta TV abre sozinha.';
     else if(p.estado==='recusado')t='O pedido foi recusado'+(p.gnome?' por '+p.gnome:'')+'. Fale com o gestor ou escolha outro pacote.';
     $('lPt').textContent=t;b.style.display=(p.estado==='novo'||p.estado==='recusado')?'inline-block':'none';$('lQb').style.display=(p.estado==='novo')?'inline-block':'none';
     if(p.estado==='novo'&&!$('lQb').getAttribute('data-p')){$('lQb').setAttribute('data-p','1');try{desenhaQR($('qrL'),CFG.SITE+'?pac='+pid0)}catch(e){}}}).catch(function(){})}
+$('bPed').onclick=function(){mostraBloqueio()};
 $('lOut').onclick=function(){sv('ffktv_pac',null);$('lQb').removeAttribute('data-p');mostraBloqueio()};
 $('lPed').onclick=function(){if(!R)return;var o=$('lPs'),id=pid();o.style.color='#ddd';o.textContent='A enviar…';
   api('PUT','tv/pacotes/'+id,{tvid:ID,nome:R.nome,tel:R.tel,horas:pacSel,ts:Date.now(),estado:'novo'}).then(function(r){
@@ -3071,3 +3143,696 @@ window.__tv={get uso(){return uso},set uso(v){uso=v},get cred(){return cred}};
 })();
 </script>
 </body></html>
+
+name: Criar APK do Gestor
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android-gestor/**'
+      - '.github/workflows/apk-gestor.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Aceitar licenças do Android
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: Chave de assinatura (vem dos Secrets, nunca do repositório)
+        env:
+          KS: ${{ secrets.FFK_KEYSTORE_BASE64 }}
+          PW: ${{ secrets.FFK_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KS" ] || [ -z "$PW" ]; then
+            echo "FALTAM os Secrets FFK_KEYSTORE_BASE64 e FFK_KEYSTORE_PASSWORD (Settings > Secrets and variables > Actions)."; exit 1
+          fi
+          echo "$KS" | base64 -d > android-gestor/app/ffk.keystore
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+      - run: gradle assembleDebug --no-daemon
+        working-directory: android-gestor
+        env:
+          FFK_KEYSTORE_PASSWORD: ${{ secrets.FFK_KEYSTORE_PASSWORD }}
+      - name: Publicar o APK numa Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp android-gestor/app/build/outputs/apk/debug/app-debug.apk FF-Gestor.apk
+          gh release delete gestor-apk --yes --cleanup-tag -R "${{ github.repository }}" || true
+          gh release create gestor-apk FF-Gestor.apk -R "${{ github.repository }}" --title "Gestor FF (Android)" --notes "Descarregue o FF-Gestor.apk e instale."
+
+name: Criar APK da Smart TV
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android-tv/**'
+      - '.github/workflows/apk-tv.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Aceitar licenças do Android
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: Chave de assinatura (vem dos Secrets, nunca do repositório)
+        env:
+          KS: ${{ secrets.FFK_KEYSTORE_BASE64 }}
+          PW: ${{ secrets.FFK_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KS" ] || [ -z "$PW" ]; then
+            echo "FALTAM os Secrets FFK_KEYSTORE_BASE64 e FFK_KEYSTORE_PASSWORD (Settings > Secrets and variables > Actions)."; exit 1
+          fi
+          echo "$KS" | base64 -d > android-tv/app/ffk.keystore
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+      - run: gradle assembleDebug --no-daemon
+        working-directory: android-tv
+        env:
+          FFK_KEYSTORE_PASSWORD: ${{ secrets.FFK_KEYSTORE_PASSWORD }}
+      - name: Publicar o APK numa Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp android-tv/app/build/outputs/apk/debug/app-debug.apk FF-KARAOKE-TV.apk
+          gh release delete tv-apk --yes --cleanup-tag -R "${{ github.repository }}" || true
+          gh release create tv-apk FF-KARAOKE-TV.apk -R "${{ github.repository }}" --title "FF KARAOKE TV (Android TV)" --notes "Descarregue o FF-KARAOKE-TV.apk e instale."
+
+name: Criar Setup do PC (Windows)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'desktop-pc/**'
+      - '.github/workflows/setup-pc.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+        working-directory: desktop-pc
+      - run: npm run dist
+        working-directory: desktop-pc
+      - name: Publicar o Setup numa Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete pc-setup --yes --cleanup-tag -R "${{ github.repository }}" || true
+          gh release create pc-setup desktop-pc/dist/FF-KARAOKE-Setup.exe -R "${{ github.repository }}" --title "FF KARAOKE para PC (Windows)" --notes "Descarregue o FF-KARAOKE-Setup.exe e instale."
+
+plugins { id 'com.android.application' version '8.5.2' apply false }
+
+plugins { id 'com.android.application' }
+android {
+    namespace 'ao.ffkaraoke.gestor'
+    compileSdk 34
+    defaultConfig { applicationId 'ao.ffkaraoke.gestor'; minSdk 24; targetSdk 34; versionCode 1; versionName '1.0' }
+    signingConfigs { ffk { storeFile file('ffk.keystore'); storePassword System.getenv('FFK_KEYSTORE_PASSWORD'); keyAlias 'ffk'; keyPassword System.getenv('FFK_KEYSTORE_PASSWORD') } }
+    buildTypes { debug { signingConfig signingConfigs.ffk } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+package ao.ffkaraoke.gestor;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Bundle;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+
+public class MainActivity extends Activity {
+    private static final String URL = "https://ffkaraoke.github.io/ffk-tv/kubiko/";
+    private static final String HOST = "ffkaraoke.github.io";
+    private WebView wv;
+
+    @Override
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        getWindow().setStatusBarColor(Color.BLACK);
+        getWindow().setNavigationBarColor(Color.BLACK);
+        wv = new WebView(this);
+        wv.setBackgroundColor(Color.BLACK);
+        setContentView(wv);
+        WebSettings s = wv.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setAllowFileAccess(false);
+        wv.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                Uri u = r.getUrl();
+                if (HOST.equals(u.getHost()) || "data".equals(u.getScheme())) return false;
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, u));
+                } catch (Exception e) {
+                }
+                return true;
+            }
+
+            @Override
+            public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
+                if (r.isForMainFrame()) {
+                    v.loadUrl("file:///android_asset/erro.html");
+                }
+            }
+        });
+        if (b == null) wv.loadUrl(URL);
+        else wv.restoreState(b);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle b) {
+        super.onSaveInstanceState(b);
+        wv.saveState(b);
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (wv != null && wv.canGoBack()) wv.goBack();
+        else super.onBackPressed();
+    }
+}
+
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="background:#000;color:#fff;font-family:sans-serif;text-align:center;padding:18vh 6vw">
+<h2 style="color:#ff4f93">Sem ligação à internet</h2><p>Verifique a rede e tente outra vez.</p>
+<p><a href="https://ffkaraoke.github.io/ffk-tv/kubiko/" style="display:inline-block;background:#FFD400;color:#000;padding:14px 28px;border-radius:99px;text-decoration:none;font-weight:800">Tentar outra vez</a></p></body></html>
+
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <application android:label="Gestor FF" android:icon="@mipmap/ic_launcher" android:allowBackup="true"
+        android:theme="@android:style/Theme.Material.NoActionBar" android:usesCleartextTraffic="false">
+        <activity android:name=".MainActivity" android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize|uiMode"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+
+android.useAndroidX=true
+org.gradle.jvmargs=-Xmx2048m
+
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
+rootProject.name = "FF-Gestor"
+include ':app'
+
+plugins { id 'com.android.application' version '8.5.2' apply false }
+
+plugins { id 'com.android.application' }
+android {
+    namespace 'ao.ffkaraoke.tv'
+    compileSdk 34
+    defaultConfig { applicationId 'ao.ffkaraoke.tv'; minSdk 24; targetSdk 34; versionCode 1; versionName '1.0' }
+    signingConfigs { ffk { storeFile file('ffk.keystore'); storePassword System.getenv('FFK_KEYSTORE_PASSWORD'); keyAlias 'ffk'; keyPassword System.getenv('FFK_KEYSTORE_PASSWORD') } }
+    buildTypes { debug { signingConfig signingConfigs.ffk } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+package ao.ffkaraoke.tv;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.WindowManager;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+
+public class MainActivity extends Activity {
+    private static final String URL = "https://ffkaraoke.github.io/ffk-tv/";
+    private static final String HOST = "ffkaraoke.github.io";
+    private WebView wv;
+    private int tentativas = 0;
+
+    @Override
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        wv = new WebView(this);
+        wv.setBackgroundColor(Color.BLACK);
+        setContentView(wv);
+        WebSettings s = wv.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setAllowFileAccess(false);
+        s.setMediaPlaybackRequiresUserGesture(false); // a música de fundo toca sem carregar em nada
+        wv.setWebChromeClient(new WebChromeClient());
+        wv.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                Uri u = r.getUrl();
+                if (HOST.equals(u.getHost()) || "data".equals(u.getScheme())) return false;
+                try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) { }
+                return true;
+            }
+            @Override
+            public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
+                if (r.isForMainFrame()) {
+                    v.loadUrl("file:///android_asset/erro.html");
+                    // tenta outra vez sozinha (a TV pode ligar antes da rede)
+                    v.postDelayed(new Runnable() { public void run() { if (wv != null) wv.loadUrl(URL); } }, 8000);
+                }
+            }
+        });
+        if (b == null) wv.loadUrl(URL); else wv.restoreState(b);
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean f) {
+        super.onWindowFocusChanged(f);
+        if (f) getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); wv.saveState(b); }
+
+    @Override
+    public boolean onKeyDown(int k, KeyEvent e) {
+        if (k == KeyEvent.KEYCODE_BACK && wv != null && wv.canGoBack()) { wv.goBack(); return true; }
+        return super.onKeyDown(k, e);
+    }
+
+    @Override
+    protected void onDestroy() { if (wv != null) { wv.destroy(); wv = null; } super.onDestroy(); }
+}
+
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0;background:#000;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center"><div><h1 style="color:#ff4f93">FF KARAOKE · TV</h1><p style="font-size:28px">Sem ligação à internet.<br>A tentar outra vez sozinha…</p></div>
+
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+    <uses-feature android:name="android.software.leanback" android:required="false"/>
+    <application android:label="FF KARAOKE TV" android:icon="@mipmap/ic_launcher" android:banner="@drawable/banner" android:allowBackup="true"
+        android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" android:usesCleartextTraffic="false">
+        <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize|uiMode"
+            android:hardwareAccelerated="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+
+android.useAndroidX=true
+org.gradle.jvmargs=-Xmx2048m
+
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
+rootProject.name = "FF-TV"
+include ':app'
+
+{
+  "name": "ff-karaoke-pc",
+  "version": "1.0.0",
+  "description": "FF KARAOKE - ecrã do karaoke para PC",
+  "main": "main.js",
+  "author": "FF KARAOKE",
+  "scripts": { "dist": "electron-builder --win nsis --publish never" },
+  "devDependencies": { "electron": "31.7.7", "electron-builder": "24.13.3" },
+  "build": {
+    "appId": "ao.ffkaraoke.pc",
+    "productName": "FF KARAOKE",
+    "win": { "target": "nsis", "icon": "icon.png", "artifactName": "FF-KARAOKE-Setup.exe" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true },
+    "files": ["main.js", "erro.html", "icon.png"]
+  }
+}
+
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0;background:#000;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center"><div><h1 style="color:#ff4f93">FF KARAOKE · TV</h1><p style="font-size:28px">Sem ligação à internet.<br>A tentar outra vez sozinha…</p></div>
+
+const { app, BrowserWindow, shell, Menu } = require('electron');
+const path = require('path');
+const URL = 'https://ffkaraoke.github.io/ffk-tv/';
+app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required'); // música de fundo sem carregar em nada
+let win;
+function abre() {
+  win = new BrowserWindow({ width: 1280, height: 720, fullscreen: true, backgroundColor: '#000000', autoHideMenuBar: true, icon: path.join(__dirname, 'icon.png'), webPreferences: { backgroundThrottling: false } });
+  Menu.setApplicationMenu(null);
+  win.loadURL(URL);
+  win.webContents.on('did-fail-load', (e, code, d, u, main) => { if (main) { win.loadFile(path.join(__dirname, 'erro.html')); setTimeout(() => win && win.loadURL(URL), 8000); } });
+  win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
+  win.webContents.on('before-input-event', (e, i) => { if (i.type === 'keyDown' && i.key === 'F11') win.setFullScreen(!win.isFullScreen()); if (i.type === 'keyDown' && i.key === 'Escape' && win.isFullScreen()) win.setFullScreen(false); });
+}
+app.whenReady().then(abre);
+app.on('window-all-closed', () => app.quit());
+
+/* Gestor FF: abre sempre a versão mais recente; sem cache dos dados */
+var V='kubiko-v1',FICH=['./','./index.html','icon-192.png'];
+self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(V).then(function(c){return c.addAll(FICH).catch(function(){})}))});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==V}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
+self.addEventListener('fetch',function(e){var u=new URL(e.request.url);
+  if(e.request.method!=='GET'||u.origin!==location.origin)return;
+  e.respondWith(fetch(e.request).then(function(r){var c=r.clone();caches.open(V).then(function(ch){ch.put(e.request,c)}).catch(function(){});return r}).catch(function(){return caches.match(e.request).then(function(m){return m||caches.match('./index.html')})}))});
+
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<title>FF-KARAOKEKUBIKO · Gestor</title>
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gestor FF">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:#fff;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif}
+body{background:radial-gradient(ellipse at 50% -10%,#3a0f25 0,#12060c 45%,#000 80%) fixed;min-height:100vh}
+.w{max-width:980px;margin:0 auto;padding:18px}
+.top{display:flex;align-items:center;margin-bottom:14px}
+.top img,.top video{height:52px;max-width:96px;margin-right:12px;object-fit:contain}.top video{mix-blend-mode:screen;background:#000}.top h1{margin:0;font-size:22px;color:#ff4f93;flex:1;letter-spacing:.5px}.top small{display:block;color:#FFD400;font-size:13px;font-weight:600}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,79,147,.35);border-radius:14px;padding:16px;margin-bottom:12px}
+img.cp{max-width:100%;border-radius:10px;margin-top:8px;border:1px solid #555}
+label{display:block;color:#FFD400;font-weight:700;font-size:14px;margin:12px 0 5px}
+input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:9px;border:2px solid #555;background:#0b0b0b;color:#fff;outline:none}
+input:focus{border-color:#FFD400}
+button,.bt{font:inherit;font-weight:800;border:0;border-radius:99px;padding:9px 16px;font-size:14px;cursor:pointer;background:#ff4f93;color:#000;text-decoration:none;display:inline-block;margin:3px 4px 3px 0}
+button.s,.bt.s{background:#222;color:#fff;border:1px solid #666}
+button.g{background:#7fe38a}button.r{background:#222;color:#ff9a9a;border:1px solid #7a2a2a}button.y{background:#FFD400}
+button[disabled]{opacity:.5}
+.er{color:#ff7a7a;min-height:20px;margin-top:8px;font-weight:600}.ok{color:#7fe38a}
+.tabs{display:flex;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{background:#1a1a1a;color:#fff;border:1px solid #444}.tabs button.on{background:#FFD400;color:#000;border-color:#FFD400}
+.b{display:inline-block;background:#ff4f93;color:#000;border-radius:99px;padding:0 8px;font-size:12px;margin-left:6px}
+.row{display:flex;flex-wrap:wrap;align-items:center}
+.row .x{flex:1;min-width:210px}
+h3{margin:0 0 4px;font-size:18px}
+.m{color:#bbb;font-size:13px;line-height:1.5}
+.chip{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12px;font-weight:800;background:#333;margin-right:6px}
+.chip.a{background:#1d5c2c;color:#bff5c9}.chip.s{background:#6b1d1d;color:#ffd0d0}.chip.n{background:#FFD400;color:#000}.chip.f{background:#2a2a2a;color:#9a9a9a}
+.hid{display:none}
+.hint{font-size:13px;color:#aaa;margin-top:8px;line-height:1.5}
+</style></head><body><div class="w">
+
+<div class="top"><img src="icon-192.png" alt=""><h1>FF-KARAOKEKUBIKO<small>Gestor do Grupo FF</small></h1><button class="s" id="bUpd" type="button" style="margin-right:8px">🔄 Actualizar</button><button class="y hid" id="bAll" type="button" style="margin-right:8px">📣 Actualizar todos os apps</button><button class="s hid" id="bSair">Sair</button></div>
+
+<!-- LOGIN -->
+<div id="vLogin" class="card" style="max-width:480px;margin:30px auto">
+ <h3>Entrar</h3>
+ <div class="m">Só os gestores do Grupo FF entram aqui. O dono usa o email; os gestores usam o WhatsApp.</div>
+ <label for="lE">Email (dono) ou WhatsApp (gestor)</label><input id="lE" type="text" autocomplete="username" autocapitalize="off" placeholder="email ou 9 números">
+ <label for="lP">Senha</label><input id="lP" type="password" autocomplete="current-password">
+ <details id="boxKey" style="margin-top:14px"><summary class="hint" style="cursor:pointer;margin:0">Avançado</summary><label for="lK">Chave da API Web do Firebase <span class="m">(só se o FF pedir para mudar)</span></label><input id="lK" type="text" autocapitalize="off" spellcheck="false" placeholder="deixe vazio"></details>
+ <button id="bEntrar" style="margin-top:14px">Entrar</button><button class="s" id="bEsq" style="margin-top:14px">Esqueci a senha</button>
+ <div class="er" id="lEr"></div>
+ 
+</div>
+
+<!-- GESTOR -->
+<div id="vMain" class="hid">
+ <div class="tabs"><button class="on" data-t="tvs">📺 TVs</button><button data-t="pac">📦 Pedidos de pacote<span class="b hid" id="nPac">0</span></button><button data-t="mus">🎵 Pedidos de música<span class="b hid" id="nMus">0</span></button><button data-t="ges">👥 Gestores</button><button class="s" id="bAct">↻ Actualizar</button></div>
+ <div class="er" id="gEr"></div>
+ <div id="tTvs"></div><div id="tPac" class="hid"></div><div id="tMus" class="hid"></div><div id="tGes" class="hid"></div>
+</div>
+</div>
+<script>
+if("serviceWorker"in navigator&&/^https?:/.test(location.protocol)){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+(function(){
+var DB='https://pedidosdemusicas-5bbe6-default-rtdb.europe-west1.firebasedatabase.app';
+function $(i){return document.getElementById(i)}
+function sv(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function hms(s){s=Math.max(0,Math.floor(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h+' h '+(m<10?'0':'')+m+' min'}
+function dt(t){var d=new Date(t);return d.toLocaleDateString('pt-PT')+' '+d.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})}
+/* ---------- autenticação ---------- */
+var A=null;try{A=JSON.parse(sv('kb_auth')||'null')}catch(e){A=null}
+var KEY_PADRAO='AIzaSyDXy9MLpUDmwRr4Bf7ynyK4O1UgOMAoueg';
+function chave(){return sv('kb_key_v2')||KEY_PADRAO}
+var DOM='@gestor.ffkaraoke.invalid';
+function paraEmail(v){v=String(v||'').trim();if(v.indexOf('@')>=0)return v.toLowerCase();var d=v.replace(/\D/g,'');if(d.length===12&&d.indexOf('244')===0)d=d.slice(3);return /^9\d{8}$/.test(d)?d+DOM:v.toLowerCase()}
+function guarda(r){A={t:r.idToken||r.id_token,r:r.refreshToken||r.refresh_token,x:Date.now()+(+(r.expiresIn||r.expires_in||3600)-120)*1000,e:r.email||(A&&A.e)||'',u:r.localId||r.user_id||(A&&A.u)||''};sv('kb_auth',JSON.stringify(A))}
+function entrar1(email,senha){return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(chave()),{method:'POST',body:JSON.stringify({email:email,password:senha,returnSecureToken:true})})
+  .then(function(r){return r.json().then(function(j){if(!r.ok){var m=(j.error&&j.error.message)||'';throw new Error(m)}return j})}).then(function(j){guarda(j);return j})}
+function token(){if(!A)return Promise.reject(new Error('SEM_LOGIN'));if(Date.now()<A.x)return Promise.resolve(A.t);
+  return fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(chave()),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(A.r)})
+  .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error('SEM_LOGIN');return j})}).then(function(j){guarda(j);return A.t})}
+function db(met,path,body){return token().then(function(t){var p=path.split('?'),u=DB+'/'+p[0]+'.json?'+(p[1]?p[1]+'&':'')+'auth='+encodeURIComponent(t),o={method:met};if(body!==undefined)o.body=JSON.stringify(body);
+  return fetch(u,o).then(function(r){return r.text().then(function(x){var j=null;try{j=x?JSON.parse(x):null}catch(e){}if(!r.ok)throw new Error(r.status===401||r.status===403?'SEM_PERMISSAO':'ERRO '+r.status);return j})})})}
+function msgErro(e){var m=String(e&&e.message||e);
+  if(m==='SEM_LOGIN'){mostra(false);return'A sessão acabou. Entre outra vez.'}
+  if(m==='SEM_PERMISSAO')return'Sem permissão. As regras do Firebase ainda não foram actualizadas, ou este email não é o do gestor.';
+  if(/EMAIL_NOT_FOUND|INVALID_PASSWORD|INVALID_LOGIN_CREDENTIALS/.test(m))return'Email/WhatsApp ou senha errados.';
+  if(/API key not valid|API_KEY_INVALID|INVALID_API_KEY|API_KEY_HTTP_REFERRER_BLOCKED|REFERRER|PERMISSION_DENIED|API_KEY_SERVICE_BLOCKED/.test(m))return'A chave da API não é aceite ('+m.slice(0,60)+'). Confirme que copiou só o texto AIza… da app web deste projecto, sem aspas nem espaços.';
+  if(/TOO_MANY_ATTEMPTS/.test(m))return'Muitas tentativas. Espere uns minutos.';
+  if(/OPERATION_NOT_ALLOWED|PASSWORD_LOGIN_DISABLED/.test(m))return'O login por email e senha não está activado no Firebase (Authentication → Método de início de sessão).';
+  if(/^(Este utilizador|Esta senha)/.test(m))return m;return'Erro: '+m.slice(0,80)}
+function mostra(on){$('vLogin').className=on?'card hid':'card';$('vMain').className=on?'':'hid';$('bSair').className=on?'s':'s hid'}
+$('lK').value=sv('kb_key_v2')||'';
+$('bEntrar').onclick=function(){var e=paraEmail($('lE').value),p=$('lP').value,k=$('lK').value.replace(/[\s"',;]/g,''),er=$('lEr');er.className='er';er.textContent='';if(k&&k!==KEY_PADRAO)sv('kb_key_v2',k);else if(!k)sv('kb_key_v2',null);
+  if(!e||!p){er.textContent='Escreva o email e a senha.';return}
+  $('bEntrar').disabled=true;entrar(e,p).then(function(){$('lP').value='';return arranque()}).catch(function(x){er.textContent=msgErro(x)}).then(function(){$('bEntrar').disabled=false})};
+$('lP').onkeydown=function(e){if(e.key==='Enter')$('bEntrar').onclick()};
+$('bEsq').onclick=function(){var e=$('lE').value.trim(),er=$('lEr');er.className='er';
+  if(e.indexOf('@')<0){er.textContent='Gestor: peça ao dono para lhe criar uma senha nova (aba Gestores → Nova senha). O dono escreve aqui o seu email e carrega em «Esqueci a senha».';return}
+  fetch('https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key='+encodeURIComponent(chave()),{method:'POST',body:JSON.stringify({requestType:'PASSWORD_RESET',email:e.toLowerCase()})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||'ERRO');return j})})
+    .then(function(){er.className='er ok';er.textContent='✔ Enviámos um email para '+e+' com o link para escolher uma senha nova. Veja também o spam.'}).catch(function(x){er.textContent=/EMAIL_NOT_FOUND/.test(String(x.message))?'Esse email não tem conta.':msgErro(x)})};
+function actualizaApp(){var go=function(){try{var q=location.search.replace(/^\?/,'').split('&').filter(function(x){return x&&x.indexOf('_v=')!==0});q.push('_v='+Date.now());location.replace(location.pathname+'?'+q.join('&')+location.hash)}catch(e){location.reload()}},n=0,fim=function(){if(++n>=2)go()};
+  try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}).then(fim,fim);else fim()}catch(e){fim()}
+  try{if(window.caches&&caches.keys)caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(fim,fim);else fim()}catch(e){fim()}
+  setTimeout(go,2500)}
+
+$('bUpd').onclick=actualizaApp;
+function souDono(){return !!(A&&A.e&&A.e.indexOf('@')>0&&A.e.indexOf(DOM)<0)}
+function mostraAll(){var b=$('bAll');if(b)b.className=souDono()?'y':'y hid'}
+$('bAll').onclick=function(){dlg('Mandar TODOS os apps (TVs, cantores e gestores) actualizarem agora? Cada um recarrega sozinho em poucos segundos.').then(function(ok){if(!ok)return;db('PUT','tv/config/versao',Date.now()).then(function(){try{localStorage.setItem('ffk_ver',String(Date.now()))}catch(e){}okmsg('📣 Pedido enviado. Os apps vão actualizar sozinhos.')}).catch(erro)})};
+var vv=null;function verV(){try{fetch(DB+'/tv/config/versao.json').then(function(r){return r.ok?r.json():null}).then(function(v){if(typeof v!=='number')return;var o=null;try{o=localStorage.getItem('ffk_ver')}catch(e){}try{localStorage.setItem('ffk_ver',String(v))}catch(e){}if(o!==null&&o!==String(v))actualizaApp()}).catch(function(){})}catch(e){}}
+setTimeout(verV,4000);setInterval(verV,90000);setInterval(mostraAll,1000);
+
+(function(){try{var im=document.querySelector('.top img'),v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.poster='icon-192.png';v.onerror=function(){try{v.parentNode.replaceChild(im,v)}catch(e){}};var s=document.createElement('source');s.src='../logo-anim.mp4';s.type='video/mp4';s.onerror=v.onerror;v.appendChild(s);im.parentNode.replaceChild(v,im);setTimeout(function(){try{if(v.parentNode&&(v.paused||!(v.currentTime>0)||!v.videoWidth))v.onerror()}catch(e){}},2500);var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}})();
+$('bSair').onclick=function(){A=null;sv('kb_auth',null);mostra(false)};
+/* ---------- separadores ---------- */
+var tab='tvs',D={regs:{},uso:{},cred:{}};
+var tabs=document.querySelectorAll('.tabs button[data-t]');
+function vai(t){tab=t;var i;for(i=0;i<tabs.length;i++)tabs[i].className=tabs[i].getAttribute('data-t')===t?'on':'';$('tTvs').className=t==='tvs'?'':'hid';$('tPac').className=t==='pac'?'':'hid';$('tMus').className=t==='mus'?'':'hid';$('tGes').className=t==='ges'?'':'hid'}
+for(var i=0;i<tabs.length;i++)tabs[i].onclick=function(){vai(this.getAttribute('data-t'))};
+$('bAct').onclick=function(){carrega()};
+function toast(t,bad){var e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;max-width:92vw;padding:12px 18px;border-radius:12px;font:600 15px sans-serif;box-shadow:0 4px 18px #000a;text-align:center';document.body.appendChild(e)}
+ e.style.background=bad?'#7a1f1f':'#1f6a35';e.style.color='#fff';e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(function(){e.style.display='none'},bad?9000:3500)}
+function erro(x){var e=$('gEr'),m=msgErro(x);e.className='er';e.textContent=m;toast('❌ '+m,1)}
+function okmsg(t){var e=$('gEr');e.className='er ok';e.textContent=t;toast('✅ '+t);setTimeout(function(){if(e.textContent===t)e.textContent=''},4000)}
+/* ---------- catálogo, correspondência e músicas disponíveis ---------- */
+function norm(t){t=String(t).toLowerCase();try{t=t.normalize('NFD')}catch(e){}return t.replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
+function lev(a,b){var m=a.length,n=b.length,i,j,p=[],c;if(!m)return n;if(!n)return m;for(j=0;j<=n;j++)p[j]=j;for(i=1;i<=m;i++){var u=[i];for(j=1;j<=n;j++){c=a[i-1]===b[j-1]?0:1;u[j]=Math.min(p[j]+1,u[j-1]+1,p[j-1]+c)}p=u}return p[n]}
+function tokSc(q,tk){var best=0,i,t,s2,ql=q.length;for(i=0;i<tk.length;i++){t=tk[i];if(t===q)return 1;if(ql>=2&&t.indexOf(q)===0)s2=.85;else if(ql>=4&&t.indexOf(q)>=0)s2=.65;else if(ql>=4){var mx=Math.max(ql,t.length),lim=Math.max(1,Math.floor(mx/3));if(Math.abs(ql-t.length)>lim)s2=0;else{var d=lev(q,t);s2=d<=lim?1-d/mx:0}}else s2=0;if(s2>best)best=s2}return best}
+function achata(o,k,out,d){if(!o||typeof o!=='object'||d>3)return;if(typeof o.t==='string'){out[k]=o;return}var c;for(c in o)achata(o[c],k?k+'_'+c:c,out,d+1)}
+function melhor(txt){var nq=norm(txt),qs=nq.split(' ').filter(function(x){return x}),k,it,sc,i,best=null;if(!qs.length||!CATL)return null;
+  for(k in CATL){it=CATL[k];sc=0;for(i=0;i<qs.length;i++)sc+=tokSc(qs[i],it.tk);sc/=qs.length;if(it.nm.indexOf(nq)>=0)sc=Math.max(sc,.95);
+    if(DISP.set[k])sc+=.02;if(sc>=.6&&(!best||sc>best.sc))best={k:k,t:it.t,sc:sc}}return best}
+function carregaCat(){if(CATL)return Promise.resolve();return fetch(DB+'/tv/catalogo.json').then(function(r){return r.ok?r.json():null}).then(function(j){var o={},k,n,out={};if(j)achata(j,'',o,0);for(k in o){n=norm(o[k].t+' '+(o[k].a||''));out[k]={t:o[k].t,nm:n,tk:n.split(' ')}}CATL=out}).catch(function(){CATL={}})}
+function lerDisp(){return Promise.all([fetch(LISTA_URL+'?t='+Math.floor(Date.now()/60000)).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),db('GET','tv/disponiveis').catch(function(){return null})]).then(function(R){
+  var j=R[0],fb=R[1]||{},set={},ex={},i,m,k,e,b=(j&&typeof j.base==='string'&&/^https:\/\//.test(j.base))?j.base:'',enc=function(f){return b+encodeURIComponent(f).replace(/%20/g,'+')};
+  if(j&&j.musicas){for(i=0;i<j.musicas.length;i++){m=j.musicas[i];if(typeof m==='string'){if(b)set[m]=b+m+'.mp4'}else if(m&&m.k){if(typeof m.u==='string')set[m.k]=m.u;else if(b&&m.f)set[m.k]=enc(m.f);if(m.t)ex[m.k]=m.t}}}
+  for(k in fb){e=fb[k];if(e&&e.f&&b){set[k]=enc(e.f);if(e.t)ex[k]=e.t}}
+  DISP={base:b,set:set,ex:ex,fb:fb}}).catch(function(){})}
+function carrega(){$('gEr').textContent='';
+  return Promise.all([db('GET','tv/regs'),db('GET','tv/uso'),db('GET','tv/cred'),db('GET','tv/pacotes?orderBy=%22ts%22&limitToLast=60'),db('GET','tv/pedidos?orderBy=%22ts%22&limitToLast=80'),db('GET','tv/gestores'),carregaCat(),lerDisp()]).then(function(r){
+    D.regs=r[0]||{};D.uso=r[1]||{};D.cred=r[2]||{};D.pac=r[3]||{};D.mus=r[4]||{};D.ges=r[5]||{};
+    return autoPronta().then(function(){pintaTvs();pintaPac();pintaMus();pintaGes()})}).catch(erro)}
+function autoPronta(){if(sv('kb_auto')==='0')return Promise.resolve();var ps=[],k,p,m;
+  for(k in D.mus){p=D.mus[k];if(p.estado!=='novo')continue;m=melhor(p.texto);if(m&&m.sc>=.8&&DISP.set[m.k]){(function(kk){ps.push(db('PUT','tv/pedidos/'+kk+'/estado','pronto').then(function(){D.mus[kk].estado='pronto';D.mus[kk].auto=1}).catch(function(){}))})(k)}}
+  return Promise.all(ps)}
+/* ---------- TVs ---------- */
+function resta(id){var g=D.regs[id]||{};return(g.teste||3600)+(+D.cred[id]||0)-(+D.uso[id]||0)}
+function tvCard(id){var g=D.regs[id],r=resta(id);
+  return '<div class="card"><div class="row"><div class="x"><h3>'+esc(g.nome)+' <span class="chip '+(g.estado==='ativo'?'a':'s')+'">'+esc(g.estado)+'</span>'+(r<=0?'<span class="chip n">sem tempo</span>':'')+'</h3>'
+      +'<div class="m">📞 <a style="color:#FFD400" href="https://wa.me/244'+esc(g.tel)+'" target="_blank" rel="noopener">'+esc(g.tel)+'</a> · ✉ '+esc(g.email)+'<br>Registada em '+dt(g.criado)+' · Código <b>'+esc(id.slice(0,6).toUpperCase())+'</b><br>Usado: '+hms(D.uso[id]||0)+' · Total: '+hms((g.teste||3600)+(+D.cred[id]||0))+' · <b style="color:'+(r>0?'#7fe38a':'#ff9a9a')+'">Resta: '+hms(r)+'</b></div></div>'
+      +'<div><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="2">+2 h</button><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="4">+4 h</button><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="10">+10 h</button><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="20">+20 h</button><button class="s" data-a="o" data-i="'+esc(id)+'">+ Outro…</button>'
+      +'<button class="'+(g.estado==='ativo'?'r':'y')+'" data-a="e" data-i="'+esc(id)+'">'+(g.estado==='ativo'?'Suspender':'Reactivar')+'</button></div></div></div>'}
+function pintaTvs(){var ids=Object.keys(D.regs).sort(function(a,b){return(D.regs[b].criado||0)-(D.regs[a].criado||0)}),h='',i,ac=[],fim=[];
+  if(!ids.length)h='<div class="card m">Ainda não há TVs registadas.</div>';
+  for(i=0;i<ids.length;i++){(resta(ids[i])>0?ac:fim).push(ids[i])}
+  if(ids.length)h+='<h3 style="margin:14px 0 6px">📺 Com tempo ('+ac.length+')</h3>'+(ac.length?'':'<div class="card m">Nenhuma.</div>');
+  for(i=0;i<ac.length;i++)h+=tvCard(ac[i]);
+  if(fim.length){h+='<h3 style="margin:18px 0 6px;color:#ff9a9a">⏰ Tempo terminado – por renovar ('+fim.length+')</h3><div class="m" style="margin-bottom:6px">Clientes que gastaram o tempo e ainda não renovaram. Fale com eles no WhatsApp e dê horas; passam para «Com tempo» automaticamente.</div>';
+    for(i=0;i<fim.length;i++)h+=tvCard(fim[i])}
+  $('tTvs').innerHTML=h;liga($('tTvs'))}
+var PRECOS={2:'10 000 Kz',4:'15 000 Kz'};
+function ativaSeSusp(id){return db('PUT','tv/regs/'+id+'/estado','ativo')}
+function darTempo(id,horas){return db('GET','tv/cred/'+id).then(function(c){return db('PUT','tv/cred/'+id,(+c||0)+Math.round(horas*3600))})}
+
+/* Janelas de confirmação dentro da app (o confirm()/prompt() do sistema não funciona na APK) */
+function dlg(msg,def,isP){return new Promise(function(res){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
+  var c=document.createElement('div');c.style.cssText='background:#141414;border:2px solid #ff4f93;border-radius:16px;padding:18px;max-width:420px;width:100%;color:#fff;font:16px system-ui,sans-serif';
+  var p=document.createElement('div');p.textContent=msg;p.style.cssText='margin-bottom:12px;line-height:1.4';c.appendChild(p);var inp=null;
+  if(isP){inp=document.createElement('input');inp.value=def||'';inp.style.cssText='width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #555;background:#000;color:#fff;font-size:16px;margin-bottom:12px';c.appendChild(inp)}
+  var r=document.createElement('div');r.style.cssText='display:flex;gap:10px;justify-content:flex-end';
+  var bc=document.createElement('button'),bo=document.createElement('button');bc.textContent='Cancelar';bo.textContent='OK';
+  bc.style.cssText='padding:12px 18px;border-radius:10px;border:0;background:#333;color:#fff;font-size:16px';bo.style.cssText='padding:12px 22px;border-radius:10px;border:0;background:#ff4f93;color:#000;font-weight:700;font-size:16px';
+  function fim(v){document.body.removeChild(o);res(v)}bc.onclick=function(){fim(isP?null:false)};bo.onclick=function(){fim(isP?inp.value:true)};
+  r.appendChild(bc);r.appendChild(bo);c.appendChild(r);o.appendChild(c);document.body.appendChild(o);if(inp)inp.focus()})}
+var RESP=[];
+function acao(b){var a=b.getAttribute('data-a'),id=b.getAttribute('data-i'),g=D.regs[id]||{},pk=D.pac[id]||{},q=[],gg=(D.ges||{})[id]||{},pm=D.mus[id]||{},mt=null;
+  if(a==='o')q.push(['p','Quantas horas quer dar a '+(g.nome||'esta TV')+'? (pode usar decimais, ex.: 1.5)','5']);
+  else if(a==='e'&&g.estado==='ativo')q.push(['c','Suspender '+(g.nome||'esta TV')+'? A TV deixa de funcionar até a reactivar.']);
+  else if(a==='ok')q.push(['c','Confirmar o pagamento e dar '+pk.horas+' horas a '+pk.nome+'?']);
+  else if(a==='pr')q.push(['c','Recusar este pedido?']);
+  else if(a==='gx')q.push(['c','Remover este gestor?']);
+  else if(a==='gs')q.push(['p','Senha nova para '+(gg.nome||'o gestor')+' (mínimo 6 caracteres):','']);
+  else if(a==='cl'){try{mt=melhor(pm.texto)}catch(e){}q.push(['p','Nome EXACTO do ficheiro que carregou no Backblaze (por exemplo: Nome da música.mp4):',''],['p','Título a mostrar aos cantores:',(mt&&mt.sc>=.75)?mt.t:pm.texto])}
+  else if(a==='dx')q.push(['c','Tirar esta música da nuvem? Deixa de poder ser cantada.']);
+  else if(a==='mr')q.push(['c','Remover este pedido?']);
+  var i=0,ans=[];
+  function seg(){if(i>=q.length){RESP=ans.slice();var oc=window.confirm,op=window.prompt;window.confirm=function(){var v=RESP.shift();return v===undefined?false:v};window.prompt=function(){var v=RESP.shift();return v===undefined?null:v};
+      try{acao0(b)}finally{window.confirm=oc;window.prompt=op;RESP=[]}return}
+    var x=q[i++];dlg(x[1],x[2],x[0]==='p').then(function(v){if(v===false||v===null){b.disabled=false;return}ans.push(v);seg()})}
+  seg()}
+function liga(el){var bs=el.querySelectorAll('button[data-a]'),i;for(i=0;i<bs.length;i++)bs[i].onclick=function(){acao(this)}}
+function acao0(b){var a=b.getAttribute('data-a'),id=b.getAttribute('data-i'),h=+b.getAttribute('data-h'),g=D.regs[id]||{};b.disabled=true;var p;
+  if(a==='t')p=darTempo(id,h).then(function(){okmsg('✔ '+h+' horas dadas a '+(g.nome||'a TV')+'.')});
+  else if(a==='o'){var x=prompt('Quantas horas quer dar a '+(g.nome||'esta TV')+'? (pode usar decimais, ex.: 1.5)','5');x=parseFloat(String(x||'').replace(',','.'));if(!(x>0&&x<=1000)){b.disabled=false;return}p=darTempo(id,x).then(function(){okmsg('✔ '+x+' horas dadas a '+(g.nome||'a TV')+'.')})}
+  else if(a==='e'){var novo=g.estado==='ativo'?'suspenso':'ativo';if(novo==='suspenso'&&!confirm('Suspender '+(g.nome||'esta TV')+'? A TV deixa de funcionar até a reactivar.')){b.disabled=false;return}p=db('PUT','tv/regs/'+id+'/estado',novo).then(function(){okmsg('✔ '+(g.nome||'TV')+': '+novo+'.')})}
+  else if(a==='at'){p=db('PUT','tv/pacotes/'+id+'/gestor',ME.e).then(function(){return Promise.all([db('PUT','tv/pacotes/'+id+'/gnome',ME.nome),db('PUT','tv/pacotes/'+id+'/gtel',ME.tel||'')])}).then(function(){okmsg('🙋 Pedido atendido por si. Os outros gestores já não o vêem.')})
+    .catch(function(x){if(String(x.message)==='SEM_PERMISSAO'){return carrega().then(function(){var e=$('gEr');e.className='er';e.textContent='Outro gestor já atendeu este pedido. Ele desapareceu da sua lista.';throw new Error('JA')})}throw x})}
+  else if(a==='ver'){db('GET','tv/comprovativos/'+id).then(function(c){var el=$('cp_'+id);var h=c?'<a href="'+c+'" target="_blank" rel="noopener"><img class="cp" alt="Comprovativo" src="'+c+'"></a>':'<div class="m">Ainda não há comprovativo.</div>';CP[id]=h;if(el)el.innerHTML=h;b.disabled=false}).catch(function(x){b.disabled=false;erro(x)})}
+  else if(a==='ok'){var pk2=D.pac[id]||{},rc='FF-'+Math.random().toString(36).slice(2,8).toUpperCase();if(!confirm('Confirmar o pagamento e dar '+pk2.horas+' horas a '+pk2.nome+'?')){b.disabled=false;return}
+    p=db('PUT','tv/pacotes/'+id+'/recibo',rc).then(function(){return darTempo(pk2.tvid,pk2.horas)}).then(function(){return ativaSeSusp(pk2.tvid)}).then(function(){return db('PUT','tv/pacotes/'+id+'/estado','feito')}).then(function(){okmsg('✔ Confirmado. Recibo '+rc+'. A TV desbloqueia sozinha.')})}
+  else if(a==='pr'){if(!confirm('Recusar este pedido?')){b.disabled=false;return}p=db('PUT','tv/pacotes/'+id+'/estado','recusado').then(function(){okmsg('Pedido recusado.')})}
+  else if(a==='lg'){p=db('DELETE','tv/pacotes/'+id+'/gestor').then(function(){okmsg('Pedido largado: volta a aparecer aos outros gestores.')})}
+  else if(a==='gr'){var nm=$('gN').value.trim(),tl=$('gT').value.replace(/\D/g,'').replace(/^244/,''),em=tl+DOM,pw=$('gP').value;
+    if(nm.length<2||!/^9\d{8}$/.test(tl)||pw.length<6){b.disabled=false;$('gEr').className='er';$('gEr').textContent='Preencha o nome, o WhatsApp (9 números) e uma senha de 6 ou mais caracteres.';return}
+    p=fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+encodeURIComponent(chave()),{method:'POST',body:JSON.stringify({email:em,password:pw,returnSecureToken:false})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||'ERRO');return j})})
+      .then(function(j){return db('PUT','tv/gestores/'+j.localId,{nome:nm,tel:tl,email:em})}).then(function(){okmsg('✔ Gestor '+nm+' adicionado. Entra com o WhatsApp '+tl+' e a senha que escolheu.')}).catch(function(x){var m=String(x.message);throw new Error(/EMAIL_EXISTS/.test(m)?'Esse WhatsApp já é de outro gestor.':/WEAK_PASSWORD/.test(m)?'Senha fraca (mínimo 6 caracteres).':m==='SEM_PERMISSAO'?'Só o dono pode adicionar gestores.':m)})}
+  else if(a==='gx'){if(!confirm('Remover este gestor?')){b.disabled=false;return}p=db('DELETE','tv/gestores/'+id).then(function(){okmsg('Gestor removido.')}).catch(function(x){throw new Error(String(x.message)==='SEM_PERMISSAO'?'Só o dono pode remover gestores.':x.message)})}
+  else if(a==='sn'){var sa=$('sA').value,sn=$('sN').value;if(sn.length<6){b.disabled=false;$('gEr').className='er';$('gEr').textContent='A senha nova precisa de 6 ou mais caracteres.';return}
+    p=entrar1(A.e,sa).then(function(j){return fetch('https://identitytoolkit.googleapis.com/v1/accounts:update?key='+encodeURIComponent(chave()),{method:'POST',body:JSON.stringify({idToken:j.idToken,password:sn,returnSecureToken:true})})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||'ERRO');return j})})
+      .then(function(j){j.email=A.e;guarda(j);$('sA').value='';$('sN').value='';okmsg('✔ Senha mudada. Use a senha nova da próxima vez.')}).catch(function(x){throw new Error(/INVALID_PASSWORD|INVALID_LOGIN/.test(String(x.message))?'A senha actual está errada.':/WEAK_PASSWORD/.test(String(x.message))?'Senha fraca (mínimo 6 caracteres).':String(x.message))})}
+  else if(a==='gs'){var gg=(D.ges||{})[id]||{},em0=String(gg.email||''),mm=/^(\d{9})(?:\.v(\d+))?@gestor\.ffkaraoke\.invalid$/.exec(em0);
+    if(!mm){b.disabled=false;$('gEr').className='er';$('gEr').textContent='Este gestor usa um email real: pode usar «Esqueci a senha» no ecrã de entrada.';return}
+    var np=prompt('Senha nova para '+(gg.nome||'o gestor')+' (mínimo 6 caracteres):','');if(!np||np.length<6){b.disabled=false;return}
+    var ver=(+mm[2]||1),tent=0;function nova(){ver++;tent++;var ne=mm[1]+'.v'+ver+DOM;return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+encodeURIComponent(chave()),{method:'POST',body:JSON.stringify({email:ne,password:np,returnSecureToken:false})}).then(function(r){return r.json().then(function(j){if(!r.ok){if(/EMAIL_EXISTS/.test((j.error&&j.error.message)||'')&&tent<6)return nova();throw new Error((j.error&&j.error.message)||'ERRO')}return{uid:j.localId,email:ne}})})}
+    p=nova().then(function(n){return db('PUT','tv/gestores/'+n.uid,{nome:gg.nome,tel:gg.tel,email:n.email})}).then(function(){return db('DELETE','tv/gestores/'+id)}).then(function(){okmsg('✔ Senha nova dada a '+gg.nome+'. Entra com o WhatsApp '+gg.tel+' e a senha nova.')}).catch(function(x){throw new Error(String(x.message)==='SEM_PERMISSAO'?'Só o dono pode mudar a senha de um gestor.':x.message)})}
+  else if(a==='pf'){var n2=$('mN').value.trim(),t2=$('mT').value.replace(/\D/g,'').replace(/^244/,'');if(n2.length<2||!/^9\d{8}$/.test(t2)){b.disabled=false;$('gEr').className='er';$('gEr').textContent='Escreva o seu nome e o seu WhatsApp (9 números).';return}
+    p=db('PUT','tv/gestores/'+ME.u,{nome:n2,tel:t2,email:ME.e}).then(function(){ME.nome=n2;ME.tel=t2;okmsg('✔ Perfil guardado.')})}
+  else if(a==='cl'){var pm=D.mus[id]||{},mt=melhor(pm.texto);var fn=prompt('Nome EXACTO do ficheiro que carregou no Backblaze (por exemplo: Nome da música.mp4):','');if(!fn){b.disabled=false;return}fn=fn.trim();
+    if(!/\.(mp4|webm|m4v)$/i.test(fn)||fn.length>200){b.disabled=false;$('gEr').className='er';$('gEr').textContent='O nome tem de acabar em .mp4 (ou .webm) e ser igual ao do ficheiro no Backblaze.';return}
+    if(!DISP.base){b.disabled=false;$('gEr').className='er';$('gEr').textContent='A lista de músicas não tem o endereço do Backblaze (campo base). Peça ao FF para o pôr.';return}
+    var tit=prompt('Título a mostrar aos cantores:',(mt&&mt.sc>=.75)?mt.t:pm.texto);if(!tit){b.disabled=false;return}tit=tit.trim().slice(0,120);var kk=mt&&mt.sc>=.75?mt.k:('p'+id.slice(0,12));
+    p=db('PUT','tv/disponiveis/'+kk,{f:fn,t:tit}).then(function(){return db('PUT','tv/pedidos/'+id+'/estado','pronto')}).then(function(){okmsg('✔ «'+tit+'» já está na nuvem e o cantor foi avisado. Abra o vídeo para confirmar que toca.')})}
+  else if(a==='dx'){if(!confirm('Tirar esta música da nuvem? Deixa de poder ser cantada.')){b.disabled=false;return}p=db('DELETE','tv/disponiveis/'+id).then(function(){okmsg('Música retirada.')})}
+  else if(a==='mp'){p=db('PUT','tv/pedidos/'+id+'/estado','pronto').then(function(){okmsg('✔ Marcado como pronto: o cantor recebe o aviso.')})}
+  else if(a==='oc'||a==='mo'){var oc=ocultos();if(a==='oc'){if(oc.indexOf(id)<0)oc.push(id)}else oc=oc.filter(function(x){return x!==id});sv('kb_ocultos',JSON.stringify(oc.slice(-300)));b.disabled=false;pintaMus();return}
+  else if(a==='mt'){sv('kb_ocultos',null);b.disabled=false;pintaMus();return}
+  else if(a==='mr'){if(!confirm('Remover este pedido?')){b.disabled=false;return}p=db('PUT','tv/pedidos/'+id+'/estado','removido').then(function(){okmsg('Pedido removido.')})}
+  if(p)p.then(carrega).catch(function(x){b.disabled=false;if(String(x.message)==='JA')return;var m=String(x.message);if(!/SEM_LOGIN|SEM_PERMISSAO|ERRO |OPERATION|API/.test(m)&&!/Email|chave/.test(m)){var e=$('gEr');e.className='er';e.textContent=m;return}erro(x)})}
+/* ---------- pacotes (vários gestores) ---------- */
+function bip(){try{var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.15;o.start();setTimeout(function(){o.stop();c.close()},350)}catch(e){}}
+function pintaPac(){var ks=Object.keys(D.pac).sort(function(a,b){return(D.pac[b].ts||0)-(D.pac[a].ts||0)}),i,k,p,tv,abertos='',meus='',hist='',nAb=0,novos=0;
+  for(i=0;i<ks.length;i++){k=ks[i];p=D.pac[k];tv=D.regs[p.tvid]||{};var tel=String(p.tel||tv.tel||'').replace(/\D/g,'');
+    var cab='<div class="card"><div class="row"><div class="x"><h3>'+esc(p.nome||tv.nome||'?')+' <span class="chip '+(p.estado==='comprovativo'?'n':p.estado==='feito'?'a':p.estado==='recusado'?'s':'f')+'">'+(p.estado==='novo'?'à espera do comprovativo':p.estado==='comprovativo'?'comprovativo recebido':esc(p.estado))+'</span></h3><div class="m"><b>'+esc(p.horas)+' horas'+(PRECOS[p.horas]?' · '+PRECOS[p.horas]:'')+'</b> · '+dt(p.ts)+'<br>📞 '+esc(tel)+' · Código TV '+esc(String(p.tvid||'').slice(0,6).toUpperCase())+(p.recibo?' · Recibo <b>'+esc(p.recibo)+'</b>':'')+'</div></div>';
+    if(!p.gestor&&(p.estado==='novo'||p.estado==='comprovativo')){nAb++;if(SEEN&&!SEEN[k])novos++;
+      abertos+=cab+'<div><button class="y" data-a="at" data-i="'+esc(k)+'">🙋 Atender</button></div></div></div>'}
+    else if(p.gestor===ME.e&&(p.estado==='novo'||p.estado==='comprovativo')){
+      meus+=cab+'<div><a class="bt s" target="_blank" rel="noopener" href="https://wa.me/244'+esc(tel)+'?text='+encodeURIComponent('Olá '+(p.nome||'')+'! Sou '+ME.nome+' do FF KARAOKE TV. Sobre o seu pedido de '+p.horas+' horas.')+'">💬 WhatsApp do cliente</a>'
+        +(p.estado==='comprovativo'?'<button class="s" data-a="ver" data-i="'+esc(k)+'">📎 Ver comprovativo</button><button class="g" data-a="ok" data-i="'+esc(k)+'">✔ Confirmar pagamento</button>':'<span class="m">O cliente ainda não enviou o comprovativo.</span>')
+        +'<button class="r" data-a="pr" data-i="'+esc(k)+'">✖ Recusar</button><button class="s" data-a="lg" data-i="'+esc(k)+'">↩ Largar</button></div></div><div id="cp_'+esc(k)+'"></div></div>'}
+    else if(p.gestor===ME.e&&hist.split('class="card"').length<=15){hist+=cab+'</div></div>'}}
+  if(SEEN&&novos){bip();document.title='('+novos+') FF-KARAOKEKUBIKO'}else if(!nAb)document.title='FF-KARAOKEKUBIKO · Gestor';
+  SEEN={};for(i=0;i<ks.length;i++)SEEN[ks[i]]=1;
+  $('tPac').innerHTML='<h3 style="margin:4px 0 8px">🙋 Pedidos novos'+(nAb?' ('+nAb+')':'')+'</h3><div class="hint" style="margin:0 0 8px">Todos os gestores vêem estes pedidos ao mesmo tempo. Quem carregar primeiro em «Atender» fica com o pedido, e ele desaparece para os outros.</div>'+(abertos||'<div class="card m">Sem pedidos novos.</div>')
+    +'<h3 style="margin:16px 0 8px">📌 Os meus pedidos</h3>'+(meus||'<div class="card m">Não tem pedidos em curso.</div>')+(hist?'<h3 style="margin:16px 0 8px">🗂 Histórico</h3>'+hist:'');
+  liga($('tPac'));for(k in CP){var el=$('cp_'+k);if(el)el.innerHTML=CP[k]}var b=$('nPac');b.textContent=nAb;b.className=nAb?'b':'b hid'}
+/* ---------- gestores ---------- */
+function pintaGes(){var ids=Object.keys(D.ges||{}),h='',i,g;
+  h+='<div class="card"><h3>O meu perfil</h3><div class="m">O cliente vê o seu nome e o seu WhatsApp quando atende o pedido dele.</div><label for="mN">O seu nome</label><input id="mN" value="'+esc(ME.nome)+'"><label for="mT">O seu WhatsApp (9 números)</label><input id="mT" inputmode="tel" value="'+esc(ME.tel)+'" placeholder="923456789"><button style="margin-top:10px" data-a="pf">Guardar perfil</button></div>';
+  h+='<div class="card"><h3>🔑 Mudar a minha senha</h3><label for="sA">Senha actual</label><input id="sA" type="password" autocomplete="current-password"><label for="sN">Senha nova (mínimo 6 caracteres)</label><input id="sN" type="password" autocomplete="new-password"><button style="margin-top:10px" data-a="sn">Mudar senha</button></div>';
+  h+='<h3 style="margin:14px 0 8px">Gestores</h3>';
+  for(i=0;i<ids.length;i++){g=D.ges[ids[i]];h+='<div class="card"><div class="row"><div class="x"><h3>'+esc(g.nome)+(ids[i]===ME.u?' <span class="chip a">você</span>':'')+'</h3><div class="m">📞 '+esc(g.tel||'sem WhatsApp')+(String(g.email||'').indexOf(DOM)>0?' · entra com o WhatsApp':' · ✉ '+esc(g.email))+'</div></div>'+(ids[i]!==ME.u?'<div><button class="s" data-a="gs" data-i="'+esc(ids[i])+'">🔑 Nova senha</button><button class="r" data-a="gx" data-i="'+esc(ids[i])+'">Remover</button></div>':'')+'</div></div>'}
+  h+='<div class="card"><h3>➕ Adicionar gestor</h3><div class="m">Só o dono pode adicionar. O gestor entra com o seu <b>WhatsApp</b> e esta senha.</div><label for="gN">Nome</label><input id="gN"><label for="gT">WhatsApp (9 números)</label><input id="gT" inputmode="tel" placeholder="923456789"><label for="gP">Senha (mínimo 6 caracteres)</label><input id="gP" type="text" autocapitalize="off"><button style="margin-top:12px" data-a="gr">Adicionar gestor</button></div>';
+  var sg=JSON.stringify(D.ges)+ME.nome+ME.tel;if(sg===LG&&$('tGes').innerHTML)return;LG=sg;
+  $('tGes').innerHTML=h;liga($('tGes'))}
+/* ---------- pedidos de música ---------- */
+function ocultos(){try{var o=JSON.parse(sv('kb_ocultos')||'[]');return Array.isArray(o)?o:[]}catch(e){return[]}}
+function pintaMus(){var ks=Object.keys(D.mus).sort(function(a,b){return(D.mus[b].ts||0)-(D.mus[a].ts||0)}),h='',i,k,p,n=0,tv,m,url,tt;
+  var oc=ocultos(),esc2=[];for(i=0;i<ks.length;i++){k=ks[i];p=D.mus[k];if(p.estado==='removido')continue;if(oc.indexOf(k)>=0&&p.estado==='novo'){esc2.push(k);continue}tv=D.regs[p.tvid]||{};if(p.estado==='novo')n++;m=melhor(p.texto);url=m&&DISP.set[m.k]||'';tt=(m&&m.sc>=.75)?m.t:p.texto;
+    h+='<div class="card"><div class="row"><div class="x"><h3>'+esc(p.texto)+' <span class="chip '+(p.estado==='novo'?'n':'a')+'">'+(p.estado==='novo'?'novo':'pronto')+(p.auto?' (automático)':'')+'</span></h3><div class="m">Pedido por <b>'+esc(p.nome)+'</b> na TV «'+esc(tv.nome||'?')+'» · '+dt(p.ts)+'</div>'
+      +(m?'<div class="m" style="margin-top:4px">🎯 Parece ser «<b>'+esc(m.t)+'</b>» <span class="chip '+(url?'a':'f')+'">'+(url?'✔ já na nuvem':'sem vídeo ainda')+'</span></div>':'<div class="m" style="margin-top:4px">🎯 Não está na lista de 11 mil músicas.</div>')
+      +'<div style="margin-top:6px">'+(url?'<a class="bt g" target="_blank" rel="noopener" href="'+esc(url)+'">▶ Abrir vídeo</a>':'')
+      +'<a class="bt s" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent('karaoke '+tt)+'">▶ YouTube: karaoke</a><a class="bt s" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(tt+' instrumental')+'">▶ YouTube: instrumental</a><a class="bt s" target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(tt+' karaoke letra')+'">🔎 Google</a></div></div>'
+      +'<div>'+(p.estado==='novo'?'<button class="y" data-a="cl" data-i="'+esc(k)+'">☁️ Adicionar à nuvem</button><button class="g" data-a="mp" data-i="'+esc(k)+'">✔ Está pronta</button><button class="s" data-a="oc" data-i="'+esc(k)+'">🙈 Esconder só no meu telemóvel</button>':'')+'<button class="r" data-a="mr" data-i="'+esc(k)+'">🗑 Remover</button></div></div></div>'}
+  var he='';if(esc2.length){he='<h3 style="margin:16px 0 8px">🙈 Escondidos neste aparelho ('+esc2.length+')</h3><div class="hint" style="margin:0 0 8px">Só deixam de aparecer aqui. Os outros gestores continuam a vê-los. Quando tiver o vídeo, carregue em «Adicionar à nuvem».</div>';for(i=0;i<esc2.length;i++){k=esc2[i];p=D.mus[k];tv=D.regs[p.tvid]||{};he+='<div class="card"><div class="row"><div class="x"><h3>'+esc(p.texto)+'</h3><div class="m">Pedido por <b>'+esc(p.nome)+'</b> na TV «'+esc(tv.nome||'?')+'» · '+dt(p.ts)+'</div></div><div><button class="y" data-a="cl" data-i="'+esc(k)+'">☁️ Adicionar à nuvem</button><button class="s" data-a="mo" data-i="'+esc(k)+'">↩ Mostrar outra vez</button></div></div></div>'}he+='<div><button class="s" data-a="mt" data-i="x">↩ Mostrar todos</button></div>'}
+  var fb=DISP.fb||{},fk=Object.keys(fb),hf='';for(i=0;i<fk.length;i++)hf+='<div class="card"><div class="row"><div class="x"><h3>'+esc(fb[fk[i]].t||fk[i])+'</h3><div class="m">Ficheiro: '+esc(fb[fk[i]].f)+' · código '+esc(fk[i])+'</div></div><div><button class="r" data-a="dx" data-i="'+esc(fk[i])+'">Tirar da nuvem</button></div></div></div>';
+  $('tMus').innerHTML='<div class="card"><label style="margin:0;display:flex;align-items:center;cursor:pointer"><input type="checkbox" id="aut" style="width:auto;margin-right:10px"'+(sv('kb_auto')==='0'?'':' checked')+'> Marcar automaticamente como «pronta» quando a música já está na nuvem</label><div class="hint">O programa compara cada pedido com as 11 mil músicas da lista e com as que já estão no Backblaze, e mostra os links para a procurar. «☁️ Adicionar à nuvem»: depois de carregar o vídeo no Backblaze, escreva o nome exacto do ficheiro e a música passa a poder ser cantada, sem mexer em mais nada.</div></div>'+(h||'<div class="card m">'+(esc2.length?'Não há pedidos novos à vista.':'Ainda não há pedidos de música.')+'</div>')+he+(hf?'<h3 style="margin:16px 0 8px">☁️ Adicionadas por si à nuvem</h3>'+hf:'');
+  liga($('tMus'));$('aut').onchange=function(){sv('kb_auto',this.checked?'1':'0');if(this.checked)carrega()};var b=$('nMus');b.textContent=n;b.className=n?'b':'b hid'}
+/* ---------- arranque ---------- */
+function entrar(email,senha){var m=/^(\d{9})(?:\.v\d+)?@gestor\.ffkaraoke\.invalid$/.exec(email);if(!m)return entrar1(email,senha);
+  var lista=[m[1]+DOM,m[1]+'.v2'+DOM,m[1]+'.v3'+DOM,m[1]+'.v4'+DOM,m[1]+'.v5'+DOM],i=0,ult=null;
+  function tenta(){if(i>=lista.length)return Promise.reject(ult);var e=lista[i++];return entrar1(e,senha).catch(function(x){if(/TOO_MANY/.test(String(x.message)))throw x;if(!ult||!/INVALID_PASSWORD|INVALID_LOGIN/.test(String(ult.message)))ult=x;return tenta()})}
+  return tenta()}
+var ME=null,SEEN=null,CP={},LG='',LISTA_URL='https://ffkaraoke.github.io/ffk-musicas/disponiveis.json',CATL=null,DISP={base:'',set:{},ex:{}};
+function arranque(){return db('GET','tv/gestores/'+A.u).catch(function(x){if(String(x.message)==='SEM_PERMISSAO')return null;throw x}).then(function(g){
+    if(g)return g;
+    return db('PUT','tv/gestores/'+A.u,{nome:'Gestor principal',tel:'',email:A.e}).catch(function(x){if(String(x.message)==='SEM_PERMISSAO'){var e2=new Error('REGRAS');throw e2}throw x})}).then(function(g){ME={u:A.u,e:A.e,nome:g.nome||'Gestor',tel:g.tel||''};mostra(true);carrega();autoOn()})
+  .catch(function(x){if(String(x.message)==='REGRAS'){var em=A.e;A=null;sv('kb_auth',null);if(em.indexOf(DOM)>0)throw new Error('Esta senha já não vale (senha antiga ou conta removida). Use a senha nova que o dono lhe deu, ou peça-lhe uma nova.');throw new Error('Este utilizador ('+em+') não é o dono nem foi adicionado como gestor. Se é o dono, as regras do Firebase ainda não foram publicadas com este email: abra Regras, procure o seu email (Ctrl+F) e publique o ficheiro mais recente.')}throw x})}
+var tm=null;function autoOn(){if(!tm)tm=setInterval(function(){if(A&&!document.hidden)carrega()},30000)}
+if(A&&chave())arranque().catch(function(x){mostra(false);$('lEr').textContent=msgErro(x)});
+else mostra(false);
+})();
+</script></body></html>
+
+{
+  "name": "FF-KARAOKEKUBIKO · Gestor",
+  "short_name": "Gestor FF",
+  "description": "Gestor do Grupo FF: TVs, pacotes e pedidos de música.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
+
+*.keystore
+*.jks
+node_modules/
+dist/
