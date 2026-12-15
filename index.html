@@ -62,7 +62,7 @@ button{font:inherit;font-weight:800;border:0;border-radius:99px;cursor:pointer}
 .pk.on{background:#FFD400;color:#000;border-color:#FFD400}
 /* telemóvel (cantor) */
 .ph{padding:5vw 5.5vw}
-.ph .top img{height:14vw;max-width:34vw;margin-right:3vw}
+.ph .top img,.ph .top video{height:14vw;max-width:34vw;margin-right:3vw}
 .ph .top h1{font-size:6.2vw}.ph .top small{font-size:3.6vw}
 .ph h2{font-size:6.4vw}.ph p.s{font-size:4.1vw}
 .ph label{font-size:4vw;margin:4vw 0 1.4vw}
@@ -92,6 +92,8 @@ button{font:inherit;font-weight:800;border:0;border-radius:99px;cursor:pointer}
 .ln button{font-size:3.7vw;padding:2vw 3vw;margin-left:1.4vw;flex:none;line-height:1}
 .ln .bg{background:#7fe38a;color:#000}.ln .bx{background:#222;color:#ff9a9a;border:.3vw solid #7a2a2a}
 .sep{font-size:3.4vw;color:#aaa;margin:3vw 0 0;font-weight:700}
+.upd{margin-left:2vw;background:#222;color:#FFD400;border:.3vmin solid #666;border-radius:99px;font-size:2.2vmin;padding:1vmin 2vmin;flex:none;cursor:pointer}
+.ph .upd{font-size:5vw;padding:1.4vw 2.6vw;border-width:.4vw;margin-left:1.6vw}
 .sair{margin-left:2vw;background:#222;color:#fff;border:.4vw solid #666;font-size:3.6vw;padding:2vw 3.6vw;flex:none}
 .xx{background:#222;color:#ff9a9a;border:.4vw solid #7a2a2a;font-size:4.2vw;padding:2.6vw 5vw;margin-top:2vw}
 .rs button{background:#ff4f93;color:#000;font-size:4.2vw;padding:2.6vw 4.4vw;margin-left:2vw;flex:none}
@@ -99,11 +101,21 @@ button{font:inherit;font-weight:800;border:0;border-radius:99px;cursor:pointer}
 .bn{background:#FFD400;color:#000;border-radius:3vw;padding:4vw;margin-bottom:4vw;font-size:4.4vw;font-weight:800}
 .bn button{display:block;margin-top:2.4vw;background:#000;color:#FFD400;font-size:4.4vw;padding:2.6vw 5vw}
 .lgv{mix-blend-mode:screen;background:#000;object-fit:contain}
+#mcBox{width:38vmin;height:38vmin}
+#mcBox svg{display:block;width:100%;height:100%}
+@keyframes mcPop{0%{transform:scale(.15) rotate(-14deg);opacity:0}55%{transform:scale(1.12) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+#mcBox svg.pop{animation:mcPop .75s ease-out}
+#mcB{min-height:11vmin;max-width:88%;margin:0 0 5.4vmin;padding:1.6vmin 3.2vmin;border-radius:6vmin;background:#fff;color:#1a0612;font-size:3vmin;font-weight:700;line-height:1.3;position:relative;visibility:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 .6vmin 2vmin rgba(0,0,0,.45)}
+#mcB.on{visibility:visible}
+#mcB,#mcB.on{display:none!important}
+#mcB:before{content:'';position:absolute;bottom:-3vmin;left:50%;margin-left:-1.6vmin;width:3.2vmin;height:3.2vmin;background:#fff;border-radius:50%}
+#mcB:after{content:'';position:absolute;bottom:-5.2vmin;left:50%;margin-left:.2vmin;width:1.8vmin;height:1.8vmin;background:#fff;border-radius:50%}
+.stage:has(#mcBox) h2{margin-top:1.6vmin}
 </style></head><body>
 
 <!-- ===== TV: REGISTO ===== -->
 <section class="v" id="vForm">
- <div class="top"><img src="logo.png" alt=""><h1>FF KARAOKE · TV<small>Registo</small></h1></div>
+ <div class="top"><img src="logo.png" alt=""><h1>FF KARAOKE · TV<small>Registo</small></h1><button class="upd" id="uReg" type="button">🔄 Actualizar</button></div>
  <div class="card" style="max-width:120vmin;margin:0 auto;width:100%">
    <h2>Registe-se para começar</h2>
    <p class="s">Ao registar, a TV abre já e tem <b style="color:#FFD400">1 hora de uso grátis</b>. Depois pede um pacote ao FF.</p>
@@ -119,9 +131,76 @@ button{font:inherit;font-weight:800;border:0;border-radius:99px;cursor:pointer}
 
 <!-- ===== TV: PRINCIPAL ===== -->
 <section class="v" id="vMain">
- <div class="top"><img src="logo.png" alt=""><h1>FF KARAOKE · TV<small id="mNome"></small></h1><div class="tm" id="mTm">⏱ --:--:--</div></div>
+ <div class="top"><img src="logo.png" alt=""><h1>FF KARAOKE · TV<small id="mNome"></small></h1><button class="upd" id="uMain" type="button">🔄 Actualizar</button><div class="tm" id="mTm">⏱ --:--:--</div></div>
  <div class="main">
-  <div class="stage" id="stage"><div id="stIdle" style="display:flex;flex-direction:column;align-items:center"><img src="logo.png" alt=""><h2 id="sTit">Peça a sua música</h2><p class="s" style="font-size:2.8vmin;max-width:70%">Aponte a câmara do telemóvel ao QR, escreva o seu nome, tire uma foto e peça a música.</p></div>
+  <div class="stage" id="stage"><div id="stIdle" style="display:flex;flex-direction:column;align-items:center"><div id="mcB"></div><div id="mcBox"><svg viewBox="0 0 540 540" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="mc_bg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#7a1a52"/><stop offset=".6" stop-color="#33092a"/><stop offset="1" stop-color="#12040f"/></radialGradient>
+<linearGradient id="mc_cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient>
+<radialGradient id="mc_floor" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff4f93" stop-opacity=".55"/><stop offset="1" stop-color="#ff4f93" stop-opacity="0"/></radialGradient>
+<radialGradient id="mc_skin" cx="42%" cy="36%" r="75%"><stop offset="0" stop-color="#a9704a"/><stop offset=".55" stop-color="#8a5535"/><stop offset="1" stop-color="#5e3820"/></radialGradient><radialGradient id="mc_iris" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#7a4f2c"/><stop offset="1" stop-color="#1a0f08"/></radialGradient><linearGradient id="mc_neck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a17"/><stop offset="1" stop-color="#7c4e32"/></linearGradient><linearGradient id="mc_gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe45c"/><stop offset="1" stop-color="#e0a800"/></linearGradient>
+</defs>
+
+
+<ellipse cx="270" cy="478" rx="190" ry="34" fill="url(#mc_floor)"/>
+<g id="mc_stars"></g>
+<g id="mc_notes"></g>
+<g id="mc_stand" style="opacity:0"><path id="mc_pole" d="M0 0 L0 0" stroke="#2c2c34" stroke-width="9" stroke-linecap="round" fill="none"/><path id="mc_legs" d="M0 0" stroke="#2c2c34" stroke-width="8" stroke-linecap="round" fill="none"/><rect id="mc_clip" x="-9" y="-6" width="18" height="12" rx="4" fill="#FFD400"/></g>
+<g id="mc_char">
+ <!-- pernas -->
+ <rect id="mc_pa" x="222" y="372" width="40" height="88" rx="14" fill="#2b2b3a"/><rect id="mc_pb" x="278" y="372" width="40" height="88" rx="14" fill="#2b2b3a"/>
+ <ellipse cx="238" cy="462" rx="36" ry="15" fill="#111"/><ellipse cx="302" cy="462" rx="36" ry="15" fill="#111"/>
+ <g id="mc_upper">
+  <!-- braço esquerdo (acena) -->
+  <g id="mc_armL"><path id="mc_mL" d="M205 270 Q160 300 150 345" stroke="#f4f4f4" stroke-width="30" fill="none" stroke-linecap="round" /><circle cx="150" cy="350" r="19" data-sk="1" fill="#7e4d30"/><rect x="136" y="322" width="28" height="13" rx="4" fill="#aeb4c0" stroke="#222" stroke-width="2" transform="rotate(-18 150 328)"/></g>
+  <!-- tronco -->
+  <rect id="mc_tr" x="196" y="244" width="148" height="140" rx="34" fill="#f6f6f6"/><path id="mc_sk" style="display:none" d="M204 350 L336 350 L372 430 L168 430 Z" fill="#f6f6f6"/>
+  <!-- t-shirt -->
+  <path d="M250 246 Q270 272 290 246" stroke="#cfcfd6" stroke-width="5" fill="none"/>
+  <clipPath id="mc_cl"><rect x="222" y="292" width="96" height="58" rx="10"/></clipPath><image id="mc_lg" x="222" y="292" width="96" height="58" preserveAspectRatio="xMidYMid slice" clip-path="url(#mc_cl)" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAAB5CAMAAABLEJ58AAAAwFBMVEX///////7//v/+/v7+/f78/P36+fv09Pjv7vTp6O7i4efa2d/T09jNzdLIx8vBwcS8u7+2tbixsLSsrK+np6qioqScm56VlJeOjpCJiIuDg4V+fYB5eXt1dHdxcXNtbW9paGtlZWZhYWNeXl9aWltWVldUU1VRUVJOTk9LSktISEhFREVBQUI9PT04ODgzMzQuLi4oJygfHx8UFBQKCgoEBAQDAwMCAgIBAgICAQIBAQIBAQEBAQAAAQEAAAEAAAAvU56oAAAdBklEQVR42u1ch3bbSJaFxQASIEAwIeecI8PsYsb4/7/aWyAlS7IkUw6z3ed0ue0Wk1gXL9/3ClTfD28vvNA/LTy8PfvyPcOfWdfv7J828uIL394xNfyd1gcX7u8FZPgHyD9A/gHyD5Cfd3gvHfoPQ0r/zgc//ML+7u1Qn8DRf/Dopy9H//Hvufti/TSQTwX1/s6d/gBm/5exkcv5/Hc39r6/gXh5ifu/ERAgOJ2ugujbrLz8oUyT+sOqdDqdxp+OXWmL3Jya7Lo/g4T6k4K4jD91TWbLwpKiqCW35yhxuPw9gIzWcLPpY+Vre45gWPCiEdXdpeXmzR9BQn1f0byqb/r3vOGLBxfo0GgJN3M4H2tfFhiaYFhLTtEex92fBp1y8e+L8Pjc5r/VU29t51WV1X8E5FXoeP3ayw3cfniy5vHfri09ZVQlmhVkt+y++d7L8eJP9BdA+tdh9mXgeIGxH951eT31USLxvjSeyk6yu/FRm3tWBcF44no0B36vBTcM/flyvn361IdXIPd95fPdfred32MjBMHNmIdj7clrZo7dh8ORp1hBsvP2huF0uvTPPnMcVCoezn8NY++fO1VYwigBmhMta8l0/W5enx6t5vwEYvwIwV3hPX/E/34WyPl0U6VjUzijU50y3F6PmyO251PecKAKGDwgPO4WFnRzYqe2cphJ8Fdwv9fNdVWg73kiB4ZoETBcJdA3S3GQqXT4Jodz/6h9sSUJK5pivOHyVwiIx8KW1sxiAgwbxSvb46PiYHeXoWN3gz61i+fKc2pzWxJY4ocpdmu1fwjHG0A+qGUuQzWZLxCftbDuni76oyWczi1zGGyKnjunK6VXe+puNSEWxKwlM2tPYyR561vejSR3VwdvAenfC4jnoaHE+iaGAU710RJu9u9R1uAxy7lRH/FbTsOGoubwYWZYdY/2cnkdEMYHr8Js/4pyfDusDP1zKNTHeF96bijPTDxdQ9sjqQoIj4aQLJkWmZVBaWkDmKeLCEg32OcnH/ZhSfjqtdeR44Myi/ro13wPrVtuuuG28cvpMaCfjsQQOGrin47nIaTkrBg1SKWC68un9w2jv5sh+Glj79945shuuu65sI4N8pEtC0OYrw7N+KaEErP82LV1Z0z3pp01AHX++i2U/CUqxON6KSjwt0QoXYHUlr9Gw50aF5FnKLpbHGtqn8WmdNhLuzkLgMzW6Z75i78EkP4I+z1kJcn6jiLxwkukhQXJR/wxwFMPC25LbXJ/v91utvxsxS6Z5WK5dk6XFp5brj5CcrWevv+pAviTEjll1nJfxEVgqhpHKfEtGA7tGiGephfjmgipL+53250wY9f8er3mWJrjxkiyyN9LtPpR70gxcPkpJfwkkPPQMdsscXa77Z6f5KNHRSZYMzMAWI6LYSdc7It4x3ZDL3mWWSCdpObLlSAaB0p4x+5HL9idntlmf+5/MSD2/ZtBZXx06TtmncTOYb/b85SFtITsoVkxax6L41Ysy3I0G4bSCGRBIDD8VtK9tKjqpl4ta6Tyw3eFBRx74qiGZZvaYbvdy1bW3rC83k1/b0B8v0IkfvzSn1gujhyiOGtK73F9IZHDRhIlSTrsNsKaX6G2DWJ5j7dsV5xo+oBAVlkWeb2bZ4jtrwMirkeyXnE7gWGWDBasarnams0Zr7xbS/4wsn8YnhATuVUUufvdZrumZDz5r36IZE06bHmWx943AqftaC+Rd/vdbrcX9bQsrqsEkuYwT1+VVWNAGtIls9rt1hy3FoTNZrPdb3iGXu7jC5Hfb7aR/mYkAhMCCHySQB2OXXfq4u2aJQ6MRlK4ETZ8IFFOqkAiu/1eVKxsxDCuquUX1Qsg/aiaQ8Kzq9VeGNd2dxDxQSjvmmEO+fDkHT5mTz9djwy7ZXADMud2HLtiYcuL1UZU7fWUF9YbvpQpM1WJRPYHSbWiHEAqGAiW+r2xIyWr9wyzYgWRJ6LY40OiJAPJAWA4Vjl+L8I3JfJJn30axIUXeQCyEejJdL5g16LuJkVZZKU9WwmA0oiUlmkAgusqqXZUAENdJq564Khl8cr9AkcKLwGBbEQAP0gHSZZkeS9L+L8CQNymuku9PiuR06AsnMg7AMiGW4sGTJkof5HneREu2A2/FuoNki19VK2DrFmOrcv79ViQzJbWaxz9YPLb3Wq1Yvejw5AVTdM1VUeSoKkKkEibdTLc4Yk/D0SnrcgXSeDeQ538KEkzgACUMqRXmzW/S7ipmBlXIGuE9msYYSVp68jy8evzPV0uR48YNwckO1khG5dlXVJVIDE1Q1dU8pwQ3YHks0COJ5fWYwJkC58kG16UZEQakAuxgK3Ai9ZqtstM4rR2u8WU6J5maLJYH8U62r+M7KfBYgV+twEO7qAosqIaGiB4VmyEmmfptmqomi7twh/bCfWZioA4yiGaq3EgbbHLg6QYbpyRSAcjKMzFUtpv1geRnwmpDSB4z5KRzbwB+aseos7rSsmAA79NhxA60toddlvhQIDIpqprCjaumYZh4Y9pWvhjWromb5Lh8n0W9uIx9VH6/jp9w8WsVG4qJ4G8vfokw4nyLHJ0CWFkshAVxBdht57xiYOsEUJjGMXMijJzNKn2LXxaaqEm/eOvK/ktkCsH2DqnWyoCu2V4uoe/vpaYjmU6huUZhqGI7Yjk7h7ixy3D09BJSHEnYhIqG1xvuMqdwK+YxYxYwYLdEuePBGM9X8FBQ/U3O5aWbQSSzNXUQj1UrXkonnzQaciENYek4KASiei6quP6a64V65GRGLmVuKnr+rYN2cjKpwqrD2tQqFXGUpP5ht7dgGzo2Ww6BbFwkBWJpLsbonDIJmnW9w4jkNVcdsIwCh1d02RJbdyDR+Q6Evb9RWdwAdaeqq+4Fa9ZgaHqvu5ojmKpnmG7tus6jutZnuPasvMDfpL6RCgMaWo+o7ilEIXqBrveLJYsu4ubtqlS3zYUJFujD1jRjOsfxijNzSTHtizL1FX4I9ENRO10eaT4nPV8CShLWUS2ubYtxQuDMIj8IIpyv1RzvbCS0PEC13MdXaw/RkLdjyOjp0SH6Pk6DDWSEG0Xqy2vtYUlAdUBUWCUym7P0ksrGIFseEp0SDyAQ1UARPEluRsL5NyH4tOUmi9Wii/za37j2qqraapq6oahO3IhF3pu5nbkxW7g2I5lHS+/o6t77luWIhHhy5zig1AnirNdsuLedbcsPUVVxazWAsAByHKx0CNRENZrYT3d2VA75BwICIjWnipWpW/IJKDuhLWeOXFbe9slzcqaG8ROHCVRFddmpVRm4XuOD4EkYRS4tq22v6U9fTpLIw7qCz1Z+aGBDEXYwiepznYxnWABypJFXN8geCxoNZaAA0BmGwvV+/4gyjKAiNJOlMZs8nA4bGXLPGwFbvy1jOP5hqtaiiZbEFGueY5TWKWTx2EQeE7ohbp//iSQ/k3FqpfTKfnG2WLOupG5IYrDLFVTW80nU8ImfpkgfHP8erejF3MplgEEZS7NGyLxxHuCBE6aF5ENwtshBeCWY/UL/wHLo90wdvOoCBu/Nlqr9LxMKZTcLN00igIfQDy9+9QIx9sdozNaZvPrty7ppR1ZALLesAvZkpaTCXVdM5og2W1m9PwQy8ABAS1YjdRbsCGSCiKnFAmM/ZqejZ+Yz64fnTNOlhiR4Wqx6suR7RRqZbRm5ZWe78VhmiWeZbxiLl4SdvfxWiC0+MmM+kI2i/rNjOwtgIBdlyxxQZ4eF3JhhuVQp9DzbawSILywZFSoD6S3E2URQecRCDWZTifTMfwIohlXde5lcR0UVmGWvp8qtZyosRm4WVD4KUQSJ6Huns7vxznqLm7vMtRzXHfsGBednWuRsyMWwM33xmFBTb4BWbIreCqa5n1NGIEwC+mAAhgGdZD2SNcFkWSTO2EOOU4owbjRwpc6jXLbNyLT0TxXy5XarMMoDiPPTZCXFoHnBqF1/PnpoCcTcSgoweQLBMKtHhQEbgBZ8/ONvv8GZDKnUbFuOABZmtYIBLWjDEfMiXthr2y5FbO5AtnQ+NSUUq6XqSMEU1j6JbLPDBLQGjU1gsSCiQRFmMawnzRxHL39gBW7F4hEgHyBJjA8R0koSIgp8/O1tl88XIFgYwQIK6yQtM937pbwKusFo8HNrkSDP2gCxzJbkSQ2+x2BP6OEtvDUw5pd8pljIa9ykPjmFuRhB4VXWq2eWpGdZEUWhn4a6NUvA+mHNTWDjyUuVuCoAwqS0QTmnLpfTMgrRFO+jEDWDIAs6Z0sgB5iKFHbAsi23BwMAWyRABMhixnlSC/ns/EyLAIrqiu/8HOrMVstda1Mjs3GasLCLxyUClkcBFb+QXCn7sNxxBdjr/BLxAa2oS/xBAi9UvaL6eyKZAqJwNp5AmS1nKOaX86mB1/agmpct9Le3qyY6SFEDEFYYakp9bRQswSmaYeGJQeKbxROXJqd2VoFfgyCKsiCGPbi6+mvAgEFt7h6yQWxgSnnIatApc0vWHm3mM1I7oioeAWCiY35goNHm88XvB7rIkLGalW6+3A1p4TGIrTCAT0IAmQK1kI2o7LtCj0smvAYdGbjwhxyJdUyu0jyLPfDMI8gkDjU4u9Uq797gu5aAA35LYgsGG67omkpUAivyC1YabuYI6BNRyQAAmtfPuBtgows0UgSC8GDpWdL01Y3xCZC5CtY8hpAJhTtH6+lXxvKumWrge5pgQ0jb63KrcIwtKIsq5LEj9MsCjyUV+8ydD8Ecq0c/DF4ExMBENC8krkj3MfDWtyMQEaZzGYjkMUDbGW1VeyANBoOGxjNhJat3YTiWv+gS2QpW2JU04k3tHUe6CLPTNjomDRxm6aJUSqlnrlulpUIiHESFwVCSRQb0b2q1b/LOBjEaRETgWqxCxYZMCitJcUpuxHIFckVCDs+MWIBM4Uinif2oEhINrsSFKpMlnrA6Bb+rGA3V2FPaTkxLdX3zMgpzTaqSjdzM6QoZVbEQRaHcWhn73utnrqnvXVC9/wJCLrT3JqZzqYPi729E4Trvmczkm8AyBIF45S6xhaQPOBHOJb8uKCmrC6hM6qSpclP4QeWRZNoS4ltASKvCjq/0lIb9WFj117hpWGep2mWBaHb/mpAPGGeYSR1iHvlGNBX4n6zUz1ru0KkmF8XWFNsCUBo6JCfmSiABYNjWNTjo4MaJ544yUetCOpKXU6Ik5jPr05kya53yOCQtsdOblVpnSJ3rKzcrpMySZIyTaBa1q/Gkf48bKn5GPAWIDfBmK8EyUoibcuveI4eBTKluAM7IarFzCZzv2+OMjVZ+jr6DCt+DnkuYgVpMsWqjkGWyVzlQZOmA2JI21ZdU+dV0AalU0Zu7JRWHTVu5eVZliZxnkSO86uRHeW6QM3hla42wCwJkoOiyuJW2BA3S89Rpcw3mkBwMNi012SpChP3ky1Ua72YzpfeUB3GzW9MVL6mgy4KIJhpM+Zax7YM0iixEQiNrKiLEEZilUbuN0kVFUjv0zgL9MuvqBZpQg8nngAh2ky2OralcKVZVtjvGNKqoil5S1GcKpDnZ18mUuPqwmTKloUIL70B9bLuukCRkc3rhk0W8hGfUGJtdySrATeclW3dZI2f+7YblU4V1RYifVyleZhGKckdLz9ZIT5NlR1LdjafPhAjARIE7Al1NWcaIZqBjKazogE1yito13DQIFqS1/ScUrtSREq2WzGrfd4mIA11I8k8kCOgeQJkt0le1YBy6qo0sF0vCpIozBE3MFZr1X4R1WERJhk42SAtY6P9xNGkR0oO7M+t1O/q2BA3DBRoyiynMyBhGUSygxE7yyklekR3FtSqrITJfLZX17zAjr4Ifw9tGyKMbA6S4UfQddMEQ+Vnvu9hAQiiHKjWpmm7Ux14llNWcFtZEoReZJVZG9Re7hdhhZwxySKvdLvh8m7n7c1S93Ibtji1maNu0UZCWUEqOkbas6SRwM4ndDwcU+QioN2QSc0mCzKGicAPxlnYrklVTPNO15Ua6K29BEre8/PMAUvlhkUUBr5PBJJkcQzWGH2TOvFs04T2hDDrvM5rN7YjvwqrNItLZL9xWnhe3V8+qMmpN1J2ggHzxvJuvWIYEVXRBhL5guEmThUZNHVW9JcJh7b6lJLq2t1umDF34ffAstSk3R5FreakpLMTKPvtTlR0y/X9JPNd1/OjAuoD/oooVoo/aAKVVVO6AIJaBEoU+aGdVHVSY/8lDJ2gSKO4hM86f2KmEaiPDbh0dPM4jp3ThrIeqc85pRkUJSh7erHiaRIe6cUUOWCLEgs9twT6MRiCKNmeLEqK7oQZ3Gagg0EhDLGNyhs26wFIgIw8jqMIOJIEEsnTpIjSFDyv4SHuFXkDWCVez8MKNH/ll0WaoGXhVR+3e6gX8YK8NUW6CjXfeTYqJNsFN4v+ARjqYlhPaFETaAhjMhXjssC7DgUZFKfFruvaFv8Vnqmp6A5opuP7ji6L4O0UDfSnh/IvhEhcP0acBgTAQLhOszAtkriqXNDXQZn4qRvik1FW11WYeVkO55vgA3nh/2AUknrRs78cWw+qtBXoqRDtZrTVoN8igsphKdbS+AnFaArLQZco5dR1MmhfdBjQX1CssiEt6CIJHMvWCLNI+k7ySM2pGko/N6jyyAeX60EkWTquLCtSL4vCDH071COmXSJrR+u3qYsydiJIpvDwWg4di5P6Byw29QzHMdVEwtyQPifF7ylKPqeeiasqycsba0Px2o7fs/PFvqlC14WT8VWSzJoxURiswPMim5CkV2aR9NIAxLTtuM5GIC4u93WhQC+TNPJhGbjspBkSxHnkhpkflTUMJwsQZyp06ZEFR9nxXiD90MqEthnbGluapEZTVvQckOiicphPVnvZcRbUUtK2qLllu2wiLyqqNLRA6qomIc4d4lVxxQNQ1iMQcHKAQXpQlo23AiVxXAiEeZFfO+8NUpA8iyEjG82RGJluXWVRmUVxkSd1npfEq1WodLt72wp9f5SEkeAYS+ol4fuBhZV0BRd8RS0r0L+nyA0CBxJSdTvGFQsxDYBApY4XHctCxHaDPHEsQyd8tErSQ33MreyK1BSg1W3C5o6tOrSs6yYsGyKbNCIYQ/ipuszKCrIqRneGnyGPMmkfR8TenRyinpxuvBl5gQNZIjOllaND6lsOzhRVhxhXTVXWdRG4pGOJVpXvux7Cblm4+rhjsmVAceCesF3bMp+WgV6aAyAxAXJDUhIUiIVwe5jugA9D8wBaWUJD4RWAIq/yDEgACB2v9oNj06+B9ObYo78ueUXR9fHsrPjNlvQnA01SvYI4GezGUYjCGOh62F4QF1VkG9q4cO2tUSQBAgYcFNE20h0BFN2tEZ+TOPBJTI/TvES+Cz/XHfOiJcECbiII/KpO8xoahzcDQQ1TKUjvu31zOv5NIH1/NsSxCCUNYlnZrNZumQZBBP+Iy+vpsunFER6DzkjG2mjctuOR1Mi3sVOiQlAugqTIEf8CspCNuCRC6FrRIh7Y0pb4RFH3EqSLGHXEWFbXJUWbVmVKYgu+Dm/D5uF9K1g6sfkGXGR/d58dWO0rhLEpo+GCm/CZY2aHjCLyiC7hKnvIkHIXErjasO2GaTV6I5v0pca81nabhuAg+8JHPWIwit+hraUJKIOnD6gz0TnUw+4679oVXVq08AUJ4gvajRWxnaqGVuG/mmRid80BP7MR+Wac47W1RhiQALQJX4GEzybq7fphXISjLesjkCCpKohpTJ88Ysu2mXRdgdwqfMRh6orVfW1PETq/S1K9oM7kNqKWna4GfG7LDs6KBIw8vfoArIb8Byvqjp+bDroMLXEvRDlG30OSCZIOwaWQGaUqtoDjCqTMYMnje2G3cFxtFpGkCTHEd23L8I9Ql9j2xgVkCPX+ccjqTiQ4ZqSsWRAg6lOsPh2x4aq+DhHV1RVA016N6N657G9xpM9M7B++45qaIpiOsxk3N9kEDikjkPQlZeWNmmQT/4PiqO3w3gQWNGpRcjzhGNLR1696Bg0N20tt2kedYxfAMRaaS1Jh2u3wv7ckFsc32lEOBAaBMP4DV3C++6jisxTlVMYk/0likjxcA1Z1c5L4pU3sE/UJsfOu8PzRK3lwBjlssfGJEqHP50TNsU7b/tQfw9GMdNODN9Dl8GiR4cbZBOUZIe1X671iPWYdpGODjAeuuH0mCpSOb8WN/odAyCQv+XhXX7X09iu78ckjqriSpCDQtabv8pi09sZMvDoO3SkzoUOYUwBHYDvV6V/4dV/bxDFHxkS10q6VlxAHae5MSM4/AjGrZ0DI/O34VeQrSfF7HTN9rVh939+T/d4kc9s6+W3XIy1Xozy14zBTc2yPx/KW+BXN6Vi3yNIM/RpLrJQ4/fZGKdy2VRscTc8eJmPXdEKKF6JaAHLpXwz1n07Xr718a/z1701mvj669mo2vr+8C/lCuA7YIZT5iJ/IsGXZdF2dFPArpybxYT/joZijv+MFKWqIMEGIujgBN5nNCVt/BTK2GoWDajfDuf/+mN23zX83YvrB2bWeun8y/j/jPA8ZY7zaZ0uCVkb23o+T2eSltg5lDnXuYjESLeg3jiQiaTxMb0BmY+9hK2pe9xZN1f+XT4aSocpRqY8jgdcYMshHjFwvxm0TSvuxH3d9hPUwAiHcGASyl434OHz9/zss9vXfTzzL41P/Pg0FM58/3Kjc2exh+t0anxpjyEjYryEQu/6tE//Ur97hB5G5b5hxRmW89g8PD+Tv43qCMiNIZ1cc/OYgm/HLqcC/wKHjS6/y8h69g2vz/4F6ePjWVaOuUB5gKvMVO5rOihf2ku7ewuF/67DYRydpb4/7Xhckt9TnqIS/oBX/8OXLNxyPikXRsimuCNfK8YTpssu+//rWKav++0NWd42KfwzkRyeCb34553huV9YYH/py9bIjhAl1Ne+HB/QOxELnFnBXoLRHxi479s/uOtUP95zI/e6wcN/f2UN8fR5tePMgQ993e7Bgq7xbzUZDIf3fOU09+qnJnFoGOT8bYfDCDsPAdtI9KtZ357r6D84cfIppfFcc737BeUg5tN25tsExgwX6T2iXgP2aXhvwZMCrMgnTSmBs9xhNdbJbCOlfnqx7HRw/Pr19N5C7138u/7IxCMQfBn1JuieY10IXbqfRY06CnnSCw1arKwwRs9lBefz9545/y60S+v+5eGTuqerW5CgMQ6BgzM8iwZCeccpqASJ8fYVheimOwf1r+Gve86H/D0Z694I/qBAMsBCx0MuSjNcsljwyEp6cpgB5aroJORzbf/2rAXnS28twrp1kiPakIQ0oS5GjbIkaAwdOt5C5M1DAflp3j7VS//8N5J0hZ9JSOQ6NqWJolozT+Bj5VefMGP+2IyPvJ8iWz49HEfufvp/QzwK56wuJa0abDnxlE5FzSmvOWGPCfDl6qj2Ow/gp2oWnG+Dho9s33F0Tfu4uHB9/Zf9WjGnRItljRpNBgxE2TuKfkzXdeEDvVu7074eH729oMrzvnj8Acm9wGt4Lsrjix5wIBc1D0uyCjWt23F6Gr7cbV35355OP7if2wZG3YawC+z94yx2YQetgavmwG88aKZodInBcvv6+m0s+P/V7+YP3DiLtu9TUlPFkC3pXIe6d8PX330TzVtf1P3dY7L7qC2bfJO44GOCFGWr8//3623G0NmmKmY+c0h+5m9PX8bRJ1xAuHQMB598fAEEZ4wCWrIfK48g89Sfvn3oG4X7+IzehxdkJRXMLN9GV8Gom1PA7bbB/w5F9/fcfuKfseYgULWmrXFO8u4D075cnP/rc83rpe4bqeQR6GS1eFojD6/s5PfqqUtaLpsh0ObsDSH93HPlRhfzRi/ffw/E5ppMnq+j5yfbVb/XUr7jy33774f4Tv+OUY5DCe2xb99Tf5Q7L7761/7vflHVMUC5P567+uU3uP0D+kKJR/V/IgH/lW/4PH7NR6A0iCY8AAAAASUVORK5CYII="/><rect x="222" y="292" width="96" height="58" rx="10" fill="none" stroke="#FFD400" stroke-width="2.5"/>
+  
+  
+  <!-- cabeça -->
+  <g id="mc_head">
+   <path id="mc_fh1" style="display:none" d="M188 150 Q172 54 270 48 Q368 54 352 150 L366 290 Q270 312 174 290 Z" fill="#1a120c"/>
+   <rect x="252" y="222" width="36" height="34" rx="12" fill="url(#mc_neck)"/>
+   <ellipse cx="196" cy="170" rx="15" ry="20" data-sk="1" fill="#7e4d30"/><ellipse cx="344" cy="170" rx="15" ry="20" data-sk="1" fill="#7e4d30"/>
+   <ellipse cx="270" cy="165" rx="80" ry="82" fill="url(#mc_skin)"/><ellipse cx="248" cy="120" rx="34" ry="16" fill="#fff" opacity=".10"/><ellipse cx="270" cy="150" rx="70" ry="60" fill="none" stroke="#3a1f10" stroke-width="0" opacity=".2"/><path d="M262 160 Q256 182 262 188 Q270 192 278 188 Q284 182 278 160" fill="#5e3820" opacity=".25"/><ellipse cx="270" cy="186" rx="10" ry="4" fill="#3a1f10" opacity=".35"/><path d="M230 176 Q240 182 250 176 M290 176 Q300 182 310 176" stroke="#3a1f10" stroke-width="3" fill="none" opacity=".25" stroke-linecap="round"/>
+   <ellipse cx="226" cy="190" rx="15" ry="9" fill="#ff4f93" opacity=".45"/><ellipse cx="314" cy="190" rx="15" ry="9" fill="#ff4f93" opacity=".45"/>
+   <g id="mc_eyes"><ellipse cx="240" cy="158" rx="15" ry="17" fill="#fff"/><ellipse cx="300" cy="158" rx="15" ry="17" fill="#fff"/><circle id="mc_p1" cx="243" cy="160" r="9" fill="url(#mc_iris)"/><circle id="mc_p2" cx="297" cy="160" r="9" fill="url(#mc_iris)"/><path d="M224 152 Q240 138 256 152 M284 152 Q300 138 316 152" stroke="#150c06" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="246" cy="156" r="3" fill="#fff"/><circle cx="300" cy="156" r="3" fill="#fff"/></g>
+   <rect id="mc_lid1" x="224" y="140" width="32" height="0" fill="#8a5535"/><rect id="mc_lid2" x="284" y="140" width="32" height="0" fill="#8a5535"/>
+   <g id="mc_g1" style="display:none"><circle cx="240" cy="158" r="21" fill="none" stroke="#d9a400" stroke-width="4"/><circle cx="300" cy="158" r="21" fill="none" stroke="#d9a400" stroke-width="4"/><path d="M261 156 Q270 150 279 156" stroke="#d9a400" stroke-width="4" fill="none"/><path d="M219 156 L198 150 M321 156 L342 150" stroke="#d9a400" stroke-width="3"/></g>
+   <g id="mc_g2" style="display:none"><rect x="215" y="141" width="50" height="35" rx="15" fill="#0b0b10"/><rect x="275" y="141" width="50" height="35" rx="15" fill="#0b0b10"/><rect x="262" y="150" width="16" height="5" fill="#0b0b10"/><path d="M225 150 L241 150 M285 150 L301 150" stroke="#fff" stroke-width="3" opacity=".45" stroke-linecap="round"/><path d="M215 152 L198 148 M325 152 L342 148" stroke="#0b0b10" stroke-width="4"/></g>
+   <g id="mc_g3" style="display:none"><rect x="218" y="142" width="44" height="32" rx="7" fill="none" stroke="#111" stroke-width="5"/><rect x="278" y="142" width="44" height="32" rx="7" fill="none" stroke="#111" stroke-width="5"/><path d="M262 152 L278 152" stroke="#111" stroke-width="5"/><path d="M218 150 L198 146 M322 150 L342 146" stroke="#111" stroke-width="4"/></g>
+   <path id="mc_br1" d="M222 132 Q240 122 258 130" stroke="#1a1a1a" stroke-width="6" fill="none" stroke-linecap="round" /><path id="mc_br2" d="M282 130 Q300 122 318 132" stroke="#1a1a1a" stroke-width="6" fill="none" stroke-linecap="round" />
+   <path d="M266 170 Q270 186 276 180" stroke="#6b4228" stroke-width="4" fill="none" stroke-linecap="round" />
+   <path id="mc_bd1" d="M196 178 Q198 246 270 252 Q342 246 344 178 Q336 222 270 226 Q204 222 196 178 Z" fill="#1a120c"/>
+   <path id="mc_bd2" d="M246 197 Q258 189 270 195 Q282 189 294 197 Q282 201 270 200 Q258 201 246 197 Z" fill="#1a120c"/>
+   <ellipse id="mc_bd3" cx="270" cy="236" rx="16" ry="8" fill="#1a120c"/>
+   <g id="mc_mouth"><ellipse id="mc_mo" cx="270" cy="208" rx="24" ry="12" fill="#4a0d1f" stroke="#b5485f" stroke-width="4"/><ellipse id="mc_tg" cx="270" cy="214" rx="13" ry="6" fill="#e8587f"/><path id="mc_teeth" d="M252 200 Q270 206 288 200 L288 197 Q270 203 252 197 Z" fill="#fff"/></g>
+   <g id="mc_foto" style="display:none"><clipPath id="mc_fcl"><ellipse cx="270" cy="168" rx="74" ry="80"/></clipPath><image id="mc_fimg" x="196" y="88" width="148" height="160" preserveAspectRatio="xMidYMid slice" clip-path="url(#mc_fcl)" href=""/><ellipse cx="270" cy="168" rx="74" ry="80" fill="none" stroke="#FFD400" stroke-width="4"/><ellipse cx="270" cy="168" rx="74" ry="80" fill="#ff4f93" opacity=".06"/></g>
+   <g id="mc_fem" style="display:none"><path id="mc_fh2" d="M194 156 Q196 76 270 74 Q344 76 346 156 Q330 104 270 108 Q210 104 194 156 Z" fill="#1a120c"/><circle cx="197" cy="204" r="6" fill="url(#mc_gold)"/><circle cx="343" cy="204" r="6" fill="url(#mc_gold)"/><path d="M222 132 Q240 126 258 132 M282 132 Q300 126 318 132" stroke="#150c06" stroke-width="2" fill="none" opacity="0"/><circle cx="318" cy="84" r="13" fill="#ff4f93"/><circle cx="318" cy="84" r="5" fill="#FFD400"/></g>
+   <!-- chapéu -->
+   <g id="mc_fed" style="display:none"><ellipse id="mc_f1" cx="270" cy="100" rx="112" ry="22" fill="#0a0a0c"/><path id="mc_f2" d="M200 98 Q196 36 270 32 Q344 36 340 98 Q270 118 200 98 Z" fill="#141418"/><path id="mc_f3" d="M202 90 Q270 112 338 90 L338 100 Q270 122 202 100 Z" fill="#ff4f93"/><circle cx="300" cy="102" r="7" fill="url(#mc_gold)"/></g>
+   <path id="mc_hair" style="display:none" d="M194 150 Q190 66 270 64 Q350 66 346 150 Q332 104 270 100 Q208 104 194 150 Z" fill="#1a120c"/>
+   <g id="mc_hat">
+    <path id="mc_c1" d="M196 112 Q190 40 268 34 Q350 36 346 112 Q270 96 196 112 Z" fill="#14234f"/>
+    <path id="mc_c2" d="M196 112 Q270 94 346 112 L346 122 Q270 106 196 122 Z" fill="#0c1636"/>
+    <path id="mc_c3" d="M330 108 Q392 100 404 124 Q372 128 338 120 Z" fill="#0c1636"/>
+    <path d="M222 56 Q246 42 276 42" stroke="#3b52a0" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+    <circle id="mc_c4" cx="270" cy="36" r="6" fill="#0c1636"/>
+    <path d="M262 78 L268 64 L274 78 L260 70 L276 70 Z" fill="#FFD400"/>
+   </g>
+  </g>
+  <g id="mc_bow" style="display:none"><path d="M270 263 L242 247 L242 279Z" fill="#ff4f93"/><path d="M270 263 L298 247 L298 279Z" fill="#ff4f93"/><rect x="262" y="254" width="16" height="18" rx="4" fill="#c4235f"/></g>
+  <!-- braço direito com microfone -->
+  <g id="mc_armR"><path id="mc_mR" d="M338 270 Q372 270 360 208" stroke="#f4f4f4" stroke-width="30" fill="none" stroke-linecap="round"/>
+   <g id="mc_mic"><rect x="-10" y="-64" width="20" height="64" rx="9" fill="#2a2a32"/><rect x="-11" y="-40" width="22" height="7" rx="3" fill="#FFD400"/><ellipse cx="0" cy="-70" rx="21" ry="23" fill="#cfcfd6"/><ellipse cx="0" cy="-70" rx="21" ry="23" fill="none" stroke="#8a8a96" stroke-width="3" stroke-dasharray="4 4"/></g>
+   <circle id="mc_hd" cx="358" cy="204" r="19" data-sk="1" fill="#7e4d30"/></g>
+ </g>
+</g>
+
+</svg></div><h2 id="sTit">Peça a sua música</h2><p class="s" id="sSub" style="font-size:2.8vmin;max-width:70%">Aponte a câmara do telemóvel ao QR, escreva o seu nome, tire uma foto e peça a música.</p></div>
    <div id="stPlay"><video id="pv" playsinline preload="auto"></video><div id="pOv"></div><div id="pMsg"></div></div></div>
   <div class="side">
    <div class="card lst"><h3>🎤 Lista de pedidos</h3><div id="lst"></div></div>
@@ -132,7 +211,7 @@ button{font:inherit;font-weight:800;border:0;border-radius:99px;cursor:pointer}
 
 <!-- ===== TV: TEMPO ESGOTADO ===== -->
 <section class="v" id="vLock">
- <div class="top"><img src="logo.png" alt=""><h1>FF KARAOKE · TV<small>Tempo de uso terminado</small></h1></div>
+ <div class="top"><img src="logo.png" alt=""><h1>FF KARAOKE · TV<small>Tempo de uso terminado</small></h1><button class="upd" id="uBlq" type="button">🔄 Actualizar</button></div>
  <div class="mid">
   <h2>O seu tempo de uso terminou</h2>
   <div id="lEsc">
@@ -153,12 +232,12 @@ button{font:inherit;font-weight:800;border:0;border-radius:99px;cursor:pointer}
 <!-- ===== TV: SUSPENSO ===== -->
 <section class="v" id="vBad">
  <div class="top"><img src="logo.png" alt=""><h1>FF KARAOKE · TV</h1></div>
- <div class="mid"><div class="ok">⛔</div><h2>Acesso suspenso</h2><p class="s" id="bTx"></p></div>
+ <div class="mid"><div class="ok">⛔</div><h2>Acesso suspenso</h2><p class="s" id="bTx"></p><div><button class="go" id="bPed" type="button">🛒 Solicitar activação com pacote</button></div></div>
 </section>
 
 <!-- ===== TELEMÓVEL: CANTOR ===== -->
 <section class="v ph" id="vSg">
- <div class="top"><img src="logo.png" alt=""><h1>Peça a sua música<small id="gTv"></small></h1><button class="sair" id="gSair">🚪 Sair</button></div>
+ <div class="top"><img src="logo.png" alt=""><h1>Peça a sua música<small id="gTv"></small></h1><button class="upd" id="gUpd" type="button" title="Actualizar" aria-label="Actualizar">🔄</button><button class="sair" id="gSair">🚪 Sair</button></div>
  <div id="gBn"></div>
  <div class="card" id="gC1">
   <label for="gN" style="margin-top:0">O seu nome</label><input id="gN" type="text" maxlength="40" autocomplete="name" placeholder="Como quer aparecer na TV">
@@ -190,7 +269,7 @@ button{font:inherit;font-weight:800;border:0;border-radius:99px;cursor:pointer}
  <div class="card" id="pcC2" style="display:none"><p class="s" id="pcSt" style="font-size:4.6vw;color:#fff"></p><a id="pcWa" class="go" style="display:none;text-align:center;text-decoration:none;background:#25D366" target="_blank" rel="noopener">💬 Falar com o gestor no WhatsApp</a></div>
 </section>
 <section class="v ph" id="vFila">
- <div class="top"><img src="logo.png" alt=""><h1>A minha vez<small id="fTv"></small></h1><button class="sair" id="fSair">🚪 Sair</button></div>
+ <div class="top"><img src="logo.png" alt=""><h1>A minha vez<small id="fTv"></small></h1><button class="upd" id="fUpd" type="button" title="Actualizar" aria-label="Actualizar">🔄</button><button class="sair" id="fSair">🚪 Sair</button></div>
  <div class="st" id="fPf"></div>
  <div id="fLs"></div>
  <button class="go" id="fNovo" style="background:#222;color:#fff;border:.4vw solid #FFD400">➕ Pedir outra música</button>
@@ -2508,10 +2587,10 @@ var qrcode = function() {
 (function(){
 /* ============ CONFIGURAÇÃO ============ */
 var CFG={DB:'https://pedidosdemusicas-5bbe6-default-rtdb.europe-west1.firebasedatabase.app',
-  SITE:'https://ffkaraoke.github.io/ffk-tv/',WA:'244921204050',WA_TXT:'921204050',
+  SITE:(function(){try{if(location.protocol==='https:'&&/\.github\.io$/.test(location.hostname))return location.origin+location.pathname.replace(/[^\/]*$/,'')}catch(e){}return 'https://ffkaraoke.github.io/ffk-tv/'})(),WA:'244921204050',WA_TXT:'921204050',
   TESTE:3600,                 /* segundos de teste ao registar (1 hora) */
-  PACOTES:[5,10,20],          /* horas dos pacotes que a pessoa pode pedir */
-  SYNC:30,POLL:6,ESPERA:60,
+  PACOTES:[2,4],PRECOS:{2:'10 000 Kz',4:'15 000 Kz'},          /* horas dos pacotes que a pessoa pode pedir */
+  SYNC:30,POLL:6,ESPERA:60,ESTILO:'br',FUNDO:'musica-fundo.mp3',VOZ:false,FUNDO_VOL:0.8,FUNDO_DUCK:0.25,
   LISTA:'https://ffkaraoke.github.io/ffk-musicas/disponiveis.json',
   PAGAMENTO:'Faça o pagamento do pacote e envie aqui a fotografia do comprovativo. Se precisar dos dados de pagamento, o gestor envia-os pelo WhatsApp.'};
 var _e=+(/[?&]espera=(\d+)/.exec(location.search)||[])[1];if(_e>=3&&_e<=120)CFG.ESPERA=_e;
@@ -2540,11 +2619,22 @@ function limpaTel(t){t=String(t).replace(/[^\d]/g,'');if(t.length===12&&t.indexO
 function desenhaQR(cv,texto){var q=qrcode(0,'M');q.addData(texto);q.make();var n=q.getModuleCount(),m=2,s=Math.max(2,Math.floor(300/(n+m*2))),w=s*(n+m*2),x,r,c;
   cv.width=cv.height=w;x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,w);x.fillStyle='#000';
   for(r=0;r<n;r++)for(c=0;c<n;c++)if(q.isDark(r,c))x.fillRect((c+m)*s,(r+m)*s,s,s)}
+function qrTv(){var u=CFG.SITE+'?c='+ID,cv=$('qrC'),ok=false;
+  try{desenhaQR(cv,u);var d=cv.getContext('2d').getImageData(0,0,4,4).data;ok=true}catch(e){ok=false}
+  var lk=$('qrL2');if(!lk){lk=document.createElement('p');lk.id='qrL2';lk.style.cssText='font-size:15px;opacity:.75;margin-top:8px;word-break:break-all';var p=cv.parentNode.parentNode.querySelector('div:not(.qr)');if(p)p.appendChild(lk)}
+  lk.textContent=ok?'':'Se o QR não aparecer, abra no telemóvel: '+u;
+  if(!ok){try{var q=qrcode(0,'M');q.addData(u);q.make();cv.parentNode.innerHTML=q.createImgTag(4,8)}catch(e2){}}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function hms(s){s=Math.max(0,Math.floor(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(x<10?'0':'')+x}
 function okId(s){return /^[a-z0-9]{20,}$/.test(s||'')}
 
 /* ============ CANTOR (telemóvel) ============ */
+animaLogos();ligaUpd();
+/* ---------- actualização geral pedida pelo Dono (tv/config/versao) ---------- */
+function verVersao(){try{fetch(CFG.DB+'/tv/config/versao.json').then(function(r){return r.ok?r.json():null}).then(function(v){if(typeof v!=='number')return;var o=null;try{o=localStorage.getItem('ffk_ver')}catch(e){}
+ try{localStorage.setItem('ffk_ver',String(v))}catch(e){}
+ if(o!==null&&o!==String(v))actualizaApp()}).catch(function(){})}catch(e){}}
+setTimeout(verVersao,4000);setInterval(verVersao,90000);
 var PCP=param('pac');
 if(PCP&&okId(PCP)){
   var pcFoto='',pcP=null;
@@ -2559,7 +2649,7 @@ if(PCP&&okId(PCP)){
     $('pcSt').textContent=t;
     if(p.gestor&&p.gtel&&p.estado!=='feito'){a.style.display='block';a.href='https://wa.me/244'+String(p.gtel).replace(/\D/g,'').replace(/^244/,'')+'?text='+encodeURIComponent('Olá! Sou '+p.nome+'. Enviei o comprovativo do pacote de '+p.horas+' horas na FF KARAOKE TV (pedido '+PCP.slice(-6).toUpperCase()+').')}else a.style.display='none'})}
   api('GET','tv/pacotes/'+PCP).then(function(g){if(!g.ok||!g.j){$('pcH').textContent='Pedido não encontrado';show('vPac');return}pcP=g.j;
-    $('pcTv').textContent=pcP.nome;$('pcH').textContent='Pacote de '+pcP.horas+' horas';$('pcPag').textContent=CFG.PAGAMENTO;show('vPac');
+    $('pcTv').textContent=pcP.nome;$('pcH').textContent='Pacote de '+pcP.horas+' horas'+(CFG.PRECOS[pcP.horas]?' · '+CFG.PRECOS[pcP.horas]:'');$('pcPag').textContent=CFG.PAGAMENTO;show('vPac');
     if(pcP.estado!=='novo')pcStatus()}).catch(function(){$('pcH').textContent='Sem ligação ao servidor';show('vPac')});
   $('pcFb').onclick=function(){$('pcFi').click()};
   $('pcFi').onchange=function(){var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){
@@ -2707,12 +2797,18 @@ if(C&&okId(C)){
   return}
 
 /* ============ TV ============ */
-function animaLogos(){try{var a=document.querySelectorAll('.v:not(.ph) img[src="logo.png"]'),i,im,v;
+function animaLogos(){try{var a=document.querySelectorAll('.v img[src="logo.png"]'),i,im,v;
   for(i=0;i<a.length;i++){im=a[i];v=document.createElement('video');v.className=(im.className?im.className+' ':'')+'lgv';v.setAttribute('style',im.getAttribute('style')||'');v.muted=true;v.defaultMuted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.poster='logo.png';
-    (function(img,vid){vid.onerror=function(){try{vid.parentNode.replaceChild(img,vid)}catch(e){}};var s=document.createElement('source');s.src='logo-anim.mp4';s.type='video/mp4';s.onerror=vid.onerror;vid.appendChild(s)})(im,v);
+    (function(img,vid){vid.onerror=function(){try{vid.parentNode.replaceChild(img,vid)}catch(e){}};var s=document.createElement('source');s.src='logo-anim.mp4';s.type='video/mp4';s.onerror=vid.onerror;vid.appendChild(s);setTimeout(function(){try{if(vid.parentNode&&(vid.paused||!(vid.currentTime>0)||!vid.videoWidth))vid.onerror()}catch(e){}},2500);setTimeout(function(){try{if(vid.parentNode&&(vid.paused||!(vid.currentTime>0.3)))vid.onerror()}catch(e){}},6000)})(im,v);
     im.parentNode.replaceChild(v,im);try{var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}}catch(e){}}
 var ID=sv('ffktv_id');if(!okId(ID)){ID=rid(24);sv('ffktv_id',ID)}
+function actualizaApp(){var go=function(){try{var q=location.search.replace(/^\?/,'').split('&').filter(function(x){return x&&x.indexOf('_v=')!==0});q.push('_v='+Date.now());location.replace(location.pathname+'?'+q.join('&')+location.hash)}catch(e){location.reload()}},n=0,fim=function(){if(++n>=2)go()};
+  try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}).then(fim,fim);else fim()}catch(e){fim()}
+  try{if(window.caches&&caches.keys)caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(fim,fim);else fim()}catch(e){fim()}
+  setTimeout(go,2500)}
 animaLogos();
+function ligaUpd(){var i,ids=['uMain','uReg','uBlq','gUpd','fUpd'];for(i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e)e.onclick=actualizaApp}}
+ligaUpd();
 var R=null,uso=0,cred=0,lastTick=0,vistos={},fotos={},bloq=false,pacSel=CFG.PACOTES[0];
 function valida(n,t,e){n=String(n).trim();e=String(e).trim();t=limpaTel(t);
   if(n.length<2)return{er:'Escreva o seu nome.'};
@@ -2730,20 +2826,24 @@ function registar(d){var er=$('fEr'),b=$('fGo');b.disabled=true;er.textContent='
       return api('PUT','tv/regs/'+ID,d).then(function(r){if(!r.ok){if(!t.ok)throw{m:'Este telefone já tem registo noutra TV. Fale com o FF pelo WhatsApp '+CFG.WA_TXT+'.'};throw{m:'Não foi possível registar ('+r.st+'). Tente outra vez.'}}return{ok:true,j:d}})})})
   .then(function(r){b.disabled=false;er.textContent='';entra(r.j||d)})
   .catch(function(e){b.disabled=false;er.textContent=e&&e.m?e.m:'Sem ligação ao servidor. Carregue em «Testar ligação» para ver o motivo. (Detalhe: '+String(e&&e.message?e.message:e).slice(0,80)+')'})}
-function entra(reg){R=reg;if(R.estado!=='ativo'){$('bTx').textContent='Fale com o FF pelo WhatsApp '+CFG.WA_TXT+'.';show('vBad');return}
-  $('mNome').textContent=R.nome;$('sTit').textContent='Bem-vindo, '+R.nome;try{desenhaQR($('qrC'),CFG.SITE+'?c='+ID)}catch(e){}
+var susp=false;
+function mostraSusp(){susp=true;if(!MC.sp)MC.sp=setInterval(function(){if(susp)poll()},2500);$('bTx').textContent='O acesso desta TV está suspenso. Peça a activação com um pacote ou fale com o FF pelo WhatsApp '+CFG.WA_TXT+'.';if(!sv('ffktv_pac')){show('vBad');try{$('bPed').focus()}catch(e){}}else mostraBloqueio()}
+function voltaActiva(){var was=arr;susp=false;if(R)R.estado='ativo';entra(R);if(was&&resta()>0){bloq=false;show('vMain')}}
+function entra(reg){R=reg;if(R.estado!=='ativo'){mostraSusp();return}
+  $('mNome').textContent=R.nome;$('sTit').textContent='Bem-vindo, '+R.nome;qrTv();
   Promise.all([api('GET','tv/uso/'+ID),api('GET','tv/cred/'+ID)]).then(function(r){var su=r[0].ok&&r[0].j?+r[0].j:0,lu=+(sv('ffktv_uso')||0);uso=Math.max(su,lu);cred=r[1].ok&&r[1].j?+r[1].j:0;arranca()}).catch(function(){uso=+(sv('ffktv_uso')||0);arranca()})}
 var arr=false;
-function arranca(){if(arr){atualiza();return}arr=true;lastTick=Date.now();if(resta()>0)show('vMain');atualiza();setInterval(tick,1000);setInterval(sync,CFG.SYNC*1000);setInterval(poll,CFG.POLL*1000);poll()}
+function arranca(){if(arr){atualiza();return}arr=true;lastTick=Date.now();if(resta()>0){show('vMain');mcSaudacao()}atualiza();setInterval(tick,1000);setInterval(sync,CFG.SYNC*1000);setInterval(poll,CFG.POLL*1000);poll()}
 function resta(){return(R.teste||CFG.TESTE)+cred-uso}
-function tick(){var n=Date.now(),d=Math.min(5,(n-lastTick)/1000);lastTick=n;if(!bloq)uso+=d;atualiza()}
-function atualiza(){var r=resta(),t=$('mTm');t.textContent='⏱ '+hms(r);t.className='tm'+(r<300?' w':'');
-  if(r<=0&&!bloq){bloq=true;try{pv.pause()}catch(e){}mostraBloqueio()}else if(r>0&&bloq){bloq=false;show('vMain');if(cur&&pv.src)tentaPlay()}}
+var bt=0;
+function tick(){if((bloq||susp)&&R&&(++bt%2===0))poll();var n=Date.now(),d=Math.min(5,(n-lastTick)/1000);lastTick=n;if(!bloq)uso+=d;atualiza()}
+function atualiza(){var r=resta(),t=$('mTm');if(r<300&&r>0&&!MC.avisou){MC.avisou=true;mcDiz(mcT('tempo'),true)}else if(r>600)MC.avisou=false;t.textContent='⏱ '+hms(r);t.className='tm'+(r<300?' w':'');
+  if(r<=0&&!bloq){bloq=true;try{pv.pause()}catch(e){}mostraBloqueio()}else if(r>0&&bloq&&!susp){bloq=false;show('vMain');if(cur&&pv.src)tentaPlay()}}
 function sync(){sv('ffktv_uso',String(Math.floor(uso)));api('GET','tv/uso/'+ID).then(function(g){var su=g.ok&&g.j?+g.j:0,alvo=Math.floor(uso);if(alvo>su){return api('PUT','tv/uso/'+ID,Math.min(alvo,su+3600))}}).catch(function(){})}
 function poll(){if(!R)return;
   api('GET','tv/cred/'+ID).then(function(g){if(g.ok){var c=g.j?+g.j:0;if(c!==cred){cred=c;atualiza()}}}).catch(function(){});
-  api('GET','tv/regs/'+ID+'/estado').then(function(g){if(g.ok&&g.j&&g.j!=='ativo'){R.estado=g.j;$('bTx').textContent='Fale com o FF pelo WhatsApp '+CFG.WA_TXT+'.';show('vBad')}}).catch(function(){});
-  if(bloq)pacEstado();
+  api('GET','tv/regs/'+ID+'/estado').then(function(g){if(!g.ok||!g.j)return;if(g.j!=='ativo'){if(!susp||R.estado==='ativo'){R.estado=g.j;mostraSusp()}}else if(susp){voltaActiva()}}).catch(function(){});
+  if(bloq||susp)pacEstado();
   if(!bloq)api('GET','tv/fila/'+ID+'?orderBy=%22$key%22&limitToFirst=10').then(function(g){if(g.ok)lista(g.j||{})}).catch(function(){})}
 function lista(f){var ks=Object.keys(f).sort(),h='',i,k;
   for(i=0;i<ks.length;i++){k=ks[i];if(!(k in fotos)&&!vistos[k]){vistos[k]=1;(function(kk){api('GET','tv/fotos/'+ID+'/'+kk).then(function(g){fotos[kk]=g.ok&&g.j?g.j:'';repinta()}).catch(function(){})})(k)}}
@@ -2758,21 +2858,181 @@ function palco(tocando){$('stIdle').style.display=tocando?'none':'flex';$('stPla
 function msg(t){$('pMsg').textContent=t||''}
 function videoOk(u){return typeof u==='string'&&(/^https:\/\//.test(u)||/^http:\/\/localhost[:\/]/.test(u))}
 function tentaPlay(){var p=pv.play();if(p&&p.catch)p.catch(function(){esperaGesto=true;msg('▶ Carregue em OK no comando para começar')})}
-function comeca(pid,it){cur={pid:pid,it:it};clearTimeout(skipT);esperaGesto=false;msg('');pOver('🎤 '+it.nome+' — '+it.t,it.a||'');palco(true);
+function comeca(pid,it){try{mcMatch(it.nome,fotos[pid]);[1200,3500,8000].forEach(function(d){setTimeout(function(){try{if(cur&&cur.pid===pid&&fotos[pid]&&!MC.look)mcMatch(it.nome,fotos[pid])}catch(e){}},d)})}catch(e){}cur={pid:pid,it:it};clearTimeout(skipT);esperaGesto=false;msg('');pOver('🎤 '+it.nome+' — '+it.t,it.a||'');palco(!!it.go);
   api('GET','tv/catalogo/'+it.k).then(function(g){var u=g.ok&&g.j&&g.j.u;if(videoOk(u))return u;
     return lerLista().then(function(l){return l.set[it.k]||''})}).then(function(u){if(!cur||cur.pid!==pid)return;
-    if(videoOk(u)){cur.u=u;cur.wait=true;if(it.go)inicia();else espera()}
-    else{pv.removeAttribute('src');msg('Ainda não temos o vídeo desta música. A passar à seguinte…');skipT=setTimeout(avanca,10000)}}).catch(function(){msg('Sem ligação. A tentar outra vez…');skipT=setTimeout(function(){if(cur&&cur.pid===pid)comeca(pid,it)},6000)})}
-function inicia(){if(!cur||!cur.wait)return;cur.wait=false;clearTimeout(skipT);msg('');pv.src=cur.u;pv.load();tentaPlay();repinta()}
-function espera(){var n=CFG.ESPERA,c=cur;(function t(){if(!cur||cur!==c||!cur.wait)return;if(n<=0){msg(cur.it.nome+' não começou a tempo. A passar à seguinte…');skipT=setTimeout(avanca,3000);return}
-    msg('🎤 '+cur.it.nome+', é a sua vez! Carregue em ▶ Começar no telemóvel (ou OK na TV) · '+n+' s');n--;skipT=setTimeout(t,1000)})();repinta()}
-function avanca(){if(!cur||pvAvanca)return;pvAvanca=true;var c=cur;cur=null;clearTimeout(skipT);try{pv.pause();pv.removeAttribute('src');pv.load()}catch(e){}msg('');
+    if(videoOk(u)){cur.u=u;cur.wait=true;if(it.go)inicia();else{mcChama(it.nome,it.t);espera()}}
+    else{pv.removeAttribute('src');msg('Ainda não temos o vídeo desta música. A passar à seguinte…');palco(false);mcTitulo('😕 '+it.t,'Ainda não temos o vídeo desta música. A passar à seguinte…');mcDiz(mcT('semvideo'),true);skipT=setTimeout(avanca,10000)}}).catch(function(){msg('Sem ligação. A tentar outra vez…');skipT=setTimeout(function(){if(cur&&cur.pid===pid)comeca(pid,it)},6000)})}
+function inicia(){if(!cur||!cur.wait)return;cur.wait=false;clearTimeout(skipT);msg('');mcLimpa();mcTitulo();palco(true);fundoPvOff();pv.src=cur.u;pv.load();tentaPlay();repinta()}
+function espera(){var n=CFG.ESPERA,c=cur;(function t(){if(!cur||cur!==c||!cur.wait)return;if(n<=0){msg(cur.it.nome+' não começou a tempo. A passar à seguinte…');mcTitulo(cur.it.nome+' não começou a tempo','A passar à seguinte…');skipT=setTimeout(avanca,3000);return}
+    msg('🎤 '+cur.it.nome+', é a sua vez! Carregue em ▶ Começar no telemóvel (ou OK na TV) · '+n+' s');mcTitulo('🎤 '+cur.it.nome+', é a sua vez!','Carregue em ▶ Começar no telemóvel (ou OK na TV) · '+n+' s');n--;skipT=setTimeout(t,1000)})();repinta()}
+function avanca(){if(!cur||pvAvanca)return;pvAvanca=true;var c=cur;cur=null;clearTimeout(skipT);mcTitulo();try{pv.pause();pv.removeAttribute('src');pv.load()}catch(e){}if(!bloq&&!pvBgBloq())fundoPv();msg('');
   Promise.all([api('DELETE','tv/fila/'+ID+'/'+c.pid),api('DELETE','tv/fotos/'+ID+'/'+c.pid)]).catch(function(){}).then(function(){pvAvanca=false;delete (window.__fila||{})[c.pid];poll();repinta()})}
 function seguePlayer(f){var ks=Object.keys(f).sort(),h=ks[0];if(cur&&cur.wait&&f[cur.pid]&&f[cur.pid].go)inicia();
-  if(!h){if(cur&&!pvAvanca){cur=null;try{pv.pause()}catch(e){}palco(false)}else if(!cur)palco(false);return}
+  if(!h){if(cur&&!pvAvanca){cur=null;try{pv.pause()}catch(e){}palco(false);mcTitulo();if(!bloq)fundoPv()}else if(!cur)palco(false);return}
   if(pvAvanca)return;
   if(!cur||cur.pid!==h){comeca(h,f[h])}}
-pv.onended=function(){avanca()};
+pv.onended=function(){var c=cur;if(c&&c.it&&!c.wait)mcFim(c.it.nome,fotos[c.pid]);avanca()};
+/* ---------- MESTRE FF · apresentador do karaoke ---------- */
+var MC={fala:false,q:[],bag:{},ult:Date.now(),avisou:false,saudou:false,v:null,tok:0,t0:Date.now(),beatBoost:0,cantaAte:0};
+var MC_BR={
+ conv:['Quem vai pegar o microfone, meus amigos? Não precisa ter vergonha, não!','Aponte a câmera do celular para o QR e peça já a sua música!','Tem muita música boa esperando por você! Quem vai ser o próximo?','Vem pro palco, minha gente! O microfone está esperando!','Cantar faz bem pro coração! Peça a sua música pelo celular!','O auditório está pronto! Quem tem coragem de cantar?','Escreva o seu nome, tire uma foto e peça a música. É facinho, facinho!','Vamos animar essa noite, minha gente! Quem quer ser a próxima estrela?'],
+ fila:['Já tem gente esperando, {n}! Se prepara que o palco é seu!','A fila está crescendo, minha gente! Vamos lá, {n}, aquece essa voz!','Atenção, {n}! Já já é a sua vez!'],
+ chama:['Atenção, atenção, meus amigos! Vai cantar {t} o nosso amigo {n}! Uma salva de palmas!','{n}, chegou a sua hora! Suba no palco e aperte Começar no celular!','Com vocês, {n}! Muita palma, minha gente!','Vem, {n}! O palco é seu, solta a voz!','Agora é com você, {n}! Pega o microfone e vamos nessa!','Quem vem aí é {n}! Que beleza, hein! Muita palma!'],
+ elogio:['Que beleza, {n}! Que voz! Uma salva de palmas!','Muito bem, muito bem, {n}! Isso é que é cantar!','Aê, {n}! Mandou muito bem! O auditório está de pé!','Parabéns, {n}! Hoje você mostrou talento!','Bravo, {n}! Já pode gravar disco!','{n}, você arrasou! Palmas pra essa voz!','Que espetáculo, {n}! Mais uma estrela no FF Karaokê!'],
+ piada:['Sabe por que o cantor levou uma escada pro palco? Pra alcançar as notas altas!','O que o microfone disse pro cantor? Tô todo ouvidos!','Dizem que quem canta seus males espanta. Os vizinhos também, mas aí é outra história!','Se desafinou, a culpa é do microfone. Se afinou, o talento é todo seu!','Cantar no chuveiro é fácil. Difícil é cantar com o auditório olhando!','Karaokê é igual pastel de feira: começou, ninguém quer parar!','Canta de olho fechado, assim você não vê ninguém rindo!','Tem gente que canta muito bem e tem gente que canta com muita coragem. Aqui cabe todo mundo!','Cuidado com o microfone, que ele não paga hora extra!','Cantar faz bem pra saúde. Pra quem escuta, depende!'],
+ vazia:['A fila está vazia, minha gente! Quem se atreve a cantar agora?','Não tem mais ninguém na fila. O palco está esperando você!'],
+ semvideo:['Essa música ainda não está na nuvem, meu amigo. Vamos pra próxima, e peça ela pro FF!'],
+ tempo:['Atenção, minha gente! Faltam cinco minutos. Fale com o Gestor do Grupo FF pra festa continuar!','Cinco minutos pro fim do tempo! Peça mais horas pro Gestor FF e a festa continua!']
+};
+var MC_AO={
+ conv:['Quem vai pegar o microfone? Não tenham vergonha, malta!','Aponta a câmara do telemóvel ao QR e pede já a tua música, mano!','Ainda há bué de música para cantar! Quem se atreve?','Cantar faz bem à alma, kamba! Pede a tua música pelo telemóvel.','O microfone está cheio de saudades de ti! Aponta a câmara ao QR.','Estou aqui à espera de um cantor corajoso! Quem vai ser?','Escreve o teu nome, tira uma foto e pede a música. É bué fácil!','Vamos animar esta noite, malta! Quem quer ser a próxima estrela?'],
+ fila:['Já temos {n} à espera. Prepara-te, que o palco é teu!','A fila está a crescer, malta! Vamos lá, {n}, afina essa voz!','Atenção, {n}! Já estás quase na tua vez!'],
+ chama:['{n}, é a tua vez, mano! Sobe ao palco e carrega em Começar no telemóvel!','Atenção, malta! {n} vai cantar {t}! Uma salva de palmas!','Kamba {n}, o palco é teu! Pega no microfone e vamos a isso!','{n}, chegou a tua hora! Respira fundo e solta a voz!','Chamo ao palco o {n}! Palmas, malta, palmas!','É a vez de {n}! Sem maka, vai com confiança!'],
+ elogio:['Bué de fixe, {n}! Que voz, mano! Uma salva de palmas!','{n}, arrasaste! Isso é que foi cantar!','Tá a ver, malta? {n} mostrou como se faz! Parabéns, kota!','Bravo, {n}! A malta está toda de pé!','Fantástico, {n}! Já podes assinar contrato!','{n}, estiveste à altura do palco, sem maka nenhuma! Parabéns!','Que espectáculo, {n}! Mais uma estrela no FF Karaoke!'],
+ piada:['Sabem porque é que o cantor levou uma escada para o palco? Para chegar às notas altas, mano!','O que disse o microfone ao cantor? Estou todo ouvidos, kamba!','Dizem que quem canta seus males espanta. Os vizinhos também fogem, mas isso é maka deles!','Se desafinou, a culpa é do microfone. Se afinou, o talento é todo teu!','Cantar no chuveiro é fácil. Bué difícil é cantar com a malta a olhar!','O karaoke é como o funge: quando começa a ser bom, ninguém quer parar!','Canta de olhos fechados, kota, assim não vês quem está a rir!','Há quem cante bué bem e há quem cante com bué de coragem. Aqui cabem os dois!','Cuidado com o microfone, mano, que ele não paga horas extra!','Cantar faz bem à saúde. Aos ouvintes, depende!'],
+ vazia:['A fila está vazia, malta! Quem se atreve a cantar a seguir?','Já não há mais ninguém na fila. O palco está à tua espera!'],
+ semvideo:['Esta música ainda não está na nuvem, mano. Vamos à próxima, e pede-a ao FF!'],
+ tempo:['Atenção, malta! Faltam cinco minutos. Fala com o Gestor do Grupo FF para a festa continuar!','Cinco minutos para acabar o tempo! Pede mais horas ao Gestor FF e a festa continua!']
+};
+var MC_T=(CFG.ESTILO==='ao')?MC_AO:MC_BR;
+function mcPick(k,tx){var b=MC.bag[k],i,j,x;if(!b||!b.length){b=tx.slice();for(i=b.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));x=b[i];b[i]=b[j];b[j]=x}MC.bag[k]=b}return b.pop()}
+function mcT(k,n,t){return mcPick(k,MC_T[k]).replace(/\{n\}/g,n||'').replace(/\{t\}/g,t||'')}
+function mcVoz(){try{var vs=window.speechSynthesis.getVoices(),br=CFG.ESTILO!=='ao',pr=br?[/^pt[-_]BR/i,/^pt[-_]PT/i,/^pt[-_]AO/i,/^pt/i]:[/^pt[-_]AO/i,/^pt[-_]PT/i,/^pt[-_]BR/i,/^pt/i],h=/(masc|male|daniel|felipe|ricardo|ant[oô]nio|luciano|jorge|cl[aá]udio|diogo)/i,i,j;for(j=0;j<pr.length;j++){for(i=0;i<vs.length;i++)if(pr[j].test(vs[i].lang||'')&&h.test(vs[i].name||'')){MC.v=vs[i];return}for(i=0;i<vs.length;i++)if(pr[j].test(vs[i].lang||'')){MC.v=vs[i];return}}}catch(e){}}
+try{if(window.speechSynthesis){mcVoz();window.speechSynthesis.onvoiceschanged=mcVoz}}catch(e){}
+function mcBolha(t){var b=$('mcB');if(!b)return;b.textContent=t||'';b.className=t?'on':''}
+function mcDiz(t,pri){if(!t)return;if(pri){MC.q.unshift({t:t})}else MC.q.push({t:t});mcProx()}
+function mcFoto(src){MC.fotoOn=1;try{var i=$('mc_fimg'),g=$('mc_foto');if(!i||!g||!src)return;i.setAttribute('href',src);g.style.display='';clearTimeout(MC.ft);MC.ft=setTimeout(mcFotoOff,22000)}catch(e){}}
+function mcFotoOff(){MC.fotoOn=0;try{clearTimeout(MC.ft);var g=$('mc_foto');if(g)g.style.display='none'}catch(e){}}
+function mcLimpa(){mcFotoOff();MC.q=[];MC.tok++;MC.fala=false;try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}mcBolha('')}
+function mcProx(){if(MC.fala||!MC.q.length)return;var it=MC.q.shift(),tok=++MC.tok,feito=false,usou=false;MC.fala=true;MC.ult=Date.now();mcBolha(it.t);
+  function fim(){if(feito||tok!==MC.tok)return;feito=true;MC.fala=false;MC.ult=Date.now();setTimeout(function(){if(tok!==MC.tok||MC.fala)return;if(!MC.q.length){mcBolha('');setTimeout(function(){if(!MC.fala&&!MC.q.length)mcFotoOff()},2500)}else mcProx()},900)}
+  try{if(CFG.VOZ&&window.speechSynthesis&&MC.v&&typeof SpeechSynthesisUtterance!=='undefined'){var u=new SpeechSynthesisUtterance(it.t);u.voice=MC.v;u.lang=MC.v.lang||'pt-PT';u.rate=CFG.ESTILO==='ao'?1:1.08;u.pitch=CFG.ESTILO==='ao'?1.15:0.9;u.onend=fim;u.onerror=fim;window.speechSynthesis.speak(u);usou=true}}catch(e){}
+  setTimeout(fim,Math.max(3500,it.t.length*75)+(usou?9000:0))}
+function mcTitulo(a,b){var t=$('sTit'),s=$('sSub');if(!t||!s)return;if(a){t.textContent=a;s.textContent=b||''}else{t.textContent='Bem-vindo, '+(R?R.nome:'');s.textContent='Aponte a câmara do telemóvel ao QR, escreva o seu nome, tire uma foto e peça a música.'}}
+function mcSaudacao(){if(MC.saudou)return;MC.saudou=true;mcRoupa();var h=new Date().getHours(),s=h<12?'Bom dia':h<19?'Boa tarde':'Boa noite';
+  mcDiz(CFG.ESTILO==='ao'?s+', família '+(R?R.nome:'')+'! Bem-vindos ao FF Karaoke! Eu sou o Mestre FF, o vosso apresentador. Hoje o palco é vosso, malta, e vai ser bué de animação!':s+', meus amigos do '+(R?R.nome:'')+'! Bem-vindos ao FF Karaokê! Eu sou o Mestre FF, o seu apresentador. Hoje o palco é de vocês, e vai ser uma festa!',true);if(!cur&&!Object.keys(window.__fila||{}).length)mcDiz(mcT('conv'))}
+function mcFim(nome,foto){palco(false);try{mcMatch(nome,foto)}catch(e){}mcRoupa();if(foto)mcFoto(foto);mcDiz(mcT('elogio',nome));mcDiz(mcT('piada'))}
+function mcChama(nome,t){mcDiz(mcT('chama',nome,t))}
+function mcIdle(){if(!R||$('vMain').className.indexOf('on')<0||$('stIdle').style.display==='none'||cur||MC.fala||MC.q.length||Date.now()-MC.ult<55000)return;
+  var f=window.__fila||{},ks=Object.keys(f).sort();mcDiz(ks.length&&Math.random()<.5?mcT('fila',f[ks[0]].nome):mcT('conv'))}
+function mcCanta(){if(MC.fala||MC.q.length||cur)return;var F=['♪ Lálálá… laiá laiá… ♪','♫ Nanana… que noite linda! ♫','♪ Ôôô… vem cantar comigo! ♪'];MC.cantaAte=Date.now()+9000;MC.ult=Date.now();mcBolha(F[Math.floor(Math.random()*F.length)]);setTimeout(function(){if(!MC.fala&&Date.now()>=MC.cantaAte-100)mcBolha('')},9200)}
+var mcN=0;function mcIdle2(){mcN++;if(!cur&&!MC.q.length&&!MC.fala&&!MC.fotoOn&&(MC.fem||MC.look)&&Date.now()-MC.ult>15000)mcReset();if(mcN%5===0&&Math.random()<.6&&$('vMain').className.indexOf('on')>=0&&$('stIdle').style.display!=='none'&&Date.now()-MC.ult>20000)mcCanta();if(mcN%8===0&&!MC.fala&&$('vMain').className.indexOf('on')>=0&&$('stIdle').style.display!=='none')mcRoupa();mcIdle()}
+setInterval(mcIdle2,6000);
+
+/* ---------- género e aparência pela foto do cantor ---------- */
+var MC_F=' ana maria joana mariana isabel beatriz catarina sofia ines carolina patricia sandra sonia helena luisa luzia teresa rosa paula filomena esperanca celeste domingas edna elsa eva fatima graca irene ivone jessica juliana kelly laura leticia lidia lourdes madalena marta nadia natalia nelma rita sara silvia tania telma vanessa vera yola zeza andreia angela antonia bianca carla cecilia claudia cristina daniela debora dina elisa emilia fernanda gabriela gloria jacinta joaquina julia lena lucia mara margarida monica neusa odete paulina raquel regina sabina suzana tatiana ursula valentina vitoria wanda zulmira alice amelia amanda aline adriana ariana bruna camila clara denise diana eliana eunice flavia giselle glenda gracinda ilda irina jaqueline jenifer jennifer larissa liliana luana lurdes mafalda manuela marcia mayara milena miriam nancy natasha nicole patricia priscila rafaela rebeca renata roberta rute samira selma simone solange sheila stela talita thais viviana yara zilda ';
+var MC_MA=' luca joshua costa kota bonga mussa jota nuno elias matias tobias isaias jonas ';
+function mcNorm(t){t=String(t||'').toLowerCase();try{t=t.normalize('NFD')}catch(e){}return t.replace(/[̀-ͯ]/g,'').replace(/[^a-z ]+/g,' ').trim().split(/\s+/)[0]||''}
+function mcFem(nome){var n=mcNorm(nome);if(n.length<2)return false;if(MC_F.indexOf(' '+n+' ')>=0)return true;if(MC_MA.indexOf(' '+n+' ')>=0)return false;return n.length>=4&&/a$/.test(n)}
+function mcSm(c,k){return 'rgb('+Math.max(0,Math.min(255,Math.round(c[0]*k)))+','+Math.max(0,Math.min(255,Math.round(c[1]*k)))+','+Math.max(0,Math.min(255,Math.round(c[2]*k)))+')'}
+function mcCores(src,cb){try{var im=new Image();im.onload=function(){try{var W=40,H=40,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.drawImage(im,0,0,W,H);
+    var med=function(x0,y0,x1,y1){var d=x.getImageData(Math.floor(x0*W),Math.floor(y0*H),Math.max(1,Math.floor((x1-x0)*W)),Math.max(1,Math.floor((y1-y0)*H))).data,r=[],g=[],b=[],i;for(i=0;i<d.length;i+=4){r.push(d[i]);g.push(d[i+1]);b.push(d[i+2])}var m=function(a){a.sort(function(p,q){return p-q});return a[a.length>>1]};return [m(r),m(g),m(b)]};
+    var bg=med(0,0,.14,.14),bg2=med(.86,0,1,.14),dist=function(u,v){return Math.abs(u[0]-v[0])+Math.abs(u[1]-v[1])+Math.abs(u[2]-v[2])},cl=med(.28,.84,.72,.98),hr=med(.36,.04,.64,.14);
+    cb({skin:med(.40,.38,.60,.58),cloth:(dist(cl,bg)<60&&dist(cl,bg2)<60)?null:cl,hair:(dist(hr,bg)<70&&dist(hr,bg2)<70)?null:hr})}catch(e){}};im.src=src}catch(e){}}
+var MC_SK0=null;
+function mcAplica(){try{var g=function(i){return document.getElementById('mc_'+i)},L=MC.look,fem=!!MC.fem,q,i,els;
+  g('fh1').style.display=fem?'':'none';g('fem').style.display=fem?'':'none';g('sk').style.display=fem?'':'none';
+  g('bd1').style.display=g('bd2').style.display=g('bd3').style.display=fem?'none':'';
+  if(fem){g('hat').style.display='none';g('fed').style.display='none';g('hair').style.display='none'}
+  g('mo').setAttribute('stroke',fem?'#d1244f':'#b5485f');
+  var tr=g('tr').getAttribute('fill');
+  if(L){var cl=L.cloth;if(cl){var cc=mcSm(cl,1);g('tr').setAttribute('fill',cc);g('mL').setAttribute('stroke',cc);g('mR').setAttribute('stroke',cc);tr=cc}
+    var sk=L.skin,mx=Math.max(sk[0],sk[1],sk[2]);var base=sk;
+    var st=document.querySelectorAll('#mc_skin stop');if(st.length>=3){st[0].setAttribute('stop-color',mcSm(base,1.12));st[1].setAttribute('stop-color',mcSm(base,1));st[2].setAttribute('stop-color',mcSm(base,.68))}
+    els=document.querySelectorAll('#mcBox [data-sk]');for(i=0;i<els.length;i++)els[i].setAttribute('fill',mcSm(base,.9));
+    var ns=document.querySelectorAll('#mc_neck stop');if(ns.length>=2){ns[0].setAttribute('stop-color',mcSm(base,.55));ns[1].setAttribute('stop-color',mcSm(base,.85))}
+    if(L.hair){var hc=mcSm(L.hair,.8);['fh1','fh2','hair','bd1','bd2','bd3'].forEach(function(k){if(g(k))g(k).setAttribute('fill',hc)})}}
+  else if(MC.skReset){MC.skReset=false;var st2=document.querySelectorAll('#mc_skin stop'),c0=['#a9704a','#8a5535','#5e3820'];for(i=0;i<st2.length&&i<3;i++)st2[i].setAttribute('stop-color',c0[i]);els=document.querySelectorAll('#mcBox [data-sk]');for(i=0;i<els.length;i++)els[i].setAttribute('fill','#7e4d30');var n2=document.querySelectorAll('#mc_neck stop');if(n2.length>=2){n2[0].setAttribute('stop-color','#4a2a17');n2[1].setAttribute('stop-color','#7c4e32')}['fh1','fh2','hair','bd1','bd2','bd3'].forEach(function(k){if(g(k))g(k).setAttribute('fill','#1a120c')})}
+  if(L)MC.skReset=true;
+  g('sk').setAttribute('fill',tr)}catch(e){}}
+function mcMatch(nome,foto){MC.fem=mcFem(nome);MC.look=null;mcAplica();if(foto)mcCores(foto,function(o){MC.look=o;mcAplica()})}
+function mcReset(){if(!MC.fem&&!MC.look)return;MC.fem=false;MC.look=null;mcAplica();mcRoupa()}
+/* roupas e óculos do Mestre FF */
+var MC_R=[
+ {tr:'#f6f6f6',ma:'#f4f4f4',pa:'#2b2b3a',ff:'#16163a',st:'#ff4f93',hat:'bone',c:['#14234f','#0c1636','#0c1636','#0c1636'],gl:0,bow:0},
+ {tr:'#101014',ma:'#101014',pa:'#1b1b24',ff:'#FFD400',st:'#6b4a00',hat:'fed',f:['#0a0a0c','#141418','#ff4f93'],gl:2,bow:1},
+ {tr:'#ff4f93',ma:'#ff4f93',pa:'#2b2b3a',ff:'#fff',st:'#7a1a52',hat:'bone',c:['#101014','#000','#000','#FFD400'],gl:1,bow:0},
+ {tr:'#FFD400',ma:'#FFD400',pa:'#2b3a52',ff:'#101014',st:'#fff',hat:'nada',gl:3,bow:0},
+ {tr:'#14234f',ma:'#14234f',pa:'#e8e8ee',ff:'#fff',st:'#ff4f93',hat:'fed',f:['#e9e2d0','#f4efe0','#14234f'],gl:2,bow:1},
+ {tr:'#d92c3a',ma:'#d92c3a',pa:'#2b2b3a',ff:'#fff',st:'#6b0f18',hat:'bone',c:['#f6f6f6','#d9d9de','#d9d9de','#d92c3a'],gl:1,bow:0},
+ {tr:'#1f9d55',ma:'#1f9d55',pa:'#222',ff:'#FFD400',st:'#0c3d21',hat:'bone',c:['#FFD400','#d9a400','#d9a400','#1f9d55'],gl:2,bow:0},
+ {tr:'#6b3fa0',ma:'#6b3fa0',pa:'#2b2b3a',ff:'#fff',st:'#ff4f93',hat:'nada',gl:3,bow:1}
+];
+var MC_Rk=-1,MC_bag=[];
+function mcRoupa(){var n,r,g=function(i){return document.getElementById('mc_'+i)},i;
+  if(!MC_bag.length){var j,x,q;MC_bag=[];for(j=0;j<MC_R.length;j++)MC_bag.push(j);for(j=MC_bag.length-1;j>0;j--){q=Math.floor(Math.random()*(j+1));x=MC_bag[j];MC_bag[j]=MC_bag[q];MC_bag[q]=x}if(MC_bag[MC_bag.length-1]===MC_Rk&&MC_bag.length>1){x=MC_bag[0];MC_bag[0]=MC_bag[MC_bag.length-1];MC_bag[MC_bag.length-1]=x}}n=MC_bag.pop();MC_Rk=n;r=MC_R[n];
+  g('tr').setAttribute('fill',r.tr);g('mL').setAttribute('stroke',r.ma);g('mR').setAttribute('stroke',r.ma);g('pa').setAttribute('fill',r.pa);g('pb').setAttribute('fill',r.pa);
+  
+  g('hat').style.display=r.hat==='bone'?'':'none';g('fed').style.display=r.hat==='fed'?'':'none';g('hair').style.display=r.hat==='nada'?'':'none';
+  if(r.c)for(i=0;i<4;i++)g('c'+(i+1)).setAttribute('fill',r.c[i]);
+  if(r.f)for(i=0;i<3;i++)g('f'+(i+1)).setAttribute('fill',r.f[i]);
+  for(i=1;i<=3;i++)g('g'+i).style.display=(r.gl===i)?'':'none';
+  g('bow').style.display=r.bow?'':'none';mcAplica();
+  var sv=document.querySelector('#mcBox svg');if(sv){sv.setAttribute('class','');void sv.getBoundingClientRect();sv.setAttribute('class','pop')}}
+
+/* ---------- MÚSICA DE FUNDO (entre as músicas) ---------- */
+var FB={a:null,t:0};
+function fundoQuer(){return !!R&&!bloq&&$('vMain').className.indexOf('on')>=0&&$('stIdle').style.display!=='none'}
+function pvBgBloq(){return false}
+function fundoPv(){try{FB.pvBg=true;pv.loop=true;pv.muted=false;pv.volume=0;pv.src=CFG.FUNDO;pv.load();var p=pv.play();if(p&&p.catch)p.catch(function(){FB.pvBg=false;try{pv.loop=false;pv.removeAttribute('src');pv.load()}catch(e){}})}catch(e){FB.pvBg=false}}
+function fundoPvOff(){FB.pvBg=false;try{pv.loop=false;pv.volume=1}catch(e){}}
+function fundoVol(el,alvo){var v=el.volume,pass=alvo<v?0.12:0.05;el.volume=Math.max(0,Math.min(1,Math.abs(alvo-v)<=pass?alvo:(alvo>v?v+pass:v-pass)))}
+function fundoLoop(){try{var a=FB.a;if(!a){a=document.createElement('video');a.id='fundoA';a.setAttribute('playsinline','');a.style.cssText='position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0';a.src=CFG.FUNDO;a.loop=true;a.preload='auto';a.volume=0;a.muted=!FB.ok;document.body.appendChild(a);FB.a=a}
+  var alvo=MC.fala?CFG.FUNDO_DUCK:CFG.FUNDO_VOL,q=fundoQuer();
+  if(FB.pvBg){if(!a.paused)a.pause();
+    if(q){if(pv.src.indexOf(CFG.FUNDO)<0){fundoPv();return}if(pv.paused&&Date.now()-FB.t>1500){FB.t=Date.now();var p0=pv.play();if(p0&&p0.catch)p0.catch(function(){})}if(!pv.paused)fundoVol(pv,alvo)}
+    else if(!pv.paused){pv.pause();pv.volume=0}return}
+  if(q){if(a.paused&&Date.now()-FB.t>1500){FB.t=Date.now();var p=a.play();if(p&&p.catch)p.catch(function(){})}if(!a.paused)fundoVol(a,alvo)}
+  else if(!a.paused){a.pause();a.volume=0}}catch(e){}}
+setInterval(fundoLoop,200);
+
+function fundoDesperta(){FB.ok=true;FB.t=0;try{if(FB.a)FB.a.muted=false}catch(e){}fundoLoop()}
+['keydown','click','touchstart','pointerdown','mousedown'].forEach(function(n){document.addEventListener(n,fundoDesperta,true)});
+/* animação do boneco */
+/* poses do microfone: na mão (varias posicoes) ou em tripé */
+var MC_PO=[{n:'boca',hx:342,hy:238,a:-58,g:14},{n:'alto',hx:362,hy:206,a:8,g:14},{n:'cima',hx:386,hy:138,a:20,g:14},{n:'peito',hx:322,hy:304,a:-32,g:14},{n:'lado',hx:392,hy:298,a:30,g:14},{n:'frente',hx:310,hy:262,a:-14,g:14},
+ {n:'tripe',mx:392,my:250,a:-16,g:38,st:1},{n:'tripe boca',mx:366,my:262,a:-40,g:36,st:1},{n:'tripe direito',mx:404,my:236,a:4,g:38,st:1}];
+var mcP={hx:362,hy:206,a:8,st:0,i:1,mx:0,my:0},mcPt=0;
+function mcPoseNova(){var k,n=MC_PO.length;do{k=Math.floor(Math.random()*n)}while(k===mcP.i&&n>1);mcP.i=k;mcPt=Date.now()}
+function mcPose(sing,beat,sw){var E=mcEl,po=MC_PO[mcP.i],now=Date.now();
+  if(sing&&!po.st&&po.n!=='boca'){po=MC_PO[0]}
+  else if(sing&&po.st&&po.n!=='tripe boca'){po=MC_PO[7]}
+  else if(!mcPt||now-mcPt>(MC.fala?7000:11000)){if(!sing){mcPoseNova();po=MC_PO[mcP.i]}}
+  var a=po.a*Math.PI/180,sn=Math.sin(a),cs=Math.cos(a),g=po.g,tx,ty,ma;
+  var mx,my,hx,hy;
+  if(po.st){mx=po.mx;my=po.my;hx=mx+g*sn;hy=my-g*cs}else{hx=po.hx;hy=po.hy-3*beat;mx=hx-g*sn;my=hy+g*cs}
+  var L=0.14;if(!mcP.mx){mcP.mx=mx;mcP.my=my;mcP.a=po.a}
+  mcP.mx+=(mx-mcP.mx)*L;mcP.my+=(my-mcP.my)*L;mcP.a+=(po.a-mcP.a)*L;mcP.st+=((po.st?1:0)-mcP.st)*0.12;
+  var A=mcP.a*Math.PI/180,Hx=mcP.mx+g*Math.sin(A),Hy=mcP.my-g*Math.cos(A);
+  E.mic.setAttribute('transform','translate('+mcP.mx.toFixed(1)+','+mcP.my.toFixed(1)+') rotate('+mcP.a.toFixed(1)+')');
+  E.hd.setAttribute('cx',Hx.toFixed(1));E.hd.setAttribute('cy',Hy.toFixed(1));
+  var Sx=338,Sy=270,cx=(Sx+Hx)/2+16,cy=(Sy+Hy)/2+34;
+  E.mR.setAttribute('d','M'+Sx+' '+Sy+' Q'+cx.toFixed(1)+' '+cy.toFixed(1)+' '+Hx.toFixed(1)+' '+Hy.toFixed(1));
+  E.stand.style.opacity=mcP.st.toFixed(2);
+  if(mcP.st>0.02){var bx=mcP.mx,by=468;E.pole.setAttribute('d','M'+bx.toFixed(1)+' '+(mcP.my+4).toFixed(1)+' L'+bx.toFixed(1)+' '+by);E.legs.setAttribute('d','M'+bx.toFixed(1)+' '+(by-30)+' L'+(bx-46)+' '+(by+10)+' M'+bx.toFixed(1)+' '+(by-30)+' L'+(bx+46)+' '+(by+10)+' M'+bx.toFixed(1)+' '+(by-30)+' L'+bx.toFixed(1)+' '+(by+16));
+    E.clip.setAttribute('x',(bx-9).toFixed(1));E.clip.setAttribute('y',(mcP.my+2).toFixed(1))}}
+
+var mcEl={};
+function mcI(){var n='stand pole legs clip mic hd mR char upper head armR armL mo tg teeth p1 p2 lid1 lid2 br1 br2 notes stars'.split(' '),i;for(i=0;i<n.length;i++)mcEl[n[i]]=document.getElementById('mc_'+n[i]);
+  mcEl.nt=[];mcEl.st=[];var N=mcEl.notes,S=mcEl.stars,NS='http://www.w3.org/2000/svg',cols=['#ff4f93','#FFD400','#fff','#ff4f93','#FFD400'],sp=[[60,70],[470,90],[90,300],[460,320],[420,40],[40,180]],k,e;
+  mcEl.sp=sp;for(k=0;k<5;k++){e=document.createElementNS(NS,'text');e.setAttribute('font-size','44');e.setAttribute('fill',cols[k]);e.textContent=k%2?'♪':'♫';N.appendChild(e);mcEl.nt.push(e)}
+  for(k=0;k<sp.length;k++){e=document.createElementNS(NS,'path');e.setAttribute('d','M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z');e.setAttribute('fill','#FFD400');S.appendChild(e);mcEl.st.push(e)}}
+function mcFr(){var E=mcEl,P=Math.PI*2,t=((Date.now()-MC.t0)/4000)%1,sw=Math.sin(P*t),bob=Math.sin(P*t*2),fala=MC.fala,beat=Math.max(0,Math.sin(P*t*4)),k;
+  var sing=Date.now()<MC.cantaAte,op=sing?(6+16*Math.abs(Math.sin(P*t*2)))*(0.7+0.3*Math.sin(P*t*9)):fala?(3+15*Math.abs(Math.sin(P*t*7+Math.sin(P*t*3)*2))):(2+6*beat);
+  E.char.setAttribute('transform','translate(0,'+(-6*Math.abs(bob))+')');E.upper.setAttribute('transform','rotate('+(2.5*sw)+' 270 380)');
+  E.head.setAttribute('transform','rotate('+(5*Math.sin(P*t+0.6))+' 270 230) translate('+(4*sw)+','+(2*bob)+')');
+  mcPose(sing,beat,sw);
+  E.armL.setAttribute('transform','rotate('+((fala?26:16)*Math.sin(P*t*2)-6)+' 205 270)');
+  E.mo.setAttribute('ry',op);E.mo.setAttribute('cy',200+op*0.5);E.tg.setAttribute('cy',200+op*0.8);E.tg.setAttribute('ry',Math.max(1,op*.45));E.teeth.setAttribute('opacity',op>8?1:0);
+  var px=Math.sin(P*t)*3;E.p1.setAttribute('cx',243+px);E.p2.setAttribute('cx',297+px);
+  var b=Math.max(Math.max(0,1-Math.abs(t-0.62)*40),Math.max(0,1-Math.abs(t-0.12)*40));E.lid1.setAttribute('height',34*b);E.lid2.setAttribute('height',34*b);E.lid1.setAttribute('y',141);E.lid2.setAttribute('y',141);
+  var up='translate(0,'+(-3*beat)+')';E.br1.setAttribute('transform',up);E.br2.setAttribute('transform',up);
+  for(k=0;k<E.nt.length;k++){var u=(t+k/E.nt.length)%1,x=380+((k*53)%110)+Math.sin(P*(u*1.5+k))*16,y=170-u*190+(k%2?-20:10);E.nt[k].setAttribute('x',x);E.nt[k].setAttribute('y',y+120);E.nt[k].setAttribute('opacity',(fala&&!sing)?0:Math.sin(Math.PI*u))}
+  for(k=0;k<E.st.length;k++){var q=(Math.sin(P*(t*2+k/E.st.length))+1)/2;E.st[k].setAttribute('transform','translate('+E.sp[k][0]+','+E.sp[k][1]+') scale('+(0.4+0.9*q)+')');E.st[k].setAttribute('opacity',0.25+0.75*q)}}
+function mcLoop(){var bx=$('mcBox'),vis=bx&&bx.offsetParent!==null;if(vis){try{if(!mcEl.char)mcI();mcFr()}catch(e){}}setTimeout(mcLoop,vis?40:600)}
+mcLoop();
+
 pv.onerror=function(){if(cur){msg('Não foi possível abrir este vídeo. A passar à seguinte…');clearTimeout(skipT);skipT=setTimeout(avanca,5000)}};
 document.addEventListener('keydown',function(e){var k=e.key||'';
   if(k==='Enter'||e.keyCode===13||k===' '||e.keyCode===415||e.keyCode===19||e.keyCode===179){if(cur&&cur.wait&&$('vMain').className.indexOf('on')>=0){inicia();e.preventDefault();return}if(esperaGesto){esperaGesto=false;msg('');tentaPlay();e.preventDefault();return}
@@ -2780,19 +3040,20 @@ document.addEventListener('keydown',function(e){var k=e.key||'';
   else if(k==='ArrowRight'||e.keyCode===417||k==='MediaTrackNext'){if(cur&&document.activeElement===document.body){avanca();e.preventDefault()}}});
 document.addEventListener('click',function(){if(esperaGesto){esperaGesto=false;msg('');tentaPlay()}});
 function mostraBloqueio(){var h='',i,pid0=sv('ffktv_pac');$('lCod').textContent=ID.slice(0,6).toUpperCase();$('lZap').textContent=CFG.WA_TXT;
-  for(i=0;i<CFG.PACOTES.length;i++)h+='<button class="pk'+(CFG.PACOTES[i]===pacSel?' on':'')+'" data-h="'+CFG.PACOTES[i]+'">'+CFG.PACOTES[i]+' horas</button>';
+  for(i=0;i<CFG.PACOTES.length;i++)h+='<button class="pk'+(CFG.PACOTES[i]===pacSel?' on':'')+'" data-h="'+CFG.PACOTES[i]+'">'+CFG.PACOTES[i]+' horas'+(CFG.PRECOS[CFG.PACOTES[i]]?' · '+CFG.PRECOS[CFG.PACOTES[i]]:'')+'</button>';
   $('pks').innerHTML=h;var bs=$('pks').querySelectorAll('button'),j;for(j=0;j<bs.length;j++)bs[j].onclick=function(){pacSel=+this.getAttribute('data-h');mostraBloqueio()};
   $('lEsc').style.display=pid0?'none':'block';$('lPx').style.display=pid0?'block':'none';$('lPs').textContent='';
   show('vLock');if(pid0)pacEstado();else{try{bs[0].focus()}catch(e){}}}
 function pacEstado(){var pid0=sv('ffktv_pac');if(!pid0||!R)return;
   api('GET','tv/pacotes/'+pid0).then(function(g){if(!g.ok)return;if(!g.j){sv('ffktv_pac',null);mostraBloqueio();return}var p=g.j,t='',b=$('lOut');
-    if(p.estado==='novo')t='1) Pague o pacote de '+p.horas+' horas.  2) Aponte a câmara ao QR e envie o comprovativo.';
+    if(p.estado==='novo')t='1) Pague o pacote de '+p.horas+' horas'+(CFG.PRECOS[p.horas]?' ('+CFG.PRECOS[p.horas]+')':'')+'.  2) Aponte a câmara ao QR e envie o comprovativo.';
     else if(p.estado==='comprovativo'&&!p.gestor)t='✔ Comprovativo recebido. A aguardar que um gestor o analise…';
     else if(p.estado==='comprovativo')t='O gestor '+(p.gnome||'')+' está a analisar o seu comprovativo'+(p.gtel?'. WhatsApp: '+p.gtel:'')+'.';
     else if(p.estado==='feito')t='✔ Pagamento confirmado! Recibo '+(p.recibo||'')+'. Esta TV abre sozinha.';
     else if(p.estado==='recusado')t='O pedido foi recusado'+(p.gnome?' por '+p.gnome:'')+'. Fale com o gestor ou escolha outro pacote.';
     $('lPt').textContent=t;b.style.display=(p.estado==='novo'||p.estado==='recusado')?'inline-block':'none';$('lQb').style.display=(p.estado==='novo')?'inline-block':'none';
     if(p.estado==='novo'&&!$('lQb').getAttribute('data-p')){$('lQb').setAttribute('data-p','1');try{desenhaQR($('qrL'),CFG.SITE+'?pac='+pid0)}catch(e){}}}).catch(function(){})}
+$('bPed').onclick=function(){mostraBloqueio()};
 $('lOut').onclick=function(){sv('ffktv_pac',null);$('lQb').removeAttribute('data-p');mostraBloqueio()};
 $('lPed').onclick=function(){if(!R)return;var o=$('lPs'),id=pid();o.style.color='#ddd';o.textContent='A enviar…';
   api('PUT','tv/pacotes/'+id,{tvid:ID,nome:R.nome,tel:R.tel,horas:pacSel,ts:Date.now(),estado:'novo'}).then(function(r){
