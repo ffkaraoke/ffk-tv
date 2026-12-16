@@ -315,19 +315,12 @@ h1 .ffk{display:none}
  <div class="top"><img src="logo.png" alt=""><h1><span class="ffk">FF KARAOKE · TV</span><small>Tempo de uso terminado</small></h1><button class="upd" id="uBlq" type="button">🔄 Actualizar</button></div>
  <div class="mid">
   <h2>O seu tempo de uso terminou</h2>
-  <div id="lEsc">
-   <p class="s">Escolha um pacote e peça-o ao Gestor do Grupo FF. Depois paga e envia o comprovativo pelo telemóvel.</p>
-   <div class="pks" id="pks"></div>
-   <button class="go" id="lPed" style="margin:0 0 2vmin;font-size:3.2vmin;padding:1.4vmin 4vmin">📩 Pedir este pacote</button>
-  </div>
-  <div id="lPx" style="display:none">
-   <p class="s" id="lPt" style="margin-bottom:1.4vmin"></p>
-   <div class="qr" id="lQb"><canvas id="qrL" width="300" height="300"></canvas></div>
-   <div><button class="go" id="lOut" style="margin-top:2vmin;background:#222;color:#fff;font-size:2.4vmin;padding:1vmin 3vmin;display:none">↩ Escolher outro pacote</button></div>
-  </div>
+  <p class="s" style="font-size:2.8vmin">Para renovar, aponte a câmara do telemóvel ao QR.</p>
+  <p class="s" style="margin:1vmin 0;font-size:3.4vmin">Código da TV: <b id="lCod" style="color:#FFD400;font-size:5.4vmin;letter-spacing:.5vmin"></b></p>
+  <div class="qr" id="lQr"><canvas id="qrR" width="300" height="300"></canvas></div>
+  <div style="display:none"><div id="lEsc"><div class="pks" id="pks"></div><button id="lPed"></button></div><div id="lPx"><p id="lPt"></p><div id="lQb"><canvas id="qrL" width="10" height="10"></canvas></div><button id="lOut"></button></div></div>
   <div class="er" id="lPs" style="color:#ff9a9a;margin:1vmin 0"></div>
-  <p class="s" style="margin-top:1.4vmin;font-size:2vmin">Código da TV: <b style="color:#FFD400" id="lCod"></b> · WhatsApp do FF <b style="color:#FFD400" id="lZap"></b><br>Esta página abre sozinha quando o pagamento for confirmado.</p>
-  <p class="s" style="margin-top:2vmin;font-size:2.6vmin;color:#FFD400;font-weight:700;border:.3vmin solid #FFD400;border-radius:2vmin;padding:1.4vmin 2.4vmin">🎤 Quer cantar de novo? Também pode solicitar o serviço de karaoke online pelo WhatsApp 921204050.</p>
+  <p class="s" style="margin-top:1.4vmin;font-size:2vmin">WhatsApp do GRUPO FF KARAOKE <b style="color:#FFD400" id="lZap"></b></p>
  </div>
 </section>
 
@@ -358,14 +351,24 @@ h1 .ffk{display:none}
   <div id="gRs"></div>
  </div>
 </section>
+<section class="v ph" id="vRen">
+ <div class="top"><img src="logo.png" alt=""><h1>Renovar contrato<small id="rnTv"></small></h1></div>
+ <div class="card" id="rnS1"><h2 style="font-size:5.4vw">Código da TV</h2><p class="s">Escreva o código que aparece no ecrã da TV (6 letras e números).</p><input id="rnC" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="Ex.: WGEMT5" style="text-transform:uppercase;font-size:7vw;text-align:center;letter-spacing:1vw"><button class="go" id="rnOk" style="margin-top:3vw">Continuar</button></div>
+ <div class="card" id="rnS2" style="display:none"><h2 style="font-size:5.4vw">Escolha o pacote</h2><div id="rnPk"></div></div>
+ <div class="er" id="rnEr"></div>
+</section>
+
 <section class="v ph" id="vPac">
  <div class="top"><img src="logo.png" alt=""><h1>Pagamento<small id="pcTv"></small></h1></div>
  <div class="card" id="pcC1">
   <h2 style="font-size:6vw" id="pcH"></h2>
+  <div id="pcMeio"><p class="s">Escolha o meio de pagamento:</p><button class="go" id="pcExp" style="display:block;width:100%">💳 Express — pelo número 921204050</button></div>
+  <div id="pcPg" style="display:none">
   <p class="s" id="pcPag"></p>
-  <div class="ft"><img id="pcF" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" style="border-radius:3vw;width:34vw;height:34vw"><button id="pcFb">📷 Enviar comprovativo</button></div>
+  <div class="ft"><img id="pcF" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" style="border-radius:3vw;width:34vw;height:34vw"><button id="pcFb">📎 Carregar o comprovativo</button></div>
   <input id="pcFi" type="file" accept="image/*" style="display:none">
   <button class="go" id="pcGo" style="display:none">✅ Enviar para o FF</button>
+  </div>
   <div class="er" id="pcEr"></div>
  </div>
  <div class="card" id="pcC2" style="display:none"><p class="s" id="pcSt" style="font-size:4.6vw;color:#fff"></p><a id="pcWa" class="go" style="display:none;text-align:center;text-decoration:none;background:#25D366" target="_blank" rel="noopener">💬 Falar com o gestor no WhatsApp</a></div>
@@ -373,7 +376,7 @@ h1 .ffk{display:none}
 <section class="v ph" id="vFila">
  <div class="top"><img src="logo.png" alt=""><h1><small id="fTv"></small></h1><button class="upd" id="fUpd" type="button" title="Actualizar" aria-label="Actualizar">🔄</button><button class="sair" id="fSair">🚪 Sair</button></div>
  <div class="st" id="fPf"></div>
- <div id="fAtt" style="display:none"><div class="atn">⚠️ <b>ATENÇÃO</b> — o contrato desta TV terminou.<br>Quer cantar de novo? Também pode solicitar o <b>serviço de karaoke online</b> pelo WhatsApp <b>921204050</b>.</div><a class="go" id="fAttB" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center;margin:2vw 0 3vw">💬 Pedir karaoke online no WhatsApp</a></div>
+ <div id="fAtt" style="display:none"><div class="atn">⚠️ <b>ATENÇÃO</b> — o contrato desta TV terminou.<br>🎤 Quer cantar de novo? Também pode solicitar o <b>serviço de karaoke online</b> pelo WhatsApp <b>921204050</b> e <b>instalar este aplicativo na sua TV gratuitamente</b>.</div><a class="go" id="fAttB" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center;margin:2vw 0 3vw">💬 Pedir karaoke online no WhatsApp</a></div>
  <div id="fLs"></div>
  <div id="fVez">A minha vez</div>
  <button class="go" id="fNovo" style="background:#222;color:#fff;border:.4vw solid #FFD400">➕ Pedir outra música</button>
@@ -386,7 +389,7 @@ h1 .ffk{display:none}
 </section>
 <section class="v ph" id="vSgBad">
  <div class="top"><img src="logo.png" alt=""><h1><span class="ffk">FF KARAOKE · TV</span></h1></div>
- <div class="mid"><div class="ok">⚠️</div><h2 id="xT"></h2><p class="s" id="xX"></p><div id="xWa" style="display:none;margin-top:4vw"><div class="atn">⚠️ <b>ATENÇÃO</b><br>Quer cantar de novo? Também pode solicitar o <b>serviço de karaoke online</b> pelo WhatsApp <b>921204050</b>.</div><a class="go" id="xWaB" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center;margin-top:3vw">💬 Pedir karaoke online no WhatsApp</a></div></div>
+ <div class="mid"><div class="ok">⚠️</div><h2 id="xT"></h2><p class="s" id="xX"></p><div id="xWa" style="display:none;margin-top:4vw"><div class="atn">⚠️ <b>ATENÇÃO</b><br>🎤 Quer cantar de novo? Também pode solicitar o <b>serviço de karaoke online</b> pelo WhatsApp <b>921204050</b> e <b>instalar este aplicativo na sua TV gratuitamente</b>.</div><a class="go" id="xWaB" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center;margin-top:3vw">💬 Pedir karaoke online no WhatsApp</a></div></div>
 </section>
 
 <script>
@@ -2694,12 +2697,12 @@ var qrcode = function() {
 (function(){
 /* ============ CONFIGURAÇÃO ============ */
 var CFG={DB:'https://pedidosdemusicas-5bbe6-default-rtdb.europe-west1.firebasedatabase.app',
-  SITE:(function(){try{if(location.protocol==='https:'&&/\.github\.io$/.test(location.hostname))return location.origin+location.pathname.replace(/[^\/]*$/,'')}catch(e){}return 'https://ffkaraoke.github.io/ffk-tv/'})(),WA:'244921204050',WA_TXT:'921204050',
+  SITE:(function(){try{if(location.protocol==='https:'&&/\.github\.io$/.test(location.hostname))return location.origin+location.pathname.replace(/[^\/]*$/,'')}catch(e){}return 'https://ffkaraoke.github.io/ffk-tv/'})(),WA:'244955099159',WA_TXT:'955099159',
   TESTE:3600,                 /* segundos de teste ao registar (1 hora) */
   PACOTES:[2,4],PRECOS:{2:'10 000 Kz',4:'15 000 Kz'},          /* horas dos pacotes que a pessoa pode pedir */
   SYNC:30,POLL:6,ESPERA:60,ESTILO:'br',FUNDO:'musica-fundo.mp3',VOZ:false,FUNDO_VOL:0.8,FUNDO_DUCK:0.25,
   LISTA:'https://ffkaraoke.github.io/ffk-musicas/disponiveis.json',
-  PAGAMENTO:'Faça o pagamento do pacote e envie aqui a fotografia do comprovativo. Se precisar dos dados de pagamento, o gestor envia-os pelo WhatsApp.'};
+  PAGAMENTO:'Pague por Express para o número 921204050. Depois escolha o ficheiro do comprovativo e envie.'};
 var _e=+(/[?&]espera=(\d+)/.exec(location.search)||[])[1];if(_e>=3&&_e<=120)CFG.ESPERA=_e;
 function $(i){return document.getElementById(i)}
 function show(id){var a=document.querySelectorAll('.v'),i;for(i=0;i<a.length;i++)a[i].className=a[i].className.replace(/\s*\bon\b/g,'');$(id).className+=' on';try{var vs=document.querySelectorAll('video.lgv');for(i=0;i<vs.length;i++){if(vs[i].closest('.v.on')){var p=vs[i].play();if(p&&p.catch)p.catch(function(){})}else vs[i].pause()}}catch(e){}}
@@ -2742,6 +2745,15 @@ function verVersao(){try{fetch(CFG.DB+'/tv/config/versao.json').then(function(r)
  try{localStorage.setItem('ffk_ver',String(v))}catch(e){}
  if(o!==null&&o!==String(v))actualizaApp()}).catch(function(){})}catch(e){}}
 setTimeout(verVersao,4000);setInterval(verVersao,90000);
+var RNV=param('renova');
+if(RNV&&okId(RNV)){
+  var rnReg=null,rnCod=RNV.slice(0,6).toUpperCase();function rnEr(t){$('rnEr').textContent=t}
+  api('GET','tv/regs/'+RNV).then(function(g){if(!g.ok||!g.j){$('rnS1').style.display='none';rnEr('TV não encontrada. Confirme se o QR é o da TV certa.');show('vRen');return}rnReg=g.j;$('rnTv').textContent=rnReg.nome;show('vRen')}).catch(function(){rnEr('Sem ligação ao servidor.');show('vRen')});
+  $('rnOk').onclick=function(){var v=$('rnC').value.replace(/\s/g,'').toUpperCase();if(v!==rnCod){rnEr('Código incorrecto. Veja o código no ecrã da TV.');return}if(!rnReg){rnEr('A carregar… tente outra vez.');return}rnEr('');$('rnS1').style.display='none';$('rnS2').style.display='block';
+    var h='',i;for(i=0;i<CFG.PACOTES.length;i++)h+='<button class="go" data-h="'+CFG.PACOTES[i]+'" style="margin:2vw 0;display:block;width:100%">'+CFG.PACOTES[i]+' horas'+(CFG.PRECOS[CFG.PACOTES[i]]?' · '+CFG.PRECOS[CFG.PACOTES[i]]:'')+'</button>';$('rnPk').innerHTML=h;
+    var bs=$('rnPk').querySelectorAll('button'),j;for(j=0;j<bs.length;j++)bs[j].onclick=function(){var hh=+this.getAttribute('data-h'),id=pid();rnEr('A criar o pedido…');
+      api('PUT','tv/pacotes/'+id,{tvid:RNV,nome:rnReg.nome,tel:rnReg.tel,horas:hh,ts:Date.now(),estado:'novo'}).then(function(r){if(r.ok){location.href=location.href.split('?')[0]+'?pac='+id+'&v='+BUILD}else rnEr('Não foi possível criar o pedido ('+r.st+'). Fale com o FF pelo WhatsApp '+CFG.WA_TXT+'.')}).catch(function(){rnEr('Sem ligação à internet.')})}};
+  return}
 var PCP=param('pac');
 if(PCP&&okId(PCP)){
   var pcFoto='',pcP=null;
@@ -2749,7 +2761,7 @@ if(PCP&&okId(PCP)){
   function pcStatus(){api('GET','tv/pacotes/'+PCP).then(function(g){if(!g.ok||!g.j)return;var p=g.j,t='',a=$('pcWa');
     if(p.estado==='novo'){$('pcC2').style.display='none';return}
     $('pcC1').style.display='none';$('pcC2').style.display='block';
-    if(p.estado==='comprovativo'&&!p.gestor)t='✔ Comprovativo enviado. A aguardar que um gestor o analise. Pode fechar esta página.';
+    if(p.estado==='comprovativo'&&!p.gestor)t='✔ Comprovativo enviado. Aguarde: a TV volta a abrir sozinha depois de o administrador confirmar o pagamento. Pode fechar esta página.';
     else if(p.estado==='comprovativo')t='O gestor '+(p.gnome||'')+' está a analisar o seu comprovativo.';
     else if(p.estado==='feito')t='✔ Pagamento confirmado! Recibo '+(p.recibo||'')+'. A TV abre sozinha.';
     else if(p.estado==='recusado')t='O pedido foi recusado'+(p.gnome?' por '+p.gnome:'')+'. Fale com o gestor.';
@@ -2758,6 +2770,7 @@ if(PCP&&okId(PCP)){
   api('GET','tv/pacotes/'+PCP).then(function(g){if(!g.ok||!g.j){$('pcH').textContent='Pedido não encontrado';show('vPac');return}pcP=g.j;
     $('pcTv').textContent=pcP.nome;$('pcH').textContent='Pacote de '+pcP.horas+' horas'+(CFG.PRECOS[pcP.horas]?' · '+CFG.PRECOS[pcP.horas]:'');$('pcPag').textContent=CFG.PAGAMENTO;show('vPac');
     if(pcP.estado!=='novo')pcStatus()}).catch(function(){$('pcH').textContent='Sem ligação ao servidor';show('vPac')});
+  $('pcExp').onclick=function(){$('pcMeio').style.display='none';$('pcPg').style.display='block';$('pcPag').textContent='Pague '+(pcP&&CFG.PRECOS[pcP.horas]?CFG.PRECOS[pcP.horas]+' ':'')+'por Express para o número 921204050. Depois escolha o ficheiro do comprovativo e envie.'};
   $('pcFb').onclick=function(){$('pcFi').click()};
   $('pcFi').onchange=function(){var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){
     var s=Math.min(1,1280/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);
@@ -2792,7 +2805,7 @@ if(C&&okId(C)){
       $('xT').textContent='Saiu 👋';$('xX').textContent='Os seus dados desta TV foram apagados deste telemóvel. Para voltar, aponte a câmara ao QR da TV.';show('vSgBad')})}
   $('gSair').onclick=sair;$('fSair').onclick=sair;
   $('gN').oninput=function(){P[AT].nome=this.value;gravaP();atualizaPf()};
-  function bad(t,x){$('xT').textContent=t;var w=/karaoke online/.test(x);$('xX').textContent=w?x.split(' Quer cantar')[0]:x;$('xWa').style.display=w?'block':'none';if(w)$('xWaB').href='https://wa.me/'+CFG.WA+'?text='+encodeURIComponent('Olá! O contrato da TV terminou e quero solicitar o serviço de karaoke online.');show('vSgBad')}
+  function bad(t,x){$('xT').textContent=t;var w=/karaoke online/.test(x);$('xX').textContent=w?x.split(' 🎤 Quer cantar')[0]:x;$('xWa').style.display=w?'block':'none';if(w)$('xWaB').href='https://wa.me/244921204050?text='+encodeURIComponent('Olá! O contrato da TV terminou e quero solicitar o serviço de karaoke online.');show('vSgBad')}
   function norm(s){s=String(s).toLowerCase();try{s=s.normalize('NFD')}catch(e){}return s.replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
   function lev(a,b){var m=a.length,n=b.length,i,j,p=[],c;if(!m)return n;if(!n)return m;for(j=0;j<=n;j++)p[j]=j;
     for(i=1;i<=m;i++){var u=[i];for(j=1;j<=n;j++){c=a[i-1]===b[j-1]?0:1;u[j]=Math.min(p[j]+1,u[j-1]+1,p[j-1]+c)}p=u}return p[n]}
@@ -2812,8 +2825,8 @@ if(C&&okId(C)){
       if(!g.ok||!g.j){bad('TV não encontrada','Confirme se o QR é o da TV certa.');return false}
       reg={nome:g.j.nome,estado:g.j.estado,teste:g.j.teste||3600};
       return Promise.all([api('GET','tv/uso/'+C),api('GET','tv/cred/'+C)]).then(function(r){reg.u=r[0].ok?r[0].j:0;reg.c=r[1].ok?r[1].j:0;
-        if(reg.estado!=='ativo'){bad('TV indisponível','Esta TV está suspensa ou o contrato foi encerrado. Quer cantar de novo? Também pode solicitar o serviço de karaoke online pelo WhatsApp 921204050.');return false}
-        if(!livre()){bad('TV sem tempo','O tempo de uso desta TV terminou. Fale com o dono da TV. Quer cantar de novo? Também pode solicitar o serviço de karaoke online pelo WhatsApp 921204050.');return false}
+        if(reg.estado!=='ativo'){bad('TV indisponível','Esta TV está suspensa ou o contrato foi encerrado. 🎤 Quer cantar de novo? Também pode solicitar o serviço de karaoke online pelo WhatsApp 921204050 e instalar este aplicativo na sua TV gratuitamente.');return false}
+        if(!livre()){bad('TV sem tempo','O tempo de uso desta TV terminou. Fale com o dono da TV. 🎤 Quer cantar de novo? Também pode solicitar o serviço de karaoke online pelo WhatsApp 921204050 e instalar este aplicativo na sua TV gratuitamente.');return false}
         $('gTv').textContent=reg.nome;return true})}).catch(function(e){bad('Sem ligação ao servidor','Verifique a internet e tente outra vez. Detalhe: '+String(e&&e.message?e.message:e).slice(0,80));return false})}
   function achata(o,k,out,d){if(!o||typeof o!=='object'||d>3)return;if(typeof o.t==='string'){out[k]=o;return}var c;for(c in o)achata(o[c],k?k+'_'+c:c,out,d+1)}
   function monta(raw){var out={},k,it,n;for(k in raw){it=raw[k];n=norm(it.t+' '+(it.a||''));out[k]={t:it.t,a:it.a||'',v:it.v?1:0,nm:n,tk:n.split(' ')}}return out}
@@ -2865,7 +2878,7 @@ if(C&&okId(C)){
   try{meus=JSON.parse(sv(KT('ffktv_my'))||'[]').filter(function(m){return Date.now()-m.ts<8*3600*1000})}catch(e){meus=[]}
   meus.forEach(function(m){if(!m.perfil)m.perfil=AT});
   function gravaMeus(){sv(KT('ffktv_my'),JSON.stringify(meus))}
-  function verContrato(){if(!C)return;Promise.all([api('GET','tv/regs/'+C),api('GET','tv/uso/'+C),api('GET','tv/cred/'+C)]).then(function(r){try{var g=r[0].ok&&r[0].j;if(!g)return;var rr=(g.teste||3600)+(r[2].ok&&+r[2].j||0)-(r[1].ok&&+r[1].j||0),fim=g.estado!=='ativo'||rr<=0;$('fAtt').style.display=fim?'block':'none';if(fim)$('fAttB').href='https://wa.me/'+CFG.WA+'?text='+encodeURIComponent('Olá! O contrato da TV terminou e quero solicitar o serviço de karaoke online.')}catch(e){}}).catch(function(){})}
+  function verContrato(){if(!C)return;Promise.all([api('GET','tv/regs/'+C),api('GET','tv/uso/'+C),api('GET','tv/cred/'+C)]).then(function(r){try{var g=r[0].ok&&r[0].j;if(!g)return;var rr=(g.teste||3600)+(r[2].ok&&+r[2].j||0)-(r[1].ok&&+r[1].j||0),fim=g.estado!=='ativo'||rr<=0;$('fAtt').style.display=fim?'block':'none';if(fim)$('fAttB').href='https://wa.me/244921204050?text='+encodeURIComponent('Olá! O contrato da TV terminou e quero solicitar o serviço de karaoke online.')}catch(e){}}).catch(function(){})}
   setInterval(function(){if($('vFila').className.indexOf('on')>=0)verContrato()},45000);
   function atualizaFila(){if($('vFila').className.indexOf('on')<0)return;if(!window.__vc||Date.now()-window.__vc>20000){window.__vc=Date.now();verContrato()}
     api('GET','tv/fila/'+C+'?orderBy=%22$key%22&limitToFirst=40').then(function(g){if(!g.ok)return;var f=g.j||{},ks=Object.keys(f).sort(),h='',i,m,p,restam=[],L=[];
@@ -2943,7 +2956,7 @@ function registar(d){var er=$('fEr'),b=$('fGo');b.disabled=true;er.textContent='
   .then(function(r){b.disabled=false;er.textContent='';entra(r.j||d)})
   .catch(function(e){b.disabled=false;er.textContent=e&&e.m?e.m:'Sem ligação ao servidor. Carregue em «Testar ligação» para ver o motivo. (Detalhe: '+String(e&&e.message?e.message:e).slice(0,80)+')'})}
 var susp=false;
-function mostraSusp(){susp=true;if(!MC.sp)MC.sp=setInterval(function(){if(susp)poll()},2500);var enc=R&&R.estado==='encerrado';$('bH').textContent=enc?'Contrato encerrado':'Acesso suspenso';$('bTx').textContent=(enc?'O contrato desta TV foi encerrado. Peça um novo pacote ou fale com o FF pelo WhatsApp ':'O acesso desta TV está suspenso. Peça a activação com um pacote ou fale com o FF pelo WhatsApp ')+CFG.WA_TXT+'. Quer cantar de novo? Também pode solicitar o serviço de karaoke online pelo WhatsApp 921204050.';if(!sv('ffktv_pac')){show('vBad');try{$('bPed').focus()}catch(e){}}else mostraBloqueio()}
+function mostraSusp(){susp=true;if(!MC.sp)MC.sp=setInterval(function(){if(susp)poll()},2500);var enc=R&&R.estado==='encerrado';$('bH').textContent=enc?'Contrato encerrado':'Acesso suspenso';$('bTx').textContent=(enc?'O contrato desta TV foi encerrado. Peça um novo pacote ou fale com o FF pelo WhatsApp ':'O acesso desta TV está suspenso. Peça a activação com um pacote ou fale com o FF pelo WhatsApp ')+CFG.WA_TXT+'.';if(!sv('ffktv_pac')){show('vBad');try{$('bPed').focus()}catch(e){}}else mostraBloqueio()}
 function voltaActiva(){var was=arr;susp=false;if(R)R.estado='ativo';entra(R);if(was&&resta()>0){bloq=false;show('vMain')}}
 function entra(reg){R=reg;if(R.estado!=='ativo'){mostraSusp();return}
   $('mNome').textContent=R.nome;$('sTit').textContent='Bem-vindo, '+R.nome;qrTv();
@@ -3228,18 +3241,13 @@ document.addEventListener('keydown',function(e){var k=e.key||'';
 document.addEventListener('click',function(){if(esperaGesto){esperaGesto=false;msg('');tentaPlay()}});
 
 
-function mostraBloqueio(){var h='',i,pid0=sv('ffktv_pac');$('lCod').textContent=ID.slice(0,6).toUpperCase();$('lZap').textContent=CFG.WA_TXT;
-  for(i=0;i<CFG.PACOTES.length;i++)h+='<button class="pk'+(CFG.PACOTES[i]===pacSel?' on':'')+'" data-h="'+CFG.PACOTES[i]+'">'+CFG.PACOTES[i]+' horas'+(CFG.PRECOS[CFG.PACOTES[i]]?' · '+CFG.PRECOS[CFG.PACOTES[i]]:'')+'</button>';
-  $('pks').innerHTML=h;var bs=$('pks').querySelectorAll('button'),j;for(j=0;j<bs.length;j++)bs[j].onclick=function(){pacSel=+this.getAttribute('data-h');mostraBloqueio()};
-  $('lEsc').style.display=pid0?'none':'block';$('lPx').style.display=pid0?'block':'none';$('lPs').textContent='';
-  show('vLock');if(pid0)pacEstado();else{try{bs[0].focus()}catch(e){}}}
+function mostraBloqueio(){$('lCod').textContent=ID.slice(0,6).toUpperCase();$('lZap').textContent=CFG.WA_TXT;try{desenhaQR($('qrR'),CFG.SITE+'?renova='+ID+'&v='+BUILD)}catch(e){}show('vLock')}
 function pacEstado(){var pid0=sv('ffktv_pac');if(!pid0||!R)return;
   api('GET','tv/pacotes/'+pid0).then(function(g){if(!g.ok)return;if(!g.j){sv('ffktv_pac',null);mostraBloqueio();return}var p=g.j,t='',b=$('lOut');
     if(p.estado==='novo')t='1) Pague o pacote de '+p.horas+' horas'+(CFG.PRECOS[p.horas]?' ('+CFG.PRECOS[p.horas]+')':'')+'.  2) Aponte a câmara ao QR e envie o comprovativo.';
     else if(p.estado==='comprovativo'&&!p.gestor)t='✔ Comprovativo recebido. A aguardar que um gestor o analise…';
     else if(p.estado==='comprovativo')t='O gestor '+(p.gnome||'')+' está a analisar o seu comprovativo'+(p.gtel?'. WhatsApp: '+p.gtel:'')+'.';
-    else if(p.estado==='feito')t='✔ Pagamento confirmado! Recibo '+(p.recibo||'')+'. Esta TV abre sozinha.';
-    else if(p.estado==='recusado')t='O pedido foi recusado'+(p.gnome?' por '+p.gnome:'')+'. Fale com o gestor ou escolha outro pacote.';
+    
     $('lPt').textContent=t;b.style.display=(p.estado==='novo'||p.estado==='recusado')?'inline-block':'none';$('lQb').style.display=(p.estado==='novo')?'inline-block':'none';
     if(p.estado==='novo'&&!$('lQb').getAttribute('data-p')){$('lQb').setAttribute('data-p','1');try{desenhaQR($('qrL'),CFG.SITE+'?pac='+pid0+'&v='+BUILD)}catch(e){}}}).catch(function(){})}
 $('bPed').onclick=function(){mostraBloqueio()};
