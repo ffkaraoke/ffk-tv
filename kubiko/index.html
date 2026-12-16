@@ -56,7 +56,7 @@ h3{margin:0 0 4px;font-size:18px}
 
 <!-- GESTOR -->
 <div id="vMain" class="hid">
- <div class="tabs"><button class="on" data-t="tvs">📺 TVs</button><button data-t="usr">👤 Utilizadores</button><button data-t="pac">📦 Pedidos<span class="b hid" id="nPac">0</span></button><button data-t="mus">🎵 Pedidos online<span class="b hid" id="nMus">0</span></button><button data-t="ges">👥 Gestores</button><button class="s" id="bAct">↻ Actualizar</button></div>
+ <div class="tabs"><button class="on" data-t="tvs">📺 Contratos online</button><button data-t="pac">📦 Contratos pendentes<span class="b hid" id="nPac">0</span></button><button data-t="usr">👤 Contratos</button><button data-t="mus">🎵 Pedidos de Músicas<span class="b hid" id="nMus">0</span></button><button data-t="ges">👥 Gestores</button><button class="s" id="bAct">↻ Actualizar</button></div>
  <div class="er" id="gEr"></div>
  <div id="tTvs"></div><div id="tUsr" class="hid"></div><div id="tPac" class="hid"></div><div id="tMus" class="hid"></div><div id="tGes" class="hid"></div>
 </div>
@@ -157,7 +157,7 @@ function tvCard(id){var g=D.regs[id],r=resta(id);
 function pintaTvs(){var ids=Object.keys(D.regs).sort(function(a,b){return(D.regs[b].criado||0)-(D.regs[a].criado||0)}),h='',i,ac=[],fim=[];
   if(!ids.length)h='<div class="card m">Ainda não há TVs registadas.</div>';
   for(i=0;i<ids.length;i++){(resta(ids[i])>0?ac:fim).push(ids[i])}
-  if(ids.length)h+='<h3 style="margin:14px 0 6px">📺 Com tempo ('+ac.length+')</h3>'+(ac.length?'':'<div class="card m">Nenhuma.</div>');
+  if(ids.length)h+='<h3 style="margin:14px 0 6px">📺 Contratos online – com tempo ('+ac.length+')</h3>'+(ac.length?'':'<div class="card m">Nenhuma.</div>');
   for(i=0;i<ac.length;i++)h+=tvCard(ac[i]);
   if(fim.length){h+='<h3 style="margin:18px 0 6px;color:#ff9a9a">⏰ Tempo terminado – por renovar ('+fim.length+')</h3><div class="m" style="margin-bottom:6px">Clientes que gastaram o tempo e ainda não renovaram. Fale com eles no WhatsApp e dê horas; passam para «Com tempo» automaticamente.</div>';
     for(i=0;i<fim.length;i++)h+=tvCard(fim[i])}
@@ -280,7 +280,7 @@ function pintaPac(){var ks=Object.keys(D.pac).sort(function(a,b){return(D.pac[b]
     else if(p.gestor===ME.e&&hist.split('class="card"').length<=15){hist+=cab+'</div></div>'}}
   if(SEEN&&novos){bip();document.title='('+novos+') FF-KARAOKEKUBIKO'}else if(!nAb)document.title='FF-KARAOKEKUBIKO · Gestor';
   SEEN={};for(i=0;i<ks.length;i++)SEEN[ks[i]]=1;
-  $('tPac').innerHTML='<h3 style="margin:4px 0 8px">🙋 Pedidos novos'+(nAb?' ('+nAb+')':'')+'</h3><div class="hint" style="margin:0 0 8px">Todos os gestores vêem estes pedidos ao mesmo tempo. Quem carregar primeiro em «Atender» fica com o pedido, e ele desaparece para os outros.</div>'+(abertos||'<div class="card m">Sem pedidos novos.</div>')
+  $('tPac').innerHTML='<h3 style="margin:4px 0 8px">🙋 Contratos pendentes'+(nAb?' ('+nAb+')':'')+'</h3><div class="hint" style="margin:0 0 8px">Todos os gestores vêem estes pedidos ao mesmo tempo. Quem carregar primeiro em «Atender» fica com o pedido, e ele desaparece para os outros.</div>'+(abertos||'<div class="card m">Sem pedidos novos.</div>')
     +'<h3 style="margin:16px 0 8px">📌 Os meus pedidos</h3>'+(meus||'<div class="card m">Não tem pedidos em curso.</div>')+(hist?'<h3 style="margin:16px 0 8px">🗂 Histórico</h3>'+hist:'');
   liga($('tPac'));for(k in CP){var el=$('cp_'+k);if(el)el.innerHTML=CP[k]}var b=$('nPac');b.textContent=nAb;b.className=nAb?'b':'b hid'}
 /* ---------- gestores ---------- */
@@ -333,7 +333,7 @@ function pintaUsr(){var ids=Object.keys(D.regs||{}).sort(function(a,b){return(D.
    h+='<div style="margin-top:8px">'+(tel?'<a class="bt s" target="_blank" rel="noopener" href="https://wa.me/244'+esc(tel)+'">💬 WhatsApp</a>':'')+'</div></div>'}
   h+='</div>'}
  if(!n)h+='<div class="card m">Ninguém encontrado.</div>';
- var el=$('tUsr');el.innerHTML='<h3 style="margin:4px 0 8px">👤 Utilizadores ('+n+')</h3><div class="hint" style="margin:0 0 8px">Todos os que já usaram o programa: nome, telefone, data do registo e quantos contratos (pacotes confirmados). Toque num nome para ver o histórico.</div>'+h;
+ var el=$('tUsr');el.innerHTML='<h3 style="margin:4px 0 8px">👤 Contratos – todos os utilizadores ('+n+')</h3><div class="hint" style="margin:0 0 8px">Todos os que já usaram o programa: nome, telefone, data do registo e quantos contratos (pacotes confirmados). Toque num nome para ver o histórico.</div>'+h;
  var qi=$('uQ');if(qi){qi.oninput=function(){UQ=qi.value;var p=qi.selectionStart;pintaUsr();var nq=$('uQ');nq.focus();try{nq.setSelectionRange(p,p)}catch(e){}}}
  var rs=el.querySelectorAll('[data-u]'),k;for(k=0;k<rs.length;k++)rs[k].onclick=function(){var u=this.getAttribute('data-u');UA=UA===u?'':u;pintaUsr()}}
 /* ALARME de pedido novo de música */
