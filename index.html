@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt"><head><meta charset="utf-8">
+<html lang="pt"><head><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0a0408">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>FF KARAOKE · TV</title>
@@ -174,6 +174,7 @@ h1 .ffk{display:none}
 .tg2{display:inline-block;font-size:3.4vw;font-weight:800;color:#000;background:#FFD400;border-radius:99px;padding:.6vw 3vw;margin-bottom:2vw}
 .lm{background:#222;color:#fff;border:.4vw solid #FFD400;font-size:4.2vw;padding:3vw 5vw;margin-top:3vw;width:100%}.lm[disabled]{opacity:.4;border-color:#555}
 .ln{display:flex;align-items:center;background:rgba(255,255,255,.06);border:.3vw solid #444;border-radius:3vw;padding:1.8vw 2.2vw;margin:1.6vw 0}
+.atn{background:rgba(255,212,0,.16);border:.5vw solid #FFD400;border-radius:3vw;padding:3.5vw;color:#fff;font-size:4vw;line-height:1.35;text-align:left}
 .ln.vez{border-color:#FFD400;background:rgba(255,212,0,.14)}
 #fVez{text-align:center;font-weight:800;font-size:4.6vw;color:#FFD400;margin:3vw 0}
 #fVez.pisca{text-shadow:none;font-size:7vw;color:#000;background:#FFD400;border-radius:3vw;padding:3vw;animation:vzP .7s steps(2,start) infinite}
@@ -326,6 +327,7 @@ h1 .ffk{display:none}
   </div>
   <div class="er" id="lPs" style="color:#ff9a9a;margin:1vmin 0"></div>
   <p class="s" style="margin-top:1.4vmin;font-size:2vmin">Código da TV: <b style="color:#FFD400" id="lCod"></b> · WhatsApp do FF <b style="color:#FFD400" id="lZap"></b><br>Esta página abre sozinha quando o pagamento for confirmado.</p>
+  <p class="s" style="margin-top:2vmin;font-size:2.6vmin;color:#FFD400;font-weight:700;border:.3vmin solid #FFD400;border-radius:2vmin;padding:1.4vmin 2.4vmin">🎤 Quer cantar de novo? Também pode solicitar o serviço de karaoke online pelo WhatsApp 921204050.</p>
  </div>
 </section>
 
@@ -371,6 +373,7 @@ h1 .ffk{display:none}
 <section class="v ph" id="vFila">
  <div class="top"><img src="logo.png" alt=""><h1><small id="fTv"></small></h1><button class="upd" id="fUpd" type="button" title="Actualizar" aria-label="Actualizar">🔄</button><button class="sair" id="fSair">🚪 Sair</button></div>
  <div class="st" id="fPf"></div>
+ <div id="fAtt" style="display:none"><div class="atn">⚠️ <b>ATENÇÃO</b> — o contrato desta TV terminou.<br>Quer cantar de novo? Também pode solicitar o <b>serviço de karaoke online</b> pelo WhatsApp <b>921204050</b>.</div><a class="go" id="fAttB" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center;margin:2vw 0 3vw">💬 Pedir karaoke online no WhatsApp</a></div>
  <div id="fLs"></div>
  <div id="fVez">A minha vez</div>
  <button class="go" id="fNovo" style="background:#222;color:#fff;border:.4vw solid #FFD400">➕ Pedir outra música</button>
@@ -383,7 +386,7 @@ h1 .ffk{display:none}
 </section>
 <section class="v ph" id="vSgBad">
  <div class="top"><img src="logo.png" alt=""><h1><span class="ffk">FF KARAOKE · TV</span></h1></div>
- <div class="mid"><div class="ok">⚠️</div><h2 id="xT"></h2><p class="s" id="xX"></p></div>
+ <div class="mid"><div class="ok">⚠️</div><h2 id="xT"></h2><p class="s" id="xX"></p><div id="xWa" style="display:none;margin-top:4vw"><div class="atn">⚠️ <b>ATENÇÃO</b><br>Quer cantar de novo? Também pode solicitar o <b>serviço de karaoke online</b> pelo WhatsApp <b>921204050</b>.</div><a class="go" id="xWaB" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center;margin-top:3vw">💬 Pedir karaoke online no WhatsApp</a></div></div>
 </section>
 
 <script>
@@ -2789,7 +2792,7 @@ if(C&&okId(C)){
       $('xT').textContent='Saiu 👋';$('xX').textContent='Os seus dados desta TV foram apagados deste telemóvel. Para voltar, aponte a câmara ao QR da TV.';show('vSgBad')})}
   $('gSair').onclick=sair;$('fSair').onclick=sair;
   $('gN').oninput=function(){P[AT].nome=this.value;gravaP();atualizaPf()};
-  function bad(t,x){$('xT').textContent=t;$('xX').textContent=x;show('vSgBad')}
+  function bad(t,x){$('xT').textContent=t;var w=/karaoke online/.test(x);$('xX').textContent=w?x.split(' Quer cantar')[0]:x;$('xWa').style.display=w?'block':'none';if(w)$('xWaB').href='https://wa.me/'+CFG.WA+'?text='+encodeURIComponent('Olá! O contrato da TV terminou e quero solicitar o serviço de karaoke online.');show('vSgBad')}
   function norm(s){s=String(s).toLowerCase();try{s=s.normalize('NFD')}catch(e){}return s.replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
   function lev(a,b){var m=a.length,n=b.length,i,j,p=[],c;if(!m)return n;if(!n)return m;for(j=0;j<=n;j++)p[j]=j;
     for(i=1;i<=m;i++){var u=[i];for(j=1;j<=n;j++){c=a[i-1]===b[j-1]?0:1;u[j]=Math.min(p[j]+1,u[j-1]+1,p[j-1]+c)}p=u}return p[n]}
@@ -2809,8 +2812,8 @@ if(C&&okId(C)){
       if(!g.ok||!g.j){bad('TV não encontrada','Confirme se o QR é o da TV certa.');return false}
       reg={nome:g.j.nome,estado:g.j.estado,teste:g.j.teste||3600};
       return Promise.all([api('GET','tv/uso/'+C),api('GET','tv/cred/'+C)]).then(function(r){reg.u=r[0].ok?r[0].j:0;reg.c=r[1].ok?r[1].j:0;
-        if(reg.estado!=='ativo'){bad('TV indisponível','Esta TV está suspensa.');return false}
-        if(!livre()){bad('TV sem tempo','O tempo de uso desta TV terminou. Fale com o dono da TV.');return false}
+        if(reg.estado!=='ativo'){bad('TV indisponível','Esta TV está suspensa ou o contrato foi encerrado. Quer cantar de novo? Também pode solicitar o serviço de karaoke online pelo WhatsApp 921204050.');return false}
+        if(!livre()){bad('TV sem tempo','O tempo de uso desta TV terminou. Fale com o dono da TV. Quer cantar de novo? Também pode solicitar o serviço de karaoke online pelo WhatsApp 921204050.');return false}
         $('gTv').textContent=reg.nome;return true})}).catch(function(e){bad('Sem ligação ao servidor','Verifique a internet e tente outra vez. Detalhe: '+String(e&&e.message?e.message:e).slice(0,80));return false})}
   function achata(o,k,out,d){if(!o||typeof o!=='object'||d>3)return;if(typeof o.t==='string'){out[k]=o;return}var c;for(c in o)achata(o[c],k?k+'_'+c:c,out,d+1)}
   function monta(raw){var out={},k,it,n;for(k in raw){it=raw[k];n=norm(it.t+' '+(it.a||''));out[k]={t:it.t,a:it.a||'',v:it.v?1:0,nm:n,tk:n.split(' ')}}return out}
@@ -2862,7 +2865,9 @@ if(C&&okId(C)){
   try{meus=JSON.parse(sv(KT('ffktv_my'))||'[]').filter(function(m){return Date.now()-m.ts<8*3600*1000})}catch(e){meus=[]}
   meus.forEach(function(m){if(!m.perfil)m.perfil=AT});
   function gravaMeus(){sv(KT('ffktv_my'),JSON.stringify(meus))}
-  function atualizaFila(){if($('vFila').className.indexOf('on')<0)return;
+  function verContrato(){if(!C)return;Promise.all([api('GET','tv/regs/'+C),api('GET','tv/uso/'+C),api('GET','tv/cred/'+C)]).then(function(r){try{var g=r[0].ok&&r[0].j;if(!g)return;var rr=(g.teste||3600)+(r[2].ok&&+r[2].j||0)-(r[1].ok&&+r[1].j||0),fim=g.estado!=='ativo'||rr<=0;$('fAtt').style.display=fim?'block':'none';if(fim)$('fAttB').href='https://wa.me/'+CFG.WA+'?text='+encodeURIComponent('Olá! O contrato da TV terminou e quero solicitar o serviço de karaoke online.')}catch(e){}}).catch(function(){})}
+  setInterval(function(){if($('vFila').className.indexOf('on')>=0)verContrato()},45000);
+  function atualizaFila(){if($('vFila').className.indexOf('on')<0)return;if(!window.__vc||Date.now()-window.__vc>20000){window.__vc=Date.now();verContrato()}
     api('GET','tv/fila/'+C+'?orderBy=%22$key%22&limitToFirst=40').then(function(g){if(!g.ok)return;var f=g.j||{},ks=Object.keys(f).sort(),h='',i,m,p,restam=[],L=[];
       for(i=0;i<meus.length;i++){m=meus[i];p=ks.indexOf(m.pid);if(p<0){if(!cancelados[m.pid])fimMsg={t:m.t,ts:Date.now(),k:m.k,a:m.a,perfil:m.perfil,rep:m.rep||0};continue}restam.push(m);L.push({m:m,p:p,d:f[m.pid]})}
       L.sort(function(a,b){return a.p-b.p});
@@ -2938,7 +2943,7 @@ function registar(d){var er=$('fEr'),b=$('fGo');b.disabled=true;er.textContent='
   .then(function(r){b.disabled=false;er.textContent='';entra(r.j||d)})
   .catch(function(e){b.disabled=false;er.textContent=e&&e.m?e.m:'Sem ligação ao servidor. Carregue em «Testar ligação» para ver o motivo. (Detalhe: '+String(e&&e.message?e.message:e).slice(0,80)+')'})}
 var susp=false;
-function mostraSusp(){susp=true;if(!MC.sp)MC.sp=setInterval(function(){if(susp)poll()},2500);var enc=R&&R.estado==='encerrado';$('bH').textContent=enc?'Contrato encerrado':'Acesso suspenso';$('bTx').textContent=(enc?'O contrato desta TV foi encerrado. Peça um novo pacote ou fale com o FF pelo WhatsApp ':'O acesso desta TV está suspenso. Peça a activação com um pacote ou fale com o FF pelo WhatsApp ')+CFG.WA_TXT+'.';if(!sv('ffktv_pac')){show('vBad');try{$('bPed').focus()}catch(e){}}else mostraBloqueio()}
+function mostraSusp(){susp=true;if(!MC.sp)MC.sp=setInterval(function(){if(susp)poll()},2500);var enc=R&&R.estado==='encerrado';$('bH').textContent=enc?'Contrato encerrado':'Acesso suspenso';$('bTx').textContent=(enc?'O contrato desta TV foi encerrado. Peça um novo pacote ou fale com o FF pelo WhatsApp ':'O acesso desta TV está suspenso. Peça a activação com um pacote ou fale com o FF pelo WhatsApp ')+CFG.WA_TXT+'. Quer cantar de novo? Também pode solicitar o serviço de karaoke online pelo WhatsApp 921204050.';if(!sv('ffktv_pac')){show('vBad');try{$('bPed').focus()}catch(e){}}else mostraBloqueio()}
 function voltaActiva(){var was=arr;susp=false;if(R)R.estado='ativo';entra(R);if(was&&resta()>0){bloq=false;show('vMain')}}
 function entra(reg){R=reg;if(R.estado!=='ativo'){mostraSusp();return}
   $('mNome').textContent=R.nome;$('sTit').textContent='Bem-vindo, '+R.nome;qrTv();
@@ -3257,5 +3262,16 @@ show('vForm');setTimeout(function(){try{$('fN').focus()}catch(e){}},200);
 api('GET','tv/regs/'+ID).then(function(g){if(g.ok&&g.j)entra(g.j)}).catch(function(){});
 window.__tv={get uso(){return uso},set uso(v){uso=v},get cred(){return cred}};
 })();
+</script>
+<script>
+(function(){try{var ua=navigator.userAgent,wv=/; wv\)/.test(ua),ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),st=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+if(st||wv)return;var dp=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
+var b=document.createElement('button');b.type='button';b.id='instApp';b.textContent='📲 Instalar no telemóvel';b.style.cssText='display:none;position:fixed;left:3vw;bottom:3vw;z-index:99990;background:#e8e8ee;color:#000;border:0;border-radius:99px;padding:2.4vw 4vw;font:700 3.4vw sans-serif;box-shadow:0 0 14px #000';document.body.appendChild(b);
+function ve(){var ok=!!document.querySelector('.v.ph.on');b.style.display=ok?'block':'none'}setInterval(ve,800);ve();
+b.onclick=function(){if(dp){dp.prompt();try{dp.userChoice.then(function(){dp=null;b.style.display='none'})}catch(e){}return}
+var o=document.createElement('div');o.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:5vw';
+o.innerHTML='<div style="background:#14080f;border:2px solid #ff4f93;border-radius:4vw;padding:5vw;color:#fff;font:4vw sans-serif;max-width:480px;width:100%"><b style="font-size:5vw;color:#FFD400">📲 Instalar no telemóvel</b><p>'+(ios?'No <b>iPhone</b> (use o <b>Safari</b>):<br>1. Toque em <b>Partilhar</b> (o quadrado com a seta ↑).<br>2. Escolha <b>«Adicionar ao ecrã principal»</b>.<br>3. Toque em <b>Adicionar</b>.':'No <b>Android</b> (use o <b>Chrome</b>):<br>1. Toque nos três pontos <b>⋮</b> no canto.<br>2. Escolha <b>«Instalar aplicação»</b> ou <b>«Adicionar ao ecrã inicial»</b>.')+'</p><p style="opacity:.7;font-size:3.4vw">É opcional. Pode continuar a usar sem instalar.</p><button style="width:100%;padding:3.5vw;border:0;border-radius:3vw;background:#FFD400;font:700 4.4vw sans-serif" id="instX">Fechar</button></div>';
+document.body.appendChild(o);o.querySelector('#instX').onclick=function(){document.body.removeChild(o)}}}catch(e){}})();
 </script>
 </body></html>
