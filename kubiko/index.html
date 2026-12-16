@@ -120,6 +120,8 @@ $('bSair').onclick=function(){A=null;sv('kb_auth',null);mostra(false)};
 var tab='tvs',D={regs:{},uso:{},cred:{}};
 var tabs=document.querySelectorAll('.tabs button[data-t]');
 function vai(t){tab=t;var i;for(i=0;i<tabs.length;i++)tabs[i].className=tabs[i].getAttribute('data-t')===t?'on':'';$('tTvs').className=t==='tvs'?'':'hid';$('tPac').className=t==='pac'?'':'hid';$('tUsr').className=t==='usr'?'':'hid';$('tEnc').className=t==='enc'?'':'hid';$('tMus').className=t==='mus'?'':'hid';$('tGes').className=t==='ges'?'':'hid'}
+function dono(){return !!ME&&String(ME.e||'').indexOf(DOM)<0}
+function papel(){var i,t,d=dono();for(i=0;i<tabs.length;i++){t=tabs[i].getAttribute('data-t');tabs[i].style.display=(d||t==='mus')?'':'none'}if(!d&&tab!=='mus')vai('mus')}
 for(var i=0;i<tabs.length;i++)tabs[i].onclick=function(){vai(this.getAttribute('data-t'))};
 $('bAct').onclick=function(){carrega()};
 function toast(t,bad){var e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;max-width:92vw;padding:12px 18px;border-radius:12px;font:600 15px sans-serif;box-shadow:0 4px 18px #000a;text-align:center';document.body.appendChild(e)}
@@ -280,7 +282,7 @@ function pintaPac(){var ks=Object.keys(D.pac).sort(function(a,b){return(D.pac[b]
         +(p.estado==='comprovativo'?'<button class="s" data-a="ver" data-i="'+esc(k)+'">📎 Ver comprovativo</button><button class="g" data-a="ok" data-i="'+esc(k)+'">✔ Confirmar pagamento</button>':'<span class="m">O cliente ainda não enviou o comprovativo.</span>')
         +'<button class="r" data-a="pr" data-i="'+esc(k)+'">✖ Recusar</button><button class="s" data-a="lg" data-i="'+esc(k)+'">↩ Largar</button></div></div><div id="cp_'+esc(k)+'"></div></div>'}
     else if(p.gestor===ME.e&&hist.split('class="card"').length<=15){hist+=cab+'</div></div>'}}
-  if(SEEN&&novos){bip();document.title='('+novos+') FF-KARAOKEKUBIKO'}else if(!nAb)document.title='FF-KARAOKEKUBIKO · Gestor';
+  if(SEEN&&novos&&dono()){bip();document.title='('+novos+') FF-KARAOKEKUBIKO'}else if(!nAb)document.title='FF-KARAOKEKUBIKO · Gestor';
   SEEN={};for(i=0;i<ks.length;i++)SEEN[ks[i]]=1;
   $('tPac').innerHTML='<h3 style="margin:4px 0 8px">🙋 Contratos pendentes'+(nAb?' ('+nAb+')':'')+'</h3><div class="hint" style="margin:0 0 8px">Todos os gestores vêem estes pedidos ao mesmo tempo. Quem carregar primeiro em «Atender» fica com o pedido, e ele desaparece para os outros.</div>'+(abertos||'<div class="card m">Sem pedidos novos.</div>')
     +'<h3 style="margin:16px 0 8px">📌 Os meus pedidos</h3>'+(meus||'<div class="card m">Não tem pedidos em curso.</div>')+(hist?'<h3 style="margin:16px 0 8px">🗂 Histórico</h3>'+hist:'');
@@ -320,7 +322,7 @@ function entrar(email,senha){var m=/^(\d{9})(?:\.v\d+)?@gestor\.ffkaraoke\.inval
 var ME=null,SEEN=null,CP={},LG='',LISTA_URL='https://ffkaraoke.github.io/ffk-musicas/disponiveis.json',CATL=null,DISP={base:'',set:{},ex:{}};
 function arranque(){return db('GET','tv/gestores/'+A.u).catch(function(x){if(String(x.message)==='SEM_PERMISSAO')return null;throw x}).then(function(g){
     if(g)return g;
-    return db('PUT','tv/gestores/'+A.u,{nome:'Gestor principal',tel:'',email:A.e}).catch(function(x){if(String(x.message)==='SEM_PERMISSAO'){var e2=new Error('REGRAS');throw e2}throw x})}).then(function(g){ME={u:A.u,e:A.e,nome:g.nome||'Gestor',tel:g.tel||''};mostra(true);carrega();autoOn()})
+    return db('PUT','tv/gestores/'+A.u,{nome:'Gestor principal',tel:'',email:A.e}).catch(function(x){if(String(x.message)==='SEM_PERMISSAO'){var e2=new Error('REGRAS');throw e2}throw x})}).then(function(g){ME={u:A.u,e:A.e,nome:g.nome||'Gestor',tel:g.tel||''};mostra(true);papel();carrega();autoOn()})
   .catch(function(x){if(String(x.message)==='REGRAS'){var em=A.e;A=null;sv('kb_auth',null);if(em.indexOf(DOM)>0)throw new Error('Esta senha já não vale (senha antiga ou conta removida). Use a senha nova que o dono lhe deu, ou peça-lhe uma nova.');throw new Error('Este utilizador ('+em+') não é o dono nem foi adicionado como gestor. Se é o dono, as regras do Firebase ainda não foram publicadas com este email: abra Regras, procure o seu email (Ctrl+F) e publique o ficheiro mais recente.')}throw x})}
 
 
