@@ -177,7 +177,7 @@ function dlg(msg,def,isP){return new Promise(function(res){var o=document.create
   function fim(v){document.body.removeChild(o);res(v)}bc.onclick=function(){fim(isP?null:false)};bo.onclick=function(){fim(isP?inp.value:true)};
   r.appendChild(bc);r.appendChild(bo);c.appendChild(r);o.appendChild(c);document.body.appendChild(o);if(inp)inp.focus()})}
 var RESP=[];
-function acao(b){var a=b.getAttribute('data-a'),id=b.getAttribute('data-i'),g=D.regs[id]||{},pk=D.pac[id]||{},q=[],gg=(D.ges||{})[id]||{},pm=D.mus[id]||{},mt=null;
+function acao(b){var a=b.getAttribute('data-a'),id=b.getAttribute('data-i'),g=D.regs[id]||{},pk=D.pac[id]||{},q=[],gg=(D.ges||{})[id]||{},pm=D.mus[id]||{},mt=null;if(a==='cl'){b.disabled=false;nuvemDlg(id);return}
   if(a==='o')q.push(['p','Quantas horas quer dar a '+(g.nome||'esta TV')+'? (pode usar decimais, ex.: 1.5)','5']);
   else if(a==='e'&&g.estado==='ativo')q.push(['c','Suspender '+(g.nome||'esta TV')+'? A TV deixa de funcionar até a reactivar.']);
   else if(a==='ok')q.push(['c','Confirmar o pagamento e dar '+pk.horas+' horas a '+pk.nome+'?']);
@@ -192,6 +192,42 @@ function acao(b){var a=b.getAttribute('data-a'),id=b.getAttribute('data-i'),g=D.
       try{acao0(b)}finally{window.confirm=oc;window.prompt=op;RESP=[]}return}
     var x=q[i++];dlg(x[1],x[2],x[0]==='p').then(function(v){if(v===false||v===null){b.disabled=false;return}ans.push(v);seg()})}
   seg()}
+
+/* ---------- Música disponível na nuvem: escolher vídeo, nome certo, Backblaze, aviso ---------- */
+function nvLimpa(x){return String(x||'').replace(/[\\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').trim()}
+function nuvemDlg(id){var pm=D.mus[id]||{},mt=null,dr=null,fl=null;try{mt=melhor(pm.texto)}catch(e){}
+  try{dr=JSON.parse(sv('kb_nv_'+id)||'null')}catch(e){dr=null}
+  var ok0=mt&&mt.sc>=.75,cant=(dr&&dr.c)||(ok0?(mt.a||''):''),tit=(dr&&dr.t)||(ok0?mt.t:pm.texto)||'',ext='mp4',busy=false;
+  var o=document.createElement('div');o.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.88);z-index:99998;overflow:auto;padding:14px';
+  var c=document.createElement('div');c.style.cssText='background:#141414;border:2px solid #ff4f93;border-radius:16px;padding:16px;max-width:460px;margin:0 auto;color:#fff;font:16px system-ui,sans-serif';
+  var I='width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #555;background:#000;color:#fff;font-size:16px;margin:4px 0 10px',B='display:block;width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:0;font-size:16px;font-weight:700;margin:8px 0;text-align:center;text-decoration:none;color:#000;cursor:pointer';
+  c.innerHTML='<div style="font-size:18px;font-weight:800;margin-bottom:6px">☁️ Música disponível na nuvem</div><div style="opacity:.8;margin-bottom:10px">Pedido: <b>'+esc(pm.texto||'')+'</b> · de '+esc(pm.nome||'?')+'</div>'
+   +'<label>1. Cantor</label><input id="nvC" style="'+I+'" placeholder="Ex.: Yola Semedo"><label>2. Título</label><input id="nvT" style="'+I+'" placeholder="Ex.: Perdoa">'
+   +'<label>3. O vídeo (no telemóvel)</label><input id="nvF" type="file" accept="video/mp4,video/webm,.mp4,.webm,.m4v" style="'+I+'">'
+   +'<div style="margin:4px 0 8px;opacity:.85">O nome do ficheiro tem de ser:</div><div id="nvN" style="background:#000;border:1px dashed #FFD400;color:#FFD400;border-radius:10px;padding:10px;word-break:break-all;margin-bottom:6px"></div>'
+   +'<button id="nvS" style="'+B+';background:#e9ecf1">⬇ 4. Guardar o vídeo com este nome</button>'
+   +'<a id="nvB" target="_blank" rel="noopener" href="https://secure.backblaze.com/b2_browse_files2.htm" style="'+B+';background:#FFD400">☁️ 5. Abrir o Backblaze e carregar o ficheiro</a>'
+   +'<div style="opacity:.8;margin:4px 0">No Backblaze: abra o bucket <b>ffkaraoke-musicas-2026</b>, carregue em Upload e escolha o ficheiro guardado no passo 4 (pasta Transferências). Quando acabar, volte aqui.</div>'
+   +'<button id="nvOk" style="'+B+';background:#ff4f93">✔ 6. Já carreguei: avisar o cantor</button><div id="nvM" style="min-height:22px;margin:6px 0;color:#FFD400"></div><button id="nvX" style="'+B+';background:#333;color:#fff">Fechar</button>';
+  o.appendChild(c);document.body.appendChild(o);
+  var $c=document.getElementById('nvC'),$t=document.getElementById('nvT'),$f=document.getElementById('nvF'),$n=document.getElementById('nvN'),$m=document.getElementById('nvM');$c.value=cant;$t.value=tit;
+  function nome(){var a=nvLimpa($c.value),t=nvLimpa($t.value);return (a?a+' - ':'')+t+' - KARAOKE.'+ext}
+  function pinta(){$n.textContent=nome();try{sv('kb_nv_'+id,JSON.stringify({c:$c.value,t:$t.value}))}catch(e){}}
+  function msg(t){$m.textContent=t}
+  $c.oninput=pinta;$t.oninput=pinta;pinta();
+  $f.onchange=function(){fl=$f.files&&$f.files[0]||null;if(!fl)return;var m=/\.(mp4|webm|m4v)$/i.exec(fl.name);if(!m){fl=null;msg('Use um vídeo .mp4 ou .webm (a TV não toca outros formatos).');return}ext=m[1].toLowerCase();pinta();msg('Vídeo escolhido: '+fl.name+' ('+Math.round(fl.size/1048576)+' MB)')};
+  document.getElementById('nvS').onclick=function(){if(!fl){msg('Escolha primeiro o vídeo (passo 3).');return}if(nvLimpa($t.value).length<2){msg('Escreva o título.');return}
+    try{var u=URL.createObjectURL(fl),a=document.createElement('a');a.href=u;a.download=nome();document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},60000);msg('Guardado como «'+nome()+'». Procure-o na pasta Transferências.')}catch(e){msg('Não consegui guardar. Mude o nome do ficheiro à mão para: '+nome())}};
+  document.getElementById('nvX').onclick=function(){document.body.removeChild(o)};
+  document.getElementById('nvOk').onclick=function(){if(busy)return;var t=nvLimpa($t.value),a=nvLimpa($c.value),nm=nome();if(t.length<2){msg('Escreva o título.');return}
+    if(!DISP.base){msg('A lista não tem o endereço do Backblaze (campo base).');return}
+    busy=true;msg('A confirmar que o vídeo está no Backblaze…');
+    var url=DISP.base+encodeURIComponent(nm).replace(/%20/g,'+'),v=document.createElement('video'),fim=false;
+    function gravar(){var kk=ok0?mt.k:('p'+id.slice(0,12));return db('PUT','tv/disponiveis/'+kk,{f:nm,t:t.slice(0,120),a:a.slice(0,120)}).then(function(){return db('PUT','tv/pedidos/'+id+'/estado','pronto')}).then(function(){try{sv('kb_nv_'+id,null)}catch(e){}document.body.removeChild(o);okmsg('✔ «'+t+'» está na nuvem e o cantor foi avisado.');try{carrega()}catch(e){}}).catch(function(e){busy=false;msg('Erro: '+(e&&e.message||e))})}
+    function resp(boa){if(fim)return;fim=true;try{v.removeAttribute('src');v.load()}catch(e){}
+      if(boa){gravar();return}
+      dlg('Não consegui abrir o vídeo «'+nm+'» no Backblaze. Ainda está a carregar, ou o nome está diferente? Avisar o cantor mesmo assim?',null,false).then(function(r){if(r)gravar();else{busy=false;msg('Confirme o nome exacto no Backblaze e tente outra vez.')}})}
+    v.preload='metadata';v.muted=true;v.onloadedmetadata=function(){resp(true)};v.onerror=function(){resp(false)};setTimeout(function(){resp(false)},15000);v.src=url}}
 function liga(el){var bs=el.querySelectorAll('button[data-a]'),i;for(i=0;i<bs.length;i++)bs[i].onclick=function(){acao(this)}}
 function acao0(b){var a=b.getAttribute('data-a'),id=b.getAttribute('data-i'),h=+b.getAttribute('data-h'),g=D.regs[id]||{};b.disabled=true;var p;
   if(a==='t')p=darTempo(id,h).then(function(){okmsg('✔ '+h+' horas dadas a '+(g.nome||'a TV')+'.')});
@@ -264,7 +300,7 @@ function pintaMus(){var ks=Object.keys(D.mus).sort(function(a,b){return(D.mus[b]
       +(m?'<div class="m" style="margin-top:4px">🎯 Parece ser «<b>'+esc(m.t)+'</b>» <span class="chip '+(url?'a':'f')+'">'+(url?'✔ já na nuvem':'sem vídeo ainda')+'</span></div>':'<div class="m" style="margin-top:4px">🎯 Não está na lista de 11 mil músicas.</div>')
       +'<div style="margin-top:6px">'+(url?'<a class="bt g" target="_blank" rel="noopener" href="'+esc(url)+'">▶ Abrir vídeo</a>':'')
       +'<a class="bt s" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent('karaoke '+tt)+'">▶ YouTube: karaoke</a><a class="bt s" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(tt+' instrumental')+'">▶ YouTube: instrumental</a><a class="bt s" target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(tt+' karaoke letra')+'">🔎 Google</a></div></div>'
-      +'<div>'+(p.estado==='novo'?'<button class="y" data-a="cl" data-i="'+esc(k)+'">☁️ Adicionar à nuvem</button><button class="g" data-a="mp" data-i="'+esc(k)+'">✔ Está pronta</button><button class="s" data-a="oc" data-i="'+esc(k)+'">🙈 Esconder só no meu telemóvel</button>':'')+'<button class="r" data-a="mr" data-i="'+esc(k)+'">🗑 Remover</button></div></div></div>'}
+      +'<div>'+(p.estado==='novo'?'<button class="y" data-a="cl" data-i="'+esc(k)+'">☁️ Música disponível na nuvem</button><button class="g" data-a="mp" data-i="'+esc(k)+'">✔ Está pronta</button><button class="s" data-a="oc" data-i="'+esc(k)+'">🙈 Esconder só no meu telemóvel</button>':'')+'<button class="r" data-a="mr" data-i="'+esc(k)+'">🗑 Remover</button></div></div></div>'}
   var he='';if(esc2.length){he='<h3 style="margin:16px 0 8px">🙈 Escondidos neste aparelho ('+esc2.length+')</h3><div class="hint" style="margin:0 0 8px">Só deixam de aparecer aqui. Os outros gestores continuam a vê-los. Quando tiver o vídeo, carregue em «Adicionar à nuvem».</div>';for(i=0;i<esc2.length;i++){k=esc2[i];p=D.mus[k];tv=D.regs[p.tvid]||{};he+='<div class="card"><div class="row"><div class="x"><h3>'+esc(p.texto)+'</h3><div class="m">Pedido por <b>'+esc(p.nome)+'</b> na TV «'+esc(tv.nome||'?')+'» · '+dt(p.ts)+'</div></div><div><button class="y" data-a="cl" data-i="'+esc(k)+'">☁️ Adicionar à nuvem</button><button class="s" data-a="mo" data-i="'+esc(k)+'">↩ Mostrar outra vez</button></div></div></div>'}he+='<div><button class="s" data-a="mt" data-i="x">↩ Mostrar todos</button></div>'}
   var fb=DISP.fb||{},fk=Object.keys(fb),hf='';for(i=0;i<fk.length;i++)hf+='<div class="card"><div class="row"><div class="x"><h3>'+esc(fb[fk[i]].t||fk[i])+'</h3><div class="m">Ficheiro: '+esc(fb[fk[i]].f)+' · código '+esc(fk[i])+'</div></div><div><button class="r" data-a="dx" data-i="'+esc(fk[i])+'">Tirar da nuvem</button></div></div></div>';
   $('tMus').innerHTML='<div class="card"><label style="margin:0;display:flex;align-items:center;cursor:pointer"><input type="checkbox" id="aut" style="width:auto;margin-right:10px"'+(sv('kb_auto')==='0'?'':' checked')+'> Marcar automaticamente como «pronta» quando a música já está na nuvem</label><div class="hint">O programa compara cada pedido com as 11 mil músicas da lista e com as que já estão no Backblaze, e mostra os links para a procurar. «☁️ Adicionar à nuvem»: depois de carregar o vídeo no Backblaze, escreva o nome exacto do ficheiro e a música passa a poder ser cantada, sem mexer em mais nada.</div></div>'+(h||'<div class="card m">'+(esc2.length?'Não há pedidos novos à vista.':'Ainda não há pedidos de música.')+'</div>')+he+(hf?'<h3 style="margin:16px 0 8px">☁️ Adicionadas por si à nuvem</h3>'+hf:'');
@@ -279,6 +315,20 @@ function arranque(){return db('GET','tv/gestores/'+A.u).catch(function(x){if(Str
     if(g)return g;
     return db('PUT','tv/gestores/'+A.u,{nome:'Gestor principal',tel:'',email:A.e}).catch(function(x){if(String(x.message)==='SEM_PERMISSAO'){var e2=new Error('REGRAS');throw e2}throw x})}).then(function(g){ME={u:A.u,e:A.e,nome:g.nome||'Gestor',tel:g.tel||''};mostra(true);carrega();autoOn()})
   .catch(function(x){if(String(x.message)==='REGRAS'){var em=A.e;A=null;sv('kb_auth',null);if(em.indexOf(DOM)>0)throw new Error('Esta senha já não vale (senha antiga ou conta removida). Use a senha nova que o dono lhe deu, ou peça-lhe uma nova.');throw new Error('Este utilizador ('+em+') não é o dono nem foi adicionado como gestor. Se é o dono, as regras do Firebase ainda não foram publicadas com este email: abra Regras, procure o seu email (Ctrl+F) e publique o ficheiro mais recente.')}throw x})}
+
+/* ALARME de pedido novo de música */
+var VG=null,ALM=null;
+function alarmeSom(){try{var c=new (window.AudioContext||window.webkitAudioContext)(),t=c.currentTime,i,o,g;for(i=0;i<8;i++){o=c.createOscillator();g=c.createGain();o.type='square';o.frequency.value=i%2?660:990;g.gain.value=.25;o.connect(g);g.connect(c.destination);o.start(t+i*.35);o.stop(t+i*.35+.3)}setTimeout(function(){try{c.close()}catch(e){}},3200)}catch(e){}}
+function alarmeParar(){if(ALM){clearInterval(ALM.t);try{document.body.removeChild(ALM.e)}catch(e){}ALM=null;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}}
+function alarmePedido(lista){alarmeParar();var e=document.createElement('div');e.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:100000;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:18px';
+ var h='<div style="background:#ff4f93;color:#000;border-radius:18px;padding:22px;max-width:420px;width:100%;text-align:center;animation:alP .6s steps(2,start) infinite"><div style="font-size:42px">🚨</div><div style="font-size:22px;font-weight:800;margin:6px 0 10px">Novo pedido de música!</div>',i;
+ for(i=0;i<Math.min(lista.length,4);i++)h+='<div style="font-size:18px;margin:4px 0"><b>'+esc(lista[i].texto||'')+'</b> — '+esc(lista[i].nome||'')+'</div>';
+ if(lista.length>4)h+='<div>+ '+(lista.length-4)+' outros</div>';
+ h+='<button id="alOk" style="margin-top:16px;width:100%;padding:16px;border:0;border-radius:12px;background:#000;color:#FFD400;font-size:20px;font-weight:800">OK, vou ver</button></div><style>@keyframes alP{50%{opacity:.6}}</style>';
+ e.innerHTML=h;document.body.appendChild(e);var n=0,go=function(){alarmeSom();try{navigator.vibrate&&navigator.vibrate([500,200,500,200,800])}catch(x){}n++;if(n>=4)clearInterval(ALM.t)};ALM={e:e,t:setInterval(go,3300)};go();$('alOk').onclick=function(){alarmeParar();try{var b=document.querySelector('button[data-t=mus]');b&&b.click()}catch(x){}};
+ try{if(document.hidden&&window.Notification&&Notification.permission==='granted')new Notification('Novo pedido de música',{body:(lista[0].texto||'')+' — '+(lista[0].nome||'')})}catch(x){}}
+function vigia(){if(!A||!chave())return;db('GET','tv/pedidos?orderBy=%22ts%22&limitToLast=80').then(function(j){j=j||{};var k,novos=[],p,m;if(VG){for(k in j){if(VG[k]||j[k].estado!=='novo')continue;p=j[k];try{m=melhor(p.texto);if(m&&m.sc>=.8&&DISP&&DISP.set&&DISP.set[m.k])continue}catch(x){}novos.push(p)}}VG={};for(k in j)VG[k]=1;if(novos.length){alarmePedido(novos);carrega()}}).catch(function(){})}
+setInterval(vigia,8000);
 var tm=null;function autoOn(){if(!tm)tm=setInterval(function(){if(A&&!document.hidden)carrega()},30000)}
 if(A&&chave())arranque().catch(function(x){mostra(false);$('lEr').textContent=msgErro(x)});
 else mostra(false);
