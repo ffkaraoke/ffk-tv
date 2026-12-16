@@ -56,9 +56,9 @@ h3{margin:0 0 4px;font-size:18px}
 
 <!-- GESTOR -->
 <div id="vMain" class="hid">
- <div class="tabs"><button class="on" data-t="tvs">📺 TVs</button><button data-t="pac">📦 Pedidos de pacote<span class="b hid" id="nPac">0</span></button><button data-t="mus">🎵 Pedidos de música<span class="b hid" id="nMus">0</span></button><button data-t="ges">👥 Gestores</button><button class="s" id="bAct">↻ Actualizar</button></div>
+ <div class="tabs"><button class="on" data-t="tvs">📺 TVs</button><button data-t="usr">👤 Utilizadores</button><button data-t="pac">📦 Pedidos<span class="b hid" id="nPac">0</span></button><button data-t="mus">🎵 Pedidos online<span class="b hid" id="nMus">0</span></button><button data-t="ges">👥 Gestores</button><button class="s" id="bAct">↻ Actualizar</button></div>
  <div class="er" id="gEr"></div>
- <div id="tTvs"></div><div id="tPac" class="hid"></div><div id="tMus" class="hid"></div><div id="tGes" class="hid"></div>
+ <div id="tTvs"></div><div id="tUsr" class="hid"></div><div id="tPac" class="hid"></div><div id="tMus" class="hid"></div><div id="tGes" class="hid"></div>
 </div>
 </div>
 <script>
@@ -119,7 +119,7 @@ $('bSair').onclick=function(){A=null;sv('kb_auth',null);mostra(false)};
 /* ---------- separadores ---------- */
 var tab='tvs',D={regs:{},uso:{},cred:{}};
 var tabs=document.querySelectorAll('.tabs button[data-t]');
-function vai(t){tab=t;var i;for(i=0;i<tabs.length;i++)tabs[i].className=tabs[i].getAttribute('data-t')===t?'on':'';$('tTvs').className=t==='tvs'?'':'hid';$('tPac').className=t==='pac'?'':'hid';$('tMus').className=t==='mus'?'':'hid';$('tGes').className=t==='ges'?'':'hid'}
+function vai(t){tab=t;var i;for(i=0;i<tabs.length;i++)tabs[i].className=tabs[i].getAttribute('data-t')===t?'on':'';$('tTvs').className=t==='tvs'?'':'hid';$('tPac').className=t==='pac'?'':'hid';$('tUsr').className=t==='usr'?'':'hid';$('tMus').className=t==='mus'?'':'hid';$('tGes').className=t==='ges'?'':'hid'}
 for(var i=0;i<tabs.length;i++)tabs[i].onclick=function(){vai(this.getAttribute('data-t'))};
 $('bAct').onclick=function(){carrega()};
 function toast(t,bad){var e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;max-width:92vw;padding:12px 18px;border-radius:12px;font:600 15px sans-serif;box-shadow:0 4px 18px #000a;text-align:center';document.body.appendChild(e)}
@@ -141,9 +141,9 @@ function lerDisp(){return Promise.all([fetch(LISTA_URL+'?t='+Math.floor(Date.now
   for(k in fb){e=fb[k];if(e&&e.f&&b){set[k]=enc(e.f);if(e.t)ex[k]=e.t}}
   DISP={base:b,set:set,ex:ex,fb:fb}}).catch(function(){})}
 function carrega(){$('gEr').textContent='';
-  return Promise.all([db('GET','tv/regs'),db('GET','tv/uso'),db('GET','tv/cred'),db('GET','tv/pacotes?orderBy=%22ts%22&limitToLast=60'),db('GET','tv/pedidos?orderBy=%22ts%22&limitToLast=80'),db('GET','tv/gestores'),carregaCat(),lerDisp()]).then(function(r){
+  return Promise.all([db('GET','tv/regs'),db('GET','tv/uso'),db('GET','tv/cred'),db('GET','tv/pacotes?orderBy=%22ts%22&limitToLast=500'),db('GET','tv/pedidos?orderBy=%22ts%22&limitToLast=80'),db('GET','tv/gestores'),carregaCat(),lerDisp()]).then(function(r){
     D.regs=r[0]||{};D.uso=r[1]||{};D.cred=r[2]||{};D.pac=r[3]||{};D.mus=r[4]||{};D.ges=r[5]||{};
-    return autoPronta().then(function(){pintaTvs();pintaPac();pintaMus();pintaGes()})}).catch(erro)}
+    return autoPronta().then(function(){pintaTvs();pintaPac();pintaMus();pintaGes();pintaUsr()})}).catch(erro)}
 function autoPronta(){if(sv('kb_auto')==='0')return Promise.resolve();var ps=[],k,p,m;
   for(k in D.mus){p=D.mus[k];if(p.estado!=='novo')continue;m=melhor(p.texto);if(m&&m.sc>=.8&&DISP.set[m.k]){(function(kk){ps.push(db('PUT','tv/pedidos/'+kk+'/estado','pronto').then(function(){D.mus[kk].estado='pronto';D.mus[kk].auto=1}).catch(function(){}))})(k)}}
   return Promise.all(ps)}
@@ -316,6 +316,26 @@ function arranque(){return db('GET','tv/gestores/'+A.u).catch(function(x){if(Str
     return db('PUT','tv/gestores/'+A.u,{nome:'Gestor principal',tel:'',email:A.e}).catch(function(x){if(String(x.message)==='SEM_PERMISSAO'){var e2=new Error('REGRAS');throw e2}throw x})}).then(function(g){ME={u:A.u,e:A.e,nome:g.nome||'Gestor',tel:g.tel||''};mostra(true);carrega();autoOn()})
   .catch(function(x){if(String(x.message)==='REGRAS'){var em=A.e;A=null;sv('kb_auth',null);if(em.indexOf(DOM)>0)throw new Error('Esta senha já não vale (senha antiga ou conta removida). Use a senha nova que o dono lhe deu, ou peça-lhe uma nova.');throw new Error('Este utilizador ('+em+') não é o dono nem foi adicionado como gestor. Se é o dono, as regras do Firebase ainda não foram publicadas com este email: abra Regras, procure o seu email (Ctrl+F) e publique o ficheiro mais recente.')}throw x})}
 
+
+/* UTILIZADORES: todos os que já usaram o programa */
+var UQ='',UA='';
+function pintaUsr(){var ids=Object.keys(D.regs||{}).sort(function(a,b){return(D.regs[b].criado||0)-(D.regs[a].criado||0)}),h='',i,n=0,q=norm(UQ);
+ h+='<div class="card"><input id="uQ" placeholder="🔍 Procurar por nome ou telefone" value="'+esc(UQ)+'"></div>';
+ for(i=0;i<ids.length;i++){var id=ids[i],r=D.regs[id]||{},tel=String(r.tel||'').replace(/\D/g,'');if(q&&norm((r.nome||'')+' '+tel).indexOf(q)<0)continue;n++;
+  var pk=Object.keys(D.pac||{}).filter(function(k){return D.pac[k].tvid===id}).sort(function(a,b){return(D.pac[b].ts||0)-(D.pac[a].ts||0)}),ct=0,j;for(j=0;j<pk.length;j++)if(D.pac[pk[j]].estado==='feito')ct++;
+  var ab=UA===id;
+  h+='<div class="card"><div class="row" style="cursor:pointer" data-u="'+esc(id)+'"><div class="x"><h3 style="margin:0">'+esc(r.nome||'?')+'</h3><div class="m">📞 '+esc(tel||'—')+' · 📅 '+(r.criado?new Date(r.criado).toLocaleDateString('pt-PT'):'—')+'</div></div><div style="text-align:center"><span class="chip a">'+ct+'</span><div class="m" style="font-size:11px">contratos</div></div></div>';
+  if(ab){var tot=(D.cred&&D.cred[id])||0,us=(D.uso&&D.uso[id])||0;
+   h+='<div style="margin-top:10px;border-top:1px solid #333;padding-top:8px"><div class="m">📧 '+esc(r.email||'—')+'<br>🔑 Código TV <b>'+esc(id.slice(0,6).toUpperCase())+'</b> · Estado: <b>'+esc(r.estado||'')+'</b><br>🕒 Registo: '+(r.criado?dt(r.criado):'—')+(r.teste?' · Teste grátis: '+hms(r.teste):'')+'<br>⏱ Usado: '+hms(us)+' · Total comprado: '+hms(tot)+' · Resta: <b>'+hms(resta(id))+'</b></div>'
+   +'<h4 style="margin:10px 0 4px">Histórico de contratos / pacotes</h4>';
+   if(!pk.length)h+='<div class="m">Ainda sem pacotes pedidos (só o teste grátis).</div>';
+   for(j=0;j<pk.length;j++){var p=D.pac[pk[j]];h+='<div class="m" style="padding:4px 0;border-bottom:1px solid #222">'+dt(p.ts)+' · <b>'+esc(p.horas)+' h</b>'+(PRECOS[p.horas]?' · '+PRECOS[p.horas]:'')+' · <span class="chip '+(p.estado==='feito'?'a':p.estado==='recusado'?'s':'f')+'">'+esc(p.estado==='feito'?'confirmado':p.estado)+'</span>'+(p.recibo?' · Recibo '+esc(p.recibo):'')+'</div>'}
+   h+='<div style="margin-top:8px">'+(tel?'<a class="bt s" target="_blank" rel="noopener" href="https://wa.me/244'+esc(tel)+'">💬 WhatsApp</a>':'')+'</div></div>'}
+  h+='</div>'}
+ if(!n)h+='<div class="card m">Ninguém encontrado.</div>';
+ var el=$('tUsr');el.innerHTML='<h3 style="margin:4px 0 8px">👤 Utilizadores ('+n+')</h3><div class="hint" style="margin:0 0 8px">Todos os que já usaram o programa: nome, telefone, data do registo e quantos contratos (pacotes confirmados). Toque num nome para ver o histórico.</div>'+h;
+ var qi=$('uQ');if(qi){qi.oninput=function(){UQ=qi.value;var p=qi.selectionStart;pintaUsr();var nq=$('uQ');nq.focus();try{nq.setSelectionRange(p,p)}catch(e){}}}
+ var rs=el.querySelectorAll('[data-u]'),k;for(k=0;k<rs.length;k++)rs[k].onclick=function(){var u=this.getAttribute('data-u');UA=UA===u?'':u;pintaUsr()}}
 /* ALARME de pedido novo de música */
 var VG=null,ALM=null;
 function alarmeSom(){try{var c=new (window.AudioContext||window.webkitAudioContext)(),t=c.currentTime,i,o,g;for(i=0;i<8;i++){o=c.createOscillator();g=c.createGain();o.type='square';o.frequency.value=i%2?660:990;g.gain.value=.25;o.connect(g);g.connect(c.destination);o.start(t+i*.35);o.stop(t+i*.35+.3)}setTimeout(function(){try{c.close()}catch(e){}},3200)}catch(e){}}
