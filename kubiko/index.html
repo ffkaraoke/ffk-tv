@@ -56,9 +56,9 @@ h3{margin:0 0 4px;font-size:18px}
 
 <!-- GESTOR -->
 <div id="vMain" class="hid">
- <div class="tabs"><button class="on" data-t="tvs">📺 Contratos online</button><button data-t="pac">📦 Contratos pendentes<span class="b hid" id="nPac">0</span></button><button data-t="usr">👤 Contratos</button><button data-t="mus">🎵 Pedidos de Músicas<span class="b hid" id="nMus">0</span></button><button data-t="ges">👥 Gestores</button><button class="s" id="bAct">↻ Actualizar</button></div>
+ <div class="tabs"><button class="on" data-t="tvs">📺 Contratos online</button><button data-t="pac">📦 Contratos pendentes<span class="b hid" id="nPac">0</span></button><button data-t="enc">🔒 Contratos encerrados</button><button data-t="usr">👤 Contratos</button><button data-t="mus">🎵 Pedidos de Músicas<span class="b hid" id="nMus">0</span></button><button data-t="ges">👥 Gestores</button><button class="s" id="bAct">↻ Actualizar</button></div>
  <div class="er" id="gEr"></div>
- <div id="tTvs"></div><div id="tUsr" class="hid"></div><div id="tPac" class="hid"></div><div id="tMus" class="hid"></div><div id="tGes" class="hid"></div>
+ <div id="tTvs"></div><div id="tUsr" class="hid"></div><div id="tEnc" class="hid"></div><div id="tPac" class="hid"></div><div id="tMus" class="hid"></div><div id="tGes" class="hid"></div>
 </div>
 </div>
 <script>
@@ -119,7 +119,7 @@ $('bSair').onclick=function(){A=null;sv('kb_auth',null);mostra(false)};
 /* ---------- separadores ---------- */
 var tab='tvs',D={regs:{},uso:{},cred:{}};
 var tabs=document.querySelectorAll('.tabs button[data-t]');
-function vai(t){tab=t;var i;for(i=0;i<tabs.length;i++)tabs[i].className=tabs[i].getAttribute('data-t')===t?'on':'';$('tTvs').className=t==='tvs'?'':'hid';$('tPac').className=t==='pac'?'':'hid';$('tUsr').className=t==='usr'?'':'hid';$('tMus').className=t==='mus'?'':'hid';$('tGes').className=t==='ges'?'':'hid'}
+function vai(t){tab=t;var i;for(i=0;i<tabs.length;i++)tabs[i].className=tabs[i].getAttribute('data-t')===t?'on':'';$('tTvs').className=t==='tvs'?'':'hid';$('tPac').className=t==='pac'?'':'hid';$('tUsr').className=t==='usr'?'':'hid';$('tEnc').className=t==='enc'?'':'hid';$('tMus').className=t==='mus'?'':'hid';$('tGes').className=t==='ges'?'':'hid'}
 for(var i=0;i<tabs.length;i++)tabs[i].onclick=function(){vai(this.getAttribute('data-t'))};
 $('bAct').onclick=function(){carrega()};
 function toast(t,bad){var e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;max-width:92vw;padding:12px 18px;border-radius:12px;font:600 15px sans-serif;box-shadow:0 4px 18px #000a;text-align:center';document.body.appendChild(e)}
@@ -150,18 +150,18 @@ function autoPronta(){if(sv('kb_auto')==='0')return Promise.resolve();var ps=[],
 /* ---------- TVs ---------- */
 function resta(id){var g=D.regs[id]||{};return(g.teste||3600)+(+D.cred[id]||0)-(+D.uso[id]||0)}
 function tvCard(id){var g=D.regs[id],r=resta(id);
-  return '<div class="card"><div class="row"><div class="x"><h3>'+esc(g.nome)+' <span class="chip '+(g.estado==='ativo'?'a':'s')+'">'+esc(g.estado)+'</span>'+(r<=0?'<span class="chip n">sem tempo</span>':'')+'</h3>'
-      +'<div class="m">📞 <a style="color:#FFD400" href="https://wa.me/244'+esc(g.tel)+'" target="_blank" rel="noopener">'+esc(g.tel)+'</a> · ✉ '+esc(g.email)+'<br>Registada em '+dt(g.criado)+' · Código <b>'+esc(id.slice(0,6).toUpperCase())+'</b><br>Usado: '+hms(D.uso[id]||0)+' · Total: '+hms((g.teste||3600)+(+D.cred[id]||0))+' · <b style="color:'+(r>0?'#7fe38a':'#ff9a9a')+'">Resta: '+hms(r)+'</b></div></div>'
+  return '<div class="card"><div class="row"><div class="x"><h3>'+esc(g.nome)+' <span class="chip '+(g.estado==='ativo'?'a':'s')+'">'+esc(g.estado)+'</span>'+(r<=0&&g.estado!=='encerrado'?'<span class="chip n">sem tempo</span>':'')+'</h3>'
+      +'<div class="m">📞 <a style="color:#FFD400" href="https://wa.me/244'+esc(g.tel)+'" target="_blank" rel="noopener">'+esc(g.tel)+'</a> · ✉ '+esc(g.email)+'<br>'+(g.estado==='encerrado'?'🔒 Encerrado em <b>'+(g.encerrado?dt(g.encerrado):'—')+'</b><br>':'')+'Registada em '+dt(g.criado)+' · Código <b>'+esc(id.slice(0,6).toUpperCase())+'</b><br>Usado: '+hms(D.uso[id]||0)+' · Total: '+hms((g.teste||3600)+(+D.cred[id]||0))+' · <b style="color:'+(r>0?'#7fe38a':'#ff9a9a')+'">Resta: '+hms(r)+'</b></div></div>'
       +'<div><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="2">+2 h</button><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="4">+4 h</button><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="10">+10 h</button><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="20">+20 h</button><button class="s" data-a="o" data-i="'+esc(id)+'">+ Outro…</button>'
-      +'<button class="'+(g.estado==='ativo'?'r':'y')+'" data-a="e" data-i="'+esc(id)+'">'+(g.estado==='ativo'?'Suspender':'Reactivar')+'</button></div></div></div>'}
+      +(g.estado==='encerrado'?'<button class="y" data-a="e" data-i="'+esc(id)+'">🔓 Reabrir contrato</button>':'<button class="'+(g.estado==='ativo'?'r':'y')+'" data-a="e" data-i="'+esc(id)+'">'+(g.estado==='ativo'?'Suspender':'Reactivar')+'</button><button class="r" data-a="enc" data-i="'+esc(id)+'">⛔ Encerrar contrato</button>')+'</div></div></div>'}
 function pintaTvs(){var ids=Object.keys(D.regs).sort(function(a,b){return(D.regs[b].criado||0)-(D.regs[a].criado||0)}),h='',i,ac=[],fim=[];
   if(!ids.length)h='<div class="card m">Ainda não há TVs registadas.</div>';
-  for(i=0;i<ids.length;i++){(resta(ids[i])>0?ac:fim).push(ids[i])}
+  var enc=[];for(i=0;i<ids.length;i++){if(D.regs[ids[i]].estado==='encerrado'){enc.push(ids[i]);continue}(resta(ids[i])>0?ac:fim).push(ids[i])}
   if(ids.length)h+='<h3 style="margin:14px 0 6px">📺 Contratos online – com tempo ('+ac.length+')</h3>'+(ac.length?'':'<div class="card m">Nenhuma.</div>');
   for(i=0;i<ac.length;i++)h+=tvCard(ac[i]);
   if(fim.length){h+='<h3 style="margin:18px 0 6px;color:#ff9a9a">⏰ Tempo terminado – por renovar ('+fim.length+')</h3><div class="m" style="margin-bottom:6px">Clientes que gastaram o tempo e ainda não renovaram. Fale com eles no WhatsApp e dê horas; passam para «Com tempo» automaticamente.</div>';
     for(i=0;i<fim.length;i++)h+=tvCard(fim[i])}
-  $('tTvs').innerHTML=h;liga($('tTvs'))}
+  $('tTvs').innerHTML=h;liga($('tTvs'));enc.sort(function(a,b){return(D.regs[b].encerrado||0)-(D.regs[a].encerrado||0)});var he='<h3 style="margin:4px 0 8px">🔒 Contratos encerrados ('+enc.length+')</h3><div class="hint" style="margin:0 0 8px">Contratos que o gestor encerrou. A TV deixou de funcionar. Pode reabrir a qualquer momento.</div>',z;if(!enc.length)he+='<div class="card m">Nenhum contrato encerrado.</div>';for(z=0;z<enc.length;z++)he+=tvCard(enc[z]);$('tEnc').innerHTML=he;liga($('tEnc'))}
 var PRECOS={2:'10 000 Kz',4:'15 000 Kz'};
 function ativaSeSusp(id){return db('PUT','tv/regs/'+id+'/estado','ativo')}
 function darTempo(id,horas){return db('GET','tv/cred/'+id).then(function(c){return db('PUT','tv/cred/'+id,(+c||0)+Math.round(horas*3600))})}
@@ -179,6 +179,7 @@ function dlg(msg,def,isP){return new Promise(function(res){var o=document.create
 var RESP=[];
 function acao(b){var a=b.getAttribute('data-a'),id=b.getAttribute('data-i'),g=D.regs[id]||{},pk=D.pac[id]||{},q=[],gg=(D.ges||{})[id]||{},pm=D.mus[id]||{},mt=null;if(a==='cl'){b.disabled=false;nuvemDlg(id);return}
   if(a==='o')q.push(['p','Quantas horas quer dar a '+(g.nome||'esta TV')+'? (pode usar decimais, ex.: 1.5)','5']);
+  else if(a==='enc')q.push(['c','Encerrar o contrato de '+(g.nome||'esta TV')+'? A TV deixa de funcionar já, mesmo que ainda tenha '+hms(resta(id))+' por gastar. Pode reabrir depois.']);
   else if(a==='e'&&g.estado==='ativo')q.push(['c','Suspender '+(g.nome||'esta TV')+'? A TV deixa de funcionar até a reactivar.']);
   else if(a==='ok')q.push(['c','Confirmar o pagamento e dar '+pk.horas+' horas a '+pk.nome+'?']);
   else if(a==='pr')q.push(['c','Recusar este pedido?']);
@@ -232,6 +233,7 @@ function liga(el){var bs=el.querySelectorAll('button[data-a]'),i;for(i=0;i<bs.le
 function acao0(b){var a=b.getAttribute('data-a'),id=b.getAttribute('data-i'),h=+b.getAttribute('data-h'),g=D.regs[id]||{};b.disabled=true;var p;
   if(a==='t')p=darTempo(id,h).then(function(){okmsg('✔ '+h+' horas dadas a '+(g.nome||'a TV')+'.')});
   else if(a==='o'){var x=prompt('Quantas horas quer dar a '+(g.nome||'esta TV')+'? (pode usar decimais, ex.: 1.5)','5');x=parseFloat(String(x||'').replace(',','.'));if(!(x>0&&x<=1000)){b.disabled=false;return}p=darTempo(id,x).then(function(){okmsg('✔ '+x+' horas dadas a '+(g.nome||'a TV')+'.')})}
+  else if(a==='enc'){p=db('PUT','tv/regs/'+id+'/estado','encerrado').then(function(){return db('PUT','tv/regs/'+id+'/encerrado',Date.now())}).then(function(){okmsg('🔒 Contrato de '+(g.nome||'TV')+' encerrado.')})}
   else if(a==='e'){var novo=g.estado==='ativo'?'suspenso':'ativo';if(novo==='suspenso'&&!confirm('Suspender '+(g.nome||'esta TV')+'? A TV deixa de funcionar até a reactivar.')){b.disabled=false;return}p=db('PUT','tv/regs/'+id+'/estado',novo).then(function(){okmsg('✔ '+(g.nome||'TV')+': '+novo+'.')})}
   else if(a==='at'){p=db('PUT','tv/pacotes/'+id+'/gestor',ME.e).then(function(){return Promise.all([db('PUT','tv/pacotes/'+id+'/gnome',ME.nome),db('PUT','tv/pacotes/'+id+'/gtel',ME.tel||'')])}).then(function(){okmsg('🙋 Pedido atendido por si. Os outros gestores já não o vêem.')})
     .catch(function(x){if(String(x.message)==='SEM_PERMISSAO'){return carrega().then(function(){var e=$('gEr');e.className='er';e.textContent='Outro gestor já atendeu este pedido. Ele desapareceu da sua lista.';throw new Error('JA')})}throw x})}
