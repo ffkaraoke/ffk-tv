@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt"><head><meta charset="utf-8">
+<html lang="pt"><head><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0a0408">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#000000">
@@ -183,7 +183,7 @@ function acao(b){var a=b.getAttribute('data-a'),id=b.getAttribute('data-i'),g=D.
   else if(a==='e'&&g.estado==='ativo')q.push(['c','Suspender '+(g.nome||'esta TV')+'? A TV deixa de funcionar até a reactivar.']);
   else if(a==='ok')q.push(['c','Confirmar o pagamento e dar '+pk.horas+' horas a '+pk.nome+'?']);
   else if(a==='pr')q.push(['c','Recusar este pedido?']);
-  else if(a==='gx')q.push(['c','Remover este gestor?']);
+  else if(a==='gx')q.push(['c','Remover o gestor '+(gg.nome||'')+'? Ele perde já o acesso ao Gestor. Só o dono pode fazer isto.']);
   else if(a==='gs')q.push(['p','Senha nova para '+(gg.nome||'o gestor')+' (mínimo 6 caracteres):','']);
   else if(a==='cl'){try{mt=melhor(pm.texto)}catch(e){}q.push(['p','Nome EXACTO do ficheiro que carregou no Backblaze (por exemplo: Nome da música.mp4):',''],['p','Título a mostrar aos cantores:',(mt&&mt.sc>=.75)?mt.t:pm.texto])}
   else if(a==='dx')q.push(['c','Tirar esta música da nuvem? Deixa de poder ser cantada.']);
@@ -286,13 +286,18 @@ function pintaPac(){var ks=Object.keys(D.pac).sort(function(a,b){return(D.pac[b]
     +'<h3 style="margin:16px 0 8px">📌 Os meus pedidos</h3>'+(meus||'<div class="card m">Não tem pedidos em curso.</div>')+(hist?'<h3 style="margin:16px 0 8px">🗂 Histórico</h3>'+hist:'');
   liga($('tPac'));for(k in CP){var el=$('cp_'+k);if(el)el.innerHTML=CP[k]}var b=$('nPac');b.textContent=nAb;b.className=nAb?'b':'b hid'}
 /* ---------- gestores ---------- */
+function onl(g,id){return (ME&&id===ME.u)||(g&&g.visto&&Date.now()-g.visto<150000)}
+function vh(t){var m=Math.round((Date.now()-t)/60000);return m<1?'agora mesmo':m<60?'há '+m+' min':m<1440?'há '+Math.round(m/60)+' h':dt(t)}
+function bate(){try{if(A&&ME&&!document.hidden)db('PUT','tv/gestores/'+ME.u+'/visto',Date.now()).catch(function(){})}catch(e){}}
+setInterval(bate,60000);setTimeout(bate,6000);
 function pintaGes(){var ids=Object.keys(D.ges||{}),h='',i,g;
   h+='<div class="card"><h3>O meu perfil</h3><div class="m">O cliente vê o seu nome e o seu WhatsApp quando atende o pedido dele.</div><label for="mN">O seu nome</label><input id="mN" value="'+esc(ME.nome)+'"><label for="mT">O seu WhatsApp (9 números)</label><input id="mT" inputmode="tel" value="'+esc(ME.tel)+'" placeholder="923456789"><button style="margin-top:10px" data-a="pf">Guardar perfil</button></div>';
   h+='<div class="card"><h3>🔑 Mudar a minha senha</h3><label for="sA">Senha actual</label><input id="sA" type="password" autocomplete="current-password"><label for="sN">Senha nova (mínimo 6 caracteres)</label><input id="sN" type="password" autocomplete="new-password"><button style="margin-top:10px" data-a="sn">Mudar senha</button></div>';
-  h+='<h3 style="margin:14px 0 8px">Gestores</h3>';
-  for(i=0;i<ids.length;i++){g=D.ges[ids[i]];h+='<div class="card"><div class="row"><div class="x"><h3>'+esc(g.nome)+(ids[i]===ME.u?' <span class="chip a">você</span>':'')+'</h3><div class="m">📞 '+esc(g.tel||'sem WhatsApp')+(String(g.email||'').indexOf(DOM)>0?' · entra com o WhatsApp':' · ✉ '+esc(g.email))+'</div></div>'+(ids[i]!==ME.u?'<div><button class="s" data-a="gs" data-i="'+esc(ids[i])+'">🔑 Nova senha</button><button class="r" data-a="gx" data-i="'+esc(ids[i])+'">Remover</button></div>':'')+'</div></div>'}
+  ids.sort(function(a,b){var x=onl(D.ges[a],a)?1:0,y=onl(D.ges[b],b)?1:0;return y-x||String(D.ges[a].nome).localeCompare(String(D.ges[b].nome))});var nOn=0;for(i=0;i<ids.length;i++)if(onl(D.ges[ids[i]],ids[i]))nOn++;
+  h+='<h3 style="margin:14px 0 8px">Gestores ('+ids.length+') · 🟢 '+nOn+' online</h3>';
+  for(i=0;i<ids.length;i++){g=D.ges[ids[i]];h+='<div class="card"><div class="row"><div class="x"><h3>'+(onl(g,ids[i])?'🟢 ':'⚪ ')+esc(g.nome)+(ids[i]===ME.u?' <span class="chip a">você</span>':'')+'</h3><div class="m">'+(onl(g,ids[i])?'<b style="color:#7fe38a">online agora</b>':(g.visto?'offline · visto '+vh(g.visto):'offline'))+'<br>📞 '+esc(g.tel||'sem WhatsApp')+(String(g.email||'').indexOf(DOM)>0?' · entra com o WhatsApp':' · ✉ '+esc(g.email))+'</div></div>'+(ids[i]!==ME.u?'<div><button class="s" data-a="gs" data-i="'+esc(ids[i])+'">🔑 Nova senha</button><button class="r" data-a="gx" data-i="'+esc(ids[i])+'">🗑 Remover gestor</button></div>':'')+'</div></div>'}
   h+='<div class="card"><h3>➕ Adicionar gestor</h3><div class="m">Só o dono pode adicionar. O gestor entra com o seu <b>WhatsApp</b> e esta senha.</div><label for="gN">Nome</label><input id="gN"><label for="gT">WhatsApp (9 números)</label><input id="gT" inputmode="tel" placeholder="923456789"><label for="gP">Senha (mínimo 6 caracteres)</label><input id="gP" type="text" autocapitalize="off"><button style="margin-top:12px" data-a="gr">Adicionar gestor</button></div>';
-  var sg=JSON.stringify(D.ges)+ME.nome+ME.tel;if(sg===LG&&$('tGes').innerHTML)return;LG=sg;
+  var sg=ids.map(function(k){return k+(D.ges[k].nome||'')+(D.ges[k].tel||'')+(onl(D.ges[k],k)?1:0)}).join('|')+ME.nome+ME.tel;if(sg===LG&&$('tGes').innerHTML)return;LG=sg;
   $('tGes').innerHTML=h;liga($('tGes'))}
 /* ---------- pedidos de música ---------- */
 function ocultos(){try{var o=JSON.parse(sv('kb_ocultos')||'[]');return Array.isArray(o)?o:[]}catch(e){return[]}}
@@ -355,4 +360,15 @@ var tm=null;function autoOn(){if(!tm)tm=setInterval(function(){if(A&&!document.h
 if(A&&chave())arranque().catch(function(x){mostra(false);$('lEr').textContent=msgErro(x)});
 else mostra(false);
 })();
-</script></body></html>
+</script><script>
+(function(){try{var ua=navigator.userAgent,wv=/; wv\)/.test(ua),ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),st=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+if(st||wv)return;var dp=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){})}catch(e){}
+var b=document.createElement('button');b.type='button';b.id='instApp';b.textContent='📲 Instalar no telemóvel';b.style.cssText='display:none;position:fixed;left:3vw;bottom:3vw;z-index:99990;background:#e8e8ee;color:#000;border:0;border-radius:99px;padding:2.4vw 4vw;font:700 3.4vw sans-serif;box-shadow:0 0 14px #000';document.body.appendChild(b);
+function ve(){var ok=true;b.style.display=ok?'block':'none'}setInterval(ve,800);ve();
+b.onclick=function(){if(dp){dp.prompt();try{dp.userChoice.then(function(){dp=null;b.style.display='none'})}catch(e){}return}
+var o=document.createElement('div');o.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:5vw';
+o.innerHTML='<div style="background:#14080f;border:2px solid #ff4f93;border-radius:4vw;padding:5vw;color:#fff;font:4vw sans-serif;max-width:480px;width:100%"><b style="font-size:5vw;color:#FFD400">📲 Instalar no telemóvel</b><p>'+(ios?'No <b>iPhone</b> (use o <b>Safari</b>):<br>1. Toque em <b>Partilhar</b> (o quadrado com a seta ↑).<br>2. Escolha <b>«Adicionar ao ecrã principal»</b>.<br>3. Toque em <b>Adicionar</b>.':'No <b>Android</b> (use o <b>Chrome</b>):<br>1. Toque nos três pontos <b>⋮</b> no canto.<br>2. Escolha <b>«Instalar aplicação»</b> ou <b>«Adicionar ao ecrã inicial»</b>.')+'</p><p style="opacity:.7;font-size:3.4vw">É opcional. Pode continuar a usar sem instalar.</p><button style="width:100%;padding:3.5vw;border:0;border-radius:3vw;background:#FFD400;font:700 4.4vw sans-serif" id="instX">Fechar</button></div>';
+document.body.appendChild(o);o.querySelector('#instX').onclick=function(){document.body.removeChild(o)}}}catch(e){}})();
+</script>
+</body></html>
