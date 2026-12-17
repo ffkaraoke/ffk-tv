@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt"><head><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0a0408">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#000000">
 <title>FF-KARAOKEKUBIKO · Gestor</title>
@@ -13,6 +13,7 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#000;color:#fff;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;overflow-x:hidden}body{overflow-x:hidden;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}img,video{max-width:100%}
 body{background:radial-gradient(ellipse at 50% -10%,#3a0f25 0,#12060c 45%,#000 80%) fixed;min-height:100vh}
 .w{max-width:980px;margin:0 auto;padding:18px}
 .top{display:flex;align-items:center;margin-bottom:14px}
@@ -56,6 +57,7 @@ h3{margin:0 0 4px;font-size:18px}
 
 <!-- GESTOR -->
 <div id="vMain" class="hid">
+ <div class="card" id="vTot" style="display:none"></div>
  <div class="tabs"><button class="on" data-t="tvs">📺 Contratos online</button><button data-t="pac">📦 Contratos pendentes<span class="b hid" id="nPac">0</span></button><button data-t="enc">🔒 Contratos encerrados</button><button data-t="usr">👤 Contratos</button><button data-t="mus">🎵 Pedidos de Músicas<span class="b hid" id="nMus">0</span></button><button data-t="ges">👥 Gestores</button><button class="s" id="bAct">↻ Actualizar</button></div>
  <div class="er" id="gEr"></div>
  <div id="tTvs"></div><div id="tUsr" class="hid"></div><div id="tEnc" class="hid"></div><div id="tPac" class="hid"></div><div id="tMus" class="hid"></div><div id="tGes" class="hid"></div>
@@ -145,18 +147,18 @@ function lerDisp(){return Promise.all([fetch(LISTA_URL+'?t='+Math.floor(Date.now
 function carrega(){$('gEr').textContent='';
   return Promise.all([db('GET','tv/regs'),db('GET','tv/uso'),db('GET','tv/cred'),db('GET','tv/pacotes?orderBy=%22ts%22&limitToLast=500'),db('GET','tv/pedidos?orderBy=%22ts%22&limitToLast=80'),db('GET','tv/gestores'),carregaCat(),lerDisp()]).then(function(r){
     D.regs=r[0]||{};D.uso=r[1]||{};D.cred=r[2]||{};D.pac=r[3]||{};D.mus=r[4]||{};D.ges=r[5]||{};
-    return autoPronta().then(function(){pintaTvs();pintaPac();pintaMus();pintaGes();pintaUsr()})}).catch(erro)}
+    return autoPronta().then(function(){pintaTvs();pintaPac();pintaMus();pintaGes();pintaUsr();pintaTotal()})}).catch(erro)}
 function autoPronta(){if(sv('kb_auto')==='0')return Promise.resolve();var ps=[],k,p,m;
   for(k in D.mus){p=D.mus[k];if(p.estado!=='novo')continue;m=melhor(p.texto);if(m&&m.sc>=.8&&DISP.set[m.k]){(function(kk){ps.push(db('PUT','tv/pedidos/'+kk+'/estado','pronto').then(function(){D.mus[kk].estado='pronto';D.mus[kk].auto=1}).catch(function(){}))})(k)}}
   return Promise.all(ps)}
 /* ---------- TVs ---------- */
 function resta(id){var g=D.regs[id]||{};return(g.teste||3600)+(+D.cred[id]||0)-(+D.uso[id]||0)}
 function ctLinha(id){var ks=Object.keys(D.pac||{}).filter(function(k){return D.pac[k].tvid===id&&D.pac[k].estado==='feito'}).sort(function(a,b){return(D.pac[b].ts||0)-(D.pac[a].ts||0)}),p;if(!ks.length)return'';p=D.pac[ks[0]];return'<div class="m" style="color:#fff;margin:2px 0 4px">📦 Contrato <b style="color:#FFD400">'+esc(p.horas)+' h</b> · aprovado por <b>'+esc(p.gnome||'—')+'</b>'+(p.recibo?' · '+esc(p.recibo):'')+'</div>'}
-function tvCard(id){var g=D.regs[id],r=resta(id);
+function tvCard(id,soEnc){var g=D.regs[id],r=resta(id);
   return '<div class="card"><div class="row"><div class="x"><h3>'+esc(g.nome)+' <span class="chip '+(g.estado==='ativo'?'a':'s')+'">'+esc(g.estado)+'</span>'+(r<=0&&g.estado!=='encerrado'?'<span class="chip n">sem tempo</span>':'')+'</h3>'
-      +ctLinha(id)+'<div class="m">📞 <a style="color:#FFD400" href="https://wa.me/244'+esc(g.tel)+'" target="_blank" rel="noopener">'+esc(g.tel)+'</a> · ✉ '+esc(g.email)+'<br>'+(g.estado==='encerrado'?'🔒 Encerrado em <b>'+(g.encerrado?dt(g.encerrado):'—')+'</b><br>':'')+'Registada em '+dt(g.criado)+' · Código <b>'+esc(id.slice(0,6).toUpperCase())+'</b><br>Usado: '+hms(D.uso[id]||0)+' · Total: '+hms((g.teste||3600)+(+D.cred[id]||0))+' · <b style="color:'+(r>0?'#7fe38a':'#ff9a9a')+'">Resta: '+hms(r)+'</b></div></div>'
-      +'<div><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="2">+2 h</button><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="4">+4 h</button>'
-      +(g.estado==='encerrado'?'<button class="y" data-a="e" data-i="'+esc(id)+'">🔓 Reabrir contrato</button>':'<button class="'+(g.estado==='ativo'?'r':'y')+'" data-a="e" data-i="'+esc(id)+'">'+(g.estado==='ativo'?'Suspender':'Reactivar')+'</button><button class="r" data-a="enc" data-i="'+esc(id)+'">⛔ Encerrar contrato</button>')+'</div></div></div>'}
+      +(soEnc?'':ctLinha(id))+'<div class="m">📞 <a style="color:#FFD400" href="https://wa.me/244'+esc(g.tel)+'" target="_blank" rel="noopener">'+esc(g.tel)+'</a> · ✉ '+esc(g.email)+'<br>'+(g.estado==='encerrado'?'🔒 Encerrado em <b>'+(g.encerrado?dt(g.encerrado):'—')+'</b><br>':'')+'Registada em '+dt(g.criado)+' · Código <b>'+esc(id.slice(0,6).toUpperCase())+'</b><br>Usado: '+hms(D.uso[id]||0)+' · Total: '+hms((g.teste||3600)+(+D.cred[id]||0))+' · <b style="color:'+(r>0?'#7fe38a':'#ff9a9a')+'">Resta: '+hms(r)+'</b></div></div>'
+      +(soEnc?'<div><button class="y" data-a="e" data-i="'+esc(id)+'">🔓 Reabrir contrato</button></div></div></div>':'<div><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="2">+2 h</button><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="4">+4 h</button>'
+      +(g.estado==='encerrado'?'<button class="y" data-a="e" data-i="'+esc(id)+'">🔓 Reabrir contrato</button>':'<button class="'+(g.estado==='ativo'?'r':'y')+'" data-a="e" data-i="'+esc(id)+'">'+(g.estado==='ativo'?'Suspender':'Reactivar')+'</button><button class="r" data-a="enc" data-i="'+esc(id)+'">⛔ Encerrar contrato</button>')+'</div></div></div>')}
 function pintaTvs(){var ids=Object.keys(D.regs).sort(function(a,b){return(D.regs[b].criado||0)-(D.regs[a].criado||0)}),h='',i,ac=[],fim=[];
   if(!ids.length)h='<div class="card m">Ainda não há TVs registadas.</div>';
   var enc=[];for(i=0;i<ids.length;i++){if(D.regs[ids[i]].estado==='encerrado'){enc.push(ids[i]);continue}(resta(ids[i])>0?ac:fim).push(ids[i])}
@@ -164,7 +166,21 @@ function pintaTvs(){var ids=Object.keys(D.regs).sort(function(a,b){return(D.regs
   for(i=0;i<ac.length;i++)h+=tvCard(ac[i]);
   if(fim.length){h+='<h3 style="margin:18px 0 6px;color:#ff9a9a">⏰ Tempo terminado – por renovar ('+fim.length+')</h3><div class="m" style="margin-bottom:6px">Clientes que gastaram o tempo e ainda não renovaram. Fale com eles no WhatsApp e dê horas; passam para «Com tempo» automaticamente.</div>';
     for(i=0;i<fim.length;i++)h+=tvCard(fim[i])}
-  $('tTvs').innerHTML=h;liga($('tTvs'));enc.sort(function(a,b){return(D.regs[b].encerrado||0)-(D.regs[a].encerrado||0)});var he='<h3 style="margin:4px 0 8px">🔒 Contratos encerrados ('+enc.length+')</h3><div class="hint" style="margin:0 0 8px">Contratos que o gestor encerrou. A TV deixou de funcionar. Pode reabrir a qualquer momento.</div>',z;if(!enc.length)he+='<div class="card m">Nenhum contrato encerrado.</div>';for(z=0;z<enc.length;z++)he+=tvCard(enc[z]);$('tEnc').innerHTML=he;liga($('tEnc'))}
+  $('tTvs').innerHTML=h;liga($('tTvs'));enc.sort(function(a,b){return(D.regs[b].encerrado||0)-(D.regs[a].encerrado||0)});var he='<h3 style="margin:4px 0 8px">🔒 Contratos encerrados ('+enc.length+')</h3><div class="hint" style="margin:0 0 8px">Contratos que o gestor encerrou. A TV deixou de funcionar. Pode reabrir a qualquer momento.</div>',z;if(!enc.length)he+='<div class="card m">Nenhum contrato encerrado.</div>';for(z=0;z<enc.length;z++)he+=tvCard(enc[z],1);$('tEnc').innerHTML=he;liga($('tEnc'))}
+var PRECOSN={2:10000,4:15000},VT_OPEN=false;
+function kz(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kz'}
+function saldoOculto(){try{return localStorage.getItem('ffk_ocsaldo')==='1'}catch(e){return false}}
+function pintaTotal(){var c=$('vTot');if(!c)return;if(!dono()){c.style.display='none';return}c.style.display='';
+  var ks=Object.keys(D.pac||{}),dias={},tot=0,n=0,sem=0,i,p,v,d,hoje=new Date().toLocaleDateString('pt-PT');
+  for(i=0;i<ks.length;i++){p=D.pac[ks[i]];if(!p||p.estado!=='feito'||!p.ts)continue;v=PRECOSN[p.horas]||0;if(!v)sem++;d=new Date(p.ts).toLocaleDateString('pt-PT');if(!dias[d])dias[d]={t:p.ts,n:0,v:0};dias[d].n++;dias[d].v+=v;tot+=v;n++}
+  var oc=saldoOculto(),lista=Object.keys(dias).sort(function(a,b){return dias[b].t-dias[a].t}),h='',j;
+  h+='<div class="row"><div class="x"><div class="m">💰 Valor total · contratos aprovados</div><div style="font-size:28px;font-weight:800;color:#FFD400;margin:2px 0">'+(oc?'•••••• Kz':kz(tot))+'</div><div class="m">'+n+' contrato'+(n===1?'':'s')+' aprovado'+(n===1?'':'s')+'</div></div><div><button class="y" id="vTotB" type="button">'+(oc?'👁 Mostrar saldo':'🙈 Ocultar saldo')+'</button></div></div>';
+  if(!oc){h+='<details id="vTotD"'+(VT_OPEN?' open':'')+' style="margin-top:8px"><summary class="hint" style="cursor:pointer;margin:0">📅 Ver por dia ('+lista.length+')</summary><div style="max-height:40vh;overflow:auto;margin-top:6px">';
+    if(!lista.length)h+='<div class="m">Ainda não há contratos aprovados.</div>';
+    for(j=0;j<lista.length;j++){d=lista[j];h+='<div class="m" style="padding:5px 0;border-bottom:1px solid #222"><b style="color:#fff">'+esc(d)+'</b>'+(d===hoje?' <span class="chip a">hoje</span>':'')+' · '+dias[d].n+' contrato'+(dias[d].n===1?'':'s')+' · <b style="color:#FFD400">'+kz(dias[d].v)+'</b></div>'}
+    h+='</div>'+(sem?'<div class="m" style="margin-top:6px;color:#ff9a9a">'+sem+' contrato(s) sem preço definido não entram na soma.</div>':'')+'<div class="hint" style="margin-top:6px">O dia é o do pedido do pacote. Só entram contratos aprovados (não as horas dadas com +2 h / +4 h). Contam os últimos 500 pedidos.</div></details>'}
+  c.innerHTML=h;var b=$('vTotB');if(b)b.onclick=function(){try{localStorage.setItem('ffk_ocsaldo',saldoOculto()?'0':'1')}catch(e){}pintaTotal()};
+  var dd=$('vTotD');if(dd)dd.ontoggle=function(){VT_OPEN=dd.open}}
 var PRECOS={2:'10 000 Kz',4:'15 000 Kz'};
 function ativaSeSusp(id){return db('PUT','tv/regs/'+id+'/estado','ativo')}
 function darTempo(id,horas){return db('GET','tv/cred/'+id).then(function(c){return db('PUT','tv/cred/'+id,(+c||0)+Math.round(horas*3600))})}
