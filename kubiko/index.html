@@ -121,7 +121,7 @@ var tab='tvs',D={regs:{},uso:{},cred:{}};
 var tabs=document.querySelectorAll('.tabs button[data-t]');
 function vai(t){tab=t;var i;for(i=0;i<tabs.length;i++)tabs[i].className=tabs[i].getAttribute('data-t')===t?'on':'';$('tTvs').className=t==='tvs'?'':'hid';$('tPac').className=t==='pac'?'':'hid';$('tUsr').className=t==='usr'?'':'hid';$('tEnc').className=t==='enc'?'':'hid';$('tMus').className=t==='mus'?'':'hid';$('tGes').className=t==='ges'?'':'hid'}
 function dono(){return !!ME&&String(ME.e||'').indexOf(DOM)<0}
-function papel(){var i,t,d=dono();for(i=0;i<tabs.length;i++){t=tabs[i].getAttribute('data-t');tabs[i].style.display=(d||t==='mus')?'':'none'}if(!d&&tab!=='mus')vai('mus')}
+function papel(){var i,t,d=dono();for(i=0;i<tabs.length;i++){t=tabs[i].getAttribute('data-t');tabs[i].style.display=(d||t==='mus'||t==='pac')?'':'none'}if(!d&&tab!=='mus'&&tab!=='pac')vai('pac')}
 for(var i=0;i<tabs.length;i++)tabs[i].onclick=function(){vai(this.getAttribute('data-t'))};
 $('bAct').onclick=function(){carrega()};
 function toast(t,bad){var e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;max-width:92vw;padding:12px 18px;border-radius:12px;font:600 15px sans-serif;box-shadow:0 4px 18px #000a;text-align:center';document.body.appendChild(e)}
@@ -151,10 +151,11 @@ function autoPronta(){if(sv('kb_auto')==='0')return Promise.resolve();var ps=[],
   return Promise.all(ps)}
 /* ---------- TVs ---------- */
 function resta(id){var g=D.regs[id]||{};return(g.teste||3600)+(+D.cred[id]||0)-(+D.uso[id]||0)}
+function ctLinha(id){var ks=Object.keys(D.pac||{}).filter(function(k){return D.pac[k].tvid===id&&D.pac[k].estado==='feito'}).sort(function(a,b){return(D.pac[b].ts||0)-(D.pac[a].ts||0)}),p;if(!ks.length)return'';p=D.pac[ks[0]];return'<div class="m" style="color:#fff;margin:2px 0 4px">📦 Contrato <b style="color:#FFD400">'+esc(p.horas)+' h</b> · aprovado por <b>'+esc(p.gnome||'—')+'</b>'+(p.recibo?' · '+esc(p.recibo):'')+'</div>'}
 function tvCard(id){var g=D.regs[id],r=resta(id);
   return '<div class="card"><div class="row"><div class="x"><h3>'+esc(g.nome)+' <span class="chip '+(g.estado==='ativo'?'a':'s')+'">'+esc(g.estado)+'</span>'+(r<=0&&g.estado!=='encerrado'?'<span class="chip n">sem tempo</span>':'')+'</h3>'
-      +'<div class="m">📞 <a style="color:#FFD400" href="https://wa.me/244'+esc(g.tel)+'" target="_blank" rel="noopener">'+esc(g.tel)+'</a> · ✉ '+esc(g.email)+'<br>'+(g.estado==='encerrado'?'🔒 Encerrado em <b>'+(g.encerrado?dt(g.encerrado):'—')+'</b><br>':'')+'Registada em '+dt(g.criado)+' · Código <b>'+esc(id.slice(0,6).toUpperCase())+'</b><br>Usado: '+hms(D.uso[id]||0)+' · Total: '+hms((g.teste||3600)+(+D.cred[id]||0))+' · <b style="color:'+(r>0?'#7fe38a':'#ff9a9a')+'">Resta: '+hms(r)+'</b></div></div>'
-      +'<div><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="2">+2 h</button><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="4">+4 h</button><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="10">+10 h</button><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="20">+20 h</button><button class="s" data-a="o" data-i="'+esc(id)+'">+ Outro…</button>'
+      +ctLinha(id)+'<div class="m">📞 <a style="color:#FFD400" href="https://wa.me/244'+esc(g.tel)+'" target="_blank" rel="noopener">'+esc(g.tel)+'</a> · ✉ '+esc(g.email)+'<br>'+(g.estado==='encerrado'?'🔒 Encerrado em <b>'+(g.encerrado?dt(g.encerrado):'—')+'</b><br>':'')+'Registada em '+dt(g.criado)+' · Código <b>'+esc(id.slice(0,6).toUpperCase())+'</b><br>Usado: '+hms(D.uso[id]||0)+' · Total: '+hms((g.teste||3600)+(+D.cred[id]||0))+' · <b style="color:'+(r>0?'#7fe38a':'#ff9a9a')+'">Resta: '+hms(r)+'</b></div></div>'
+      +'<div><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="2">+2 h</button><button class="g" data-a="t" data-i="'+esc(id)+'" data-h="4">+4 h</button>'
       +(g.estado==='encerrado'?'<button class="y" data-a="e" data-i="'+esc(id)+'">🔓 Reabrir contrato</button>':'<button class="'+(g.estado==='ativo'?'r':'y')+'" data-a="e" data-i="'+esc(id)+'">'+(g.estado==='ativo'?'Suspender':'Reactivar')+'</button><button class="r" data-a="enc" data-i="'+esc(id)+'">⛔ Encerrar contrato</button>')+'</div></div></div>'}
 function pintaTvs(){var ids=Object.keys(D.regs).sort(function(a,b){return(D.regs[b].criado||0)-(D.regs[a].criado||0)}),h='',i,ac=[],fim=[];
   if(!ids.length)h='<div class="card m">Ainda não há TVs registadas.</div>';
@@ -241,7 +242,7 @@ function acao0(b){var a=b.getAttribute('data-a'),id=b.getAttribute('data-i'),h=+
     .catch(function(x){if(String(x.message)==='SEM_PERMISSAO'){return carrega().then(function(){var e=$('gEr');e.className='er';e.textContent='Outro gestor já atendeu este pedido. Ele desapareceu da sua lista.';throw new Error('JA')})}throw x})}
   else if(a==='ver'){db('GET','tv/comprovativos/'+id).then(function(c){var el=$('cp_'+id);var h=c?'<a href="'+c+'" target="_blank" rel="noopener"><img class="cp" alt="Comprovativo" src="'+c+'"></a>':'<div class="m">Ainda não há comprovativo.</div>';CP[id]=h;if(el)el.innerHTML=h;b.disabled=false}).catch(function(x){b.disabled=false;erro(x)})}
   else if(a==='ok'){var pk2=D.pac[id]||{},rc='FF-'+Math.random().toString(36).slice(2,8).toUpperCase();if(!confirm('Confirmar o pagamento e dar '+pk2.horas+' horas a '+pk2.nome+'?')){b.disabled=false;return}
-    p=db('PUT','tv/pacotes/'+id+'/recibo',rc).then(function(){return darTempo(pk2.tvid,pk2.horas)}).then(function(){return ativaSeSusp(pk2.tvid)}).then(function(){return db('PUT','tv/pacotes/'+id+'/estado','feito')}).then(function(){okmsg('✔ Confirmado. Recibo '+rc+'. A TV desbloqueia sozinha.')})}
+    p=db('PUT','tv/pacotes/'+id+'/recibo',rc).then(function(){return darTempo(pk2.tvid,pk2.horas)}).then(function(){return ativaSeSusp(pk2.tvid)}).then(function(){return db('PUT','tv/pacotes/'+id+'/estado','feito')}).then(function(){APR.unshift({n:pk2.nome,h:pk2.horas,g:(ME&&ME.nome)||'',t:Date.now()});okmsg('✔ Pagamento aprovado por '+((ME&&ME.nome)||'si')+'. Recibo '+rc+'. A TV desbloqueia sozinha.')})}
   else if(a==='pr'){if(!confirm('Recusar este pedido?')){b.disabled=false;return}p=db('PUT','tv/pacotes/'+id+'/estado','recusado').then(function(){okmsg('Pedido recusado.')})}
   else if(a==='lg'){p=db('DELETE','tv/pacotes/'+id+'/gestor').then(function(){okmsg('Pedido largado: volta a aparecer aos outros gestores.')})}
   else if(a==='gr'){var nm=$('gN').value.trim(),tl=$('gT').value.replace(/\D/g,'').replace(/^244/,''),em=tl+DOM,pw=$('gP').value;
@@ -282,10 +283,11 @@ function pintaPac(){var ks=Object.keys(D.pac).sort(function(a,b){return(D.pac[b]
         +(p.estado==='comprovativo'?'<button class="s" data-a="ver" data-i="'+esc(k)+'">📎 Ver comprovativo</button><button class="g" data-a="ok" data-i="'+esc(k)+'">✔ Confirmar pagamento</button>':'<span class="m">O cliente ainda não enviou o comprovativo.</span>')
         +'<button class="r" data-a="pr" data-i="'+esc(k)+'">✖ Recusar</button><button class="s" data-a="lg" data-i="'+esc(k)+'">↩ Largar</button></div></div><div id="cp_'+esc(k)+'"></div></div>'}
     else if(p.gestor===ME.e&&hist.split('class="card"').length<=15){hist+=cab+'</div></div>'}}
-  if(SEEN&&novos&&dono()){bip();document.title='('+novos+') FF-KARAOKEKUBIKO'}else if(!nAb)document.title='FF-KARAOKEKUBIKO · Gestor';
+  if(SEEN&&novos){bip();document.title='('+novos+') FF-KARAOKEKUBIKO'}else if(!nAb)document.title='FF-KARAOKEKUBIKO · Gestor';
   SEEN={};for(i=0;i<ks.length;i++)SEEN[ks[i]]=1;
-  $('tPac').innerHTML='<h3 style="margin:4px 0 8px">🙋 Contratos pendentes'+(nAb?' ('+nAb+')':'')+'</h3><div class="hint" style="margin:0 0 8px">Todos os gestores vêem estes pedidos ao mesmo tempo. Quem carregar primeiro em «Atender» fica com o pedido, e ele desaparece para os outros.</div>'+(abertos||'<div class="card m">Sem pedidos novos.</div>')
-    +'<h3 style="margin:16px 0 8px">📌 Os meus pedidos</h3>'+(meus||'<div class="card m">Não tem pedidos em curso.</div>')+(hist?'<h3 style="margin:16px 0 8px">🗂 Histórico</h3>'+hist:'');
+  var ap='',aj;APR=APR.filter(function(x){return Date.now()-x.t<90000});for(aj=0;aj<APR.length;aj++)ap+='<div class="card" style="border-color:#7fe38a"><b style="color:#7fe38a">✔ Aprovado</b> · '+esc(APR[aj].n)+' · '+esc(APR[aj].h)+' h<br><span class="m">Aprovado por <b>'+esc(APR[aj].g)+'</b>. Passou para «Contratos online».</span></div>';
+  $('tPac').innerHTML=ap+'<h3 style="margin:4px 0 8px">🙋 Contratos pendentes'+(nAb?' ('+nAb+')':'')+'</h3><div class="hint" style="margin:0 0 8px">Todos os gestores vêem estes pedidos ao mesmo tempo. Quem carregar primeiro em «Atender» fica com o pedido, e ele desaparece para os outros.</div>'+(abertos||'<div class="card m">Sem pedidos novos.</div>')
+    +'<h3 style="margin:16px 0 8px">📌 Os meus pedidos</h3>'+(meus||'<div class="card m">Não tem pedidos em curso.</div>')+'';
   liga($('tPac'));for(k in CP){var el=$('cp_'+k);if(el)el.innerHTML=CP[k]}var b=$('nPac');b.textContent=nAb;b.className=nAb?'b':'b hid'}
 /* ---------- gestores ---------- */
 function onl(g,id){return (ME&&id===ME.u)||(g&&g.visto&&Date.now()-g.visto<150000)}
@@ -327,7 +329,7 @@ function arranque(){return db('GET','tv/gestores/'+A.u).catch(function(x){if(Str
 
 
 /* UTILIZADORES: todos os que já usaram o programa */
-var UQ='',UA='';
+var UQ='',UA='',APR=[];
 function pintaUsr(){var ids=Object.keys(D.regs||{}).sort(function(a,b){return(D.regs[b].criado||0)-(D.regs[a].criado||0)}),h='',i,n=0,q=norm(UQ);
  h+='<div class="card"><input id="uQ" placeholder="🔍 Procurar por nome ou telefone" value="'+esc(UQ)+'"></div>';
  for(i=0;i<ids.length;i++){var id=ids[i],r=D.regs[id]||{},tel=String(r.tel||'').replace(/\D/g,'');if(q&&norm((r.nome||'')+' '+tel).indexOf(q)<0)continue;n++;
