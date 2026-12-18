@@ -242,7 +242,7 @@ h1 .ffk{display:none}
  <div class="top"><img src="logo.png" alt=""><h1><span class="ffk">FF KARAOKE · TV</span><small>Registo</small></h1><button class="upd" id="uReg" type="button">🔄 Actualizar</button></div>
  <div class="card" style="max-width:120vmin;margin:0 auto;width:100%">
    <h2>Registe-se para começar</h2>
-   <p class="s">Ao registar, a TV abre já e tem <b style="color:#FFD400">1 hora de uso grátis</b>. Depois pede um pacote ao FF.</p>
+   <p class="s">Ao registar, a TV abre já e tem <b style="color:#FFD400">1 hora de uso grátis</b>. Depois pede um pacote ao Grupo FF.</p>
    <label for="fN">Nome</label><input id="fN" type="text" maxlength="60" autocomplete="name" placeholder="O seu nome ou do espaço">
    <label for="fT">Número de telefone (WhatsApp)</label><input id="fT" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="Ex.: 923456789">
    <label for="fE">Email</label><input id="fE" type="email" maxlength="80" autocomplete="email" autocapitalize="off" placeholder="nome@exemplo.com">
@@ -381,6 +381,12 @@ h1 .ffk{display:none}
  <div class="er" id="rnEr"></div>
 </section>
 
+<section class="v ph" id="vQr">
+ <div class="top"><img src="logo.png" alt=""><h1>FF Karaoke</h1></div>
+ <div class="card" style="text-align:center"><div style="font-size:16vw">📷</div>
+  <p style="font-size:4.6vw;font-weight:700;color:#FFD400;margin:2vw 0">Aponte a câmara do telemóvel para o código QR da TV</p>
+  <p class="hint">Cada vez que chegar a uma TV do FF Karaoke, aponte a câmara ao código QR do ecrã para pedir as suas músicas.</p></div>
+</section>
 <section class="v ph" id="vPac">
  <div class="top"><img src="logo.png" alt=""><h1>Pagamento<small id="pcTv"></small></h1></div>
  <div class="card" id="pcC1">
@@ -390,7 +396,7 @@ h1 .ffk{display:none}
   <p class="s" id="pcPag"></p>
   <div class="ft"><img id="pcF" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" style="border-radius:3vw;width:34vw;height:34vw"><button id="pcFb">📎 Carregar o comprovativo</button></div>
   <input id="pcFi" type="file" accept="image/*" style="display:none">
-  <button class="go" id="pcGo" style="display:none">✅ Enviar para o FF</button>
+  <button class="go" id="pcGo" style="display:none">✅ Enviar para o Grupo FF</button>
   </div>
   <div class="er" id="pcEr"></div>
  </div>
@@ -2769,13 +2775,16 @@ function verVersao(){try{fetch(CFG.DB+'/tv/config/versao.json').then(function(r)
  if(o!==null&&o!==String(v))actualizaApp()}).catch(function(){})}catch(e){}}
 setTimeout(verVersao,4000);setInterval(verVersao,90000);
 var RNV=param('renova');
+(function(){try{var st=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+  if(st&&!/; wv\)/.test(navigator.userAgent)&&!param('c')&&!param('renova')&&!param('pac')&&/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){window.__soQr=1;var u=sv('ffk_ultima_tv');if(u&&okId(u)){location.replace(location.pathname+'?c='+encodeURIComponent(u));window.__soQr=2}}}catch(e){}})();
+if(window.__soQr){if(window.__soQr===1)show('vQr');return}
 if(RNV&&okId(RNV)){
   var rnReg=null,rnCod=RNV.slice(0,6).toUpperCase();function rnEr(t){$('rnEr').textContent=t}
   api('GET','tv/regs/'+RNV).then(function(g){if(!g.ok||!g.j){$('rnS1').style.display='none';rnEr('TV não encontrada. Confirme se o QR é o da TV certa.');show('vRen');return}rnReg=g.j;$('rnTv').textContent=rnReg.nome;show('vRen')}).catch(function(){rnEr('Sem ligação ao servidor.');show('vRen')});
   $('rnOk').onclick=function(){var v=$('rnC').value.replace(/\s/g,'').toUpperCase();if(v!==rnCod){rnEr('Código incorrecto. Veja o código no ecrã da TV.');return}if(!rnReg){rnEr('A carregar… tente outra vez.');return}rnEr('');$('rnS1').style.display='none';$('rnS2').style.display='block';
     var h='',i;for(i=0;i<CFG.PACOTES.length;i++)h+='<button class="go" data-h="'+CFG.PACOTES[i]+'" style="margin:2vw 0;display:block;width:100%">'+CFG.PACOTES[i]+' horas'+(CFG.PRECOS[CFG.PACOTES[i]]?' · '+CFG.PRECOS[CFG.PACOTES[i]]:'')+'</button>';$('rnPk').innerHTML=h;
     var bs=$('rnPk').querySelectorAll('button'),j;for(j=0;j<bs.length;j++)bs[j].onclick=function(){var hh=+this.getAttribute('data-h'),id=pid();rnEr('A criar o pedido…');
-      api('PUT','tv/pacotes/'+id,{tvid:RNV,nome:rnReg.nome,tel:rnReg.tel,horas:hh,ts:Date.now(),estado:'novo'}).then(function(r){if(r.ok){location.href=location.href.split('?')[0]+'?pac='+id+'&v='+BUILD}else rnEr('Não foi possível criar o pedido ('+r.st+'). Fale com o FF pelo WhatsApp '+CFG.WA_TXT+'.')}).catch(function(){rnEr('Sem ligação à internet.')})}};
+      api('PUT','tv/pacotes/'+id,{tvid:RNV,nome:rnReg.nome,tel:rnReg.tel,horas:hh,ts:Date.now(),estado:'novo'}).then(function(r){if(r.ok){location.href=location.href.split('?')[0]+'?pac='+id+'&v='+BUILD}else rnEr('Não foi possível criar o pedido ('+r.st+'). Fale com o Grupo FF pelo WhatsApp '+CFG.WA_TXT+'.')}).catch(function(){rnEr('Sem ligação à internet.')})}};
   return}
 var PCP=param('pac');
 if(PCP&&okId(PCP)){
@@ -2807,6 +2816,7 @@ if(PCP&&okId(PCP)){
   return}
 var C=param('c');function KT(n){return n+'_'+String(C).slice(0,10)}
 if(C&&okId(C)){
+  try{sv('ffk_ultima_tv',C)}catch(e){}
   var reg=null,cat=null,foto='',minhas=[];try{minhas=JSON.parse(sv(KT('ffktv_ped'))||'[]')}catch(e){minhas=[]}
   var BL='data:image/gif;base64,R0lGODlhAQABAAAAACw=',P={},AT='';try{P=JSON.parse(sv(KT('ffktv_perfis'))||'{}')}catch(e){P={}}AT=sv(KT('ffktv_ativo'))||'';
   if(!P[AT]){AT='p'+rid(6);P[AT]={nome:sv(KT('ffktv_nome'))||'',foto:sv(KT('ffktv_foto'))||''}}
@@ -2868,17 +2878,17 @@ if(C&&okId(C)){
       if(d.length>55000){$('gEr').textContent='Foto muito grande. Tente outra.';return}foto=d;P[AT].foto=d;gravaP();$('gF').src=d;$('gEr').textContent=''};im.src=rd.result};rd.readAsDataURL(f)};
   function mostraRes(lista,txt){var h='',i,nv=0,L;
     for(i=0;i<lista.length;i++){L=lista[i];if(L.it.v)nv++;
-      h+='<div class="rs"><div><b>'+esc(L.it.t)+'</b><span>'+esc(L.it.a||'')+(L.it.v?'':(L.it.a?' · ':'')+'ainda não está na nuvem')+'</span></div>'+'<button data-k="'+esc(L.k)+'"'+(L.it.v?'':' data-ff="1" style="background:#222;color:#fff;border:.4vw solid #FFD400"')+'>'+(L.it.v?'Cantar':'Pedir ao FF')+'</button></div>'}
+      h+='<div class="rs"><div><b>'+esc(L.it.t)+'</b><span>'+esc(L.it.a||'')+(L.it.v?'':(L.it.a?' · ':'')+'ainda não está na nuvem')+'</span></div>'+'<button data-k="'+esc(L.k)+'"'+(L.it.v?'':' data-ff="1" style="background:#222;color:#fff;border:.4vw solid #FFD400"')+'>'+(L.it.v?'Cantar':'Pedir ao Grupo FF')+'</button></div>'}
     if(!lista.length)h+='<p class="s" style="margin-top:4vw">Não encontrámos essa música na nossa lista.</p>';
-    else if(!nv)h+='<p class="s" style="margin-top:3vw">Estas músicas ainda não estão na nuvem. Carregue em «Pedir ao FF» e avisamos quando estiver disponível.</p>';
+    else if(!nv)h+='<p class="s" style="margin-top:3vw">Estas músicas ainda não estão na nuvem. Carregue em «Pedir ao Grupo FF» e avisamos quando estiver disponível.</p>';
     else h+='<p class="s" style="margin-top:3vw">Não é nenhuma destas?</p>';
-    h+='<button class="sec" id="gFF">📩 Pedir ao FF</button>';$('gRs').innerHTML=h;
+    h+='<button class="sec" id="gFF">📩 Pedir ao Grupo FF</button>';$('gRs').innerHTML=h;
     var pvs=$('gRs').querySelectorAll('button[data-pv]'),q;for(q=0;q<pvs.length;q++)pvs[q].onclick=function(){ouve(this.getAttribute('data-pv'),this)};
     var bs=$('gRs').querySelectorAll('button[data-k]'),j;for(j=0;j<bs.length;j++)bs[j].onclick=function(){parar();var k=this.getAttribute('data-k');if(this.getAttribute('data-ff')){var it=cat&&cat[k];pedeFF(it?(it.t+(it.a?' - '+it.a:'')).slice(0,100):txt)}else canta(k)};
     $('gFF').onclick=function(){pedeFF(txt)}}
   function mostraNuvem(n,refresca){var go=function(){var ks=Object.keys(cat).filter(function(k){return cat[k].v}).sort(function(a,b){return cat[a].t.toLowerCase()<cat[b].t.toLowerCase()?-1:1}),h='<p class="s" style="margin-top:3vw"><b>'+ks.length+'</b> '+(ks.length===1?'música já está':'músicas já estão')+' na nuvem. Escolha e cante.</p>',i;
       for(i=0;i<Math.min(n,ks.length);i++)h+='<div class="rs"><div><b>'+esc(cat[ks[i]].t)+'</b><span>'+esc(cat[ks[i]].a||'')+'</span></div><button data-k="'+esc(ks[i])+'">Cantar</button></div>';
-      if(!ks.length)h+='<p class="s">Ainda não há músicas na nuvem. Use a pesquisa e carregue em «Pedir ao FF».</p>';
+      if(!ks.length)h+='<p class="s">Ainda não há músicas na nuvem. Use a pesquisa e carregue em «Pedir ao Grupo FF».</p>';
       if(ks.length>n)h+='<button class="sec" id="gMais">Ver mais ('+(ks.length-n)+')</button>';
       h+='<button class="sec" id="gAct" style="font-size:3.6vw">↻ Actualizar a lista</button>';$('gRs').innerHTML=h;
       var pvs=$('gRs').querySelectorAll('button[data-pv]'),q;for(q=0;q<pvs.length;q++)pvs[q].onclick=function(){ouve(this.getAttribute('data-pv'),this)};
@@ -2895,7 +2905,7 @@ if(C&&okId(C)){
       if(r[0].ok&&r[1].ok){meus.push({pid:id,t:it.t,k:k,a:it.a||'',rep:0,ts:Date.now(),perfil:AT});gravaMeus();atualizaPf();show('vFila');atualizaFila()}
       else{$('gEr').textContent='Não foi possível pôr na lista ('+(r[1].st||r[0].st)+'). Tente outra vez.'}}).catch(function(){$('gEr').textContent='Sem ligação à internet.'})}
   function pedeFF(txt){var id=pid(),n=$('gN').value.trim();try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission()}catch(e){}api('PUT','tv/pedidos/'+id,{tvid:C,nome:n,texto:txt,ts:Date.now(),estado:'novo'}).then(function(r){
-      if(r.ok){minhas.push({id:id,t:txt,ts:Date.now(),perfil:AT,nome:n});sv(KT('ffktv_ped'),JSON.stringify(minhas.slice(-10)));$('kI').textContent='📩';$('kT').textContent='Pedido enviado ao FF!';$('kX').textContent='O FF vai procurar «'+txt+'». Quando a música estiver disponível, recebe uma notificação neste telemóvel. Pode continuar a escolher outras músicas.';show('vSgOk')}
+      if(r.ok){minhas.push({id:id,t:txt,ts:Date.now(),perfil:AT,nome:n});sv(KT('ffktv_ped'),JSON.stringify(minhas.slice(-10)));$('kI').textContent='📩';$('kT').textContent='Pedido enviado ao Grupo FF!';$('kX').textContent='O Grupo FF vai procurar «'+txt+'». Quando a música estiver disponível, recebe uma notificação neste telemóvel. Pode continuar a escolher outras músicas.';show('vSgOk')}
       else $('gEr').textContent='Não foi possível enviar o pedido ('+r.st+').'}).catch(function(){$('gEr').textContent='Sem ligação à internet.'})}
   var meus=[],pa=null,paT=0,avisou={},cancelados={},fimMsg=null;
   try{meus=JSON.parse(sv(KT('ffktv_my'))||'[]').filter(function(m){return Date.now()-m.ts<8*3600*1000})}catch(e){meus=[]}
@@ -2938,8 +2948,8 @@ if(C&&okId(C)){
       a.onerror=function(){if(pa===a)parar();btn.textContent='🔊 10 s'}}).catch(function(){carr=0;btn.textContent='🔊 10 s'})}
   $('kB').onclick=function(){$('gM').value='';$('gRs').innerHTML='';show('vSg')};
   function ffLinhas(){var h='',i,m,pf;for(i=0;i<minhas.length;i++){m=minhas[i];if(!m.pronto)continue;pf=P[m.perfil]||{nome:m.nome||'',foto:''};
-      h+='<div class="ln'+(m.pronto?' vez':'')+'"><span class="n">'+(m.pronto?'✔':'📩')+'</span><img alt="" src="'+(pf.foto||BL)+'"><span class="t"><b>'+esc(pf.nome||m.nome||'?')+'</b> — '+esc(m.t)+'</span>'+(m.pronto?'<button class="bg" data-a="ffc" data-p="'+esc(m.id)+'">Cantar</button>':'<span class="m" style="font-size:3.2vw;color:#FFD400;margin-left:1.4vw;flex:none">à espera do FF</span>')+'<button class="bx" data-a="ffx" data-p="'+esc(m.id)+'" title="Tirar">✖</button></div>'}
-    return h?'<div class="sep">📩 Pedidos ao FF</div>'+h:''}
+      h+='<div class="ln'+(m.pronto?' vez':'')+'"><span class="n">'+(m.pronto?'✔':'📩')+'</span><img alt="" src="'+(pf.foto||BL)+'"><span class="t"><b>'+esc(pf.nome||m.nome||'?')+'</b> — '+esc(m.t)+'</span>'+(m.pronto?'<button class="bg" data-a="ffc" data-p="'+esc(m.id)+'">Cantar</button>':'<span class="m" style="font-size:3.2vw;color:#FFD400;margin-left:1.4vw;flex:none">à espera do Grupo FF</span>')+'<button class="bx" data-a="ffx" data-p="'+esc(m.id)+'" title="Tirar">✖</button></div>'}
+    return h?'<div class="sep">📩 Pedidos ao Grupo FF</div>'+h:''}
   function avisoPronto(t){try{var d=document.createElement('div');d.style.cssText='position:fixed;left:3vw;right:3vw;top:3vw;z-index:99999;background:#FFD400;color:#000;font:700 4.4vw sans-serif;padding:4vw;border-radius:3vw;text-align:center;box-shadow:0 0 30px #000';d.textContent='🔔 A música «'+(t||'')+'» já está disponível! Toque aqui para cantar.';d.onclick=function(){d.remove();try{show('vFila');atualizaFila()}catch(e){}};document.body.appendChild(d);try{if(window.Notification&&document.hidden&&Notification.permission==='granted')new Notification('FF Karaoke',{body:'A música «'+(t||'')+'» já está disponível! Abra e carregue em Cantar.'})}catch(e){}setTimeout(function(){try{d.remove()}catch(e){}},12000);
     if(window.Notification&&document.hidden&&Notification.permission==='granted')new Notification('FF Karaoke',{body:'A música «'+(t||'')+'» já está disponível!'})}catch(e){}}
   function avisos(){var i;for(i=0;i<minhas.length;i++)(function(m){if(m.pronto)return;api('GET','tv/pedidos/'+m.id).then(function(g){
@@ -2969,13 +2979,13 @@ function valida(n,t,e){n=String(n).trim();e=String(e).trim();t=limpaTel(t);
   return{d:{nome:n,tel:t,email:e.toLowerCase(),estado:'ativo',criado:Date.now(),teste:CFG.TESTE}}}
 function registar(d){var er=$('fEr'),b=$('fGo');b.disabled=true;er.textContent='A registar…';
   api('GET','tv/regs/'+ID).then(function(p){
-    if(!p.ok){throw{m:'O servidor ainda não está configurado. Avise o FF.'}}
+    if(!p.ok){throw{m:'O servidor ainda não está configurado. Avise o Grupo FF.'}}
     if(p.j){return p}
     var jaTel=sv('ffktv_tel')===d.tel;
     return api('PUT','tv/tels/'+d.tel,ID).then(function(t){
-      if(!t.ok&&!jaTel)throw{m:'Este telefone já tem registo. Fale com o FF pelo WhatsApp '+CFG.WA_TXT+'.'};
+      if(!t.ok&&!jaTel)throw{m:'Este telefone já tem registo. Fale com o Grupo FF pelo WhatsApp '+CFG.WA_TXT+'.'};
       if(t.ok)sv('ffktv_tel',d.tel);
-      return api('PUT','tv/regs/'+ID,d).then(function(r){if(!r.ok){if(!t.ok)throw{m:'Este telefone já tem registo noutra TV. Fale com o FF pelo WhatsApp '+CFG.WA_TXT+'.'};throw{m:'Não foi possível registar ('+r.st+'). Tente outra vez.'}}return{ok:true,j:d}})})})
+      return api('PUT','tv/regs/'+ID,d).then(function(r){if(!r.ok){if(!t.ok)throw{m:'Este telefone já tem registo noutra TV. Fale com o Grupo FF pelo WhatsApp '+CFG.WA_TXT+'.'};throw{m:'Não foi possível registar ('+r.st+'). Tente outra vez.'}}return{ok:true,j:d}})})})
   .then(function(r){b.disabled=false;er.textContent='';entra(r.j||d)})
   .catch(function(e){b.disabled=false;er.textContent=e&&e.m?e.m:'Sem ligação ao servidor. Carregue em «Testar ligação» para ver o motivo. (Detalhe: '+String(e&&e.message?e.message:e).slice(0,80)+')'})}
 var susp=false;
@@ -3056,7 +3066,7 @@ var MC_BR={
  elogio:['Que beleza, {n}! Que voz! Uma salva de palmas!','Muito bem, muito bem, {n}! Isso é que é cantar!','Aê, {n}! Mandou muito bem! O auditório está de pé!','Parabéns, {n}! Hoje você mostrou talento!','Bravo, {n}! Já pode gravar disco!','{n}, você arrasou! Palmas pra essa voz!','Que espetáculo, {n}! Mais uma estrela no FF Karaokê!'],
  piada:['Sabe por que o cantor levou uma escada pro palco? Pra alcançar as notas altas!','O que o microfone disse pro cantor? Tô todo ouvidos!','Dizem que quem canta seus males espanta. Os vizinhos também, mas aí é outra história!','Se desafinou, a culpa é do microfone. Se afinou, o talento é todo seu!','Cantar no chuveiro é fácil. Difícil é cantar com o auditório olhando!','Karaokê é igual pastel de feira: começou, ninguém quer parar!','Canta de olho fechado, assim você não vê ninguém rindo!','Tem gente que canta muito bem e tem gente que canta com muita coragem. Aqui cabe todo mundo!','Cuidado com o microfone, que ele não paga hora extra!','Cantar faz bem pra saúde. Pra quem escuta, depende!'],
  vazia:['A fila está vazia, minha gente! Quem se atreve a cantar agora?','Não tem mais ninguém na fila. O palco está esperando você!'],
- semvideo:['Essa música ainda não está na nuvem, meu amigo. Vamos pra próxima, e peça ela pro FF!'],
+ semvideo:['Essa música ainda não está na nuvem, meu amigo. Vamos pra próxima, e peça ela pro Grupo FF!'],
  tempo:['Atenção, minha gente! Faltam cinco minutos. Fale com o Gestor do Grupo FF pra festa continuar!','Cinco minutos pro fim do tempo! Peça mais horas pro Gestor FF e a festa continua!']
 };
 var MC_AO={
@@ -3066,7 +3076,7 @@ var MC_AO={
  elogio:['Bué de fixe, {n}! Que voz, mano! Uma salva de palmas!','{n}, arrasaste! Isso é que foi cantar!','Tá a ver, malta? {n} mostrou como se faz! Parabéns, kota!','Bravo, {n}! A malta está toda de pé!','Fantástico, {n}! Já podes assinar contrato!','{n}, estiveste à altura do palco, sem maka nenhuma! Parabéns!','Que espectáculo, {n}! Mais uma estrela no FF Karaoke!'],
  piada:['Sabem porque é que o cantor levou uma escada para o palco? Para chegar às notas altas, mano!','O que disse o microfone ao cantor? Estou todo ouvidos, kamba!','Dizem que quem canta seus males espanta. Os vizinhos também fogem, mas isso é maka deles!','Se desafinou, a culpa é do microfone. Se afinou, o talento é todo teu!','Cantar no chuveiro é fácil. Bué difícil é cantar com a malta a olhar!','O karaoke é como o funge: quando começa a ser bom, ninguém quer parar!','Canta de olhos fechados, kota, assim não vês quem está a rir!','Há quem cante bué bem e há quem cante com bué de coragem. Aqui cabem os dois!','Cuidado com o microfone, mano, que ele não paga horas extra!','Cantar faz bem à saúde. Aos ouvintes, depende!'],
  vazia:['A fila está vazia, malta! Quem se atreve a cantar a seguir?','Já não há mais ninguém na fila. O palco está à tua espera!'],
- semvideo:['Esta música ainda não está na nuvem, mano. Vamos à próxima, e pede-a ao FF!'],
+ semvideo:['Esta música ainda não está na nuvem, mano. Vamos à próxima, e pede-a ao Grupo FF!'],
  tempo:['Atenção, malta! Faltam cinco minutos. Fala com o Gestor do Grupo FF para a festa continuar!','Cinco minutos para acabar o tempo! Pede mais horas ao Gestor FF e a festa continua!']
 };
 var MC_T=(CFG.ESTILO==='ao')?MC_AO:MC_BR;
@@ -3289,13 +3299,13 @@ $('lOut').onclick=function(){sv('ffktv_pac',null);$('lQb').removeAttribute('data
 $('lPed').onclick=function(){if(!R)return;var o=$('lPs'),id=pid();o.style.color='#ddd';o.textContent='A enviar…';
   api('PUT','tv/pacotes/'+id,{tvid:ID,nome:R.nome,tel:R.tel,horas:pacSel,ts:Date.now(),estado:'novo'}).then(function(r){
     if(r.ok){sv('ffktv_pac',id);$('lQb').removeAttribute('data-p');o.textContent='';mostraBloqueio()}
-    else{o.style.color='#ff7a7a';o.textContent='Não foi possível enviar ('+r.st+'). Fale com o FF pelo WhatsApp '+CFG.WA_TXT+'.'}}).catch(function(){o.style.color='#ff7a7a';o.textContent='Sem ligação. Fale com o FF pelo WhatsApp '+CFG.WA_TXT+'.'})};
+    else{o.style.color='#ff7a7a';o.textContent='Não foi possível enviar ('+r.st+'). Fale com o Grupo FF pelo WhatsApp '+CFG.WA_TXT+'.'}}).catch(function(){o.style.color='#ff7a7a';o.textContent='Sem ligação. Fale com o Grupo FF pelo WhatsApp '+CFG.WA_TXT+'.'})};
 $('fTs').onclick=function(){var o=$('fDg');o.textContent='A testar…';
   if(typeof fetch==='undefined'){o.textContent='❌ Este navegador é demasiado antigo (sem fetch). Use o Chrome ou outro navegador da TV mais recente.';return}
   if(typeof navigator!=='undefined'&&navigator.onLine===false){o.textContent='❌ O aparelho diz que está sem rede. Verifique o Wi-Fi.';return}
   fetch(CFG.DB+'/tv/regs/'+ID+'.json').then(function(r){return r.text().then(function(t){
     if(r.ok)o.textContent='✔ O servidor responde e as regras estão certas. Pode registar.';
-    else if(r.status===401||r.status===403)o.textContent='⚠ O servidor responde mas recusa: as regras do Firebase ainda não foram publicadas (código '+r.status+'). Avise o FF.';
+    else if(r.status===401||r.status===403)o.textContent='⚠ O servidor responde mas recusa: as regras do Firebase ainda não foram publicadas (código '+r.status+'). Avise o Grupo FF.';
     else o.textContent='⚠ O servidor respondeu com o código '+r.status+'.'})
   }).catch(function(e){o.textContent='❌ Não consegue ligar ao servidor ('+String(e&&e.message?e.message:e).slice(0,70)+'). Pode ser a rede da TV, um bloqueio, ou o endereço do servidor.'})};
 $('fGo').onclick=function(){var v=valida($('fN').value,$('fT').value,$('fE').value);if(v.er){$('fEr').textContent=v.er;return}registar(v.d)};
@@ -3325,6 +3335,31 @@ function ve(){var ok=!!document.querySelector('.v.ph.on');b.style.display=ok?'bl
 b.onclick=function(){if(dp){dp.prompt();try{dp.userChoice.then(function(){dp=null;b.style.display='none'})}catch(e){}return}
 var o=document.createElement('div');o.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:5vw';
 o.innerHTML='<div style="background:#14080f;border:2px solid #ff4f93;border-radius:4vw;padding:5vw;color:#fff;font:4vw sans-serif;max-width:480px;width:100%"><b style="font-size:5vw;color:#FFD400">📲 Instalar no telemóvel</b><p>'+(ios?'No <b>iPhone</b> (use o <b>Safari</b>):<br>1. Toque em <b>Partilhar</b> (o quadrado com a seta ↑).<br>2. Escolha <b>«Adicionar ao ecrã principal»</b>.<br>3. Toque em <b>Adicionar</b>.':'No <b>Android</b> (use o <b>Chrome</b>):<br>1. Toque nos três pontos <b>⋮</b> no canto.<br>2. Escolha <b>«Instalar aplicação»</b> ou <b>«Adicionar ao ecrã inicial»</b>.')+'</p><p style="opacity:.7;font-size:3.4vw">É opcional. Pode continuar a usar sem instalar.</p><button style="width:100%;padding:3.5vw;border:0;border-radius:3vw;background:#FFD400;font:700 4.4vw sans-serif" id="instX">Fechar</button></div>';
-document.body.appendChild(o);o.querySelector('#instX').onclick=function(){document.body.removeChild(o)}}}catch(e){}})();
+document.body.appendChild(o);o.querySelector('#instX').onclick=function(){document.body.removeChild(o)}}
+var mob=/Android|iPhone|iPad|iPod|Mobile/i.test(ua),forca=/[?&]setup=1/.test(location.search),temC=/[?&]c=/.test(location.search),jaInst=false,visto=false;
+try{jaInst=localStorage.getItem('ffk_inst')==='1'||localStorage.getItem('ffk_setno')==='1';visto=sessionStorage.getItem('ffk_set1')==='1'}catch(e){}
+window.addEventListener('appinstalled',function(){try{localStorage.setItem('ffk_inst','1')}catch(e){}});
+if(temC&&(mob||forca)&&!visto&&(!jaInst||forca)){
+ try{sessionStorage.setItem('ffk_set1','1')}catch(e){}
+ var S=document.createElement('div');S.id='vSet';
+ S.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99998;overflow:auto;background:radial-gradient(ellipse at 50% 0,#3a0f24 0,#0a0408 62%);color:#fff;font-family:"Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7vw 6vw 8vw;box-sizing:border-box;text-align:center';
+ var BS='width:100%;max-width:520px;border:0;border-radius:99px;padding:4vw;font:700 4.6vw sans-serif;margin-top:3vw;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 10px rgba(0,0,0,.6)';
+ var pAnd='<b>Android</b> (Chrome):<br>1. Toque nos três pontos <b>⋮</b> no canto.<br>2. Escolha <b>«Instalar aplicação»</b> ou <b>«Adicionar ao ecrã inicial»</b>.',
+ pIos='<b>iPhone</b> (use o <b>Safari</b>):<br>1. Toque em <b>Partilhar</b> (o quadrado com a seta ↑).<br>2. Escolha <b>«Adicionar ao ecrã principal»</b>.<br>3. Toque em <b>Adicionar</b>.';
+ S.innerHTML='<img src="logo.png" alt="" style="height:24vw;max-width:62vw;object-fit:contain">'
+  +'<div style="font:700 7vw Georgia,\'Palatino Linotype\',serif;color:#FFD400;margin:4vw 0 2vw;letter-spacing:.5px">Instale o FF Karaoke</div>'
+  +'<div style="font-size:4.2vw;opacity:.9;max-width:520px;line-height:1.4">Nas próximas vezes abre com um toque no ícone, em ecrã inteiro, e pode pedir as suas músicas mais depressa.</div>'
+  +(ios?'':'<button id="setIn" type="button" style="'+BS+';background:linear-gradient(180deg,#fafafc,#b8b8c4);color:#000;margin-top:6vw">📲 Instalar agora</button>')
+  +'<div id="setBox" style="width:100%;max-width:520px;margin-top:4vw;background:rgba(255,255,255,.07);border:1px solid rgba(255,212,0,.35);border-radius:4vw;padding:4vw;font-size:4vw;line-height:1.5;text-align:left;'+(ios?'':'display:none')+'">'+(ios?pIos:pAnd)+'</div>'
+  +'<button id="setGo" type="button" style="'+BS+';background:linear-gradient(180deg,#ffe35a,#e0b800);color:#1a1200;margin-top:6vw">Continuar e pedir músicas ▶</button>'
+  +'<a id="setNo" style="margin-top:5vw;font-size:3.6vw;opacity:.7;text-decoration:underline;cursor:pointer">Não mostrar mais</a>';
+ document.body.appendChild(S);
+ function fecha(){try{document.body.removeChild(S)}catch(e){}}
+ var bi=S.querySelector('#setIn');
+ if(bi)bi.onclick=function(){if(dp){var q=dp;dp=null;q.prompt();try{q.userChoice.then(function(c){if(c&&c.outcome==='accepted'){try{localStorage.setItem('ffk_inst','1')}catch(e){}bi.style.display='none';var bx=S.querySelector('#setBox');bx.style.display='block';bx.innerHTML='✔ <b>Instalado!</b> Da próxima vez abra o ícone <b>«FF Karaoke»</b> no seu telemóvel. Agora carregue em <b>Continuar</b>.'}else{dp=q}})}catch(e){}return}
+  var bx=S.querySelector('#setBox');bx.style.display='block'};
+ S.querySelector('#setGo').onclick=fecha;
+ S.querySelector('#setNo').onclick=function(){try{localStorage.setItem('ffk_setno','1')}catch(e){}fecha()}}
+}catch(e){}})();
 </script>
 </body></html>
