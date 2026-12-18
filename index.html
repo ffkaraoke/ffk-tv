@@ -176,6 +176,15 @@ h1 .ffk{display:none}
 .rs .pv{background:#222;color:#fff;border:.4vw solid #555;font-size:3.6vw;padding:2.2vw 3vw;margin-left:2vw}
 .pf{display:flex;align-items:center;margin-bottom:2.4vw;text-align:left}.pf img{width:13vw;height:13vw;border-radius:50%;object-fit:cover;border:.6vw solid #ff4f93;background:#222;margin-right:3vw;flex:none}.pf b{font-size:5vw;color:#fff}
 .tg2{display:inline-block;font-size:3.4vw;font-weight:800;color:#000;background:#FFD400;border-radius:99px;padding:.6vw 3vw;margin-bottom:2vw}
+.rgH{position:relative;margin-bottom:3vw}
+.rgC{display:flex;flex-direction:column;align-items:center;text-align:center}
+.rgL{height:18vw;max-width:34vw;object-fit:contain}
+#gTv{font-size:4.6vw;font-weight:700;color:#FFD400;margin:1.6vw 0 2.4vw;max-width:50vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ft.rgF img{width:34vw;height:34vw;margin:0 auto;display:block}
+.rgR{position:absolute;right:0;top:0;display:flex;flex-direction:column;gap:1.8vw;width:27vw}
+.ph .rgR .rb{width:100%;margin:0;background:#222;color:#fff;border:.4vw solid #666;border-radius:99px;font-size:3.1vw;padding:2.2vw 1vw;white-space:nowrap}
+.ph .rgR .rb.upd{color:#FFD400;font-size:3.1vw;padding:2.2vw 1vw;margin:0;border-width:.4vw}.ph .rgR .rb.sair{font-size:3.1vw;padding:2.2vw 1vw;margin:0}.rgR #gFb{border-color:#ff4f93}.rgR #gLm{border-color:#FFD400}.rgR .rb[disabled]{opacity:.4;border-color:#555}
+#gPf,#fPf{display:none}
 .lm{background:#222;color:#fff;border:.4vw solid #FFD400;font-size:4.2vw;padding:3vw 5vw;margin-top:3vw;width:100%}.lm[disabled]{opacity:.4;border-color:#555}
 .ln{display:flex;align-items:center;background:rgba(255,255,255,.06);border:.3vw solid #444;border-radius:3vw;padding:1.8vw 2.2vw;margin:1.6vw 0}
 .atn{background:rgba(255,212,0,.16);border:.5vw solid #FFD400;border-radius:3vw;padding:3.5vw;color:#fff;font-size:4vw;line-height:1.35;text-align:left}
@@ -349,15 +358,12 @@ h1 .ffk{display:none}
 
 <!-- ===== TELEMÓVEL: CANTOR ===== -->
 <section class="v ph" id="vSg">
- <div class="top"><img src="logo.png" alt=""><h1>Peça a sua música<small id="gTv"></small></h1><button class="upd" id="gUpd" type="button" title="Actualizar" aria-label="Actualizar">🔄</button><button class="sair" id="gSair">🚪 Sair</button></div>
+ <div class="rgH"><div class="rgC"><img class="rgL" src="logo.png" alt=""><div id="gTv"></div><div class="ft rgF"><img id="gF" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div></div><div class="rgR"><button class="rb" id="gFb" type="button">📷 Foto</button><button class="rb upd" id="gUpd" type="button" title="Actualizar" aria-label="Actualizar">🔄 Actualizar</button><button class="rb sair" id="gSair" type="button">🚪 Sair</button><button class="rb" id="gLm" type="button">🧹 Limpar dados</button></div></div>
  <div id="gBn"></div>
  <div class="card" id="gC1">
   <label for="gN" style="margin-top:0">O seu nome</label><input id="gN" type="text" maxlength="40" autocomplete="name" placeholder="Como quer aparecer na TV">
-  <label>A sua foto (aparece na TV)</label>
-  <div class="ft"><img id="gF" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="><button id="gFb">📷 Tirar foto (opcional)</button></div>
   <input id="gFi" type="file" accept="image/*" capture="user" style="display:none">
   <div class="st" id="gPf" style="margin-top:3vw"></div>
-  <button class="lm" id="gLm">🧹 Limpar dados (outro cantor neste telemóvel)</button>
   <div class="st" id="gLh"></div>
  </div>
  <div class="card" id="gC2">
