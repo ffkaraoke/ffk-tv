@@ -427,7 +427,7 @@ function add(m){try{L.push(new Date().toTimeString().slice(0,8)+' '+m);if(L.leng
 window.addEventListener('error',function(e){try{var t=e.target;if(t&&t!==window&&t.tagName){if(String(t.src||'').indexOf('R0lGODlhAQABAAAAACw')>0)return;var er=t.error?(' cod'+t.error.code):'';add('ERRO '+t.tagName+er+' '+String(t.currentSrc||t.src||'').slice(0,80))}else add('JS '+e.message+' @'+(e.lineno||''))}catch(x){}},true);
 window.addEventListener('unhandledrejection',function(e){try{add('PROMESSA '+String(e.reason&&e.reason.message||e.reason).slice(0,100))}catch(x){}});
 function tg(){if(P){P.parentNode.removeChild(P);P=null;return}P=document.createElement('pre');P.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:45vh;overflow:hidden;margin:0;padding:8px 12px;background:rgba(0,0,0,.9);color:#7CFC00;font:14px monospace;z-index:99999;white-space:pre-wrap';document.body.appendChild(P);add('Diagnostico: '+navigator.userAgent.slice(0,110));draw()}
-document.addEventListener('keydown',function(e){ks=(ks+(e.key||'')).slice(-3);if(ks==='000'||e.keyCode===457)tg()});
+var en=[];document.addEventListener('keydown',function(e){ks=(ks+(e.key||'')).slice(-3);if(ks==='000'||e.keyCode===457){tg();return}if(e.key==='Enter'||e.keyCode===13||e.keyCode===23){var t=Date.now();en.push(t);en=en.filter(function(x){return t-x<3500});if(en.length>=6){en=[];tg()}}});
 window.__dbg=add})();
 </script>
 <script>
