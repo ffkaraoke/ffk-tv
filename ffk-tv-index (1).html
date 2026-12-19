@@ -428,7 +428,7 @@ window.addEventListener('error',function(e){try{var t=e.target;if(t&&t!==window&
 window.addEventListener('unhandledrejection',function(e){try{add('PROMESSA '+String(e.reason&&e.reason.message||e.reason).slice(0,100))}catch(x){}});
 function tg(){if(P){P.parentNode.removeChild(P);P=null;return}P=document.createElement('pre');P.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:45vh;overflow:hidden;margin:0;padding:8px 12px;background:rgba(0,0,0,.9);color:#7CFC00;font:14px monospace;z-index:99999;white-space:pre-wrap';document.body.appendChild(P);add('Diagnostico: '+navigator.userAgent.slice(0,110));draw()}
 var en=[];document.addEventListener('keydown',function(e){ks=(ks+(e.key||'')).slice(-3);if(ks==='000'||e.keyCode===457){tg();return}if(e.key==='Enter'||e.keyCode===13||e.keyCode===23){var t=Date.now();en.push(t);en=en.filter(function(x){return t-x<3500});if(en.length>=6){en=[];tg()}}});
-window.__dbg=add})();
+window.__dbg=add;if(/[?&]dbg=1/.test(location.search))setTimeout(tg,800)})();
 </script>
 <script>
 var BUILD='20261215b';
@@ -2751,7 +2751,7 @@ function rid(n){var A='abcdefghjkmnpqrstuvwxyz23456789',o='',i,r=new Uint8Array(
 function pid(){var t=Date.now().toString(36);while(t.length<9)t='0'+t;return t+rid(12)}
 function param(n){var m=new RegExp('[?&]'+n+'=([^&#]*)').exec(location.search);return m?decodeURIComponent(m[1]):''}
 function api(met,path,body){var o={method:met};if(body!==undefined){o.body=JSON.stringify(body)}
-  var pp=path.split('?');return fetch(CFG.DB+'/'+pp[0]+'.json'+(pp[1]?'?'+pp[1]:''),o).then(function(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}return{ok:r.ok,st:r.status,j:j}})})}
+  var pp=path.split('?');return fetch(CFG.DB+'/'+pp[0]+'.json'+(pp[1]?'?'+pp[1]:''),o).then(function(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok&&window.__dbg){try{window.__dbg('FIREBASE '+met+' '+pp[0].replace(/[a-zA-Z0-9]{18,}/g,'…')+' → '+r.status+' '+String(t).slice(0,50))}catch(e){}}return{ok:r.ok,st:r.status,j:j}})},function(e){if(window.__dbg){try{window.__dbg('REDE '+met+' '+pp[0].replace(/[a-zA-Z0-9]{18,}/g,'…')+' falhou')}catch(x){}}throw e})}
 var _L=null,_Lt=0;
 function lerLista(){var n=Date.now();if(_L&&n-_Lt<60000)return Promise.resolve(_L);
   var pj=fetch(CFG.LISTA+'?t='+Math.floor(n/60000)).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
@@ -3027,7 +3027,7 @@ function poll(){if(!R)return;
   if(bloq||susp)pacEstado();
   if(!bloq)api('GET','tv/fila/'+ID+'?orderBy=%22$key%22&limitToFirst=10').then(function(g){if(g.ok)lista(g.j||{})}).catch(function(){})}
 function lista(f){var ks=Object.keys(f).sort(),h='',i,k;
-  for(i=0;i<ks.length;i++){k=ks[i];if(!(k in fotos)&&!vistos[k]){vistos[k]=1;(function(kk){api('GET','tv/fotos/'+ID+'/'+kk).then(function(g){fotos[kk]=g.ok&&g.j?g.j:'';repinta()}).catch(function(){})})(k)}}
+  for(i=0;i<ks.length;i++){k=ks[i];var vv=vistos[k];if(!fotos[k]&&(!vv||(vv.n<12&&Date.now()-vv.t>2500&&!vv.b))){vv=vistos[k]={n:(vv?vv.n:0)+1,t:Date.now(),b:1};(function(kk,v){api('GET','tv/fotos/'+ID+'/'+kk).then(function(g){v.b=0;v.t=Date.now();if(g.ok&&g.j){fotos[kk]=g.j;repinta()}}).catch(function(){v.b=0;v.t=Date.now()})})(k,vv)}}
   var antes=window.__fila;window.__fila=f;repinta();seguePlayer(f)}
 var qlPid=null,qlFim=false,qlT=0;
 function qlMostra(cls){var f=window.__fila||{},ks=Object.keys(f).sort(),h='<h4>🎤 Próximos cantores</h4>',i,n=0;for(i=0;i<ks.length&&n<6;i++){if(cur&&cur.pid===ks[i])continue;n++;h+='<div>'+n+'. <b>'+esc(f[ks[i]].t||'')+'</b> — '+esc(f[ks[i]].nome||'')+'</div>'}if(!n)h+='<div>Ainda sem mais pedidos. Peça a sua música!</div>';var q=$('qlist');q.innerHTML=h;q.className=cls}
