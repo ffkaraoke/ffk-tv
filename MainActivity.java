@@ -31,6 +31,7 @@ public class MainActivity extends Activity {
         wv.setBackgroundColor(Color.BLACK);
         setContentView(wv);
         WebSettings s = wv.getSettings();
+        s.setCacheMode(WebSettings.LOAD_NO_CACHE);
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(false);
@@ -58,10 +59,10 @@ public class MainActivity extends Activity {
             private void mostraErro(WebView v, String info) {
                 v.loadUrl("file:///android_asset/erro.html#" + Uri.encode(info));
                 // tenta outra vez sozinha (a TV pode ligar antes da rede)
-                v.postDelayed(new Runnable() { public void run() { if (wv != null) wv.loadUrl(URL); } }, 10000);
+                v.postDelayed(new Runnable() { public void run() { if (wv != null) wv.loadUrl(URL + "?_v=" + System.currentTimeMillis()); } }, 10000);
             }
         });
-        if (b == null) wv.loadUrl(URL); else wv.restoreState(b);
+        if (b == null) wv.loadUrl(URL + "?_v=" + System.currentTimeMillis()); else wv.restoreState(b);
     }
 
     @Override
