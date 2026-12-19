@@ -1,0 +1,28 @@
+name: Criar Setup do PC (Windows)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'desktop-pc/**'
+      - '.github/workflows/setup-pc.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+        working-directory: desktop-pc
+      - run: npm run dist
+        working-directory: desktop-pc
+      - name: Publicar o Setup numa Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete pc-setup --yes --cleanup-tag -R "${{ github.repository }}" || true
+          gh release create pc-setup desktop-pc/dist/FF-KARAOKE-Setup.exe -R "${{ github.repository }}" --title "FF KARAOKE para PC (Windows)" --notes "Descarregue o FF-KARAOKE-Setup.exe e instale."
