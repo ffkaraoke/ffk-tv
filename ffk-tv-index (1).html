@@ -242,7 +242,7 @@ h1 .ffk{display:none}
  <div class="top"><img src="logo.png" alt=""><h1><span class="ffk">FF KARAOKE · TV</span><small>Registo</small></h1><button class="upd" id="uReg" type="button">🔄 Actualizar</button></div>
  <div class="card" style="max-width:120vmin;margin:0 auto;width:100%">
    <h2>Registe-se para começar</h2>
-   <p class="s">Ao registar, a TV abre já e tem <b style="color:#FFD400">1 hora de uso grátis</b>. Depois pede um pacote ao Grupo FF.</p>
+   <p class="s">Ao registar, a TV abre já e tem <b style="color:#FFD400">30 minutos de uso grátis</b>. Depois pede um pacote ao Grupo FF.</p>
    <label for="fN">Nome</label><input id="fN" type="text" maxlength="60" autocomplete="name" placeholder="O seu nome ou do espaço">
    <label for="fT">Número de telefone (WhatsApp)</label><input id="fT" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="Ex.: 923456789">
    <label for="fE">Email</label><input id="fE" type="email" maxlength="80" autocomplete="email" autocapitalize="off" placeholder="nome@exemplo.com">
@@ -2736,7 +2736,7 @@ var qrcode = function() {
 /* ============ CONFIGURAÇÃO ============ */
 var CFG={DB:'https://pedidosdemusicas-5bbe6-default-rtdb.europe-west1.firebasedatabase.app',
   SITE:(function(){try{if(location.protocol==='https:'&&/\.github\.io$/.test(location.hostname))return location.origin+location.pathname.replace(/[^\/]*$/,'')}catch(e){}return 'https://ffkaraoke.github.io/ffk-tv/'})(),WA:'244955099159',WA_TXT:'955099159',
-  TESTE:3600,                 /* segundos de teste ao registar (1 hora) */
+  TESTE:1800,                 /* segundos de teste ao registar (30 minutos) */
   PACOTES:[2,4],PRECOS:{2:'10 000 Kz',4:'15 000 Kz'},          /* horas dos pacotes que a pessoa pode pedir */
   SYNC:30,POLL:6,ESPERA:30,ESTILO:'br',FUNDO:'musica-fundo.mp3',VOZ:false,FUNDO_VOL:0.8,FUNDO_DUCK:0.25,
   LISTA:'https://ffkaraoke.github.io/ffk-musicas/disponiveis.json',
