@@ -2738,7 +2738,7 @@ var CFG={DB:'https://pedidosdemusicas-5bbe6-default-rtdb.europe-west1.firebaseda
   SITE:(function(){try{if(location.protocol==='https:'&&/\.github\.io$/.test(location.hostname))return location.origin+location.pathname.replace(/[^\/]*$/,'')}catch(e){}return 'https://ffkaraoke.github.io/ffk-tv/'})(),WA:'244955099159',WA_TXT:'955099159',
   TESTE:3600,                 /* segundos de teste ao registar (1 hora) */
   PACOTES:[2,4],PRECOS:{2:'10 000 Kz',4:'15 000 Kz'},          /* horas dos pacotes que a pessoa pode pedir */
-  SYNC:30,POLL:6,ESPERA:60,ESTILO:'br',FUNDO:'musica-fundo.mp3',VOZ:false,FUNDO_VOL:0.8,FUNDO_DUCK:0.25,
+  SYNC:30,POLL:6,ESPERA:30,ESTILO:'br',FUNDO:'musica-fundo.mp3',VOZ:false,FUNDO_VOL:0.8,FUNDO_DUCK:0.25,
   LISTA:'https://ffkaraoke.github.io/ffk-musicas/disponiveis.json',
   PAGAMENTO:'Pague por Express para o número 921204050. Depois escolha o ficheiro do comprovativo e envie.'};
 var _e=+(/[?&]espera=(\d+)/.exec(location.search)||[])[1];if(_e>=3&&_e<=120)CFG.ESPERA=_e;
@@ -2824,6 +2824,17 @@ if(PCP&&okId(PCP)){
   setInterval(function(){if(pcP)pcStatus()},6000);
   return}
 var C=param('c');function KT(n){return n+'_'+String(C).slice(0,10)}
+  (function(){try{if(!C)return;var sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;if(sa)return;
+    var ab=function(f){return new URL(f,location.href).href},m={name:'FF KARAOKE',short_name:'FF KARAOKE',start_url:location.href,scope:location.origin+location.pathname,display:'standalone',orientation:'portrait',background_color:'#000000',theme_color:'#000000',icons:[{src:ab('icon-192.png'),sizes:'192x192',type:'image/png'},{src:ab('icon-512.png'),sizes:'512x512',type:'image/png'}]};
+    var l=document.querySelector('link[rel=manifest]');if(l)l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));
+    var dp=null,ios=/iPhone|iPad|iPod/i.test(navigator.userAgent),b=document.createElement('button'),tip=document.createElement('div');
+    b.textContent='📲 Instalar aplicativo (sem endereço)';b.style.cssText='position:fixed;right:10px;bottom:10px;z-index:9990;background:linear-gradient(#f4f4f4,#a9a9a9);color:#111;font-weight:700;border:0;border-radius:30px;padding:10px 16px;font-size:13px;display:none';
+    tip.style.cssText='position:fixed;left:10px;right:10px;bottom:56px;z-index:9991;background:#222;color:#fff;border:2px solid #FFD400;border-radius:14px;padding:12px;font-size:14px;line-height:1.4;display:none';
+    b.onclick=function(){if(dp){dp.prompt();dp=null;b.style.display='none';return}tip.innerHTML=ios?'No iPhone: toque em <b>Partilhar</b> ⬆️ e depois em <b>Adicionar ao ecrã principal</b>.':'Toque no menu <b>⋮</b> do navegador e escolha <b>Instalar aplicação</b> (ou <b>Adicionar ao ecrã principal</b>).';tip.style.display=tip.style.display==='block'?'none':'block'};
+    window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;b.style.display='block'});window.addEventListener('appinstalled',function(){b.style.display='none';tip.style.display='none'});
+    document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(tip);document.body.appendChild(b);if(ios||/Android/i.test(navigator.userAgent))b.style.display='block'});
+    if(document.readyState!=='loading'){document.body.appendChild(tip);document.body.appendChild(b);if(ios||/Android/i.test(navigator.userAgent))b.style.display='block'}
+  }catch(e){}})();
 if(C&&okId(C)){
   try{sv('ffk_ultima_tv',C)}catch(e){}
   var reg=null,cat=null,foto='',minhas=[];try{minhas=JSON.parse(sv(KT('ffktv_ped'))||'[]')}catch(e){minhas=[]}
@@ -2874,7 +2885,7 @@ if(C&&okId(C)){
   function monta(raw){var out={},k,it,n;for(k in raw){it=raw[k];n=norm(it.t+' '+(it.a||''));out[k]={t:it.t,a:it.a||'',v:it.v?1:0,nm:n,tk:n.split(' ')}}return out}
   function carregaCat(){var CK='ffktv_cat5',ag=Date.now(),c=null;
     try{c=JSON.parse(sv(CK)||'null')}catch(e){c=null}
-    if(c&&c.ts&&ag-c.ts<5*60*1000&&c.d){cat=monta(c.d);return Promise.resolve()}
+    if(c&&c.ts&&ag-c.ts<90*1000&&c.d&&!/[?&](limpa|_v)=/.test(location.search)){cat=monta(c.d);return Promise.resolve()}
     return Promise.all([api('GET','tv/catalogo'),lerLista()]).then(function(R){var r=R[0],L=R[1],out={},k,lite={};if(r.ok&&r.j)achata(r.j,'',out,0);
       for(k in out)lite[k]={t:out[k].t,a:out[k].a||'',v:((typeof out[k].u==='string'&&out[k].u.length>8)||L.set[k])?1:0};
       for(k in L.ex)lite[k]={t:L.ex[k].t,a:L.ex[k].a,v:1};cat=monta(lite);
@@ -2916,7 +2927,7 @@ if(C&&okId(C)){
   function pedeFF(txt){var id=pid(),n=$('gN').value.trim();try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission()}catch(e){}api('PUT','tv/pedidos/'+id,{tvid:C,nome:n,texto:txt,ts:Date.now(),estado:'novo'}).then(function(r){
       if(r.ok){minhas.push({id:id,t:txt,ts:Date.now(),perfil:AT,nome:n});sv(KT('ffktv_ped'),JSON.stringify(minhas.slice(-10)));$('kI').textContent='📩';$('kT').textContent='Pedido enviado ao Grupo FF!';$('kX').textContent='O Grupo FF vai procurar «'+txt+'». Quando a música estiver disponível, recebe uma notificação neste telemóvel. Pode continuar a escolher outras músicas.';show('vSgOk')}
       else $('gEr').textContent='Não foi possível enviar o pedido ('+r.st+').'}).catch(function(){$('gEr').textContent='Sem ligação à internet.'})}
-  var meus=[],pa=null,paT=0,avisou={},cancelados={},fimMsg=null;
+  var meus=[],pa=null,paT=0,avisou={},cancelados={},fimMsg=null,vezV={},comecou={};
   try{meus=JSON.parse(sv(KT('ffktv_my'))||'[]').filter(function(m){return Date.now()-m.ts<8*3600*1000})}catch(e){meus=[]}
   meus.forEach(function(m){if(!m.perfil)m.perfil=AT});
   function gravaMeus(){sv(KT('ffktv_my'),JSON.stringify(meus))}
@@ -2924,7 +2935,7 @@ if(C&&okId(C)){
   setInterval(function(){if($('vFila').className.indexOf('on')>=0)verContrato()},45000);
   function atualizaFila(){if($('vFila').className.indexOf('on')<0)return;if(!window.__vc||Date.now()-window.__vc>20000){window.__vc=Date.now();verContrato()}
     api('GET','tv/fila/'+C+'?orderBy=%22$key%22&limitToFirst=40').then(function(g){if(!g.ok)return;var f=g.j||{},ks=Object.keys(f).sort(),h='',i,m,p,restam=[],L=[];
-      for(i=0;i<meus.length;i++){m=meus[i];p=ks.indexOf(m.pid);if(p<0){if(!cancelados[m.pid])fimMsg={t:m.t,ts:Date.now(),k:m.k,a:m.a,perfil:m.perfil,rep:m.rep||0};continue}restam.push(m);L.push({m:m,p:p,d:f[m.pid]})}
+      for(i=0;i<meus.length;i++){m=meus[i];p=ks.indexOf(m.pid);if(p<0){if(!cancelados[m.pid])fimMsg=(vezV[m.pid]&&!comecou[m.pid])?{t:m.t,ts:Date.now(),exp:1,k:null,rep:9}:{t:m.t,ts:Date.now(),k:m.k,a:m.a,perfil:m.perfil,rep:m.rep||0};continue}restam.push(m);if(L2(m.pid,f[m.pid],p)){}L.push({m:m,p:p,d:f[m.pid]})}
       L.sort(function(a,b){return a.p-b.p});
       var sep=false;
       for(i=0;i<L.length;i++){m=L[i].m;p=L[i].p;var d=L[i].d,pf=P[m.perfil]||{nome:'',foto:''},tx='<span class="t"><b>'+esc(pf.nome||'?')+'</b> — '+esc(m.t)+'</span>',im='<img alt="" src="'+(pf.foto||BL)+'">';
@@ -2933,9 +2944,12 @@ if(C&&okId(C)){
         else if(p===0){h+='<div class="ln vez"><span class="n">🎶</span>'+im+tx+'<button class="bx" data-a="x" data-p="'+m.pid+'" title="Parar e anular">✖ Parar</button></div>'}
         else{h+='<div class="ln"><span class="n">'+(p+1)+'</span>'+im+tx+'<button class="bx" data-a="x" data-p="'+m.pid+'" title="Anular">✖</button></div>'}}
       meus=restam;gravaMeus();var o,pi;for(pi in P){if(pi!==AT&&pend(pi)===0)delete P[pi]}gravaP();atualizaPf();
-      if(fimMsg&&Date.now()-fimMsg.ts<(fimMsg.k&&fimMsg.rep<2?90000:25000))h='<div class="sep" style="color:#7fe38a;margin:0">👏 Terminou: '+esc(fimMsg.t)+'</div>'+(fimMsg.k&&fimMsg.rep<2?'<button class="go" id="fRep" style="margin:1vw 0 2vw">🔁 Repetir esta música ('+(2-fimMsg.rep)+(fimMsg.rep===1?' vez restante':' vezes restantes')+')</button>':'')+h;
-      if(h&&meus.length)h='<p class="s" style="margin:0 0 1vw;font-size:3.4vw">Posição · cantor — música. Carregue em ▶ Começar quando for a sua vez.</p>'+h;h+=ffLinhas();if(!h)h='<p class="s">Ainda não pediu nenhuma música.</p>';$('fLs').innerHTML=h;try{var vz=$('fVez'),eh=h.indexOf('data-a="go"')>=0;vz.className=eh?'pisca':'';vz.textContent=eh?'🎤 É A SUA VEZ! Carregue em ▶ Começar':'A minha vez'}catch(e){}
+      if(fimMsg&&fimMsg.exp&&Date.now()-fimMsg.ts<60000)h='<div class="sep" style="color:#ffb347;margin:0 0 2vw;line-height:1.4">⏰ A sua vez foi encerrada pelo tempo de espera: '+esc(fimMsg.t)+'</div>'+h;else if(fimMsg&&!fimMsg.exp&&Date.now()-fimMsg.ts<(fimMsg.k&&fimMsg.rep<2?90000:25000))h='<div class="sep" style="color:#7fe38a;margin:0">👏 Terminou: '+esc(fimMsg.t)+'</div>'+(fimMsg.k&&fimMsg.rep<2?'<button class="go" id="fRep" style="margin:1vw 0 2vw">🔁 Repetir esta música ('+(2-fimMsg.rep)+(fimMsg.rep===1?' vez restante':' vezes restantes')+')</button>':'')+h;
+      if(h&&meus.length)h='<p class="s" style="margin:0 0 1vw;font-size:3.4vw">Posição · cantor — música. Carregue em ▶ Começar quando for a sua vez.</p>'+h;h+=ffLinhas();if(!h)h='<p class="s">Ainda não pediu nenhuma música.</p>';$('fLs').innerHTML=h;try{var vz=$('fVez'),eh=h.indexOf('data-a="go"')>=0;vz.className=eh?'pisca':'';vz.textContent=eh?vezTxt():'A minha vez'}catch(e){}
       if($('fRep'))$('fRep').onclick=repete;var bs=$('fLs').querySelectorAll('button[data-a]'),j;for(j=0;j<bs.length;j++)bs[j].onclick=function(){acao(this.getAttribute('data-a'),this.getAttribute('data-p'),this)}}).catch(function(){})}
+  function vezTxt(){var t=window.__vezT0?Math.max(0,30-Math.floor((Date.now()-window.__vezT0)/1000)):30;return '🎤 A SUA MÚSICA ESTÁ PRONTA! Tem '+t+' s para carregar em ▶ Começar'}
+  setInterval(function(){try{var vz=$('fVez');if(vz&&vz.className==='pisca')vz.textContent=vezTxt()}catch(e){}},1000);
+  function L2(pid,d,p){if(p===0&&d&&!d.go){vezV[pid]=1;if(!window.__vezT0||window.__vezP!==pid){window.__vezT0=Date.now();window.__vezP=pid}}if(d&&d.go)comecou[pid]=1;return false}
   function repete(){var fm=fimMsg;if(!fm||!fm.k||fm.rep>=2)return;fimMsg=null;var id=pid(),pf=P[fm.perfil]||P[AT]||{nome:'',foto:''},ft=pf.foto||'';
     Promise.all([ft?api('PUT','tv/fotos/'+C+'/'+id,ft):Promise.resolve({ok:true}),api('PUT','tv/fila/'+C+'/'+id,{nome:pf.nome||'',t:fm.t,a:fm.a||'',k:fm.k,ts:Date.now()})]).then(function(r){
       if(r[0].ok&&r[1].ok){meus.push({pid:id,t:fm.t,k:fm.k,a:fm.a||'',rep:fm.rep+1,ts:Date.now(),perfil:fm.perfil});gravaMeus();atualizaPf();atualizaFila()}else{fimMsg=fm;atualizaFila()}}).catch(function(){fimMsg=fm;atualizaFila()})}
