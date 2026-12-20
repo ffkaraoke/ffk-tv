@@ -1,0 +1,28 @@
+name: Actualizar lista da música de fundo
+on:
+  push:
+    paths:
+      - 'fundo/*.mp3'
+      - 'fundo/*.m4a'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Escrever fundo/lista.json
+        run: |
+          python3 - <<'PY'
+          import json, os
+          fs = sorted(f for f in os.listdir('fundo') if f.lower().endswith(('.mp3', '.m4a', '.ogg', '.wav')))
+          json.dump({'musicas': ['fundo/' + f for f in fs]}, open('fundo/lista.json', 'w'), ensure_ascii=False)
+          print(len(fs), 'músicas de fundo')
+          PY
+      - name: Guardar se mudou
+        run: |
+          git config user.name "ffk-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add fundo/lista.json
+          git diff --cached --quiet || (git commit -m "Lista de música de fundo" && git push)

@@ -1,0 +1,4 @@
+MUSICA DE FUNDO - FF KARAOKE TV
+1) No GitHub, repositorio ffk-tv, carregue (Upload files) a pasta "fundo", a pasta ".github" e o ficheiro musica-fundo.mp3 (junto ao index.html).
+2) Para ADICIONAR mais musicas de fundo: carregue o .mp3 dentro da pasta "fundo" (Add file > Upload files, entrando na pasta fundo). A lista actualiza-se sozinha em 1 minuto.
+3) A TV toca as musicas ao acaso, sem repetir a mesma duas vezes seguidas.
