@@ -176,18 +176,21 @@ h1 .ffk{display:none}
 .rs .pv{background:#222;color:#fff;border:.4vw solid #555;font-size:3.6vw;padding:2.2vw 3vw;margin-left:2vw}
 .pf{display:flex;align-items:center;margin-bottom:2.4vw;text-align:left}.pf img{width:13vw;height:13vw;border-radius:50%;object-fit:cover;border:.6vw solid #ff4f93;background:#222;margin-right:3vw;flex:none}.pf b{font-size:5vw;color:#fff}
 .tg2{display:inline-block;font-size:3.4vw;font-weight:800;color:#000;background:#FFD400;border-radius:99px;padding:.6vw 3vw;margin-bottom:2vw}
-.rgH{position:relative;margin-bottom:4vw;padding:3.2vw 2.6vw 5vw;border-radius:5vw;background:radial-gradient(ellipse at 50% 38%,rgba(255,79,147,.20),rgba(20,8,16,.0) 62%),linear-gradient(180deg,#140a12,#0a0508);border:.5vw solid #FFD400;box-shadow:0 0 0 1vw #0a0508,0 0 0 1.4vw rgba(255,212,0,.45),0 3vw 8vw rgba(255,79,147,.25);min-height:78vw}
-.rgC{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:1vw}
-.rgL{height:17vw;max-width:34vw;object-fit:contain;filter:drop-shadow(0 0 3vw rgba(255,233,168,.55))}
+.rgH{position:relative;margin-bottom:4vw;padding:3.2vw 2.6vw 5vw;border-radius:5vw;background:radial-gradient(ellipse at 50% 38%,rgba(255,79,147,.20),rgba(20,8,16,.0) 62%),linear-gradient(180deg,#140a12,#0a0508);border:.5vw solid #FFD400;box-shadow:0 0 0 1vw #0a0508,0 0 0 1.4vw rgba(255,212,0,.45),0 3vw 8vw rgba(255,79,147,.25);min-height:108vw}
+.rgC{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:15vw}
+.rgL{position:absolute;left:3vw;top:3.2vw;height:7vw;max-width:25vw;object-fit:contain;filter:drop-shadow(0 0 3vw rgba(255,233,168,.55));z-index:2}
 .rgO{display:flex;align-items:center;gap:2vw;color:#FFD400;font-size:3vw;margin:1vw 0 .6vw;opacity:.9}.rgO i{display:block;width:12vw;height:.35vw;background:linear-gradient(90deg,transparent,#FFD400,transparent)}
 .rgT{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:4vw;color:#f3e3b3;letter-spacing:.3vw}
 #gTv{font-family:Georgia,'Times New Roman',serif;font-size:4.2vw;font-weight:700;color:#FFD400;margin:.8vw 0 2.6vw;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.2vw;text-transform:uppercase}
 .ft.rgF{padding:1vw;border-radius:50%;background:conic-gradient(#FFD400,#ff4f93,#FFD400,#fff3b0,#FFD400);box-shadow:0 0 6vw rgba(255,79,147,.45)}
-.ft.rgF img{width:31vw;height:31vw;margin:0 auto;display:block;border-radius:50%;border:1vw solid #0a0508;box-sizing:content-box}
-.rgA{position:absolute;left:2.6vw;top:3.2vw;display:flex;flex-direction:column;gap:1.6vw;width:25vw;z-index:2}
-.rgB{position:absolute;right:2.6vw;top:3.2vw;width:19vw;z-index:2}
-.ph .rgA .rb,.ph .rgB .rb{width:100%;margin:0;background:rgba(0,0,0,.55);color:#fff;border:.4vw solid #8a7a3a;border-radius:99px;font-size:2.9vw;padding:2vw .6vw;white-space:nowrap;font-weight:700}
-.ph .rgA .rb.upd{color:#FFD400}.ph .rgB .rb.sair{border-color:#ff4f93;color:#ffd0e2}.rgA #gFb{border-color:#ff4f93}.rgA #gLm{border-color:#FFD400}.rgA .rb[disabled],.rgB .rb[disabled]{opacity:.4;border-color:#555}
+.ft.rgF img{width:62vw;height:62vw;margin:0 auto;display:block;border-radius:50%;border:1vw solid #0a0508;box-sizing:content-box}
+.rgA{position:absolute;left:25vw;right:2.4vw;top:6.2vw;display:flex;flex-direction:row;gap:1.6vw;z-index:2}
+.rgW{position:relative;display:inline-block;margin-top:1vw}
+#gFb{position:absolute;right:1vw;bottom:1vw;width:13vw;height:13vw;padding:0;margin:0;border-radius:50%;background:linear-gradient(180deg,#fafafc,#b8b8c4);color:#000;border:.8vw solid #0a0508;font-size:6.4vw;line-height:1;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 0 .5vw #FFD400,0 1vw 3vw rgba(0,0,0,.7)}
+#gFb::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.9) 40%,rgba(255,255,255,0) 72%);opacity:0;animation:ffFl 5s infinite;pointer-events:none}
+@keyframes ffFl{0%,90%{opacity:0}93%{opacity:1}97%{opacity:.15}98.5%{opacity:.9}100%{opacity:0}}
+.ph .rgA .rb{flex:1 1 0;min-width:0;width:auto;margin:0;background:rgba(0,0,0,.55);color:#fff;border:.4vw solid #8a7a3a;border-radius:99px;font-size:2.6vw;padding:2vw .4vw;white-space:nowrap;font-weight:700}
+.ph .rgA .rb.upd{color:#FFD400}.ph .rgA .rb.sair{border-color:#ff4f93;color:#ffd0e2}.rgC #gFb[disabled]{opacity:.4}.rgA #gLm{border-color:#FFD400}.rgA .rb[disabled]{opacity:.4;border-color:#555}
 #gLv svg{width:5.4vw;height:5.4vw;vertical-align:-1.1vw;margin-right:1.6vw;fill:#FFD400;filter:drop-shadow(0 0 1vw rgba(255,212,0,.5))}
 #gPf,#fPf{display:none}
 .lm{background:#222;color:#fff;border:.4vw solid #FFD400;font-size:4.2vw;padding:3vw 5vw;margin-top:3vw;width:100%}.lm[disabled]{opacity:.4;border-color:#555}
@@ -214,6 +217,10 @@ h1 .ffk{display:none}
 .lgw{position:relative;display:inline-block;margin-right:3vmin;flex:none;line-height:0}
 .lgw img{display:block;height:15vmin;max-width:none!important;margin:0!important;filter:drop-shadow(0 0 1.2vmin rgba(255,255,255,.25))}
 .ph .lgw{margin-right:3vw}.ph .lgw img{height:19vw!important;max-width:none!important}
+.rgH .lgw{position:absolute;left:3vw;top:3.2vw;margin:0;z-index:2;animation:ffLg 9s infinite;transform-origin:50% 50%}
+@keyframes ffLg{0%{transform:perspective(60vw) rotateY(0) scale(.2);opacity:0}6%{opacity:1}13%{transform:perspective(60vw) rotateY(720deg) scale(1.25)}16%{transform:perspective(60vw) rotateY(720deg) scale(1)}100%{transform:perspective(60vw) rotateY(720deg) scale(1)}}
+.rgN{position:absolute;pointer-events:none;z-index:3;font-size:5vw;font-weight:700;opacity:0;animation:ffNt 1.5s ease-out forwards;text-shadow:0 0 2vw currentColor}
+@keyframes ffNt{0%{opacity:0;transform:translate(0,0) scale(.3) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(var(--rt))}}.rgH .lgw img{height:10vw!important;width:auto!important}
 .stl{position:absolute;font-style:normal;line-height:1;pointer-events:none;opacity:0;animation:stlB 2.4s ease-in-out infinite}
 @keyframes stlB{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:1;transform:scale(1.15) rotate(45deg)}70%{opacity:.4;transform:scale(.7) rotate(70deg)}}
 .lgv{mix-blend-mode:screen;background:#000;object-fit:contain}
@@ -227,6 +234,18 @@ h1 .ffk{display:none}
 #mcB:before{content:'';position:absolute;bottom:-3vmin;left:50%;margin-left:-1.6vmin;width:3.2vmin;height:3.2vmin;background:#fff;border-radius:50%}
 #mcB:after{content:'';position:absolute;bottom:-5.2vmin;left:50%;margin-left:.2vmin;width:1.8vmin;height:1.8vmin;background:#fff;border-radius:50%}
 .stage:has(#mcBox) h2{margin-top:1.6vmin}
+#ffNv{position:fixed;left:0;top:0;right:0;bottom:0;z-index:99997;background:radial-gradient(ellipse at 50% 40%,rgba(58,15,36,.96),rgba(5,2,4,.97) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;opacity:0;transition:opacity .25s}
+#ffNv.on{opacity:1}
+#ffNv .nc{position:relative;width:64vw;height:44vw}
+#ffNv .nc svg{position:absolute;left:0;top:0;width:100%;height:100%;filter:drop-shadow(0 0 4vw rgba(255,79,147,.65));animation:ffNb 1.6s ease-in-out infinite}
+@keyframes ffNb{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6vw)}}
+#ffNv .nn{position:absolute;left:50%;bottom:-8vw;font-size:8vw;font-weight:700;opacity:0;animation:ffNu 1.5s ease-in infinite}
+@keyframes ffNu{0%{opacity:0;transform:translate(var(--x0),0) scale(.8)}15%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(0,-40vw) scale(.35)}}
+#ffNv .nt{font:700 5vw Georgia,serif;color:#FFD400;margin-top:12vw;padding:0 6vw}
+#ffNv .nb{width:56vw;height:2vw;border-radius:9px;background:rgba(255,255,255,.15);margin-top:4vw;overflow:hidden}
+#ffNv .nb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFD400,#ff4f93);border-radius:9px;transition:width .35s linear}
+#ffNv.ok .nc svg{animation:ffNp .5s ease-out}
+@keyframes ffNp{0%{transform:scale(1)}50%{transform:scale(1.18)}100%{transform:scale(1)}}
 </style></head><body>
 
 <!-- ===== TV: SESSÃO TERMINADA ===== -->
@@ -363,7 +382,7 @@ h1 .ffk{display:none}
 
 <!-- ===== TELEMÓVEL: CANTOR ===== -->
 <section class="v ph" id="vSg">
- <div class="rgH"><div class="rgA"><button class="rb" id="gFb" type="button">📷 Foto</button><button class="rb upd" id="gUpd" type="button" title="Actualizar" aria-label="Actualizar">🔄 Actualizar</button><button class="rb" id="gLm" type="button">🧹 Limpar dados</button></div><div class="rgB"><button class="rb sair" id="gSair" type="button">🚪 Sair</button></div><div class="rgC"><img class="rgL" src="logo.png" alt=""><div class="rgO"><i></i>✦<i></i></div><div class="rgT">Peça a sua música</div><div id="gTv"></div><div class="ft rgF"><img id="gF" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div></div></div>
+ <div class="rgH"><img class="rgL" src="logo.png" alt=""><div class="rgA"><button class="rb upd" id="gUpd" type="button" title="Actualizar" aria-label="Actualizar">🔄 Actualizar</button><button class="rb" id="gLm" type="button">🧹 Limpar dados</button><button class="rb sair" id="gSair" type="button">🚪 Sair</button></div><div class="rgC"><div class="rgO"><i></i>✦<i></i></div><div class="rgT">Peça a sua música</div><div id="gTv"></div><div class="rgW"><div class="ft rgF"><img id="gF" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div><button class="rb" id="gFb" type="button" title="Foto" aria-label="Foto">📷</button></div></div></div>
  <div id="gBn"></div>
  <div class="card" id="gC1">
   <label for="gN" style="margin-top:0">O seu nome</label><input id="gN" type="text" maxlength="40" autocomplete="name" placeholder="Como quer aparecer na TV">
@@ -2782,7 +2801,7 @@ function hms(s){s=Math.max(0,Math.floor(s));var h=Math.floor(s/3600),m=Math.floo
 function okId(s){return /^[a-z0-9]{20,}$/.test(s||'')}
 
 /* ============ CANTOR (telemóvel) ============ */
-animaLogos();ligaUpd();
+animaLogos();rgFx();ligaUpd();
 /* ---------- actualização geral pedida pelo Dono (tv/config/versao) ---------- */
 function verVersao(){try{fetch(CFG.DB+'/tv/config/versao.json').then(function(r){return r.ok?r.json():null}).then(function(v){if(typeof v!=='number')return;var o=null;try{o=localStorage.getItem('ffk_ver')}catch(e){}
  try{localStorage.setItem('ffk_ver',String(v))}catch(e){}
@@ -2832,13 +2851,6 @@ var C=param('c');function KT(n){return n+'_'+String(C).slice(0,10)}
   (function(){try{if(!C)return;var sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;if(sa)return;
     var ab=function(f){return new URL(f,location.href).href},m={name:'FF KARAOKE',short_name:'FF KARAOKE',start_url:location.href,scope:location.origin+location.pathname,display:'standalone',orientation:'portrait',background_color:'#000000',theme_color:'#000000',icons:[{src:ab('icon-192.png'),sizes:'192x192',type:'image/png'},{src:ab('icon-512.png'),sizes:'512x512',type:'image/png'}]};
     var l=document.querySelector('link[rel=manifest]');if(l)l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));
-    var dp=null,ios=/iPhone|iPad|iPod/i.test(navigator.userAgent),b=document.createElement('button'),tip=document.createElement('div');
-    b.textContent='📲 Instalar aplicativo (sem endereço)';b.style.cssText='position:fixed;right:10px;bottom:10px;z-index:9990;background:linear-gradient(#f4f4f4,#a9a9a9);color:#111;font-weight:700;border:0;border-radius:30px;padding:10px 16px;font-size:13px;display:none';
-    tip.style.cssText='position:fixed;left:10px;right:10px;bottom:56px;z-index:9991;background:#222;color:#fff;border:2px solid #FFD400;border-radius:14px;padding:12px;font-size:14px;line-height:1.4;display:none';
-    b.onclick=function(){if(dp){dp.prompt();dp=null;b.style.display='none';return}tip.innerHTML=ios?'No iPhone: toque em <b>Partilhar</b> ⬆️ e depois em <b>Adicionar ao ecrã principal</b>.':'Toque no menu <b>⋮</b> do navegador e escolha <b>Instalar aplicação</b> (ou <b>Adicionar ao ecrã principal</b>).';tip.style.display=tip.style.display==='block'?'none':'block'};
-    window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;b.style.display='block'});window.addEventListener('appinstalled',function(){b.style.display='none';tip.style.display='none'});
-    document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(tip);document.body.appendChild(b);if(ios||/Android/i.test(navigator.userAgent))b.style.display='block'});
-    if(document.readyState!=='loading'){document.body.appendChild(tip);document.body.appendChild(b);if(ios||/Android/i.test(navigator.userAgent))b.style.display='block'}
   }catch(e){}})();
 if(C&&okId(C)){
   try{sv('ffk_ultima_tv',C)}catch(e){}
@@ -2930,9 +2942,15 @@ if(C&&okId(C)){
     Promise.all([foto?api('PUT','tv/fotos/'+C+'/'+id,foto):Promise.resolve({ok:true}),api('PUT','tv/fila/'+C+'/'+id,{nome:n,t:it.t,a:it.a||'',k:k,ts:Date.now()})]).then(function(r){
       if(r[0].ok&&r[1].ok){meus.push({pid:id,t:it.t,k:k,a:it.a||'',rep:0,ts:Date.now(),perfil:AT});gravaMeus();atualizaPf();show('vFila');atualizaFila()}
       else{$('gEr').textContent='Não foi possível pôr na lista ('+(r[1].st||r[0].st)+'). Tente outra vez.'}}).catch(function(){$('gEr').textContent='Sem ligação à internet.'})}
-  function pedeFF(txt){var id=pid(),n=$('gN').value.trim();try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission()}catch(e){}api('PUT','tv/pedidos/'+id,{tvid:C,nome:n,texto:txt,ts:Date.now(),estado:'novo'}).then(function(r){
+  function nuvemFx(){var o=document.createElement('div'),i,cs=['#FFD400','#ff4f93','#fff','#7fe3ff'],ns=['\u266A','\u266B','\u266C'],h='';o.id='ffNv';
+    for(i=0;i<7;i++)h+='<span class="nn" style="color:'+cs[i%4]+';--x0:'+(-30+i*10)+'vw;animation-delay:'+(i*0.21).toFixed(2)+'s">'+ns[i%3]+'</span>';
+    o.innerHTML='<div class="nc"><svg viewBox="0 0 200 140"><defs><linearGradient id="ffNg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ff4f93"/></linearGradient></defs><path d="M52 112h98a34 34 0 0 0 4-67.7A46 46 0 0 0 64 38a38 38 0 0 0-12 74z" fill="url(#ffNg)" stroke="#FFD400" stroke-width="4"/><path d="M100 98V62m0 0l-14 14m14-14l14 14" fill="none" stroke="#2a0a18" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>'+h+'</div><div class="nt" id="ffNt">A enviar o pedido para a nuvem…</div><div class="nb"><i id="ffNi"></i></div>';
+    document.body.appendChild(o);setTimeout(function(){o.className='on'},20);var p=8,t=setInterval(function(){p=Math.min(90,p+(90-p)*.12);var e=document.getElementById('ffNi');if(e)e.style.width=p+'%'},300);
+    return{fim:function(boa,cb){clearInterval(t);var e=document.getElementById('ffNi'),x=document.getElementById('ffNt');if(boa){if(e)e.style.width='100%';if(x)x.textContent='☁️ Pedido enviado!';o.className='on ok'}setTimeout(function(){try{document.body.removeChild(o)}catch(q){}cb()},boa?700:0)}}}
+  function pedeFF(txt){var id=pid(),n=$('gN').value.trim(),fx=nuvemFx(),t0=Date.now();try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission()}catch(e){}api('PUT','tv/pedidos/'+id,{tvid:C,nome:n,texto:txt,ts:Date.now(),estado:'novo'}).then(function(r){
+    var w=Math.max(0,2200-(Date.now()-t0));setTimeout(function(){fx.fim(!!r.ok,function(){
       if(r.ok){minhas.push({id:id,t:txt,ts:Date.now(),perfil:AT,nome:n});sv(KT('ffktv_ped'),JSON.stringify(minhas.slice(-10)));$('kI').textContent='📩';$('kT').textContent='Pedido enviado ao Grupo FF!';$('kX').textContent='O Grupo FF vai procurar «'+txt+'». Quando a música estiver disponível, recebe uma notificação neste telemóvel. Pode continuar a escolher outras músicas.';show('vSgOk')}
-      else $('gEr').textContent='Não foi possível enviar o pedido ('+r.st+').'}).catch(function(){$('gEr').textContent='Sem ligação à internet.'})}
+      else $('gEr').textContent='Não foi possível enviar o pedido ('+r.st+').'})},w)}).catch(function(){fx.fim(false,function(){$('gEr').textContent='Sem ligação à internet.'})})}
   var meus=[],pa=null,paT=0,avisou={},cancelados={},fimMsg=null,vezV={},comecou={};
   try{meus=JSON.parse(sv(KT('ffktv_my'))||'[]').filter(function(m){return Date.now()-m.ts<8*3600*1000})}catch(e){meus=[]}
   meus.forEach(function(m){if(!m.perfil)m.perfil=AT});
@@ -2998,6 +3016,8 @@ function actualizaApp(){var go=function(){try{var q=location.search.replace(/^\?
   try{if(window.caches&&caches.keys)caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(fim,fim);else fim()}catch(e){fim()}
   setTimeout(go,2500)}
 animaLogos();
+function rgFx(){try{var cor=['#FFD400','#ff4f93','#fff','#7fe3ff'],nt=['\u266A','\u266B','\u266C','\u2669'];function boom(){var h=document.querySelector('.rgH');if(!h||!h.offsetWidth)return;var l=h.querySelector('.lgw');var x=l?l.offsetLeft+l.offsetWidth/2:40,y=l?l.offsetTop+l.offsetHeight/2:30,i,n=14;for(i=0;i<n;i++){var e=document.createElement('span'),a=i/n*6.283+Math.random()*.4,d=h.offsetWidth*(.14+Math.random()*.2);e.className='rgN';e.textContent=nt[i%4];e.style.left=x+'px';e.style.top=y+'px';e.style.color=cor[i%4];e.style.setProperty('--dx',Math.round(Math.cos(a)*d)+'px');e.style.setProperty('--dy',Math.round(Math.sin(a)*d)+'px');e.style.setProperty('--rt',Math.round(Math.random()*120-60)+'deg');h.appendChild(e);(function(z){setTimeout(function(){try{h.removeChild(z)}catch(q){}},1700)})(e)}}
+window.__rgBoom=boom;function ciclo(){setTimeout(boom,1500);setInterval(function(){setTimeout(boom,1500)},9000)}setTimeout(ciclo,0)}catch(e){}}
 function ligaUpd(){var i,ids=['uMain','uReg','uBlq','gUpd','fUpd'];for(i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e)e.onclick=actualizaApp}}
 ligaUpd();
 var R=null,uso=0,cred=0,lastTick=0,vistos={},fotos={},bloq=false,pacSel=CFG.PACOTES[0];
@@ -3387,11 +3407,12 @@ window.__tv={get uso(){return uso},set uso(v){uso=v},get cred(){return cred}};
 (function(){try{var ua=navigator.userAgent,wv=/; wv\)/.test(ua),ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),st=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
 if(st||wv)return;var dp=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
-var b=document.createElement('button');b.type='button';b.id='instApp';b.textContent='📲 Instalar no telemóvel';b.style.cssText='display:none;position:fixed;left:3vw;bottom:3vw;z-index:99990;background:#e8e8ee;color:#000;border:0;border-radius:99px;padding:2.4vw 4vw;font:700 3.4vw sans-serif;box-shadow:0 0 14px #000';document.body.appendChild(b);
+var APK='https://github.com/ffkaraoke/ffk-tv/releases/download/cantor-apk/FF-KARAOKE.apk',and=/android/i.test(ua);function baixa(){var a=document.createElement('a');a.href=APK;a.download='FF-KARAOKE.apk';document.body.appendChild(a);a.click();setTimeout(function(){try{document.body.removeChild(a)}catch(e){}},500)}
+var b=document.createElement('button');b.type='button';b.id='instApp';b.textContent=ios?'📲 Instalar no iPhone':'📥 Baixar o aplicativo';b.style.cssText='display:none;position:fixed;left:3vw;bottom:3vw;z-index:99990;background:#e8e8ee;color:#000;border:0;border-radius:99px;padding:2.4vw 4vw;font:700 3.4vw sans-serif;box-shadow:0 0 14px #000';document.body.appendChild(b);
 function ve(){var ok=!!document.querySelector('.v.ph.on');b.style.display=ok?'block':'none'}setInterval(ve,800);ve();
-b.onclick=function(){if(dp){dp.prompt();try{dp.userChoice.then(function(){dp=null;b.style.display='none'})}catch(e){}return}
+b.onclick=function(){if(and&&!ios){baixa();return}
 var o=document.createElement('div');o.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:5vw';
-o.innerHTML='<div style="background:#14080f;border:2px solid #ff4f93;border-radius:4vw;padding:5vw;color:#fff;font:4vw sans-serif;max-width:480px;width:100%"><b style="font-size:5vw;color:#FFD400">📲 Instalar no telemóvel</b><p>'+(ios?'No <b>iPhone</b> (use o <b>Safari</b>):<br>1. Toque em <b>Partilhar</b> (o quadrado com a seta ↑).<br>2. Escolha <b>«Adicionar ao ecrã principal»</b>.<br>3. Toque em <b>Adicionar</b>.':'No <b>Android</b> (use o <b>Chrome</b>):<br>1. Toque nos três pontos <b>⋮</b> no canto.<br>2. Escolha <b>«Instalar aplicação»</b> ou <b>«Adicionar ao ecrã inicial»</b>.')+'</p><p style="opacity:.7;font-size:3.4vw">É opcional. Pode continuar a usar sem instalar.</p><button style="width:100%;padding:3.5vw;border:0;border-radius:3vw;background:#FFD400;font:700 4.4vw sans-serif" id="instX">Fechar</button></div>';
+o.innerHTML='<div style="background:#14080f;border:2px solid #ff4f93;border-radius:4vw;padding:5vw;color:#fff;font:4vw sans-serif;max-width:480px;width:100%"><b style="font-size:5vw;color:#FFD400">📲 Instalar no iPhone</b><p>'+(ios?'No <b>iPhone</b> (use o <b>Safari</b>):<br>1. Toque em <b>Partilhar</b> (o quadrado com a seta ↑).<br>2. Escolha <b>«Adicionar ao ecrã principal»</b>.<br>3. Toque em <b>Adicionar</b>.':'No <b>Android</b> (use o <b>Chrome</b>):<br>1. Toque nos três pontos <b>⋮</b> no canto.<br>2. Escolha <b>«Instalar aplicação»</b> ou <b>«Adicionar ao ecrã inicial»</b>.')+'</p><p style="opacity:.7;font-size:3.4vw">É opcional. Pode continuar a usar sem instalar.</p><button style="width:100%;padding:3.5vw;border:0;border-radius:3vw;background:#FFD400;font:700 4.4vw sans-serif" id="instX">Fechar</button></div>';
 document.body.appendChild(o);o.querySelector('#instX').onclick=function(){document.body.removeChild(o)}}
 var mob=/Android|iPhone|iPad|iPod|Mobile/i.test(ua),forca=/[?&]setup=1/.test(location.search),temC=/[?&]c=/.test(location.search),jaInst=false,visto=false;
 try{jaInst=localStorage.getItem('ffk_inst')==='1'||localStorage.getItem('ffk_setno')==='1';visto=sessionStorage.getItem('ffk_set1')==='1'}catch(e){}
@@ -3401,20 +3422,19 @@ if(temC&&(mob||forca)&&!visto&&(!jaInst||forca)){
  var S=document.createElement('div');S.id='vSet';
  S.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99998;overflow:auto;background:radial-gradient(ellipse at 50% 0,#3a0f24 0,#0a0408 62%);color:#fff;font-family:"Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7vw 6vw 8vw;box-sizing:border-box;text-align:center';
  var BS='width:100%;max-width:520px;border:0;border-radius:99px;padding:4vw;font:700 4.6vw sans-serif;margin-top:3vw;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 10px rgba(0,0,0,.6)';
- var pAnd='<b>Android</b> (Chrome):<br>1. Toque nos três pontos <b>⋮</b> no canto.<br>2. Escolha <b>«Instalar aplicação»</b> ou <b>«Adicionar ao ecrã inicial»</b>.',
+ var pAnd='✔ A descarregar… Quando acabar, abra o ficheiro <b>FF-KARAOKE.apk</b> e toque em <b>Instalar</b>. Se o telemóvel pedir, permita <b>«instalar desta fonte»</b>. Depois abra o ícone <b>FF Karaoke</b>.',
  pIos='<b>iPhone</b> (use o <b>Safari</b>):<br>1. Toque em <b>Partilhar</b> (o quadrado com a seta ↑).<br>2. Escolha <b>«Adicionar ao ecrã principal»</b>.<br>3. Toque em <b>Adicionar</b>.';
  S.innerHTML='<img src="logo.png" alt="" style="height:24vw;max-width:62vw;object-fit:contain">'
   +'<div style="font:700 7vw Georgia,\'Palatino Linotype\',serif;color:#FFD400;margin:4vw 0 2vw;letter-spacing:.5px">Instale o FF Karaoke</div>'
   +'<div style="font-size:4.2vw;opacity:.9;max-width:520px;line-height:1.4">Nas próximas vezes abre com um toque no ícone, em ecrã inteiro, e pode pedir as suas músicas mais depressa.</div>'
-  +(ios?'':'<button id="setIn" type="button" style="'+BS+';background:linear-gradient(180deg,#fafafc,#b8b8c4);color:#000;margin-top:6vw">📲 Instalar agora</button>')
+  +(ios?'':'<button id="setIn" type="button" style="'+BS+';background:linear-gradient(180deg,#fafafc,#b8b8c4);color:#000;margin-top:6vw">📥 Baixar o aplicativo (Android)</button>')
   +'<div id="setBox" style="width:100%;max-width:520px;margin-top:4vw;background:rgba(255,255,255,.07);border:1px solid rgba(255,212,0,.35);border-radius:4vw;padding:4vw;font-size:4vw;line-height:1.5;text-align:left;'+(ios?'':'display:none')+'">'+(ios?pIos:pAnd)+'</div>'
   +'<button id="setGo" type="button" style="'+BS+';background:linear-gradient(180deg,#ffe35a,#e0b800);color:#1a1200;margin-top:6vw">Continuar e pedir músicas ▶</button>'
   +'<a id="setNo" style="margin-top:5vw;font-size:3.6vw;opacity:.7;text-decoration:underline;cursor:pointer">Não mostrar mais</a>';
  document.body.appendChild(S);
  function fecha(){try{document.body.removeChild(S)}catch(e){}}
  var bi=S.querySelector('#setIn');
- if(bi)bi.onclick=function(){if(dp){var q=dp;dp=null;q.prompt();try{q.userChoice.then(function(c){if(c&&c.outcome==='accepted'){try{localStorage.setItem('ffk_inst','1')}catch(e){}bi.style.display='none';var bx=S.querySelector('#setBox');bx.style.display='block';bx.innerHTML='✔ <b>Instalado!</b> Da próxima vez abra o ícone <b>«FF Karaoke»</b> no seu telemóvel. Agora carregue em <b>Continuar</b>.'}else{dp=q}})}catch(e){}return}
-  var bx=S.querySelector('#setBox');bx.style.display='block'};
+ if(bi)bi.onclick=function(){baixa();try{localStorage.setItem('ffk_inst','1')}catch(e){}var bx=S.querySelector('#setBox');bx.style.display='block';bx.innerHTML=pAnd};
  S.querySelector('#setGo').onclick=fecha;
  S.querySelector('#setNo').onclick=function(){try{localStorage.setItem('ffk_setno','1')}catch(e){}fecha()}}
 }catch(e){}})();
