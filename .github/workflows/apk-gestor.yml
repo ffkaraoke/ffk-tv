@@ -1,10 +1,10 @@
-name: Criar APK do Gestor
+name: Criar APK do telemóvel (cantor)
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'android-gestor/**'
-      - '.github/workflows/apk-gestor.yml'
+      - 'android-cantor/**'
+      - '.github/workflows/apk-cantor.yml'
 permissions:
   contents: write
 jobs:
@@ -18,33 +18,27 @@ jobs:
           java-version: 17
       - name: Aceitar licenças do Android
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-      - name: Chave de assinatura (vem dos Secrets; o app actualiza sempre por cima)
+      - name: Chave de assinatura (opcional; vem dos Secrets, nunca do repositório)
         env:
-          FFK_KEYSTORE_BASE64: ${{ secrets.FFK_KEYSTORE_BASE64 }}
-          FFK_KEYSTORE_PASSWORD: ${{ secrets.FFK_KEYSTORE_PASSWORD }}
+          KS: ${{ secrets.FFK_KEYSTORE_BASE64 }}
+          PW: ${{ secrets.FFK_KEYSTORE_PASSWORD }}
         run: |
-          if [ -z "$FFK_KEYSTORE_BASE64" ] || [ -z "$FFK_KEYSTORE_PASSWORD" ]; then
-            echo "::error::Faltam os Secrets FFK_KEYSTORE_BASE64 e/ou FFK_KEYSTORE_PASSWORD (Settings > Secrets and variables > Actions)."
-            exit 1
+          if [ -z "$KS" ] || [ -z "$PW" ]; then
+            echo "Sem Secrets: o APK vai ser assinado com uma chave temporária (para actualizar, desinstale a versão antiga primeiro)."
+          else
+            echo "$KS" | base64 -d > android-cantor/app/ffk.keystore
           fi
-          echo "$FFK_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/ffk.keystore"
-          echo "FFK_KEYSTORE_FILE=$RUNNER_TEMP/ffk.keystore" >> "$GITHUB_ENV"
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
       - run: gradle assembleDebug --no-daemon
-        working-directory: android-gestor
+        working-directory: android-cantor
         env:
           FFK_KEYSTORE_PASSWORD: ${{ secrets.FFK_KEYSTORE_PASSWORD }}
-          FFK_KEY_ALIAS: ${{ secrets.FFK_KEY_ALIAS }}
-          FFK_KEY_PASSWORD: ${{ secrets.FFK_KEY_PASSWORD }}
-      - name: Apagar a chave do runner
-        if: always()
-        run: rm -f "$RUNNER_TEMP/ffk.keystore"
       - name: Publicar o APK numa Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp android-gestor/app/build/outputs/apk/debug/app-debug.apk FF-Gestor.apk
-          gh release delete gestor-apk --yes --cleanup-tag -R "${{ github.repository }}" || true
-          gh release create gestor-apk FF-Gestor.apk -R "${{ github.repository }}" --title "Gestor FF (Android)" --notes "Descarregue o FF-Gestor.apk e instale."
+          cp android-cantor/app/build/outputs/apk/debug/app-debug.apk FF-KARAOKE.apk
+          gh release delete cantor-apk --yes --cleanup-tag -R "${{ github.repository }}" || true
+          gh release create cantor-apk FF-KARAOKE.apk -R "${{ github.repository }}" --title "FF KARAOKE (telemóvel do cantor)" --notes "Descarregue o FF-KARAOKE.apk e instale no telemóvel."
