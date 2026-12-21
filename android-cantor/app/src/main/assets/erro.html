@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0;background:#000;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center"><div style="max-width:1100px;padding:20px"><h1 style="color:#ff4f93;font-size:46px">FF KARAOKE</h1><p id="m" style="font-size:32px;line-height:1.4">A ligar…</p><p id="d" style="font-size:22px;color:#aaa"></p><p style="font-size:22px;color:#FFD400">A tentar outra vez sozinha…</p></div><script>
+(function(){var h=decodeURIComponent((location.hash||'').slice(1)),p=h.split('|'),k=p[0]||'',t='';
+var dt=new Date().toLocaleString();
+if(k.charAt(0)==='s'){var n=+k.slice(1);
+ if(n===0||n===1||n===4)t='A data e a hora do telemóvel estão erradas.<br>Acerte em Definições &gt; Data e hora (ative o modo automático).';
+ else t='O telemóvel não confia no certificado de segurança.<br>Acerte a data e a hora e atualize o "Android System WebView".';}
+else{var c=+k.slice(1);
+ if(c===-2)t='O telemóvel não consegue encontrar o endereço.<br>Verifique a internet ou mude o DNS da rede para 8.8.8.8.';
+ else if(c===-6||c===-8||c===-7)t='A ligação à internet está lenta ou falhou.<br>Verifique o router e a rede.';
+ else if(c===-11)t='Falha na ligação segura.<br>Acerte a data e a hora do telemóvel e atualize o "Android System WebView".';
+ else t='Não foi possível abrir o programa.<br>Verifique a internet e a data e hora do telemóvel.';}
+document.getElementById('m').innerHTML=t;
+document.getElementById('d').textContent='Hora do telemóvel: '+dt+'   ·   Código: '+(k||'-')+' '+(p[1]||'');})();
+</script>

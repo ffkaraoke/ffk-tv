@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+def ksPw = System.getenv('FFK_KEYSTORE_PASSWORD')
+def useKs = ksPw && file('ffk.keystore').exists()
+android {
+    namespace 'ao.ffkaraoke.cantor'
+    compileSdk 34
+    defaultConfig { applicationId 'ao.ffkaraoke.cantor'; minSdk 24; targetSdk 34; versionCode 1; versionName '1.0' }
+    signingConfigs { if (useKs) { ffk { storeFile file('ffk.keystore'); storePassword ksPw; keyAlias 'ffk'; keyPassword ksPw } } }
+    buildTypes { debug { if (useKs) { signingConfig signingConfigs.ffk } } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies { implementation 'androidx.core:core:1.12.0' }
