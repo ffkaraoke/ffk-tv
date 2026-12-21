@@ -1,1 +1,44 @@
-
+name: Criar APK do telemóvel (cantor)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android-cantor/**'
+      - '.github/workflows/apk-cantor.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Aceitar licenças do Android
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: Chave de assinatura (opcional; vem dos Secrets, nunca do repositório)
+        env:
+          KS: ${{ secrets.FFK_KEYSTORE_BASE64 }}
+          PW: ${{ secrets.FFK_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KS" ] || [ -z "$PW" ]; then
+            echo "Sem Secrets: o APK vai ser assinado com uma chave temporária (para actualizar, desinstale a versão antiga primeiro)."
+          else
+            echo "$KS" | base64 -d > android-cantor/app/ffk.keystore
+          fi
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+      - run: gradle assembleDebug --no-daemon
+        working-directory: android-cantor
+        env:
+          FFK_KEYSTORE_PASSWORD: ${{ secrets.FFK_KEYSTORE_PASSWORD }}
+      - name: Publicar o APK numa Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp android-cantor/app/build/outputs/apk/debug/app-debug.apk FF-KARAOKE.apk
+          gh release delete cantor-apk --yes --cleanup-tag -R "${{ github.repository }}" || true
+          gh release create cantor-apk FF-KARAOKE.apk -R "${{ github.repository }}" --title "FF KARAOKE (telemóvel do cantor)" --notes "Descarregue o FF-KARAOKE.apk e instale no telemóvel."
