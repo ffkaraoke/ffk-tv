@@ -12,9 +12,19 @@ const LADO = 256;
 
 async function abrirCamara(lado, deviceId) {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('sem-camara');
-  const v = { width: { ideal: 960 }, height: { ideal: 540 }, frameRate: { ideal: 30 } };
+  // pede a imagem inteira da lente, sem o navegador a cortar para caber noutro formato
+  const alto = innerHeight > innerWidth, v = { width: { ideal: alto ? 540 : 960 }, height: { ideal: alto ? 960 : 540 }, frameRate: { ideal: 30 }, resizeMode: { ideal: 'none' } };
   if (deviceId) v.deviceId = { exact: deviceId }; else v.facingMode = { ideal: lado || 'environment' };
-  return navigator.mediaDevices.getUserMedia({ video: v, audio: false });
+  const st = await navigator.mediaDevices.getUserMedia({ video: v, audio: false });
+  try { // afasta o zoom ao máximo, para caber mais gente
+    const f = st.getVideoTracks()[0], z = f.getCapabilities && f.getCapabilities().zoom, s = f.getSettings();
+    if (z && s.zoom > z.min) await f.applyConstraints({ advanced: [{ zoom: z.min }] });
+  } catch (e) { }
+  return st;
+}
+/* lentes de trás do telefone (a grande angular apanha mais pessoas) */
+async function lentes() {
+  try { const l = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput' && /back|rear|tr[aá]s|traseir|ultra|environment/i.test(d.label)); return l.sort((a, b) => /ultra/i.test(b.label) - /ultra/i.test(a.label)); } catch (e) { return []; }
 }
 
 async function criar(op) {
@@ -29,9 +39,29 @@ async function criar(op) {
   const quadro = document.createElement('canvas'); quadro.width = quadro.height = LADO;
   const qx = quadro.getContext('2d', { willReadFrequently: true });
 
+  /* giro: se o telefone está deitado mas o ecrã ficou preso ao alto, a imagem chega de lado e roda-se aqui (90 ou 270) */
+  let giro = 0, semGente = 0, prova = -1, notas = [], ladoA = '';
+  const larg = () => giro ? video.videoHeight : video.videoWidth, alt = () => giro ? video.videoWidth : video.videoHeight;
+  function pintar(c, x, y, w, h) {
+    if (!giro) { c.drawImage(video, x, y, w, h); return; }
+    c.save(); if (giro === 90) { c.translate(x + w, y); c.rotate(Math.PI / 2); } else { c.translate(x, y + h); c.rotate(-Math.PI / 2); } c.drawImage(video, 0, 0, h, w); c.restore();
+  }
+  const emPe = ps => ps.reduce((s, p) => s + (p[5].y + p[6].y < p[11].y + p[12].y && Math.abs(p[5].y + p[6].y - p[11].y - p[12].y) * alt() > Math.abs(p[5].x + p[6].x - p[11].x - p[12].x) * larg() ? p.nota : 0), 0);
+  function girar(g) { if (g === giro) return; giro = g; rastos = []; if (op.aoGirar) op.aoGirar(g); }
+  /* imagem ao alto sem ninguém de pé: experimenta de lado e fica com a posição em que vê melhor as pessoas */
+  function acertarGiro(ps) {
+    const l = video.videoWidth + 'x' + video.videoHeight; if (l !== ladoA) { ladoA = l; prova = -1; semGente = 0; if (video.videoWidth >= video.videoHeight) girar(0); }
+    if (video.videoWidth >= video.videoHeight) return true;
+    const n = emPe(ps);
+    if (prova < 0) { if (n > .3) { semGente = 0; return true; } if (++semGente < 12) return true; prova = 0; notas = [0, 0, 0]; girar(0); return false; }
+    notas[Math.floor(prova / 3)] += n; prova++;
+    if (prova < 9) { girar([0, 90, 270][Math.floor(prova / 3)]); return false; }
+    const m = Math.max(...notas); girar(m > .6 ? [0, 90, 270][notas.indexOf(m)] : 0); prova = -1; semGente = 0; return false;
+  }
+
   async function inferir() {
-    const W = video.videoWidth, H = video.videoHeight, e = LADO / Math.max(W, H), w = W * e, h = H * e, ox = (LADO - w) / 2, oy = (LADO - h) / 2;
-    qx.fillStyle = '#000'; qx.fillRect(0, 0, LADO, LADO); qx.drawImage(video, ox, oy, w, h);
+    const W = larg(), H = alt(), e = LADO / Math.max(W, H), w = W * e, h = H * e, ox = (LADO - w) / 2, oy = (LADO - h) / 2;
+    qx.fillStyle = '#000'; qx.fillRect(0, 0, LADO, LADO); pintar(qx, ox, oy, w, h);
     const saida = tf.tidy(() => modelo.execute(tf.expandDims(tf.cast(tf.browser.fromPixels(quadro), 'int32'), 0)));
     const d = await saida.data(); saida.dispose();
     const poses = [];
@@ -121,6 +151,7 @@ async function criar(op) {
     return out;
   }
 
+  let saidaTv = null;
   let feitos = 0, custo = 0;
   async function passo() {
     if (!vivo) return;
@@ -129,14 +160,16 @@ async function criar(op) {
     ocupado = true; ultimo = video.currentTime;
     const t = Math.max(tMs + 1, Math.round(performance.now())); tMs = t;
     let poses; const tirar = pedido;
-    if (tirar) { foto.width = video.videoWidth; foto.height = video.videoHeight; foto.getContext('2d').drawImage(video, 0, 0); }
+    if (tirar) { foto.width = larg(); foto.height = alt(); pintar(foto.getContext('2d'), 0, 0, foto.width, foto.height); }
+    if (saidaTv) { if (saidaTv.width !== larg()) { saidaTv.width = larg(); saidaTv.height = alt(); } pintar(saidaTv.getContext('2d'), 0, 0, larg(), alt()); }
     try {
       poses = await inferir(); custo += performance.now() - t;
       // placa gráfica fraca: se for lenta demais, passa para o processador
       if (++feitos === 10 && motor === 'webgl' && custo / feitos > 200 && !op.motor) await usar('wasm');
     } catch (e) { if (op.aoErro) op.aoErro(e); ocupado = false; return; }
     ocupado = false; if (!vivo) return;
-    const a = video.videoWidth / video.videoHeight, ps = seguir(poses, a, t);
+    if (!acertarGiro(poses)) return;
+    const a = larg() / alt(), ps = seguir(poses, a, t);
     if (tirar) { pedido = null; try { tirar(recortar(t)); } catch (e) { if (op.aoErro) op.aoErro(e); } }
     if (tFps) fps += (1000 / Math.max(1, t - tFps) - fps) * .1; tFps = t;
     aoVer({
@@ -149,11 +182,14 @@ async function criar(op) {
   const cv = document.createElement('canvas'), am = document.createElement('canvas');
   return {
     get motor() { return motor; }, get fps() { return fps; },
+    get giro() { return giro; },
+    /* imagem já direita, para «Câmara real» na TV */
+    fluxoDireito() { if (!saidaTv) { saidaTv = document.createElement('canvas'); saidaTv.width = larg(); saidaTv.height = alt(); } return saidaTv.captureStream(20); },
     maximo(n) { max = Math.max(1, Math.min(6, n)); },
     /* tira a cara, a camisola e as cores da roupa de cada pessoa, para vestir o boneco */
     caras(entrega) { pedido = entrega; },
     parar() { vivo = false; try { modelo.dispose(); } catch (e) { } }
   };
 }
-window.FFDet = { abrirCamara, criar, LIG };
+window.FFDet = { abrirCamara, lentes, criar, LIG };
 window.dispatchEvent(new Event('ffdet'));

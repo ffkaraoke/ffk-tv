@@ -184,7 +184,7 @@
   function passoFoco(t) {
     var l = gente(), n = l.length, semPes = l.filter(function (v) { return !v.corpo.pes; }).length, perto = l.filter(function (v) { return v.corpo.tor > .36; }).length, msg, precisa = G.def[E.jogo].corpo || foco.alvo === 'sala';
     var falta = E.max - n, ok = n > 0 && (falta <= 0 || foco.assim);
-    msg = !n ? 'Não vejo ninguém. Fiquem à frente da câmara' : falta > 0 && !foco.assim ? 'Vejo ' + n + ' de ' + E.max + '. ' + (falta === 1 ? 'Falta 1 pessoa' : 'Faltam ' + falta + ' pessoas') : perto ? 'Estão muito perto. Afastem-se um pouco' : semPes && precisa ? 'Afastem-se até se verem os pés' : n + (n === 1 ? ' pessoa no lugar' : ' pessoas no lugar') + '. Fiquem quietos!';
+    msg = !n ? 'Não vejo ninguém. Fiquem à frente da câmara' : falta > 0 && !foco.assim && camA < 1 ? 'Vejo ' + n + ' de ' + E.max + '. Ponham o telefone deitado, para caberem todos' : falta > 0 && !foco.assim ? 'Vejo ' + n + ' de ' + E.max + '. ' + (falta === 1 ? 'Falta 1 pessoa' : 'Faltam ' + falta + ' pessoas') : perto ? 'Estão muito perto. Afastem-se um pouco' : semPes && precisa ? 'Afastem-se até se verem os pés' : n + (n === 1 ? ' pessoa no lugar' : ' pessoas no lugar') + '. Fiquem quietos!';
     $('gM').textContent = msg; $('bAssim').style.display = n && falta > 0 && !foco.assim ? '' : 'none'; $('bAssim').textContent = n === 1 ? 'Jogar só com 1' : 'Jogar com ' + n;
     if (t < foco.prox) return;
     foco.prox = t + (foco.de > 3 ? .95 : 1);
@@ -366,7 +366,7 @@
   /* câmara do próprio computador (ou webcam ligada à TV) */
   $('bLocal').onclick = function () {
     var er = $('erL'), b = this; b.disabled = true; er.textContent = 'A ligar a câmara…';
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=2'; s.onerror = function () { falha('mod'); };
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=3'; s.onerror = function () { falha('mod'); };
     function falha(e) { b.disabled = false; er.textContent = e && e.name === 'NotAllowedError' ? 'A câmara está bloqueada. Autorize-a no navegador e tente de novo.' : e && (e.name === 'NotFoundError' || e.message === 'sem-camara') ? 'Este aparelho não tem câmara. Use o telefone.' : 'Não foi possível usar a câmara aqui. Use o telefone.'; }
     function segue() { FFDet.abrirCamara('user').then(function (st) { var v = $('cam'); v.srcObject = st; return v.play().then(function () { er.textContent = 'A carregar o reconhecimento de pessoas… (só demora na primeira vez)'; return FFDet.criar({ video: v, max: E.max, motor: param('motor') || undefined, aoVer: aoPoses }); }); }).then(function (d) { local = d; window.__det = d; fase('sala'); pintaSala(); }).catch(falha); }
     if (window.FFDet) segue(); else { addEventListener('ffdet', segue, { once: true }); document.head.appendChild(s); }
