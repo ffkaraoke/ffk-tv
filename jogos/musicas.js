@@ -1,15 +1,15 @@
 /* FF JOGOS · lista de músicas (música de fundo da TV + lista grande do FF Karaoke) */
 (function (G) {
   'use strict';
-  var LISTA = 'https://ffkaraoke.github.io/ffk-musicas/disponiveis.json', grande = null, fundo = null;
+  var LISTA = 'https://ffkaraoke.github.io/ffk-musicas/disponiveis.json', grande = null, fundo = null, tel = [];
   var BASE = [{ k: 'ffbatida', t: 'Batida FF (rápida)', bpm: 132 }, { k: 'ffbatida2', t: 'Batida FF (calma)', bpm: 100 }];
   function json(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
   function curtas() {
-    if (fundo) return Promise.resolve(BASE.concat(fundo));
+    if (fundo) return Promise.resolve(tel.concat(BASE, fundo));
     return json('../fundo/lista.json').then(function (j) {
       var f = (j && Array.isArray(j.musicas) ? j.musicas : []).filter(function (s) { return typeof s === 'string' && /^fundo\/[^\/]+$/.test(s); });
       fundo = f.map(function (s) { return { k: s, t: s.replace(/^fundo\//, '').replace(/\.\w+$/, '').replace(/[_-]+/g, ' ').replace(/(\D)(\d+)$/, '$1 $2').replace(/ +/g, ' ').replace(/^./, function (l) { return l.toUpperCase(); }), u: '../' + s, local: true }; });
-      return BASE.concat(fundo);
+      return tel.concat(BASE, fundo);
     });
   }
   function todas() {
@@ -30,5 +30,7 @@
     });
   }
   function porChave(k) { return curtas().then(function (c) { var i; for (i = 0; i < c.length; i++) if (c[i].k === k) return c[i]; return todas().then(function (g) { for (i = 0; i < g.length; i++) if (g[i].k === k) return g[i]; return null; }); }); }
-  G.Musicas = { curtas: curtas, procurar: procurar, porChave: porChave };
+  /* músicas que vieram do telefone: ficam as 6 últimas, só na memória */
+  function junta(m) { tel.unshift(m); while (tel.length > 6) { var v = tel.pop(); if (v.u) try { URL.revokeObjectURL(v.u); } catch (e) { } } }
+  G.Musicas = { junta: junta, doTelefone: function () { return tel; }, curtas: curtas, procurar: procurar, porChave: porChave };
 })(this);

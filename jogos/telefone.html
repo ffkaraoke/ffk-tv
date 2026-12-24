@@ -23,10 +23,12 @@ input#cod{font-size:30px;letter-spacing:8px;text-transform:uppercase;text-align:
 .rot{font-weight:700;color:#FFD400;margin:16px 0 7px;font-size:15px}
 .jg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.jg button{border-radius:14px;padding:10px 12px;text-align:left;font-size:16px;line-height:1.2}
 .dois{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#lm button{display:block;width:100%;text-align:left;border-radius:12px;margin-top:6px;font-weight:600;font-size:16px}#lm small{display:block;font-weight:400;color:#ecd9e2}
+#mt button,#lm button{display:block;width:100%;text-align:left;border-radius:12px;margin-top:6px;font-weight:600;font-size:16px}#lm small{display:block;font-weight:400;color:#ecd9e2}
 .self{position:relative;width:min(70vw,280px);aspect-ratio:1;margin:0 auto;overflow:hidden;border-radius:22px;background:#000}.self video,.self canvas{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.self canvas{display:none}.self i{position:absolute;left:8%;top:2%;width:84%;height:96%;border-radius:50%;border:4px solid #FFD400;box-shadow:0 0 0 200px rgba(18,6,12,.62)}
 .tag{display:flex;align-items:center;justify-content:space-between;background:#331224;border-radius:12px;padding:6px 6px 6px 14px;margin-top:6px}.tag button{min-height:40px;padding:4px 14px;font-size:15px;background:#5b2440}
 .ct{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ct button{border-radius:12px;padding:6px 14px;font-size:16px}.ct .on{background:#ff4f93;color:#000}
+#bVira{margin-bottom:12px}#mt{margin-bottom:10px}#pl{margin-bottom:12px}#mt small{display:block;font-weight:400}
+.lmu{display:flex;gap:6px;margin-top:6px}#lm .lmu button,#mt .lmu button{margin:0}.lmu .mais{flex:none;width:auto!important;background:#5b2440;font-size:14px!important}
 .er{color:#ffb0b0;font-weight:600;min-height:24px;margin-top:10px}
 .rk{background:#331224;border-radius:14px;padding:12px 16px;margin-bottom:12px}.rk div{display:flex;justify-content:space-between;padding:3px 0}.rk div:first-child{color:#FFD400;font-weight:800;font-size:19px}
 @media (orientation:landscape) and (max-height:520px){.vid{max-width:calc(78vh * 1.78);margin:0 auto 12px}}
@@ -38,7 +40,7 @@ input#cod{font-size:30px;letter-spacing:8px;text-transform:uppercase;text-align:
 <div class="v" id="vEsc"><h1>O que vai fazer este telefone?</h1>
 <button class="op p" id="bIns">Inscrever-me no concurso<small>Nome, selfie e um corpo sorteado para si.</small></button>
 <button class="op" id="bAdm">Ser o principal (ADM)<small id="admS">Escolhe quantos concorrem e os jogos. Depois fica fixo, a filmar.</small></button>
-<button class="b2" id="bCam">Só ajudar como câmara</button><p style="font-size:15px;margin-top:14px">Para uma melhor imagem, liguem todos ao mesmo Wi-Fi.</p></div>
+<button class="b2" id="bCam">Só ajudar como câmara</button><p style="font-size:15px;margin-top:14px">Pode ser Wi-Fi ou dados móveis. No mesmo Wi-Fi da TV a resposta é mais rápida.</p></div>
 
 <div class="v" id="vIns"><h1>A sua inscrição</h1>
  <div class="rot">Nome</div><input id="iN" maxlength="14" autocomplete="given-name" placeholder="Como lhe chamam">
@@ -55,8 +57,8 @@ input#cod{font-size:30px;letter-spacing:8px;text-transform:uppercase;text-align:
 <div class="v" id="vCam">
  <div class="vid"><video id="vd" muted playsinline autoplay></video><canvas id="cv"></canvas><div class="est" id="est">A abrir a câmara…</div></div>
  <div id="passoPos"><div class="rot">Quantas pessoas vão jogar?</div><div class="num" id="num1"></div>
- <p>Encoste o telefone a algo firme, deitado (na horizontal), a 2 ou 3 metros das pessoas. Todos devem caber na imagem, da cabeça aos pés.</p>
- <button class="go" id="bPos">Está no sítio: contar até 10</button></div>
+ <p>Encoste o telefone a algo firme, deitado (na horizontal), a 2 ou 3 metros das pessoas. Depois vem uma pessoa de cada vez à frente da câmara e levanta os braços.</p>
+ <button class="go" id="bPos">Está no sítio: registar os corpos</button><button class="b2" id="bPos2">Só contar até 10, sem registo</button></div>
  <button class="b2" id="bVira">Trocar de câmara (frente/trás)</button>
 </div>
 
@@ -72,14 +74,14 @@ input#cod{font-size:30px;letter-spacing:8px;text-transform:uppercase;text-align:
  <div class="dois"><div><div class="rot">Contas</div><select id="sN" aria-label="Dificuldade das contas"><option value="1">Fáceis</option><option value="2">Médias</option><option value="3">Difíceis</option></select></div><div><div class="rot">FF explica os passos</div><select id="sX" aria-label="Explicação"><option value="1">Sim</option><option value="0">Não</option></select></div></div>
  <button class="b2" id="bSor">Sortear corpos de todos</button>
  <div class="rot">Tempo da dança</div><div class="num" id="tmp"></div>
- <div class="rot">Música: <span id="mAt" style="color:#fff"></span></div><input id="mq" placeholder="Procurar música ou artista" autocomplete="off" aria-label="Procurar música"><div id="lm"></div>
+ <div class="rot">Música (toca em todos os jogos): <span id="mAt" style="color:#fff"></span></div><div id="pl"></div><button class="b2" id="bMt" style="margin:0 0 10px">Usar uma música deste telefone</button><input id="fMt" type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav" style="display:none"><div id="mt"></div><input id="mq" placeholder="Procurar música ou artista" autocomplete="off" aria-label="Procurar música"><div id="lm"></div>
  <div class="rot">Inscritos: <span id="nI" style="color:#fff"></span></div><p style="font-size:15px;margin:0">Cada um lê o QR da TV e inscreve-se. Quem não tem telemóvel pode ter o nome escrito aqui em baixo.</p><div id="tg"></div>
  <div class="rot">Nomes (da esquerda para a direita na TV)</div><div class="dois" id="nms"></div></div>
 </div>
 <div class="er" id="er" role="status"></div>
 </div>
-<script src="lib/peerjs.min.js"></script><script src="musicas.js"></script>
-<script>window.Cen={poli(){}};window.Motor={};window.Som={};</script><script src="jogos.js"></script><script src="jogos2.js"></script>
+<script src="lib/peerjs.min.js"></script><script src="lib/firebase-db.min.js"></script><script src="relevo.js?v=2"></script><script src="musicas.js?v=2"></script>
+<script>window.Cen={poli(){}};window.Motor={};window.Som={};</script><script src="jogos.js?v=2"></script><script src="jogos2.js?v=2"></script>
 <script>
 (function(){'use strict';
 const $=i=>document.getElementById(i),P=new URLSearchParams(location.search);
@@ -95,34 +97,42 @@ $('endTv').textContent=(location.host+location.pathname).replace('telefone.html'
 let uid='';try{uid=localStorage.getItem('ffuid')||''}catch(e){}if(!/^[a-z0-9]{20,}$/.test(uid)){uid=[...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('ffuid',uid)}catch(e){}}
 let minha=null,adm=false,cam=false;
 function reenvia(){if(adm)manda({t:'adm',uid});if(cam)anuncia();if(minha)manda(minha)}
+/* tenta a ligação directa; se não abrir em 4 segundos, tenta também pela Internet. Fica a primeira que abrir. */
+let vez=0,rel=null;
 function ligar(){
-  $('lig').textContent='A ligar…';clearTimeout(tent);
-  if(par)par.destroy();par=new Peer(undefined,opc());const eu=par;
-  const outra=()=>{if(eu!==par)return;$('lig').textContent='Sem ligação';clearTimeout(tent);tent=setTimeout(ligar,3000)};
-  par.on('open',()=>{con=par.connect('ffkjogos-'+cod,{reliable:true,serialization:'json'});const c=con;
-    const lim=setTimeout(()=>{if(!c.open){er('Não consegui chegar à TV. Confirme que os dois estão no mesmo Wi-Fi e que a página da TV está aberta.');outra()}},12000);
-    c.on('open',()=>{clearTimeout(lim);er('');$('lig').textContent='Ligado à TV';if(papel)reenvia();else ver('vEsc')});
-    c.on('data',m=>{if(!m||typeof m!=='object')return;if(m.t==='st'){st=m;pinta()}else if(m.t==='caras'){if(det)det.caras(l=>l.forEach(manda))}else if(m.t==='video'){querVideo=!!m.v;video()}else if(m.t==='naoadm'){adm=false;cam=false;papel='';if(fluxo)fluxo.getTracks().forEach(t=>t.stop());er('Já há um ADM ligado a esta TV.');ver('vEsc')}else if(m.t==='cheio'){minha=null;er('As '+m.max+' vagas já estão ocupadas. Peça ao ADM para aumentar o número de concorrentes.')}else if(m.t==='saiu'){minha=null;er('A sua inscrição foi retirada.');if(adm)ver(...ADMV());else{papel='';ver('vEsc')}}else if(m.t==='eu'&&minha)eu2(m)});
-    c.on('close',()=>{clearTimeout(lim);outra()})});
-  par.on('error',e=>{if(eu!==par)return;if(e.type==='peer-unavailable'){er('Não encontro uma TV com o código '+cod+'. Veja se está certo.');if(!papel){$('lig').textContent='';$('cod').value=cod;ver('vCod');return}}outra()});
-  par.on('disconnected',()=>{if(eu===par&&!(con&&con.open))outra()});
+  $('lig').textContent='A ligar…';clearTimeout(tent);if(!papel&&!$('vCod').classList.contains('on'))er('');
+  const eu=++vez;if(con){const c=con;con=null;try{c.close()}catch(e){}}if(rel){rel.fecha(true);rel=null}if(par){par.destroy();par=null}
+  let semRtc=false,semRel=false,semTv=false,relIni=false;
+  const outra=()=>{if(eu!==vez)return;vez++;$('lig').textContent='Sem ligação';clearTimeout(tent);tent=setTimeout(ligar,3000)};
+  const falhou=()=>{if(eu!==vez||con||!semRtc||!semRel)return;if(semTv&&!papel){vez++;$('lig').textContent='';er('Não encontro uma TV com o código '+cod+'. Veja se está certo e se a página da TV está aberta.');$('cod').value=cod;ver('vCod');return}er('Não consegui chegar à TV. Veja se este telefone tem Internet e se a página da TV está aberta.');outra()};
+  const usa=c=>{if(eu!==vez||con){try{c.close()}catch(e){}return}con=c;er('');$('lig').textContent=c.relevo?'Ligado pela Internet':'Ligado à TV';if(papel)reenvia();else ver('vEsc')};
+  const prende=c=>{c.on('open',()=>usa(c));
+    c.on('data',m=>{if(c!==con||!m||typeof m!=='object')return;if(m.t==='st'){st=m;pinta()}else if(m.t==='caras'){if(det)det.caras(l=>l.forEach(manda))}else if(m.t==='video'){querVideo=!!m.v;video()}else if(m.t==='musfim'){musFim(m.ok)}else if(m.t==='naoadm'){adm=false;cam=false;papel='';if(fluxo)fluxo.getTracks().forEach(t=>t.stop());er('Já há um ADM ligado a esta TV.');ver('vEsc')}else if(m.t==='cheio'){minha=null;er('As '+m.max+' vagas já estão ocupadas. Peça ao ADM para aumentar o número de concorrentes.')}else if(m.t==='saiu'){minha=null;er('A sua inscrição foi retirada.');if(adm)ver(...ADMV());else{papel='';ver('vEsc')}}else if(m.t==='eu'&&minha)eu2(m)});
+    c.on('close',()=>{if(c===con){con=null;outra()}})};
+  const pelaNet=()=>{if(eu!==vez||con||relIni)return;relIni=true;rel=Relevo.telefone(cod,()=>{semRel=true;falhou()});prende(rel)};
+  setTimeout(pelaNet,4000);
+  if(!window.Peer||!window.RTCPeerConnection){semRtc=true;semTv=true;pelaNet();return}
+  par=new Peer(undefined,opc());const p=par;
+  p.on('open',()=>{if(eu===vez&&!con)prende(p.connect('ffkjogos-'+cod,{reliable:true,serialization:'json'}))});
+  p.on('error',e=>{if(eu!==vez||con)return;semRtc=true;if(e.type==='peer-unavailable')semTv=true;pelaNet();falhou()});
+  setTimeout(()=>{if(eu===vez&&!con){semRtc=true;falhou()}},16000);
 }
 function anuncia(){manda({t:'camara',max});video()}
-function video(){if(cham){cham.close();cham=null}if(querVideo&&fluxo&&con&&con.open){cham=par.call(con.peer,fluxo);
+function video(){if(cham){cham.close();cham=null}if(querVideo&&fluxo&&con&&con.open&&!con.relevo&&par){cham=par.call(con.peer,fluxo);
   setTimeout(()=>{try{const s=cham.peerConnection.getSenders().find(x=>x.track&&x.track.kind==='video'),p=s.getParameters();if(p.encodings&&p.encodings[0]){p.encodings[0].maxBitrate=1500000;s.setParameters(p)}}catch(e){}},1500)}}
 
 async function abrir(){
   $('est').textContent='A abrir a câmara…';
   if(fluxo)fluxo.getTracks().forEach(t=>t.stop());
-  try{if(!window.FFDet){await new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='detetor.js';s.onerror=mau;addEventListener('ffdet',ok,{once:true});document.head.appendChild(s)})}
+  try{if(!window.FFDet){await new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='detetor.js?v=2';s.onerror=mau;addEventListener('ffdet',ok,{once:true});document.head.appendChild(s)})}
     fluxo=await FFDet.abrirCamara(lado);$('vd').srcObject=fluxo;await $('vd').play();$('vd').style.transform=lado==='user'?'scaleX(-1)':'';
     if(!det){$('est').textContent='A preparar o reconhecimento… (só demora na primeira vez)';det=await FFDet.criar({video:$('vd'),max,motor:P.get('motor')||undefined,aoVer:aoVer})}
     cam=true;if(con&&con.open)anuncia();acordado()
   }catch(e){$('est').textContent=e&&e.name==='NotAllowedError'?'A câmara está bloqueada. Autorize-a nas definições do navegador e abra de novo.':e&&(e.name==='NotFoundError'||e.message==='sem-camara')?'Não encontrei a câmara. Abra esta página no Chrome ou no Safari.':'Não foi possível preparar a câmara. Verifique a Internet e tente de novo.'}
 }
-let tEst=0;
+let tEst=0,tPose=0;
 function aoVer(m){
-  const c=con&&con.dataChannel;if(con&&con.open&&!(c&&c.bufferedAmount>20000))manda(m);
+  const c=con&&con.dataChannel,ag=performance.now();if(con&&con.open&&(con.relevo?con.pend<(aEnviar?8:4)&&ag-tPose>85:!(c&&c.bufferedAmount>(aEnviar?300000:20000)))){tPose=ag;manda(m)}
   const v=$('vd'),cv=$('cv'),x=cv.getContext('2d');if(cv.width!==v.videoWidth){cv.width=v.videoWidth;cv.height=v.videoHeight}
   x.clearRect(0,0,cv.width,cv.height);let pes=0;const esp=lado==='user';
   m.ps.forEach((p,n)=>{const q=i=>[(esp?1-p.k[i*3]/5000:p.k[i*3]/5000)*cv.width,p.k[i*3+1]/5000*cv.height,p.k[i*3+2]];
@@ -138,22 +148,40 @@ const ADMV=()=>cam||fluxo?['vCam','vPan']:['vPan'];
 function eu2(m){er('');$('eT').textContent=m.nome+', está no concurso!';$('eF').textContent=m.fato;$('eL').textContent=(m.n+1)+'.º a contar da esquerda, na TV';$('eF').style.color=m.cor;$('eA').style.display=adm?'':'none';if($('vIns').classList.contains('on')||!adm)ver('vEu')}
 function pinta(){ if(!st)return;$('bAdm').disabled=st.adm&&!adm;$('admS').textContent=st.adm&&!adm?'Já há um ADM ligado a esta TV.':'Escolhe quantos concorrem e os jogos. Depois fica fixo, a filmar.';
   if(st.max!==max&&st.max>=2&&st.max<=6){max=st.max;if(det)det.maximo(max)}numeros();$('pes2').style.display=cam||fluxo?'none':'';
-  const jogar=st.fase==='explica'||st.fase==='foco'||st.fase==='jogo'||st.fase==='rufo';
+  const jogar=st.fase==='registo'||st.fase==='explica'||st.fase==='foco'||st.fase==='jogo'||st.fase==='rufo';
   $('bGo').textContent=!st.cam?'À espera da câmara…':jogar?'Parar':st.fase==='fim'?(!st.camp?'Outra vez':st.camp<5?'Próxima prova':'Terminar'):'Começar este jogo';$('bGo').disabled=!st.cam;$('bGo').onclick=()=>cmd(jogar?'parar':'comecar');
-  $('bCamp').style.display=st.cam&&st.fase==='sala'?'':'none';$('bEuT').style.display=jogar?'none':'';$('bEuT').textContent=minha?'Ver a minha inscrição':'Também quero jogar: inscrever-me';$('bAssim').style.display=st.falta||st.fase==='explica'?'':'none';$('bAssim').textContent=st.fase==='explica'?'Saltar a explicação':'Jogar com os que estão';$('bAssim').onclick=()=>cmd(st.fase==='explica'?'saltar':'assim')?'':'none';$('esc').style.display=jogar?'none':'';$('passoPos').style.display=jogar?'none':'';
+  $('bCamp').style.display=st.cam&&st.fase==='sala'?'':'none';$('bEuT').style.display=jogar?'none':'';$('bEuT').textContent=minha?'Ver a minha inscrição':'Também quero jogar: inscrever-me';$('bAssim').style.display=st.falta||st.fase==='explica'||st.fase==='registo'?'':'none';$('bAssim').textContent=st.fase==='registo'?'Saltar esta pessoa':st.fase==='explica'?'Saltar a explicação':'Jogar com os que estão';$('bAssim').onclick=()=>cmd(st.fase==='explica'||st.fase==='registo'?'saltar':'assim')?'':'none';$('esc').style.display=jogar?'none':'';$('passoPos').style.display=jogar?'none':'';
   const ct=$('ct');ct.innerHTML='';Jogos.cats.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.t;b.className=i===st.cat?'on':'';b.onclick=()=>{if(st.fase==='fim')cmd('sala');cmd('cat',i)};ct.appendChild(b)});
   const j=$('jg');j.innerHTML='';for(const k of Jogos.cats[st.cat].js){const b=document.createElement('button');b.textContent=Jogos.def[k].nome;b.className=k===st.jogo?'on':'';b.onclick=()=>{if(st.fase==='fim')cmd('sala');cmd('jogo',k)};j.appendChild(b)}
   const t=$('tmp');t.innerHTML='';for(const n of [60,120,180]){const b=document.createElement('button');b.textContent=n/60+' min';b.className=n===st.dur?'on':'';b.onclick=()=>cmd('dur',n);t.appendChild(b)}
-  $('sN').value=st.nivel;$('sX').value=st.expl?1:0;$('sE').value=st.estilo;$('sC').value=st.cena;$('mAt').textContent=st.mus;
+  $('sN').value=st.nivel;$('sX').value=st.expl?1:0;$('sE').value=st.estilo;$('sC').value=st.cena;$('mAt').textContent=st.mus;const mt=$('mt');mt.innerHTML='';(st.mt||[]).forEach(([k,n])=>mt.appendChild(linMus(k,n,'do telefone')));
+  const pl=$('pl');pl.innerHTML='';if(st.pl&&st.pl.length){const h=document.createElement('div');h.className='rot';h.textContent='Playlist ('+st.pl.length+')';pl.appendChild(h);st.pl.forEach((n,i)=>{const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('button');d.className='tag';a.textContent=(i===st.pi?'▶ ':(i+1)+'. ')+n;b.textContent='Tirar';b.onclick=()=>cmd('plmenos',i);d.append(a,b);pl.appendChild(d)});const x=document.createElement('button');x.className='b2';x.textContent='Próxima música';x.onclick=()=>cmd('plprox');const y=document.createElement('button');y.className='b2';y.textContent='Limpar playlist';y.onclick=()=>cmd('pllimpa');pl.append(x,y)}
   const nm=$('nms');while(nm.children.length>max)nm.lastChild.remove();for(let i=0;i<max;i++){let e=nm.children[i];if(!e){e=document.createElement('input');e.maxLength=14;e.placeholder='Jogador '+(i+1);e.setAttribute('aria-label','Nome do jogador '+(i+1));e.style.borderColor=COR[i];e.onchange=()=>cmd('nome',e.value,i);nm.appendChild(e)}if(document.activeElement!==e)e.value=st.nomes[i]||'';e.disabled=!!st.insc[i];e.title=st.insc[i]?'Inscrito pelo telemóvel':''}
   const tg=$('tg');tg.innerHTML='';st.insc.forEach((v,i)=>{if(!v)return;const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('button');d.className='tag';a.textContent=(i+1)+'. '+st.nomes[i];b.textContent='Tirar';b.onclick=()=>cmd('tira',i);d.append(a,b);tg.appendChild(d)});$('nI').textContent=st.insc.filter(Boolean).length+' de '+max
   for(const r of [$('rk'),$('rk2')]){r.innerHTML='';if(st.rank){r.className='rk';st.rank.forEach((q,i)=>{const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');a.textContent=(i+1)+'.º '+q[0];b.textContent=q[1];d.append(a,b);r.appendChild(d)})}else r.className=''}
 }
 $('sE').onchange=e=>cmd('estilo',e.target.value);$('sC').onchange=e=>cmd('cena',e.target.value);$('sN').onchange=e=>cmd('nivel',+e.target.value);$('sX').onchange=e=>cmd('expl',e.target.value==='1');$('bSor').onclick=()=>cmd('sortear');$('bCamp').onclick=()=>cmd('camp');
+function linMus(k,t,a,fim){const d=document.createElement('div'),b=document.createElement('button'),p=document.createElement('button');d.className='lmu';b.textContent=t;if(a){const s=document.createElement('small');s.textContent=a;b.appendChild(s)}b.onclick=()=>{cmd('mus',k);if(fim)fim()};p.textContent='+ Playlist';p.className='mais';p.onclick=()=>{cmd('plmais',k);p.textContent='Junta';setTimeout(()=>p.textContent='+ Playlist',900)};d.append(b,p);return d}
 let tm=0;$('mq').oninput=()=>{clearTimeout(tm);tm=setTimeout(lista,250)};
-function lista(){const q=$('mq').value;Musicas.procurar(q).then(l=>{if(q!==$('mq').value)return;const o=$('lm');o.innerHTML='';if(!l.length)o.textContent='Nada encontrado. Tente só uma parte do nome.';l.slice(0,q?20:5).forEach(m=>{const b=document.createElement('button');b.textContent=m.t;if(m.a){const s=document.createElement('small');s.textContent=m.a;b.appendChild(s)}b.onclick=()=>{cmd('mus',m.k);$('mq').value='';lista()};o.appendChild(b)})})}
+function lista(){const q=$('mq').value;Musicas.procurar(q).then(l=>{if(q!==$('mq').value)return;const o=$('lm');o.innerHTML='';if(!l.length)o.textContent='Nada encontrado. Tente só uma parte do nome.';l.slice(0,q?20:5).forEach(m=>o.appendChild(linMus(m.k,m.t,m.a,()=>{$('mq').value='';lista()})))})}
 $('bCam').onclick=()=>{papel='cam';ver('vCam');abrir()};
 $('bAdm').onclick=()=>{papel='adm';adm=true;manda({t:'adm',uid});ver('vCam','vPan');abrir();lista()};
+/* música guardada neste telefone: segue para a TV aos bocados */
+let aEnviar=false;const txMt=t=>$('bMt').textContent=t;
+$('bMt').onclick=()=>{if(!aEnviar)$('fMt').click()};
+function musFim(ok){aEnviar=false;txMt('Usar outra música deste telefone');er(ok?'':'A música chegou incompleta. Tente outra vez.')}
+$('fMt').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||aEnviar)return;const c=con;if(!c||!c.open){er('Ainda sem ligação à TV.');return}
+  const lim=c.relevo?10:25;if(f.size>lim*1e6){er('Essa música tem mais de '+lim+' MB. Escolha uma mais pequena'+(c.relevo?' ou ligue o telefone ao Wi-Fi da TV.':'.'));return}
+  aEnviar=true;er('');const T=c.relevo?39000:10500,n=Math.ceil(f.size/T),id=Math.random().toString(36).slice(2),esp=ms=>new Promise(r=>setTimeout(r,ms));
+  manda({t:'mus0',id,nome:f.name.replace(/\.\w{2,4}$/,''),tipo:f.type||'audio/mpeg',tam:f.size,n});
+  try{const tudo=new Uint8Array(await f.arrayBuffer());let i=0;
+    while(i<n){
+      if(c!==con||!c.open)throw 0;
+      while(i<n&&(c.relevo?c.pend<6:!(c.dataChannel&&c.dataChannel.bufferedAmount>300000))){ // enche sem esperar, para não ficar preso ao reconhecimento
+        const a=tudo.subarray(i*T,(i+1)*T);let s='';for(let j=0;j<a.length;j+=8000)s+=String.fromCharCode.apply(null,a.subarray(j,j+8000));manda({t:'mus1',id,i,b:btoa(s)});i++}
+      txMt('A enviar para a TV… '+Math.round(i/n*100)+'%');if(i<n)await esp(20)}
+    if(aEnviar)txMt('A TV está a receber a música…');setTimeout(()=>{if(aEnviar)musFim(false)},40000)
+  }catch(x){aEnviar=false;txMt('Usar uma música deste telefone');er('A ligação caiu enquanto enviava. Tente outra vez.')}};
 /* inscrição */
 let sf=null,foto='',som='',gravar=false;
 async function selfie(){$('iC').style.display='none';foto='';$('iT').textContent='Tirar a selfie';if(fluxo){return} try{sf=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:720},height:{ideal:720}},audio:false});$('iV').srcObject=sf;await $('iV').play()}catch(e){sf=null;$('iT').textContent='Escolher ou tirar uma foto'}}
@@ -169,7 +197,7 @@ $('iG').onclick=async()=>{if(gravar)return;gravar=true;const b=$('iG');try{const
 $('iE').onclick=()=>{const n=$('iN').value.trim();if(!n){er('Escreva o seu nome.');$('iN').focus();return}if(!foto&&!(minha&&minha.j)){er('Falta a selfie. Carregue em «Tirar a selfie».');return}if(!con||!con.open){er('Ainda sem ligação à TV. Espere um momento.');return}
   minha={t:'insc',uid,nome:n,j:foto||minha.j};largaSf();er('A enviar…');manda(minha);if(som)setTimeout(()=>manda({t:'somnome',uid,som}),150);acordado()};
 $('eS').onclick=()=>manda({t:'meufato'});$('eX').onclick=()=>{manda({t:'sair'});minha=null;foto='';if(adm)ver(...ADMV());else{papel='';ver('vEsc')}};
-$('bPos').onclick=()=>{if(st&&st.fase==='fim')cmd('sala');cmd('posicionar')};$('bVira').onclick=async()=>{if(aVirar)return;aVirar=true;lado=lado==='user'?'environment':'user';await abrir();aVirar=false};
+$('bPos').onclick=()=>{if(st&&st.fase==='fim')cmd('sala');cmd('registar')};$('bPos2').onclick=()=>{if(st&&st.fase==='fim')cmd('sala');cmd('posicionar')};$('bVira').onclick=async()=>{if(aVirar)return;aVirar=true;lado=lado==='user'?'environment':'user';await abrir();aVirar=false};
 $('bCod').onclick=()=>{cod=$('cod').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(cod.length!==6){er('O código tem 6 letras ou números.');return}er('');ligar()};$('cod').onkeydown=e=>{if(e.key==='Enter')$('bCod').click()};
 numeros();$('pes2').style.display='';
 if(/^[A-Z0-9]{6}$/.test(cod))ligar();else ver('vCod');

@@ -5,3 +5,4 @@ Bibliotecas usadas pelos FF JOGOS
 - QR Code Generator (Kazuhiko Arase): MIT
 - Voz do apresentador (pasta voz/): gravada com Piper, voz "faber" pt_BR (dados CC0). O modelo foi afinado a partir
   da voz inglesa "lessac", cujos dados originais tem condicoes proprias: confirmar antes de vender o produto.
+- Firebase JS SDK (Google): Apache 2.0

@@ -81,6 +81,7 @@ h1{margin:0;font-size:4.4vmin;color:#ff4f93;font-weight:800;letter-spacing:.2vmi
 #vMus input{font:inherit;font-size:3.2vmin;padding:1.3vmin 2vmin;border-radius:1.2vmin;border:.3vmin solid #777;background:#0b0b0b;color:#fff;width:100%;margin:2vmin 0}
 #lm{flex:1;overflow:auto;min-height:0;padding:.8vmin}
 #lm button{display:block;width:100%;text-align:left;border-radius:1vmin;font-size:2.6vmin;font-weight:600;margin-bottom:.9vmin;padding:1.1vmin 2vmin}
+.lmu{display:flex}.lmu button:first-child{flex:1}#lm .mais{width:auto;flex:none;margin-left:1vmin;border-color:#FFD400;color:#FFD400}
 #lm small{color:#e4cfd8;font-weight:400}
 #aviso{position:fixed;left:50%;top:15vmin;transform:translateX(-50%);background:#FFD400;color:#000;font-weight:800;font-size:2.9vmin;border-radius:99px;padding:1.3vmin 3.6vmin;display:none;z-index:9;text-align:center;max-width:90%}
 @media (max-aspect-ratio:14/10){.lig h2{font-size:5.4vmin}.lig .t{padding-right:3vmin}.end{font-size:2vmin}}
@@ -113,9 +114,9 @@ h1{margin:0;font-size:4.4vmin;color:#ff4f93;font-weight:800;letter-spacing:.2vmi
 
 <div class="v" id="vFim"><div class="res"><h2 id="fT"></h2><div id="fL"></div><div class="qn" id="fQ"></div><div class="lin"><button class="go" id="bOutra" style="font-size:2.9vmin;padding:1.3vmin 3.4vmin">Outra vez</button><button class="s" id="bSala">Outro jogo</button></div></div></div>
 
-<div class="v" id="vMus"><div class="top"><div><h1>Música</h1><small>Escreva para procurar na lista do FF Karaoke</small></div><button class="s" id="bFich">Música deste aparelho</button>&nbsp;<button class="s" id="bFecha">Fechar</button></div><input id="mq" type="text" placeholder="Nome da música ou do artista" autocomplete="off"><div id="lm"></div><input id="fich" type="file" accept="audio/*,video/mp4" style="display:none"></div>
+<div class="v" id="vMus"><div class="top"><div><h1>Música</h1><small>Toca em todos os jogos. Escolha uma ou junte várias à playlist</small></div><button class="s" id="bFich">Música deste aparelho</button>&nbsp;<button class="s" id="bFecha">Fechar</button></div><input id="mq" type="text" placeholder="Nome da música ou do artista" autocomplete="off"><div id="lm"></div><input id="fich" type="file" accept="audio/*,video/mp4" style="display:none"></div>
 <div id="aviso"></div>
 <audio id="mus" preload="auto"></audio>
-<script src="lib/qrcode.js"></script><script src="lib/peerjs.min.js"></script>
-<script src="motor.js"></script><script src="musicas.js"></script><script src="cenarios.js"></script><script src="fatos.js"></script><script src="passos.js"></script><script src="som.js"></script><script src="jogos.js"></script><script src="jogos2.js"></script><script src="tv.js"></script>
+<script src="lib/qrcode.js"></script><script src="lib/peerjs.min.js"></script><script src="lib/firebase-db.min.js"></script><script src="relevo.js?v=2"></script>
+<script src="motor.js?v=2"></script><script src="musicas.js?v=2"></script><script src="cenarios.js?v=2"></script><script src="fatos.js?v=2"></script><script src="passos.js?v=2"></script><script src="som.js?v=2"></script><script src="jogos.js?v=2"></script><script src="jogos2.js?v=2"></script><script src="tv.js?v=2"></script>
 </body></html>

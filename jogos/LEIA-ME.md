@@ -7,5 +7,6 @@
 - `cenarios.js`: cenários e bonecos. `som.js`: batida, efeitos e voz. `musicas.js`: lê `../fundo/lista.json` e a lista do ffk-musicas.
 - `lib/`: bibliotecas e modelo guardados aqui, para não depender de outros sites.
 
-A ligação TV-telefone usa o servidor público gratuito do PeerJS só para os dois se encontrarem.
+Ligação TV-telefone: primeiro directa (PeerJS). Se não abrir em 4 s, por `relevo.js`, através de `/canais/` na base Firebase
+(precisa das regras `canais` publicadas). As mensagens apagam-se ao serem lidas.
 A câmara precisa de https (o GitHub Pages já tem) ou localhost.

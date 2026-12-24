@@ -57,8 +57,8 @@
         get o() { return o; },
         passo: function (dt, t) {
           if (!o) { if (t >= prox && t < K.t0 + K.dur - 2) novo(t); return; }
-          if (Math.abs(t - o.chega - .12) < .38) K.jogs.forEach(function (j) { if (o.tipo === 'pedra' ? (j.corpo.noAr || Math.abs(j.tSalto - o.chega) < .45) : j.corpo.agachado) o.ok[j.n] = 1; });
-          if (t > o.chega + .5) {
+          if (Math.abs(t - o.chega - .12 - K.lat) < .38) K.jogs.forEach(function (j) { if (o.tipo === 'pedra' ? (j.corpo.noAr || Math.abs(j.tSalto - o.chega - K.lat) < .45) : j.corpo.agachado) o.ok[j.n] = 1; });
+          if (t > o.chega + .5 + K.lat) {
             K.jogs.forEach(function (j) { if (o.ok[j.n]) { j.seg = (j.seg || 0) + 1; K.ganha(j, 10 + Math.min(10, (j.seg - 1) * 2), j.seg > 2 ? j.seg + ' seguidas!' : 'Boa!'); } else { j.seg = 0; K.perde(j, 0, 'Tau!'); } });
             o = null; prox = t + .35; K.diz('', '');
           }
