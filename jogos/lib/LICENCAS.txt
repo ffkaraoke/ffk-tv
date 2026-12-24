@@ -1,0 +1,7 @@
+Bibliotecas usadas pelos FF JOGOS
+- MoveNet MultiPose Lightning (Google): Apache 2.0. Copia convertida por vladmandic/human-models (MIT).
+- TensorFlow.js 4.22.0 (Google): Apache 2.0. https://www.apache.org/licenses/LICENSE-2.0
+- PeerJS: MIT. Copyright (c) 2015 Michelle Bu and Eric Zhang
+- QR Code Generator (Kazuhiko Arase): MIT
+- Voz do apresentador (pasta voz/): gravada com Piper, voz "faber" pt_BR (dados CC0). O modelo foi afinado a partir
+  da voz inglesa "lessac", cujos dados originais tem condicoes proprias: confirmar antes de vender o produto.

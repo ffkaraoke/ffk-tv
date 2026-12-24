@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12060c">
+<title>FF JOGOS · Telefone</title><link rel="icon" href="../logo.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#12060c;color:#fff;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;font-size:17px;line-height:1.4}
+.w{max-width:620px;margin:0 auto;padding:18px 16px calc(28px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}.top img{height:44px}.top b{color:#ff4f93;font-size:20px;flex:1}.top span{font-size:14px;color:#FFD400;font-weight:700}
+h1{font-size:27px;line-height:1.15;margin:8px 0 10px}p{margin:0 0 14px;color:#ecd9e2}
+button,input,select{font:inherit}
+button{border:0;border-radius:99px;font-weight:800;min-height:48px;padding:10px 20px;background:#331224;color:#fff;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #FFD400;outline-offset:2px}
+.go{background:#ff4f93;color:#000;width:100%;min-height:58px;font-size:20px}.b2{width:100%;margin-top:10px}
+.op{display:block;width:100%;text-align:left;border-radius:18px;padding:18px;margin-bottom:12px;font-size:20px}.op.p{background:#ff4f93;color:#000}.op small{display:block;font-weight:500;font-size:15px;margin-top:3px}
+input,select{width:100%;min-height:48px;border-radius:12px;border:2px solid #6b4658;background:#0b0407;color:#fff;padding:8px 14px}
+input#cod{font-size:30px;letter-spacing:8px;text-transform:uppercase;text-align:center;font-weight:800}
+.v{display:none}.v.on{display:block}
+.vid{position:relative;border-radius:18px;overflow:hidden;background:#000;margin-bottom:12px}.vid video,.vid canvas{display:block;width:100%}.vid canvas{position:absolute;left:0;top:0;height:100%}
+.est{position:absolute;left:10px;top:10px;right:10px;background:rgba(18,6,12,.86);border-radius:12px;padding:8px 12px;font-weight:700;font-size:16px}
+.num{display:flex;gap:8px;margin:0 0 14px}.num button{flex:1;padding:0;border-radius:12px;font-size:20px}.num .on,.jg .on{background:#FFD400;color:#000}
+.rot{font-weight:700;color:#FFD400;margin:16px 0 7px;font-size:15px}
+.jg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.jg button{border-radius:14px;padding:10px 12px;text-align:left;font-size:16px;line-height:1.2}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#lm button{display:block;width:100%;text-align:left;border-radius:12px;margin-top:6px;font-weight:600;font-size:16px}#lm small{display:block;font-weight:400;color:#ecd9e2}
+.self{position:relative;width:min(70vw,280px);aspect-ratio:1;margin:0 auto;overflow:hidden;border-radius:22px;background:#000}.self video,.self canvas{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.self canvas{display:none}.self i{position:absolute;left:8%;top:2%;width:84%;height:96%;border-radius:50%;border:4px solid #FFD400;box-shadow:0 0 0 200px rgba(18,6,12,.62)}
+.tag{display:flex;align-items:center;justify-content:space-between;background:#331224;border-radius:12px;padding:6px 6px 6px 14px;margin-top:6px}.tag button{min-height:40px;padding:4px 14px;font-size:15px;background:#5b2440}
+.ct{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ct button{border-radius:12px;padding:6px 14px;font-size:16px}.ct .on{background:#ff4f93;color:#000}
+.er{color:#ffb0b0;font-weight:600;min-height:24px;margin-top:10px}
+.rk{background:#331224;border-radius:14px;padding:12px 16px;margin-bottom:12px}.rk div{display:flex;justify-content:space-between;padding:3px 0}.rk div:first-child{color:#FFD400;font-weight:800;font-size:19px}
+@media (orientation:landscape) and (max-height:520px){.vid{max-width:calc(78vh * 1.78);margin:0 auto 12px}}
+</style></head><body><div class="w">
+<div class="top"><img src="../logo.png" alt=""><b>FF JOGOS</b><span id="lig"></span></div>
+
+<div class="v" id="vCod"><h1>Escreva o código que está na TV</h1><p>Abra na TV: <b id="endTv"></b></p><input id="cod" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código da TV"><button class="go" id="bCod" style="margin-top:14px">Ligar à TV</button></div>
+
+<div class="v" id="vEsc"><h1>O que vai fazer este telefone?</h1>
+<button class="op p" id="bIns">Inscrever-me no concurso<small>Nome, selfie e um corpo sorteado para si.</small></button>
+<button class="op" id="bAdm">Ser o principal (ADM)<small id="admS">Escolhe quantos concorrem e os jogos. Depois fica fixo, a filmar.</small></button>
+<button class="b2" id="bCam">Só ajudar como câmara</button><p style="font-size:15px;margin-top:14px">Para uma melhor imagem, liguem todos ao mesmo Wi-Fi.</p></div>
+
+<div class="v" id="vIns"><h1>A sua inscrição</h1>
+ <div class="rot">Nome</div><input id="iN" maxlength="14" autocomplete="given-name" placeholder="Como lhe chamam">
+ <div class="rot">Selfie</div><div class="self" id="self"><video id="iV" muted playsinline autoplay></video><canvas id="iC" width="200" height="200"></canvas><i></i></div>
+ <p style="font-size:15px;margin:8px 0">Encha o círculo com a cara, de frente e com luz.</p>
+ <button class="b2" id="iT">Tirar a selfie</button><input id="iF" type="file" accept="image/*" capture="user" style="display:none">
+ <div class="rot">O seu nome na voz do concurso (opcional)</div><button class="b2" id="iG" style="margin-top:0">Gravar o meu nome (2 segundos)</button>
+ <button class="go" id="iE" style="margin-top:18px">Inscrever-me</button>
+ <p style="font-size:14px;margin-top:12px">A foto e a voz vão directas para esta TV e apagam-se quando ela fechar o jogo.</p></div>
+
+<div class="v" id="vEu"><h1 id="eT"></h1><div class="rk" style="font-size:18px"><div><span>O seu corpo</span><span id="eF"></span></div><div style="color:#fff;font-weight:400;font-size:17px"><span>O seu lugar</span><span id="eL"></span></div></div>
+ <button class="b2" id="eS">Sortear outro corpo</button><button class="b2" id="eM">Mudar nome ou selfie</button><button class="b2" id="eX">Sair do concurso</button><button class="b2" id="eA" style="display:none">Voltar ao comando</button><div id="rk2" style="margin-top:14px"></div></div>
+
+<div class="v" id="vCam">
+ <div class="vid"><video id="vd" muted playsinline autoplay></video><canvas id="cv"></canvas><div class="est" id="est">A abrir a câmara…</div></div>
+ <div id="passoPos"><div class="rot">Quantas pessoas vão jogar?</div><div class="num" id="num1"></div>
+ <p>Encoste o telefone a algo firme, deitado (na horizontal), a 2 ou 3 metros das pessoas. Todos devem caber na imagem, da cabeça aos pés.</p>
+ <button class="go" id="bPos">Está no sítio: contar até 10</button></div>
+ <button class="b2" id="bVira">Trocar de câmara (frente/trás)</button>
+</div>
+
+<div class="v" id="vPan">
+ <div id="rk"></div>
+ <button class="go" id="bGo">Começar</button><button class="b2" id="bAssim" style="display:none">Jogar com os que estão</button>
+ <button class="b2" id="bCamp">Campeonato: 5 provas, uma de cada categoria</button><button class="b2" id="bEuT">Também quero jogar: inscrever-me</button>
+ <div id="esc">
+ <div class="rot">Categoria e jogo</div><div class="ct" id="ct"></div><div class="jg" id="jg"></div>
+ <div id="pes2"><div class="rot">Concorrentes</div><div class="num" id="num2"></div></div>
+ <div class="dois"><div><div class="rot">Boneco</div><select id="sE" aria-label="Boneco"><option value="fantasia">Personagens sorteadas</option><option value="rosto">Eu (cara e roupa)</option><option value="boneco">Boneco</option><option value="risco">Risco de luz</option><option value="sombra">Sombra</option></select></div>
+ <div><div class="rot">Cenário</div><select id="sC" aria-label="Cenário"><option value="auto">Muda sozinho</option><option value="palco">Palco</option><option value="praia">Praia</option><option value="rua">Rua em festa</option><option value="ceu">Céu</option><option value="espaco">Espaço</option><option value="pedreira">Pedreira</option><option value="camara">Câmara real</option></select></div></div>
+ <div class="dois"><div><div class="rot">Contas</div><select id="sN" aria-label="Dificuldade das contas"><option value="1">Fáceis</option><option value="2">Médias</option><option value="3">Difíceis</option></select></div><div><div class="rot">FF explica os passos</div><select id="sX" aria-label="Explicação"><option value="1">Sim</option><option value="0">Não</option></select></div></div>
+ <button class="b2" id="bSor">Sortear corpos de todos</button>
+ <div class="rot">Tempo da dança</div><div class="num" id="tmp"></div>
+ <div class="rot">Música: <span id="mAt" style="color:#fff"></span></div><input id="mq" placeholder="Procurar música ou artista" autocomplete="off" aria-label="Procurar música"><div id="lm"></div>
+ <div class="rot">Inscritos: <span id="nI" style="color:#fff"></span></div><p style="font-size:15px;margin:0">Cada um lê o QR da TV e inscreve-se. Quem não tem telemóvel pode ter o nome escrito aqui em baixo.</p><div id="tg"></div>
+ <div class="rot">Nomes (da esquerda para a direita na TV)</div><div class="dois" id="nms"></div></div>
+</div>
+<div class="er" id="er" role="status"></div>
+</div>
+<script src="lib/peerjs.min.js"></script><script src="musicas.js"></script>
+<script>window.Cen={poli(){}};window.Motor={};window.Som={};</script><script src="jogos.js"></script><script src="jogos2.js"></script>
+<script>
+(function(){'use strict';
+const $=i=>document.getElementById(i),P=new URLSearchParams(location.search);
+let cod=(P.get('c')||'').toUpperCase(),papel='',par=null,con=null,st=null,det=null,fluxo=null,lado='environment',max=2,cham=null,querVideo=false,tent=0,aVirar=false;
+const COR=['#ff4f93','#FFD400','#3db7ff','#53d06a','#ff8a3c','#b98cff'];
+const er=t=>$('er').textContent=t||'';
+function ver(...l){for(const v of ['vCod','vEsc','vIns','vEu','vCam','vPan'])$(v).className='v'+(l.includes(v)?' on':'')}
+function manda(m){if(con&&con.open)try{con.send(m)}catch(e){}}
+const cmd=(a,v,i)=>manda({t:'cmd',a,v,i});
+function opc(){const s=/^(localhost|127\.0\.0\.1):(\d+)$/.exec(P.get('servidor')||'');return s?{host:s[1],port:+s[2],path:'/',secure:false}:{}}
+$('endTv').textContent=(location.host+location.pathname).replace('telefone.html','');
+
+let uid='';try{uid=localStorage.getItem('ffuid')||''}catch(e){}if(!/^[a-z0-9]{20,}$/.test(uid)){uid=[...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('ffuid',uid)}catch(e){}}
+let minha=null,adm=false,cam=false;
+function reenvia(){if(adm)manda({t:'adm',uid});if(cam)anuncia();if(minha)manda(minha)}
+function ligar(){
+  $('lig').textContent='A ligar…';clearTimeout(tent);
+  if(par)par.destroy();par=new Peer(undefined,opc());const eu=par;
+  const outra=()=>{if(eu!==par)return;$('lig').textContent='Sem ligação';clearTimeout(tent);tent=setTimeout(ligar,3000)};
+  par.on('open',()=>{con=par.connect('ffkjogos-'+cod,{reliable:true,serialization:'json'});const c=con;
+    const lim=setTimeout(()=>{if(!c.open){er('Não consegui chegar à TV. Confirme que os dois estão no mesmo Wi-Fi e que a página da TV está aberta.');outra()}},12000);
+    c.on('open',()=>{clearTimeout(lim);er('');$('lig').textContent='Ligado à TV';if(papel)reenvia();else ver('vEsc')});
+    c.on('data',m=>{if(!m||typeof m!=='object')return;if(m.t==='st'){st=m;pinta()}else if(m.t==='caras'){if(det)det.caras(l=>l.forEach(manda))}else if(m.t==='video'){querVideo=!!m.v;video()}else if(m.t==='naoadm'){adm=false;cam=false;papel='';if(fluxo)fluxo.getTracks().forEach(t=>t.stop());er('Já há um ADM ligado a esta TV.');ver('vEsc')}else if(m.t==='cheio'){minha=null;er('As '+m.max+' vagas já estão ocupadas. Peça ao ADM para aumentar o número de concorrentes.')}else if(m.t==='saiu'){minha=null;er('A sua inscrição foi retirada.');if(adm)ver(...ADMV());else{papel='';ver('vEsc')}}else if(m.t==='eu'&&minha)eu2(m)});
+    c.on('close',()=>{clearTimeout(lim);outra()})});
+  par.on('error',e=>{if(eu!==par)return;if(e.type==='peer-unavailable'){er('Não encontro uma TV com o código '+cod+'. Veja se está certo.');if(!papel){$('lig').textContent='';$('cod').value=cod;ver('vCod');return}}outra()});
+  par.on('disconnected',()=>{if(eu===par&&!(con&&con.open))outra()});
+}
+function anuncia(){manda({t:'camara',max});video()}
+function video(){if(cham){cham.close();cham=null}if(querVideo&&fluxo&&con&&con.open){cham=par.call(con.peer,fluxo);
+  setTimeout(()=>{try{const s=cham.peerConnection.getSenders().find(x=>x.track&&x.track.kind==='video'),p=s.getParameters();if(p.encodings&&p.encodings[0]){p.encodings[0].maxBitrate=1500000;s.setParameters(p)}}catch(e){}},1500)}}
+
+async function abrir(){
+  $('est').textContent='A abrir a câmara…';
+  if(fluxo)fluxo.getTracks().forEach(t=>t.stop());
+  try{if(!window.FFDet){await new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='detetor.js';s.onerror=mau;addEventListener('ffdet',ok,{once:true});document.head.appendChild(s)})}
+    fluxo=await FFDet.abrirCamara(lado);$('vd').srcObject=fluxo;await $('vd').play();$('vd').style.transform=lado==='user'?'scaleX(-1)':'';
+    if(!det){$('est').textContent='A preparar o reconhecimento… (só demora na primeira vez)';det=await FFDet.criar({video:$('vd'),max,motor:P.get('motor')||undefined,aoVer:aoVer})}
+    cam=true;if(con&&con.open)anuncia();acordado()
+  }catch(e){$('est').textContent=e&&e.name==='NotAllowedError'?'A câmara está bloqueada. Autorize-a nas definições do navegador e abra de novo.':e&&(e.name==='NotFoundError'||e.message==='sem-camara')?'Não encontrei a câmara. Abra esta página no Chrome ou no Safari.':'Não foi possível preparar a câmara. Verifique a Internet e tente de novo.'}
+}
+let tEst=0;
+function aoVer(m){
+  const c=con&&con.dataChannel;if(con&&con.open&&!(c&&c.bufferedAmount>20000))manda(m);
+  const v=$('vd'),cv=$('cv'),x=cv.getContext('2d');if(cv.width!==v.videoWidth){cv.width=v.videoWidth;cv.height=v.videoHeight}
+  x.clearRect(0,0,cv.width,cv.height);let pes=0;const esp=lado==='user';
+  m.ps.forEach((p,n)=>{const q=i=>[(esp?1-p.k[i*3]/5000:p.k[i*3]/5000)*cv.width,p.k[i*3+1]/5000*cv.height,p.k[i*3+2]];
+    if(q(13)[2]>2&&q(14)[2]>2)pes++;x.strokeStyle=x.fillStyle=COR[n%6];x.lineWidth=cv.height*.012;x.lineCap='round';
+    for(const [a,b] of FFDet.LIG){const A=q(a),B=q(b);if(A[2]<2||B[2]<2)continue;x.beginPath();x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1]);x.stroke()}const c0=q(0);x.beginPath();x.arc(c0[0],c0[1],cv.height*.02,0,7);x.fill()});
+  if(performance.now()-tEst>300){tEst=performance.now();const n=m.ps.length;$('est').textContent=!n?'Não vejo ninguém. Vire o telefone para as pessoas.':'Vejo '+n+' de '+max+(pes<n?'. Afaste mais: faltam os pés.':n>=max?'. Está bom!':'.')}
+}
+async function acordado(){try{if(navigator.wakeLock&&document.visibilityState==='visible')await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(papel)acordado();if(document.visibilityState==='visible'&&cam&&fluxo&&fluxo.getVideoTracks()[0].readyState==='ended')abrir()});
+
+function numeros(){for(const id of ['num1','num2']){const d=$(id);d.innerHTML='';for(let n=2;n<=6;n++){const b=document.createElement('button');b.textContent=n;b.className=n===max?'on':'';b.setAttribute('aria-pressed',n===max);b.onclick=()=>{max=n;if(det)det.maximo(n);cmd('max',n);numeros()};d.appendChild(b)}}}
+const ADMV=()=>cam||fluxo?['vCam','vPan']:['vPan'];
+function eu2(m){er('');$('eT').textContent=m.nome+', está no concurso!';$('eF').textContent=m.fato;$('eL').textContent=(m.n+1)+'.º a contar da esquerda, na TV';$('eF').style.color=m.cor;$('eA').style.display=adm?'':'none';if($('vIns').classList.contains('on')||!adm)ver('vEu')}
+function pinta(){ if(!st)return;$('bAdm').disabled=st.adm&&!adm;$('admS').textContent=st.adm&&!adm?'Já há um ADM ligado a esta TV.':'Escolhe quantos concorrem e os jogos. Depois fica fixo, a filmar.';
+  if(st.max!==max&&st.max>=2&&st.max<=6){max=st.max;if(det)det.maximo(max)}numeros();$('pes2').style.display=cam||fluxo?'none':'';
+  const jogar=st.fase==='explica'||st.fase==='foco'||st.fase==='jogo'||st.fase==='rufo';
+  $('bGo').textContent=!st.cam?'À espera da câmara…':jogar?'Parar':st.fase==='fim'?(!st.camp?'Outra vez':st.camp<5?'Próxima prova':'Terminar'):'Começar este jogo';$('bGo').disabled=!st.cam;$('bGo').onclick=()=>cmd(jogar?'parar':'comecar');
+  $('bCamp').style.display=st.cam&&st.fase==='sala'?'':'none';$('bEuT').style.display=jogar?'none':'';$('bEuT').textContent=minha?'Ver a minha inscrição':'Também quero jogar: inscrever-me';$('bAssim').style.display=st.falta||st.fase==='explica'?'':'none';$('bAssim').textContent=st.fase==='explica'?'Saltar a explicação':'Jogar com os que estão';$('bAssim').onclick=()=>cmd(st.fase==='explica'?'saltar':'assim')?'':'none';$('esc').style.display=jogar?'none':'';$('passoPos').style.display=jogar?'none':'';
+  const ct=$('ct');ct.innerHTML='';Jogos.cats.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.t;b.className=i===st.cat?'on':'';b.onclick=()=>{if(st.fase==='fim')cmd('sala');cmd('cat',i)};ct.appendChild(b)});
+  const j=$('jg');j.innerHTML='';for(const k of Jogos.cats[st.cat].js){const b=document.createElement('button');b.textContent=Jogos.def[k].nome;b.className=k===st.jogo?'on':'';b.onclick=()=>{if(st.fase==='fim')cmd('sala');cmd('jogo',k)};j.appendChild(b)}
+  const t=$('tmp');t.innerHTML='';for(const n of [60,120,180]){const b=document.createElement('button');b.textContent=n/60+' min';b.className=n===st.dur?'on':'';b.onclick=()=>cmd('dur',n);t.appendChild(b)}
+  $('sN').value=st.nivel;$('sX').value=st.expl?1:0;$('sE').value=st.estilo;$('sC').value=st.cena;$('mAt').textContent=st.mus;
+  const nm=$('nms');while(nm.children.length>max)nm.lastChild.remove();for(let i=0;i<max;i++){let e=nm.children[i];if(!e){e=document.createElement('input');e.maxLength=14;e.placeholder='Jogador '+(i+1);e.setAttribute('aria-label','Nome do jogador '+(i+1));e.style.borderColor=COR[i];e.onchange=()=>cmd('nome',e.value,i);nm.appendChild(e)}if(document.activeElement!==e)e.value=st.nomes[i]||'';e.disabled=!!st.insc[i];e.title=st.insc[i]?'Inscrito pelo telemóvel':''}
+  const tg=$('tg');tg.innerHTML='';st.insc.forEach((v,i)=>{if(!v)return;const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('button');d.className='tag';a.textContent=(i+1)+'. '+st.nomes[i];b.textContent='Tirar';b.onclick=()=>cmd('tira',i);d.append(a,b);tg.appendChild(d)});$('nI').textContent=st.insc.filter(Boolean).length+' de '+max
+  for(const r of [$('rk'),$('rk2')]){r.innerHTML='';if(st.rank){r.className='rk';st.rank.forEach((q,i)=>{const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');a.textContent=(i+1)+'.º '+q[0];b.textContent=q[1];d.append(a,b);r.appendChild(d)})}else r.className=''}
+}
+$('sE').onchange=e=>cmd('estilo',e.target.value);$('sC').onchange=e=>cmd('cena',e.target.value);$('sN').onchange=e=>cmd('nivel',+e.target.value);$('sX').onchange=e=>cmd('expl',e.target.value==='1');$('bSor').onclick=()=>cmd('sortear');$('bCamp').onclick=()=>cmd('camp');
+let tm=0;$('mq').oninput=()=>{clearTimeout(tm);tm=setTimeout(lista,250)};
+function lista(){const q=$('mq').value;Musicas.procurar(q).then(l=>{if(q!==$('mq').value)return;const o=$('lm');o.innerHTML='';if(!l.length)o.textContent='Nada encontrado. Tente só uma parte do nome.';l.slice(0,q?20:5).forEach(m=>{const b=document.createElement('button');b.textContent=m.t;if(m.a){const s=document.createElement('small');s.textContent=m.a;b.appendChild(s)}b.onclick=()=>{cmd('mus',m.k);$('mq').value='';lista()};o.appendChild(b)})})}
+$('bCam').onclick=()=>{papel='cam';ver('vCam');abrir()};
+$('bAdm').onclick=()=>{papel='adm';adm=true;manda({t:'adm',uid});ver('vCam','vPan');abrir();lista()};
+/* inscrição */
+let sf=null,foto='',som='',gravar=false;
+async function selfie(){$('iC').style.display='none';foto='';$('iT').textContent='Tirar a selfie';if(fluxo){return} try{sf=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:720},height:{ideal:720}},audio:false});$('iV').srcObject=sf;await $('iV').play()}catch(e){sf=null;$('iT').textContent='Escolher ou tirar uma foto'}}
+function largaSf(){if(sf)sf.getTracks().forEach(t=>t.stop());sf=null;$('iV').srcObject=null}
+function guardaFoto(src,w,h){const c=$('iC'),x=c.getContext('2d'),l=Math.min(w,h);x.drawImage(src,(w-l)/2,(h-l)/2,l,l,0,0,200,200);let q=.86;do{foto=c.toDataURL('image/jpeg',q);q-=.1}while(foto.length>15500&&q>.3);c.style.display='block';$('iT').textContent='Tirar outra';er('')}
+function abreIns(){er('');ver('vIns');if(minha)$('iN').value=minha.nome;if(fluxo&&!minha){$('iT').textContent='Escolher ou tirar uma foto'}selfie()}
+$('bIns').onclick=()=>{papel='jog';abreIns()};$('bEuT').onclick=()=>{if(minha)ver('vEu');else abreIns()};$('eM').onclick=abreIns;$('eA').onclick=()=>ver(...ADMV());
+$('iT').onclick=()=>{if(foto){selfie();return}const v=$('iV');if(sf&&v.videoWidth)guardaFoto(v,v.videoWidth,v.videoHeight);else $('iF').click()};
+$('iF').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const i=await createImageBitmap(f);guardaFoto(i,i.width,i.height)}catch(x){er('Não consegui abrir essa foto.')}};
+$('iG').onclick=async()=>{if(gravar)return;gravar=true;const b=$('iG');try{const a=await navigator.mediaDevices.getUserMedia({audio:true}),tp=['audio/webm;codecs=opus','audio/mp4',''].find(t=>!t||MediaRecorder.isTypeSupported(t)),g=new MediaRecorder(a,tp?{mimeType:tp,audioBitsPerSecond:32000}:{}),p=[];
+  g.ondataavailable=e=>p.push(e.data);g.onstop=()=>{a.getTracks().forEach(t=>t.stop());const r=new FileReader();r.onload=()=>{som=String(r.result);gravar=false;b.textContent=som.length<15000?'Nome gravado. Gravar outra vez':'Ficou muito longo. Grave só o nome';if(som.length>=15000)som=''};r.readAsDataURL(new Blob(p,{type:g.mimeType}))};
+  b.textContent='Diga o seu nome agora…';g.start();setTimeout(()=>g.stop(),2000)}catch(e){gravar=false;b.textContent='Microfone bloqueado. Pode seguir sem gravar'}};
+$('iE').onclick=()=>{const n=$('iN').value.trim();if(!n){er('Escreva o seu nome.');$('iN').focus();return}if(!foto&&!(minha&&minha.j)){er('Falta a selfie. Carregue em «Tirar a selfie».');return}if(!con||!con.open){er('Ainda sem ligação à TV. Espere um momento.');return}
+  minha={t:'insc',uid,nome:n,j:foto||minha.j};largaSf();er('A enviar…');manda(minha);if(som)setTimeout(()=>manda({t:'somnome',uid,som}),150);acordado()};
+$('eS').onclick=()=>manda({t:'meufato'});$('eX').onclick=()=>{manda({t:'sair'});minha=null;foto='';if(adm)ver(...ADMV());else{papel='';ver('vEsc')}};
+$('bPos').onclick=()=>{if(st&&st.fase==='fim')cmd('sala');cmd('posicionar')};$('bVira').onclick=async()=>{if(aVirar)return;aVirar=true;lado=lado==='user'?'environment':'user';await abrir();aVirar=false};
+$('bCod').onclick=()=>{cod=$('cod').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(cod.length!==6){er('O código tem 6 letras ou números.');return}er('');ligar()};$('cod').onkeydown=e=>{if(e.key==='Enter')$('bCod').click()};
+numeros();$('pes2').style.display='';
+if(/^[A-Z0-9]{6}$/.test(cod))ligar();else ver('vCod');
+})();
+</script></body></html>

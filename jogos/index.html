@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12060c">
+<title>FF JOGOS · TV</title>
+<link rel="icon" href="../logo.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#12060c;color:#fff;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;overflow:hidden}
+#cam{position:fixed;left:0;top:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);background:#000;visibility:hidden}
+#tela{position:fixed;left:0;top:0;width:100%;height:100%}
+.v{display:none;position:fixed;left:0;top:0;right:0;bottom:0;padding:4vmin 5vmin}
+.v.on{display:flex;flex-direction:column}
+button{font:inherit;font-weight:800;border:.35vmin solid transparent;border-radius:99px;cursor:pointer;color:#fff;background:#1d0d16}
+button:focus,input:focus{outline:.55vmin solid #FFD400;outline-offset:.3vmin}
+.go{background:#ff4f93;color:#000;font-size:3.6vmin;padding:1.6vmin 5vmin}
+.s{font-size:2.5vmin;padding:1.2vmin 2.8vmin;border-color:rgba(255,255,255,.35)}
+.top{display:flex;align-items:center}
+.top img{height:9vmin;margin-right:2vmin}
+h1{margin:0;font-size:4.4vmin;color:#ff4f93;font-weight:800;letter-spacing:.2vmin}
+.top small{display:block;font-size:2.4vmin;color:#FFD400;letter-spacing:0;font-weight:600}
+.top>div{flex:1}
+/* ligar */
+#vLigar{background:radial-gradient(ellipse at 70% 40%,#4a1230 0,#12060c 62%)}
+.lig{flex:1;display:flex;align-items:center;min-height:0}
+.lig .t{flex:1.25;padding-right:5vmin}
+.lig h2{font-size:7.4vmin;line-height:1.08;margin:0 0 3vmin;font-weight:800}
+.lig ol{margin:0 0 3.4vmin;padding:0;list-style:none;font-size:3vmin;line-height:1.35}
+.lig li{display:flex;align-items:flex-start;margin-bottom:1.5vmin}
+.lig li b{flex:none;width:4.6vmin;height:4.6vmin;border-radius:50%;background:#FFD400;color:#000;text-align:center;line-height:4.6vmin;margin-right:1.8vmin;font-size:2.7vmin}
+.lig .q{flex:.8;text-align:center}
+.qr{background:#fff;padding:1.6vmin;border-radius:1.6vmin;display:inline-block}
+.qr canvas{display:block;width:38vmin;height:38vmin}
+.cod{font-size:7vmin;font-weight:800;letter-spacing:1.2vmin;margin:1.6vmin 0 0 1.2vmin;color:#FFD400}
+.end{font-size:2.3vmin;color:#e4cfd8;word-break:break-all}
+.lin button{margin:0 1.4vmin 1.2vmin 0}
+.insc{font-size:2.8vmin;font-weight:700;color:#FFD400;margin:-1vmin 0 2vmin}
+.cats{display:flex;margin:0 0 1.1vmin}.cats button{font-size:2.5vmin;padding:.8vmin 2.2vmin;margin-right:1vmin;background:transparent;border-color:rgba(255,255,255,.3)}.cats button.on{background:#ff4f93;color:#000;border-color:#ff4f93}.cats .camp{margin-left:auto;margin-right:0;border-color:#FFD400;color:#FFD400}
+.er{min-height:3.4vmin;font-size:2.6vmin;color:#ffb0b0;font-weight:600;margin-top:1vmin}
+/* sala */
+#vSala .top,#vJogo .top{text-shadow:0 .2vmin 1.2vmin #000}
+.mini{display:flex;align-items:center;background:rgba(18,6,12,.86);border-radius:1.6vmin;padding:1vmin;text-align:left;font-size:2.1vmin;text-shadow:none}
+.mini canvas{width:12vmin;height:12vmin;background:#fff;border-radius:.8vmin;margin-right:1.4vmin;display:block}
+.mini b{display:block;color:#FFD400;font-size:3.2vmin;letter-spacing:.4vmin}
+.vejo{align-self:flex-start;margin-top:1.6vmin;background:rgba(18,6,12,.86);border-radius:99px;padding:.9vmin 2.6vmin;font-size:3vmin;font-weight:800}
+.esp{flex:1}
+.painel{background:rgba(18,6,12,.92);border-radius:2.4vmin;padding:2vmin 2.2vmin 1.6vmin;margin:0 -2vmin -1vmin}
+.jogs{display:flex;margin:0 -.6vmin 1.4vmin}
+.jogs button{flex:1;margin:0 .6vmin;border-radius:1.6vmin;padding:1.4vmin 1vmin;text-align:left;font-size:2.5vmin;background:#331224;min-width:0;display:flex;flex-direction:column;justify-content:flex-start}
+.jogs button span{display:block;font-weight:500;font-size:1.95vmin;color:#ecd3de;line-height:1.28;margin-top:.5vmin}
+.jogs button.on{background:#FFD400;color:#000}.jogs button.on span{color:#2b1a00}
+.ops{display:flex;align-items:center;flex-wrap:wrap}
+.ops button{font-size:2.2vmin;font-weight:600;padding:.8vmin 2vmin;margin:0 1vmin .8vmin 0;border-color:rgba(255,255,255,.28);white-space:nowrap;max-width:44vmin;overflow:hidden;text-overflow:ellipsis}
+.ops button b{color:#FFD400}
+.ops .go{font-size:3.2vmin;font-weight:800;padding:1.1vmin 4.4vmin;margin-left:auto;margin-right:0;border-color:transparent}
+/* jogo */
+.rel{font-size:6vmin;font-weight:800;line-height:1;background:rgba(18,6,12,.86);border-radius:1.6vmin;padding:1vmin 2.2vmin;margin-right:1.6vmin;min-width:17vmin;text-align:center;font-variant-numeric:tabular-nums}
+.rel.fim{background:#d3202f}
+.pts{display:flex;flex:1;min-width:0}
+.pj{flex:1;max-width:30vmin;margin-right:1vmin;background:rgba(18,6,12,.86);border-radius:1.4vmin;padding:.8vmin 1.2vmin;border-bottom:.7vmin solid;min-width:0}
+.pj span{display:block;font-size:2.1vmin;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pj b{font-size:3.8vmin;line-height:1.05;font-variant-numeric:tabular-nums}
+.grande{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding-top:3vmin;pointer-events:none}
+.grande .n{font-size:22vmin;font-weight:800;line-height:.95;color:#FFD400;text-shadow:0 1vmin 0 rgba(0,0,0,.45)}
+.grande .m{font-size:4vmin;font-weight:800;background:rgba(18,6,12,.86);border-radius:99px;padding:1vmin 3.4vmin;margin-top:1vmin}
+.grande .m:empty{display:none}
+.bx{display:flex;justify-content:flex-end;margin-top:1.4vmin}
+.bx button{margin-left:1.4vmin}
+/* fim */
+#vFim{padding-left:58%}
+.res{background:rgba(18,6,12,.93);border-radius:2.4vmin;padding:2.6vmin;flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.res h2{margin:0 0 1.4vmin;font-size:4.6vmin;line-height:1.1}
+.rl{display:flex;align-items:center;font-size:2.7vmin;padding:.8vmin 0;border-bottom:.15vmin solid rgba(255,255,255,.16)}
+.rl i{flex:none;width:4vmin;height:4vmin;border-radius:50%;font-style:normal;font-weight:800;color:#000;text-align:center;line-height:4vmin;margin-right:1.2vmin;font-size:2.3vmin}
+.rl div{flex:1;min-width:0}.rl small{display:block;font-size:1.95vmin;color:#e4cfd8}
+.rl b{font-size:3.2vmin;font-variant-numeric:tabular-nums}
+.qn{margin-top:auto;padding-top:1.4vmin;font-size:2.1vmin;color:#e4cfd8;line-height:1.45}.qn b{color:#FFD400}
+#vFim .lin{margin-top:1.8vmin}
+/* músicas e avisos */
+#vMus{background:rgba(10,3,7,.95);z-index:5}
+#vMus input{font:inherit;font-size:3.2vmin;padding:1.3vmin 2vmin;border-radius:1.2vmin;border:.3vmin solid #777;background:#0b0b0b;color:#fff;width:100%;margin:2vmin 0}
+#lm{flex:1;overflow:auto;min-height:0;padding:.8vmin}
+#lm button{display:block;width:100%;text-align:left;border-radius:1vmin;font-size:2.6vmin;font-weight:600;margin-bottom:.9vmin;padding:1.1vmin 2vmin}
+#lm small{color:#e4cfd8;font-weight:400}
+#aviso{position:fixed;left:50%;top:15vmin;transform:translateX(-50%);background:#FFD400;color:#000;font-weight:800;font-size:2.9vmin;border-radius:99px;padding:1.3vmin 3.6vmin;display:none;z-index:9;text-align:center;max-width:90%}
+@media (max-aspect-ratio:1/1){.lig{flex-direction:column;justify-content:center}.lig .t{flex:none;padding:0 0 3vmin}.lig .q{flex:none}.jogs{flex-wrap:wrap}.jogs button{flex:1 0 30%;margin-bottom:1vmin}#vFim{padding:50vh 4vmin 4vmin}}
+</style></head><body>
+<video id="cam" muted playsinline autoplay></video>
+<canvas id="tela"></canvas>
+
+<div class="v on" id="vLigar">
+ <div class="top"><img src="../logo.png" alt=""><div><h1>FF JOGOS</h1><small>26 jogos de corpo inteiro, apresentados pelo FF</small></div></div>
+ <div class="lig">
+  <div class="t"><h2>O telefone é a câmara. O corpo é o comando.</h2>
+   <ol><li><b>1</b>O ADM lê o QR, escolhe quantos concorrem e o telefone dele fica a filmar.</li><li><b>2</b>Cada concorrente lê o mesmo QR e inscreve-se com nome e selfie.</li><li><b>3</b>Todos no lugar: o FF conta até 10 e o concurso começa.</li></ol><div class="insc" id="ins1"></div>
+   <div class="lin"><button class="s" id="bLocal">Usar a câmara deste aparelho</button><button class="s" id="bDemo">Ver uma demonstração</button></div><div class="er" id="erL"></div></div>
+  <div class="q"><div class="qr"><canvas id="qr1"></canvas></div><div class="cod" id="cod1">······</div><div class="end" id="end1"></div></div>
+ </div>
+</div>
+
+<div class="v" id="vSala">
+ <div class="top"><img src="../logo.png" alt=""><div><h1>FF JOGOS</h1><small id="vejo">À procura de pessoas…</small></div><div class="mini" style="flex:none"><canvas id="qr2"></canvas><div>Inscrição<br>pelo telemóvel<b id="cod2"></b></div></div></div>
+ <div class="esp"></div>
+ <div class="painel"><div class="cats" id="cats"></div><div class="jogs" id="jogs"></div><div class="ops" id="ops"></div></div>
+</div>
+
+<div class="v" id="vJogo">
+ <div class="top"><div class="rel" id="rel" style="flex:none"></div><div class="pts" id="pts"></div></div>
+ <div class="grande"><div class="n" id="gN"></div><div class="esp"></div><div class="m" id="gM"></div><div class="m" id="gR" style="font-size:2.8vmin;font-weight:600"></div></div>
+ <div class="bx"><button class="s" id="bSalta" style="display:none">Saltar explicação</button><button class="s" id="bAssim" style="display:none">Jogar com os que estão</button><button class="s" id="bParar">Parar</button></div>
+</div>
+
+<div class="v" id="vFim"><div class="res"><h2 id="fT"></h2><div id="fL"></div><div class="qn" id="fQ"></div><div class="lin"><button class="go" id="bOutra" style="font-size:2.9vmin;padding:1.3vmin 3.4vmin">Outra vez</button><button class="s" id="bSala">Outro jogo</button></div></div></div>
+
+<div class="v" id="vMus"><div class="top"><div><h1>Música</h1><small>Escreva para procurar na lista do FF Karaoke</small></div><button class="s" id="bFich">Música deste aparelho</button>&nbsp;<button class="s" id="bFecha">Fechar</button></div><input id="mq" type="text" placeholder="Nome da música ou do artista" autocomplete="off"><div id="lm"></div><input id="fich" type="file" accept="audio/*,video/mp4" style="display:none"></div>
+<div id="aviso"></div>
+<audio id="mus" preload="auto"></audio>
+<script src="lib/qrcode.js"></script><script src="lib/peerjs.min.js"></script>
+<script src="motor.js"></script><script src="musicas.js"></script><script src="cenarios.js"></script><script src="fatos.js"></script><script src="passos.js"></script><script src="som.js"></script><script src="jogos.js"></script><script src="jogos2.js"></script><script src="tv.js"></script>
+</body></html>
