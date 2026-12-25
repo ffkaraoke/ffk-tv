@@ -26,8 +26,8 @@
   /* ---------- ecrãs ---------- */
   var VS = { ligar: 'vLigar', sala: 'vSala', abertura: 'vJogo', tabela: 'vJogo', explica: 'vJogo', registo: 'vJogo', foco: 'vJogo', jogo: 'vJogo', rufo: 'vJogo', fim: 'vFim' };
   function fase(f) {
-    E.fase = f; ['vLigar', 'vSala', 'vJogo', 'vFim'].forEach(function (v) { $(v).className = 'v' + (VS[f] === v ? ' on' : ''); });
-    $('gM').style.order = 0; $('gN').style.fontSize = f === 'foco' ? '17vmin' : ''; $('gN').textContent = $('gM').textContent = $('gR').textContent = ''; $('bAssim').style.display = 'none'; $('bSalta').style.display = f === 'explica' || f === 'abertura' || f === 'tabela' ? '' : 'none'; if (f === 'explica' || f === 'abertura' || f === 'tabela') { $('rel').textContent = 'FF'; $('rel').className = 'rel'; $('pts').innerHTML = ''; }
+    E.fase = f; $('rel').style.visibility = ''; ['vLigar', 'vSala', 'vJogo', 'vFim'].forEach(function (v) { $(v).className = 'v' + (VS[f] === v ? ' on' : ''); });
+    $('gM').style.order = 0; $('gN').style.fontSize = f === 'foco' ? '17vmin' : ''; $('gN').textContent = $('gM').textContent = $('gR').textContent = ''; $('bAssim').style.display = 'none'; $('bSalta').style.display = f === 'explica' || f === 'abertura' || f === 'tabela' ? '' : 'none'; if (f === 'explica' || f === 'abertura' || f === 'tabela') { $('rel').textContent = ''; $('rel').className = 'rel marca'; $('pts').innerHTML = ''; }
     setTimeout(function () { var a = { ligar: 'bLocal', sala: 'bGo', abertura: 'bSalta', tabela: 'bSalta', explica: 'bSalta', foco: 'bParar', jogo: 'bParar', fim: 'bOutra' }[f], e = a && $(a); if (e && f !== 'ligar') e.focus(); }, 60); enviar();
   }
   function roda(l, v) { return l[(l.indexOf(v) + 1) % l.length]; }
@@ -143,7 +143,7 @@
   }
   var ESQ = .205, LARG = .69; // zona dos jogadores: à esquerda fica o apresentador
   function pintaExplica(t) {
-    var ps = Passos[E.jogo], d = G.def[E.jogo], i, y = H * .27, x = W * .31, tam = H * .038; c.fillStyle = 'rgba(18,6,12,.5)'; c.fillRect(0, 0, W, H); ffPe(W * .15, H * .95, H * .84, t);
+    var ps = Passos[E.jogo], d = G.def[E.jogo], i, y = H * .27, x = W * .31, tam = H * .038; c.fillStyle = 'rgba(18,6,12,.5)'; c.fillRect(0, 0, W, H); ffPe(W * .15, H * .95, H * .77, t);
     c.fillStyle = 'rgba(18,6,12,.9)'; c.fillRect(x - H * .04, H * .14, W * .43, H * .74); c.textAlign = 'left'; c.textBaseline = 'top'; c.fillStyle = '#FFD400'; c.font = '800 ' + Math.round(H * .055) + 'px "Segoe UI",system-ui,Roboto,Arial,sans-serif'; c.fillText(d.nome, x, H * .165);
     if (E.camp) { c.fillStyle = '#ff9ac2'; c.font = '700 ' + Math.round(H * .026) + 'px "Segoe UI",system-ui,Roboto,Arial,sans-serif'; c.fillText('Prova ' + (E.camp.i + 1) + ' de 5: ' + G.cats[E.cat].t, x, H * .235); }
     y = H * .3; for (i = 0; i < ps.length; i++) { var on = i === exp.i, l = linhas(ps[i][0], W * .335, tam); c.globalAlpha = i > exp.i ? .3 : on ? 1 : .7; c.fillStyle = on ? '#ff4f93' : '#6b4658'; C.circ(c, x + H * .026, y + H * .026, H * .032); c.fillStyle = on ? '#000' : '#fff'; c.textAlign = 'center'; c.fillText(i + 1, x + H * .026, y + H * .004); c.textAlign = 'left'; c.fillStyle = '#fff'; l.forEach(function (q, n) { c.fillText(q, x + H * .08, y + n * tam * 1.25); }); y += Math.max(1, l.length) * tam * 1.25 + H * .045; c.globalAlpha = 1; }
@@ -166,7 +166,7 @@
     function um(n) { if (!vivo() || n >= E.max) return; ab.f = 'conc'; ab.i = n; ab.t0 = agora(); S.conta(); return diz('Concorrente número ' + (n + 1) + ': ' + nome(n) + '! Vai ser ' + Fatos.def[fatos[n]].t + '!').then(function () { return pausa(.55); }).then(function () { return um(n + 1); }); }
   }
   /* ---------- entre provas: tabela, "mantenham-se nos vossos lugares", logotipo e nome do próximo jogo ---------- */
-  var tb = null, LOGO = new Image(); LOGO.src = '../logo.png';
+  var tb = null, LOGOS = ['marca/logo.webp?v=11', '../logo.png'].map(function (u) { var i = new Image(); i.src = u; return i; }); // alternam entre provas
   function mostraTabela(o, hp, topo, emp) {
     var cp = E.camp.p, g = o.slice().sort(function (a, b) { return cp[b.n] - cp[a.n]; }), lug = 0, ant = -1, eu;
     eu = tb = { f: 'tabela', t0: agora(), n: E.camp.i, h: E.camp.h.slice(), l: g.map(function (j, i) { if (cp[j.n] !== ant) { lug = i + 1; ant = cp[j.n]; } return { n: j.n, nome: j.nome, cor: j.cor, lug: lug, tot: cp[j.n], mais: hp[j.n] }; }) };
@@ -174,8 +174,8 @@
     function vivo() { return tb === eu; } function pausa(s) { return new Promise(function (ok) { setTimeout(ok, s * 1000); }); } function diz(x) { return vivo() ? S.falar(x, true) : null; }
     diz(!topo ? 'Ninguém pontuou desta vez!' : emp.length > 1 ? 'Empate entre ' + juntaN(emp) + '!' : 'Ganhou ' + emp[0].nome + '!');
     Promise.resolve(diz('Vejam como está a pontuação.')).then(function () { return pausa(3.2); }).then(function () { return diz('Mantenham-se nos vossos lugares, porque em seguida teremos o próximo jogo, que será…'); })
-      .then(function () { if (!vivo()) return; tb.f = 'logo'; tb.t0 = agora(); S.logo(); return pausa(3.3); })
-      .then(function () { if (!vivo()) return; tb.f = 'nome'; tb.t0 = agora(); S.vai(); return diz(['Primeira', 'Segunda', 'Terceira', 'Quarta', 'Quinta'][E.camp.i] + ' prova: ' + G.def[E.jogo].nome + '.'); })
+      .then(function () { if (!vivo()) return; tb.f = 'logo'; tb.t0 = agora(); $('rel').className = 'rel';  $('rel').style.visibility = 'hidden'; S.logo(); return pausa(3.3); })
+      .then(function () { if (!vivo()) return; tb.f = 'nome'; tb.t0 = agora(); $('rel').className = 'rel marca'; $('rel').style.visibility = ''; S.vai(); return diz(['Primeira', 'Segunda', 'Terceira', 'Quarta', 'Quinta'][E.camp.i] + ' prova: ' + G.def[E.jogo].nome + '.'); })
       .then(function () { return pausa(1.5); }).then(function () { if (vivo()) { tb = null; arranca(true, true); } });
   }
   function letra(p, z) { c.font = p + ' ' + Math.round(z) + 'px "Segoe UI",system-ui,Roboto,Arial,sans-serif'; }
@@ -198,10 +198,10 @@
     } else if (tb.f === 'logo') { // nasce no centro, enche o ecrã e desaparece
       e = Math.min(1, q / .9); k = e < 1 ? 1 - Math.pow(1 - e, 3) * Math.cos(e * 5) : 1; k *= 1 + .03 * Math.sin(q * 3); var sai = Math.min(1, Math.max(0, (q - 2.65) / .6)); k *= 1 + sai * sai * 1.6; c.globalAlpha = Math.max(0, Math.min(1, q * 4) * (1 - sai)); c.fillStyle = 'rgba(18,6,12,.85)'; c.fillRect(0, 0, W, H);
       c.save(); c.translate(W / 2, H / 2); for (i = 0; i < 14; i++) { c.save(); c.rotate(i / 14 * 6.2832 + q * .35); c.fillStyle = i % 2 ? 'rgba(255,79,147,.3)' : 'rgba(255,212,0,.25)'; C.poli(c, [[0, 0], [W * k, -W * .11 * k], [W * k, W * .11 * k]]); c.restore(); }
-      if (LOGO.width) { var lw = Math.min(W * .74, H * .74 * LOGO.width / LOGO.height) * Math.max(0, k), lh = lw * LOGO.height / LOGO.width; c.drawImage(LOGO, -lw / 2, -lh / 2, lw, lh); } c.restore(); c.globalAlpha = 1;
+      var LOGO = LOGOS[tb.n % 2]; if (LOGO.width) { var lw = Math.min(W * .74, H * .74 * LOGO.width / LOGO.height) * Math.max(0, k), lh = lw * LOGO.height / LOGO.width; c.drawImage(LOGO, -lw / 2, -lh / 2, lw, lh); } c.restore(); c.globalAlpha = 1;
     } else {
       e = Math.min(1, q * 2.4); e = 1 - Math.pow(1 - e, 3); c.save(); c.globalAlpha = e; c.translate(W * .62, H * .45); c.scale(.6 + .4 * e, .6 + .4 * e); c.fillStyle = 'rgba(18,6,12,.9)'; c.fillRect(-W * .33, -H * .22, W * .66, H * .44); c.fillStyle = '#ff4f93'; c.fillRect(-W * .33, -H * .22, W * .66, H * .016); c.textAlign = 'center';
-      c.fillStyle = '#ff9ac2'; escreve('Próximo jogo · prova ' + (E.camp.i + 1) + ' de 5', 0, -H * .125, W * .58, '700', H * .042); c.fillStyle = '#FFD400'; escreve(G.def[E.jogo].nome, 0, H * .005, W * .6, '900', H * .13); c.fillStyle = '#fff'; escreve(G.cats[E.cat].t, 0, H * .135, W * .58, '700', H * .045); c.restore(); ffPe(W * .14, H * .97, H * .8, t);
+      c.fillStyle = '#ff9ac2'; escreve('Próximo jogo · prova ' + (E.camp.i + 1) + ' de 5', 0, -H * .125, W * .58, '700', H * .042); c.fillStyle = '#FFD400'; escreve(G.def[E.jogo].nome, 0, H * .005, W * .6, '900', H * .13); c.fillStyle = '#fff'; escreve(G.cats[E.cat].t, 0, H * .135, W * .58, '700', H * .045); c.restore(); ffPe(W * .14, H * .97, H * .78, t);
     }
   }
   /* depois da abertura: registo de corpos (se faltar) e logo a primeira prova */
@@ -217,7 +217,7 @@
     if (ab.f === 'chega') Lugares.chegadas[ab.ch](c, W, H, Math.min(1, q / 4.4), t, ff, { ajudante: ab.aj });
     if (ab.f === 'info') { // a história do lugar: o fundo passeia devagar e cada facto tem o seu título
       var u = t - ab.ti, zz = 1.13 + .05 * Math.sin(u * .23), tx = W * .06 * Math.sin(u * .19), ty = H * .045 * Math.sin(u * .27), N = d.i.length; c.drawImage(C.fundo(ab.l, W, H), W / 2 - W * zz / 2 + tx, H / 2 - H * zz / 2 + ty, W * zz, H * zz);
-      var A = anda(ab.de, ab.x, q, Math.abs(ab.x - ab.de) * 3.7), dir = ab.x > .5, bx = dir ? W * .06 : W * .37; ffPe(W * A[0], H * .885, H * .75, t, null, A[1]); e = Math.min(1, Math.max(0, q - (Math.abs(ab.x - ab.de) > .3 ? 1.5 : 0)) * 2.6); e = 1 - Math.pow(1 - e, 3); c.save(); c.globalAlpha = e; c.translate((dir ? -1 : 1) * W * .06 * (1 - e), 0);
+      var A = anda(ab.de, ab.x, q, Math.abs(ab.x - ab.de) * 3.7), dir = ab.x > .5, bx = dir ? W * .06 : W * .37; ffPe(W * A[0], H * .885, H * .71, t, null, A[1]); e = Math.min(1, Math.max(0, q - (Math.abs(ab.x - ab.de) > .3 ? 1.5 : 0)) * 2.6); e = 1 - Math.pow(1 - e, 3); c.save(); c.globalAlpha = e; c.translate((dir ? -1 : 1) * W * .06 * (1 - e), 0);
       c.font = '900 ' + Math.round(H * .066) + 'px "Segoe UI",system-ui,Roboto,Arial,sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; var lt = Math.min(W * .57, c.measureText(d.i[ab.n][1]).width); c.fillStyle = 'rgba(18,6,12,.86)'; c.fillRect(bx, H * .17, lt + H * .08, H * .13); c.fillStyle = '#ff4f93'; c.fillRect(bx, H * .17, H * .014, H * .13); c.fillStyle = '#FFD400'; c.fillText(d.i[ab.n][1], bx + H * .045, H * .238, W * .57); c.restore();
       if (e > 0) balao(bx, H * .7, t, W * .54, false, .047); for (i = 0; i < N; i++) { c.fillStyle = i === ab.n ? '#FFD400' : i < ab.n ? '#fff' : 'rgba(255,255,255,.4)'; C.circ(c, bx + H * .02 + i * H * .038, H * .8, H * (i === ab.n ? .012 : .008)); }
     }
@@ -503,7 +503,7 @@
   /* câmara do próprio computador (ou webcam ligada à TV) */
   $('bLocal').onclick = function () {
     var er = $('erL'), b = this; b.disabled = true; er.textContent = 'A ligar a câmara…';
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=10'; s.onerror = function () { falha('mod'); };
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=11'; s.onerror = function () { falha('mod'); };
     function falha(e) { b.disabled = false; er.textContent = e && e.name === 'NotAllowedError' ? 'A câmara está bloqueada. Autorize-a no navegador e tente de novo.' : e && (e.name === 'NotFoundError' || e.message === 'sem-camara') ? 'Este aparelho não tem câmara. Use o telefone.' : 'Não foi possível usar a câmara aqui. Use o telefone.'; }
     function segue() { FFDet.abrirCamara('user').then(function (st) { var v = $('cam'); v.srcObject = st; return v.play().then(function () { er.textContent = 'A carregar o reconhecimento de pessoas… (só demora na primeira vez)'; return FFDet.criar({ video: v, max: E.max, motor: param('motor') || undefined, aoVer: aoPoses }); }); }).then(function (d) { local = d; window.__det = d; fase('sala'); pintaSala(); ola(); }).catch(falha); }
     if (window.FFDet) segue(); else { addEventListener('ffdet', segue, { once: true }); document.head.appendChild(s); }
@@ -555,7 +555,7 @@
     if (b) { b.focus(); if (b.scrollIntoView && raiz.id === 'vMus') b.scrollIntoView({ block: 'nearest' }); }
   });
   addEventListener('click', S.desperta);
-  S.aoAcabar = function () { if (K) proxMus(true); }; S.aoFalar = function (t) { fala.t = t; fala.em = agora(); if (E.fase === 'ligar') { var i = $('ffL'), b = $('ffT'); i.src = 'apresentador/' + Apresentador.gesto(t) + '.webp?v=10'; b.textContent = t; b.style.display = 'block'; clearTimeout(E.tL); E.tL = setTimeout(function () { i.src = 'apresentador/saudacao.webp?v=10'; b.style.display = 'none'; }, 4500); } }; S.preparar($('mus')); S.aoBloquear = function (v) { aviso(v ? 'Carreguem em OK no comando da TV para ligar o som' : ''); }; S.aoErro = function () { if (E.lista.length > 1 && (E.falhas = (E.falhas || 0) + 1) < 5) { aviso('Esta música não abriu. Passa à seguinte.', 3); proxMus(!!K); return; } aviso('Esta música não abriu. Fica a batida FF.', 4); E.mus = { k: 'ffbatida', t: 'Batida FF (rápida)', bpm: 132 }; if (K) S.tocar(E.mus); };
+  S.aoAcabar = function () { if (K) proxMus(true); }; S.aoFalar = function (t) { fala.t = t; fala.em = agora(); if (E.fase === 'ligar') { var i = $('ffL'), b = $('ffT'); i.src = 'apresentador/' + Apresentador.gesto(t) + '.webp?v=11'; b.textContent = t; b.style.display = 'block'; clearTimeout(E.tL); E.tL = setTimeout(function () { i.src = 'apresentador/saudacao.webp?v=11'; b.style.display = 'none'; }, 4500); } }; S.preparar($('mus')); S.aoBloquear = function (v) { aviso(v ? 'Carreguem em OK no comando da TV para ligar o som' : ''); }; S.aoErro = function () { if (E.lista.length > 1 && (E.falhas = (E.falhas || 0) + 1) < 5) { aviso('Esta música não abriu. Passa à seguinte.', 3); proxMus(!!K); return; } aviso('Esta música não abriu. Fica a batida FF.', 4); E.mus = { k: 'ffbatida', t: 'Batida FF (rápida)', bpm: 132 }; if (K) S.tocar(E.mus); };
   function acordada() { try { if (navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').catch(function () { }); } catch (e) { } } acordada(); document.addEventListener('visibilitychange', acordada);
   if (/^localhost$|^127\./.test(location.hostname)) window.__ff = { E: E, cmd: cmd, poses: aoPoses, cara: aoCara, get perfil() { return perfil; }, get reg() { return reg; }, entra: function () { fase('sala'); pintaSala(); }, get jogs() { return jogs; }, get K() { return K; }, get jogo() { return jogo; }, insc: insc, get fatos() { return fatos; }, gente: gente };
   ligar(); quadro();

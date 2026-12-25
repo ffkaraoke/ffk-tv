@@ -25,3 +25,5 @@ Cada lugar tem em `i` a lista de factos `[frase, título]` (mais de 30 segundos 
 ## Entre provas
 
 `mostraTabela` em `tv.js` (fase `tabela`): tabela de pontos, "Mantenham-se nos vossos lugares…", logotipo a crescer do centro e nome do próximo jogo. Andar de lado: `anda0..3.webp` (tronco) e `pernas.webp` (perna articulada); risos: `ri*.webp` e `gargalhada.webp`.
+
+Símbolo do FF JOGOS: pasta `marca/` (logotipo da mão com o microfone, ícones e `app.webmanifest`).
