@@ -29,3 +29,5 @@ Cada lugar tem em `i` a lista de factos `[frase, título]` (mais de 30 segundos 
 Símbolo do FF JOGOS: pasta `marca/` (logotipo da mão com o microfone, ícones e `app.webmanifest`).
 
 Fotografias: `fotos.js` (ligações ao Wikimedia Commons, com autor e licença) e a lista em `fotos.html`. Quem passa no cenário: `passam.js`. Chegadas: `Lugares.chegada` (o veículo deixa o FF no sítio dele e sai do ecrã; canoa nos lugares com mar). Mudança de cenário: `mudaCena` e `pintaLogo` em `tv.js`.
+
+O FF dança com `Apresentador.danca` (a imagem é cortada em tiras inclinadas). Na página de abertura é `pintaEntrada` em `tv.js`. Durante a história dos lugares a fotografia enche o ecrã (`fundoFoto`) e quem passa tem o tamanho do FF.

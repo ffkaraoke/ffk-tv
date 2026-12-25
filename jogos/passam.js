@@ -79,8 +79,8 @@
   /* desenha uma figura: tipo, x e y dos pés, h = altura de uma pessoa, d = sentido, f = fase do passo */
   function figura(c, tipo, x, y, h, d, f) {
     if (tipo === 'aves' || tipo === 'gaivotas') { c.save(); c.translate(x, y); c.scale(h * d, h); aves(c, f, tipo === 'gaivotas' ? '#ffffff' : null); c.restore(); return; }
-    var k = { crianca: .66, zebra: .92, orix: .9, cabra: .62, boi: 1, avestruz: .9, guerreiro: 1.04 }[tipo] || 1; c.fillStyle = 'rgba(0,0,0,.22)'; elip(c, x, y, h * k * (ANI[tipo] ? .5 : .22), h * .025);
-    if (tipo === 'candongueiro') { G.Lugares.carro(c, x, y, h * 1.25, f / 6, true, d); return; }
+    var k = { crianca: .66, zebra: .86, orix: .66, cabra: .54, boi: .84, avestruz: .66, guerreiro: .93, guerreira: .9, sombrinha: .84, rainha: 1.02, zungueira: .93, zungueira2: .93 }[tipo] || 1; c.fillStyle = 'rgba(0,0,0,.22)'; elip(c, x, y, h * k * (ANI[tipo] ? .5 : .22), h * .025);
+    if (tipo === 'candongueiro') { G.Lugares.carro(c, x, y, h * .98, f / 6, true, d); return; }
     c.save(); c.translate(x, y); c.scale(h * k * d, h * k); if (ANI[tipo]) quatro(c, ANI[tipo], f); else if (tipo === 'avestruz') avestruz(c, f); else if (tipo === 'ciclista') ciclista(c, f); else pessoa(c, PES[tipo], f); c.restore();
   }
   /* para cada lugar e facto: [tipo, sentido, atraso (s), fila (0 longe a 1 perto)] */
@@ -92,11 +92,11 @@
     namibe: [[['pastor', 1, .2, .6], ['boi', 1, 1.1, .5], ['boi', 1, 2.3, .4]], [['gaivotas', -1, .2, 0], ['orix', 1, 1, .5]], [['avestruz', -1, .4, .6]], [['cabra', 1, .3, .5], ['cabra', 1, 1.1, .6], ['cabra', 1, 1.9, .4]], [['aves', 1, .2, 0], ['zungueira2', -1, 1, .7]], [['orix', -1, .3, .5], ['orix', -1, 1.6, .6]], [['zebra', 1, 0, .5], ['zebra', 1, 1.2, .7], ['avestruz', 1, 2.5, .5], ['cabra', 1, 3.6, .6], ['orix', 1, 4.8, .5]]],
     baia: [[['gaivotas', 1, .2, 0], ['zungueira', -1, 1, .6]], [['candongueiro', 1, .2, .1], ['corredor', 1, 1.5, .8]], [['mulher', -1, .3, .7], ['homem', -1, 1.1, .6]], [['ciclista', 1, .2, .7], ['corredor', 1, 1.2, .8], ['ciclista', 1, 2, .5]], [['pescador', -1, .3, .6], ['crianca', 1, 1, .8]], [['guerreiro', 1, .1, .5], ['carregador', 1, 1.2, .6], ['carregador', 1, 2.1, .5]], [['noivo', -1, .2, .7], ['noiva', -1, .75, .75], ['crianca', -1, 2, .6], ['mulher', -1, 2.8, .7]]]
   };
-  var ANTIGO = { pungo: { 3: 1, 4: 1, 5: 1 }, kalandula: { 4: 1 }, baia: { 5: 1 } }, VEL = { corredor: .3, ciclista: .3, candongueiro: .34, crianca: .21, zebra: .2, avestruz: .22, orix: .18, cabra: .19, aves: .14, gaivotas: .16, rainha: .16, sombrinha: .16, noivo: .16, noiva: .16 };
+  var ANTIGO = { pungo: { 3: 1, 4: 1, 5: 1 }, kalandula: { 4: 1 }, baia: { 5: 1 } }, VEL = { corredor: .5, ciclista: .46, candongueiro: .5, crianca: .32, zebra: .27, avestruz: .32, orix: .25, cabra: .25, boi: .22, aves: .2, gaivotas: .22, rainha: .23, sombrinha: .23, tambor: .23, noivo: .23, noiva: .23 };
   function lote(lugar, n, t) { return ((Q[lugar] || [])[n] || []).map(function (q) { return { p: q[0], d: q[1], t0: t + q[2], y: q[3] }; }); }
   /* pinta os que ainda estão no ecrã; devolve a lista sem os que já saíram */
   function pinta(c, W, H, l, t) {
-    var v = l.filter(function (p) { return (t - p.t0) * (VEL[p.p] || .165) < 1.35; }); v.slice().sort(function (a, b) { return a.y - b.y; }).forEach(function (p) { if (t < p.t0) return; var q = (t - p.t0) * (VEL[p.p] || .165) - .15, x = W * (p.d > 0 ? q : 1 - q), ceu = p.p === 'aves' || p.p === 'gaivotas', h = H * (ceu ? .06 : .165 + p.y * .02), r = { corredor: 2.1, crianca: 1.5, ciclista: 1.3 }[p.p] || 1; figura(c, p.p, x, ceu ? H * (.7 + Math.sin(t * .7) * .015) : H * (.845 + p.y * .07), h, p.d, (t - p.t0) * 6 * r); }); return v;
+    var v = l.filter(function (p) { return (t - p.t0) * (VEL[p.p] || .26) < 1.75; }); v.slice().sort(function (a, b) { return a.y - b.y; }).forEach(function (p) { if (t < p.t0) return; var q = (t - p.t0) * (VEL[p.p] || .26) - .32, x = W * (p.d > 0 ? q : 1 - q), ceu = p.p === 'aves' || p.p === 'gaivotas', h = H * (ceu ? .13 : .655 + p.y * .02), r = { corredor: 2.1, crianca: 1.5, ciclista: 1.3 }[p.p] || 1; figura(c, p.p, x, ceu ? H * (.42 + Math.sin(t * .7) * .03) : H * (.852 + p.y * .03), h, p.d, (t - p.t0) * 5.2 * r); }); return v;
   }
   G.Passam = { lote: lote, pinta: pinta, figura: figura, antigo: function (l, n) { return !!(ANTIGO[l] && ANTIGO[l][n]); }, tipos: Object.keys(PES).concat(Object.keys(ANI), ['avestruz', 'ciclista', 'aves', 'gaivotas', 'candongueiro']) };
 })(this);
