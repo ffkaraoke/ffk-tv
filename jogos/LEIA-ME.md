@@ -37,3 +37,7 @@ Fotografias: `fotos.js` (ligações ao Wikimedia Commons, com autor e licença) 
 O FF dança com `Apresentador.danca` (a imagem é cortada em tiras inclinadas). Durante a história dos lugares a fotografia aparece numa tela à parte (`telaFoto`), sem tapar o cenário, e quem passa tem o tamanho do FF.
 
 Página de abertura: `quebra.js` (tripé, microfone e quebra-cabeças que vira cenário), chamado por `pintaEntrada` em `tv.js`.
+
+## Músicas próprias
+
+Estão em `musica/`. `Musicas.abertura` toca em ciclo na página do QR, baixa enquanto o FF fala e apaga-se (`Som.some`) quando o ADM liga. `Musicas.contas` toca nos jogos de Matemática, a não ser que o ADM escolha música ou playlist (`E.minha`). Por agora as duas são o mesmo ficheiro, `oooiee.mp3`; para pôr outra na Matemática, basta juntar o ficheiro e mudar `CONTAS` em `musicas.js`.

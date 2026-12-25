@@ -32,12 +32,17 @@
   function qual() { return atual && atual.local ? elL : el; }
   function toca() { var p = qual().play(); if (p && p.catch) p.catch(function (e) { if (querTocar && e && e.name === 'NotAllowedError') bloq(true); }); }
   S.tocar = function (m, varias) {
-    S.parar(); atual = m; querTocar = true; bat = new G.Motor.Batida(); S.bpm = m.bpm || 0; ctx(); if (c && c.state !== 'running') c.resume().catch(function () { });
+    fimSai(); S.parar(); atual = m; querTocar = true; bat = new G.Motor.Batida(); S.bpm = m.bpm || 0; ctx(); if (c && c.state !== 'running') c.resume().catch(function () { });
     if (m.bpm) { passo = 0; tNota = 0; laco = setInterval(agendar, 60); setTimeout(function () { if (querTocar && (!c || c.state !== 'running')) bloq(true); }, 700); return; }
-    var e = qual(); e.src = m.u; e.volume = .8; e.loop = !varias; e.onended = function () { if (querTocar && S.aoAcabar) S.aoAcabar(); }; toca();
+    var e = qual(); e.src = m.u; e.volume = vAg; e.loop = !varias; e.onended = function () { if (querTocar && S.aoAcabar) S.aoAcabar(); }; toca();
   };
   S.pausa = function (v) { if (!atual) return; if (atual.bpm) querTocar = !v; else if (v) qual().pause(); else toca(); };
-  S.parar = function () { querTocar = false; clearInterval(laco); laco = 0; S.bpm = 0; atual = null; if (el && !el.paused) el.pause(); if (elL && !elL.paused) elL.pause(); };
+  S.parar = function () { querTocar = false; clearInterval(laco); laco = 0; S.bpm = 0; atual = null; if (el && !el.paused && el !== sai) el.pause(); if (elL && !elL.paused && elL !== sai) elL.pause(); };
+  /* baixa a música devagar e só depois pára; se entretanto tocar outra, acaba logo */
+  var sai = null, tSai = 0;
+  function fimSai() { clearInterval(tSai); if (sai) sai.pause(); sai = null; }
+  S.some = function (seg) { if (!atual || atual.bpm || qual().paused) return; var e = qual(), v = e.volume, n = Math.round(seg * 20), i = 0; fimSai(); sai = e; S.parar(); tSai = setInterval(function () { i++; e.volume = Math.max(0, v * (1 - i / n)); if (i >= n) fimSai(); }, 50); };
+  S.eToca = function (k) { return !!(atual && atual.k === k); };
   /* segundos por batida (0 = desconhecida) */
   S.batida = function () {
     if (S.bpm) return 60 / S.bpm;
@@ -62,9 +67,9 @@
   var mapa = null, bufs = {}, vezN = 0, tocando = [], fimFala = Promise.resolve();
   S.nomes = {}; // nome sem acentos -> AudioBuffer
   S.norma = function (s) { s = String(s).toLowerCase(); if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return s.replace(/[^a-z0-9 ]+/g, ' ').replace(/ +/g, ' ').trim(); };
-  fetch('voz/lista.json?v=21').then(function (r) { return r.json(); }).then(function (j) { mapa = j; }).catch(function () { mapa = {}; });
+  fetch('voz/lista.json?v=22').then(function (r) { return r.json(); }).then(function (j) { mapa = j; }).catch(function () { mapa = {}; });
   function descod(ab) { return new Promise(function (ok, mau) { ctx().decodeAudioData(ab, ok, mau); }); }
-  function clip(n) { if (!bufs[n]) bufs[n] = fetch('voz/' + n + '.mp3?v=21').then(function (r) { return r.arrayBuffer(); }).then(descod).catch(function () { bufs[n] = null; return null; }); return bufs[n]; }
+  function clip(n) { if (!bufs[n]) bufs[n] = fetch('voz/' + n + '.mp3?v=22').then(function (r) { return r.arrayBuffer(); }).then(descod).catch(function () { bufs[n] = null; return null; }); return bufs[n]; }
   S.gravarNome = function (nome, ab) { if (!ctx()) return Promise.resolve(); return descod(ab).then(function (b) { if (b.duration < 6) S.nomes[S.norma(nome)] = b; }).catch(function () { }); };
   function tem(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   S.partes = function (t) { // corta a frase nos pedaços gravados, sempre o maior possível
@@ -87,7 +92,7 @@
   function diz(t, id) {
     if (id !== vezN) return Promise.resolve(false); if (S.aoFalar) S.aoFalar(t);
     if (!ctx() || c.state !== 'running') return espera(700 + t.length * 62); // sem som: dá tempo de ler
-    var ps = S.partes(t); S.aFalar = true; volume(.3);
+    var ps = S.partes(t); S.aFalar = true; volume(atual && atual.baixo || .3);
     return Promise.all(ps.map(function (p) { return p.clip ? clip(p.clip) : p.buf || null; })).then(function (bs) {
       if (!bs.some(Boolean) && !S.voz()) { S.aFalar = false; volume(.8); return espera(700 + t.length * 62); }
       var i = 0; function seg() {
@@ -101,6 +106,9 @@
   }
   /* junta=true espera que a frase anterior acabe; sem isso, interrompe */
   S.falar = function (t, junta) { if (!t) return Promise.resolve(); if (!junta) calar(); var id = vezN; fimFala = (junta ? fimFala : Promise.resolve()).then(function () { return diz(t, id); }, function () { }); return fimFala; };
-  function volume(x) { if (el) el.volume = x; if (elL) elL.volume = x; if (volMus) volMus.gain.value = x * .94; } // a música baixa enquanto o FF fala
+  /* a música baixa depressa quando o FF fala e volta a subir devagar, para não saltar entre duas frases */
+  var vAlvo = .8, vAg = .8, tVol = 0;
+  function poeVol() { if (el && el !== sai) el.volume = vAg; if (elL && elL !== sai) elL.volume = vAg; if (volMus) volMus.gain.value = vAg * .94; }
+  function volume(x) { vAlvo = x; if (tVol) return; tVol = setInterval(function () { vAg = vAg > vAlvo ? Math.max(vAlvo, vAg - .1) : Math.min(vAlvo, vAg + .02); poeVol(); if (vAg === vAlvo) { clearInterval(tVol); tVol = 0; } }, 40); }
   G.Som = S;
 })(this);

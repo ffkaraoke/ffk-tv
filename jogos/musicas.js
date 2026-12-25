@@ -3,6 +3,8 @@
   'use strict';
   var LISTA = 'https://ffkaraoke.github.io/ffk-musicas/disponiveis.json', grande = null, fundo = null, tel = [];
   var BASE = [{ k: 'ffbatida', t: 'Batida FF (rápida)', bpm: 132 }, { k: 'ffbatida2', t: 'Batida FF (calma)', bpm: 100 }];
+  /* músicas do FF Jogos (pasta musica/): a da abertura e a dos jogos de Matemática. baixo = volume enquanto o FF fala */
+  var OOOIEE = { k: 'oooiee', t: 'Oooiee', u: 'musica/oooiee.mp3', local: true, baixo: .2 }, ABERTURA = OOOIEE, CONTAS = OOOIEE; BASE.push(OOOIEE);
   function json(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
   function curtas() {
     if (fundo) return Promise.resolve(tel.concat(BASE, fundo));
@@ -32,5 +34,5 @@
   function porChave(k) { return curtas().then(function (c) { var i; for (i = 0; i < c.length; i++) if (c[i].k === k) return c[i]; return todas().then(function (g) { for (i = 0; i < g.length; i++) if (g[i].k === k) return g[i]; return null; }); }); }
   /* músicas que vieram do telefone: ficam as 6 últimas, só na memória */
   function junta(m) { tel.unshift(m); while (tel.length > 6) { var v = tel.pop(); if (v.u) try { URL.revokeObjectURL(v.u); } catch (e) { } } }
-  G.Musicas = { junta: junta, doTelefone: function () { return tel; }, curtas: curtas, procurar: procurar, porChave: porChave };
+  G.Musicas = { abertura: ABERTURA, contas: CONTAS, junta: junta, doTelefone: function () { return tel; }, curtas: curtas, procurar: procurar, porChave: porChave };
 })(this);
