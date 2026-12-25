@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#12060c">
 <title>FF JOGOS · TV</title>
-<link rel="icon" type="image/png" href="marca/icone-64.png?v=15"><link rel="apple-touch-icon" href="marca/icone-180.png?v=15"><link rel="manifest" href="marca/app.webmanifest">
+<link rel="icon" type="image/png" href="marca/icone-64.png?v=16"><link rel="apple-touch-icon" href="marca/icone-180.png?v=16"><link rel="manifest" href="marca/app.webmanifest">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#12060c;color:#fff;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;overflow:hidden}
@@ -21,17 +21,15 @@ h1{margin:0;font-size:4.4vmin;color:#ff4f93;font-weight:800;letter-spacing:.2vmi
 .top small{display:block;font-size:2.4vmin;color:#FFD400;letter-spacing:0;font-weight:600}
 .top>div{flex:1}
 /* ligar */
-#vLigar{background:radial-gradient(ellipse at 70% 40%,#4a1230 0,#12060c 62%)}
-.lig{flex:1;display:flex;align-items:center;min-height:0}
-.lig .t{flex:1.25;padding-right:5vmin}
-.lig h2{font-size:7.4vmin;line-height:1.08;margin:0 0 3vmin;font-weight:800}
-.lig ol{margin:0 0 3.4vmin;padding:0;list-style:none;font-size:3vmin;line-height:1.35}
-.lig li{display:flex;align-items:flex-start;margin-bottom:1.5vmin}
-.lig li b{flex:none;width:4.6vmin;height:4.6vmin;border-radius:50%;background:#FFD400;color:#000;text-align:center;line-height:4.6vmin;margin-right:1.8vmin;font-size:2.7vmin}
-.ffl{flex:none;width:36vmin;align-self:flex-end;position:relative;margin:0 0 -4vmin -3vmin}.ffl canvas{display:block;width:60vmin;margin-left:-12vmin}#ffT{display:none;position:absolute;left:0;right:0;bottom:67vmin;background:#fff;color:#1a0a10;font-weight:700;font-size:2.5vmin;line-height:1.25;padding:1.4vmin 1.8vmin;z-index:2}
-.lig .q{flex:.8;position:relative;text-align:center}
+#vLigar{padding:2.4vmin 0 0 3vmin}#vLigar .top{text-shadow:0 .2vmin 1.4vmin #000,0 0 .6vmin #000;margin-right:31vw}
+.lig{position:absolute;right:0;top:0;bottom:0;width:30vw;min-width:48vmin;background:rgba(18,6,12,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2vmin 2.4vmin;border-left:.5vmin solid #ff4f93}
+.lig .q{text-align:center;margin-bottom:2vmin}.lig .t{width:100%}
+.lig ol{margin:0 0 1.6vmin;padding:0;list-style:none;font-size:2.4vmin;line-height:1.3}
+.lig li{display:flex;align-items:flex-start;margin-bottom:1.1vmin}
+.lig li b{flex:none;width:3.6vmin;height:3.6vmin;border-radius:50%;background:#FFD400;color:#000;text-align:center;line-height:3.6vmin;margin-right:1.3vmin;font-size:2.2vmin}
+.lig .lin button{margin:0 0 1vmin;width:100%;font-size:2.4vmin}
 .qr{background:#fff;padding:1.6vmin;border-radius:1.6vmin;display:inline-block}
-.qr canvas{display:block;width:38vmin;height:38vmin}
+.qr canvas{display:block;width:34vmin;height:34vmin}
 .cod{font-size:7vmin;font-weight:800;letter-spacing:1.2vmin;margin:1.6vmin 0 0 1.2vmin;color:#FFD400}
 .end{font-size:2.3vmin;color:#e4cfd8;word-break:break-all}
 .lin button{margin:0 1.4vmin 1.2vmin 0}
@@ -56,7 +54,7 @@ h1{margin:0;font-size:4.4vmin;color:#ff4f93;font-weight:800;letter-spacing:.2vmi
 .ops .go{font-size:3.2vmin;font-weight:800;padding:1.1vmin 4.4vmin;margin-left:auto;margin-right:0;border-color:transparent}
 /* jogo */
 .rel{font-size:6vmin;font-weight:800;line-height:1;background:rgba(18,6,12,.86);border-radius:1.6vmin;padding:1vmin 2.2vmin;margin-right:1.6vmin;min-width:17vmin;text-align:center;font-variant-numeric:tabular-nums}
-.rel.marca{background:url(marca/logo-p.webp?v=15) center/contain no-repeat;min-width:21vmin;height:12vmin;padding:0;border-radius:0}
+.rel.marca{background:url(marca/logo-p.webp?v=16) center/contain no-repeat;min-width:21vmin;height:12vmin;padding:0;border-radius:0}
 .rel.fim{background:#d3202f}
 .pts{display:flex;flex:1;min-width:0}
 .pj{flex:1;max-width:30vmin;margin-right:1vmin;background:rgba(18,6,12,.86);border-radius:1.4vmin;padding:.8vmin 1.2vmin;border-bottom:.7vmin solid;min-width:0}
@@ -86,25 +84,22 @@ h1{margin:0;font-size:4.4vmin;color:#ff4f93;font-weight:800;letter-spacing:.2vmi
 .lmu{display:flex}.lmu button:first-child{flex:1}#lm .mais{width:auto;flex:none;margin-left:1vmin;border-color:#FFD400;color:#FFD400}
 #lm small{color:#e4cfd8;font-weight:400}
 #aviso{position:fixed;left:50%;top:15vmin;transform:translateX(-50%);background:#FFD400;color:#000;font-weight:800;font-size:2.9vmin;border-radius:99px;padding:1.3vmin 3.6vmin;display:none;z-index:9;text-align:center;max-width:90%}
-@media (max-aspect-ratio:14/10){.ffl{width:27vmin}.ffl canvas{width:46vmin;margin-left:-9vmin}#ffT{bottom:52vmin}.lig h2{font-size:5.4vmin}.lig .t{padding-right:3vmin}.end{font-size:2vmin}}
-@media (max-aspect-ratio:1/1){.lig h2{font-size:8vmin}.lig ol{font-size:4vmin}.s{font-size:3.6vmin}.top small{font-size:3vmin}.qr canvas{width:46vmin;height:46vmin}.end{font-size:3vmin}.lig{flex-wrap:wrap;align-content:center;justify-content:center}.lig .t{flex:0 0 100%;padding:0 0 3vmin}.lig .q{flex:none}.ffl{width:36vmin;margin:13vmin 2vmin 0 0}.ffl canvas{width:52vmin;margin-left:-8vmin}#ffT{bottom:60vmin;font-size:3.2vmin;right:-8vmin}.jogs{flex-wrap:wrap}.jogs button{flex:1 0 30%;margin-bottom:1vmin}#vFim{padding:50vh 4vmin 4vmin}}
+@media (max-aspect-ratio:1/1){.s{font-size:3.6vmin}.top small{font-size:3vmin}.qr canvas{width:46vmin;height:46vmin}.end{font-size:3vmin}#vLigar .top{margin-right:0}.lig{left:0;top:auto;width:auto;height:47%;flex-direction:row;flex-wrap:wrap;align-content:center;border-left:0;border-top:.7vmin solid #ff4f93;padding:3vmin 4vmin}.lig .q{width:48vmin;margin:0 3vmin 0 0}.lig .t{width:auto;flex:1 1 30vmin}.lig ol{font-size:3.3vmin}.lig li b{width:4.6vmin;height:4.6vmin;line-height:4.6vmin;font-size:2.8vmin}.lig .lin button{font-size:3vmin}.jogs{flex-wrap:wrap}.jogs button{flex:1 0 30%;margin-bottom:1vmin}#vFim{padding:50vh 4vmin 4vmin}}
 </style></head><body>
 <video id="cam" muted playsinline autoplay></video>
 <canvas id="tela"></canvas>
 
 <div class="v on" id="vLigar">
- <div class="top"><img src="marca/logo-p.webp?v=15" alt="FF"><div><h1>FF JOGOS</h1><small>26 jogos de corpo inteiro, apresentados pelo FF</small></div></div>
+ <div class="top"><img src="marca/logo-p.webp?v=16" alt="FF"><div><h1>FF JOGOS</h1><small>26 jogos de corpo inteiro, apresentados pelo FF</small></div></div>
  <div class="lig">
-  <div class="t"><h2>O telefone é a câmara. O corpo é o comando.</h2>
-   <ol><li><b>1</b>O ADM lê o QR, escolhe quantos concorrem e o telefone dele fica a filmar.</li><li><b>2</b>Cada concorrente lê o mesmo QR e inscreve-se com nome e selfie.</li><li><b>3</b>Todos no lugar: o FF conta até 10 e o concurso começa.</li></ol><div class="insc" id="ins1"></div>
-   <div class="lin"><button class="s" id="bLocal">Usar a câmara deste aparelho</button><button class="s" id="bDemo">Ver uma demonstração</button></div><div class="er" id="erL"></div></div>
-  <div class="ffl"><div id="ffT"></div><canvas id="ffL" width="640" height="760" aria-label="O apresentador FF"></canvas></div>
   <div class="q"><div class="qr"><canvas id="qr1"></canvas></div><div class="cod" id="cod1">······</div><div class="end" id="end1"></div></div>
+  <div class="t"><ol><li><b>1</b>O ADM lê o QR, escolhe quantos concorrem e o telefone dele fica a filmar.</li><li><b>2</b>Cada concorrente lê o mesmo QR e inscreve-se com nome e selfie.</li><li><b>3</b>Todos no lugar: o FF conta até 10 e o concurso começa.</li></ol><div class="insc" id="ins1"></div>
+   <div class="lin"><button class="s" id="bLocal">Usar a câmara deste aparelho</button><button class="s" id="bDemo">Ver uma demonstração</button></div><div class="er" id="erL"></div></div>
  </div>
 </div>
 
 <div class="v" id="vSala">
- <div class="top"><img src="marca/logo-p.webp?v=15" alt="FF"><div><h1>FF JOGOS</h1><small id="vejo">À procura de pessoas…</small></div><div class="mini" style="flex:none"><canvas id="qr2"></canvas><div>Inscrição<br>pelo telemóvel<b id="cod2"></b></div></div></div>
+ <div class="top"><img src="marca/logo-p.webp?v=16" alt="FF"><div><h1>FF JOGOS</h1><small id="vejo">À procura de pessoas…</small></div><div class="mini" style="flex:none"><canvas id="qr2"></canvas><div>Inscrição<br>pelo telemóvel<b id="cod2"></b></div></div></div>
  <div class="esp"></div>
  <div class="painel"><div class="cats" id="cats"></div><div class="jogs" id="jogs"></div><div class="ops" id="ops"></div></div>
 </div>
@@ -120,6 +115,6 @@ h1{margin:0;font-size:4.4vmin;color:#ff4f93;font-weight:800;letter-spacing:.2vmi
 <div class="v" id="vMus"><div class="top"><div><h1>Música</h1><small>Toca em todos os jogos. Escolha uma ou junte várias à playlist</small></div><button class="s" id="bFich">Música deste aparelho</button>&nbsp;<button class="s" id="bFecha">Fechar</button></div><input id="mq" type="text" placeholder="Nome da música ou do artista" autocomplete="off"><div id="lm"></div><input id="fich" type="file" accept="audio/*,video/mp4" style="display:none"></div>
 <div id="aviso"></div>
 <audio id="mus" preload="auto"></audio>
-<script src="lib/qrcode.js"></script><script src="lib/peerjs.min.js"></script><script src="lib/firebase-db.min.js"></script><script src="relevo.js?v=15"></script>
-<script src="motor.js?v=15"></script><script src="musicas.js?v=15"></script><script src="cenarios.js?v=15"></script><script src="fatos.js?v=15"></script><script src="corpos.js?v=15"></script><script src="apresentador.js?v=15"></script><script src="lugares.js?v=15"></script><script src="fotos.js?v=15"></script><script src="passam.js?v=15"></script><script src="passos.js?v=15"></script><script src="som.js?v=15"></script><script src="jogos.js?v=15"></script><script src="jogos2.js?v=15"></script><script src="tv.js?v=15"></script>
+<script src="lib/qrcode.js"></script><script src="lib/peerjs.min.js"></script><script src="lib/firebase-db.min.js"></script><script src="relevo.js?v=16"></script>
+<script src="motor.js?v=16"></script><script src="musicas.js?v=16"></script><script src="cenarios.js?v=16"></script><script src="fatos.js?v=16"></script><script src="corpos.js?v=16"></script><script src="apresentador.js?v=16"></script><script src="lugares.js?v=16"></script><script src="fotos.js?v=16"></script><script src="passam.js?v=16"></script><script src="quebra.js?v=16"></script><script src="passos.js?v=16"></script><script src="som.js?v=16"></script><script src="jogos.js?v=16"></script><script src="jogos2.js?v=16"></script><script src="tv.js?v=16"></script>
 </body></html>

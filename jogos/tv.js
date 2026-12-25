@@ -176,7 +176,7 @@
     function um(n) { if (!vivo() || n >= E.max) return; ab.f = 'conc'; ab.i = n; ab.t0 = agora(); S.vai(); return pausa(3.6).then(function () { if (vivo()) S.palmas(); return pausa(.6); }).then(function () { return um(n + 1); }); }
   }
   /* ---------- entre provas: tabela, "mantenham-se nos vossos lugares", logotipo e nome do próximo jogo ---------- */
-  var tb = null, LOGOS = ['marca/logo.webp?v=15', '../logo.png'].map(function (u) { var i = new Image(); i.src = u; return i; }); // alternam entre provas
+  var tb = null, LOGOS = ['marca/logo.webp?v=16', '../logo.png'].map(function (u) { var i = new Image(); i.src = u; return i; }); // alternam entre provas
   function mostraTabela(o, hp, topo, emp) {
     var cp = E.camp.p, g = o.slice().sort(function (a, b) { return cp[b.n] - cp[a.n]; }), lug = 0, ant = -1, eu;
     eu = tb = { f: 'tabela', cena: cenaAgora(agora()), t0: agora(), n: E.camp.i, h: E.camp.h.slice(), l: g.map(function (j, i) { if (cp[j.n] !== ant) { lug = i + 1; ant = cp[j.n]; } return { n: j.n, nome: j.nome, cor: j.cor, lug: lug, tot: cp[j.n], mais: hp[j.n] }; }) };
@@ -192,10 +192,10 @@
   function cabe(x, w, p, z) { letra(p, z); var m = c.measureText(x).width; if (m > w) letra(p, z * w / m); c.fillText(x, 0, 0); }
   function escreve(x, px, py, w, p, z) { c.save(); c.translate(px, py); cabe(x, w, p, z); c.restore(); }
   /* o logotipo à frente: cresce do centro em "ent" segundos, fica até "ate" e desaparece em "sai" */
-  function pintaLogo(q, ent, ate, sai, n) {
+  function pintaLogo(q, ent, ate, sai, n, cx, cy, esc) {
     var e = Math.min(1, q / ent), k = e < 1 ? 1 - Math.pow(1 - e, 3) * Math.cos(e * 5) : 1, f = Math.min(1, Math.max(0, (q - ate) / sai)), i, L = LOGOS[n % 2], lw, lh; if (f >= 1) return; k *= (1 + .03 * Math.sin(q * 3)) * (1 + f * f * 1.6);
-    c.save(); c.globalAlpha = Math.min(1, e * 1.6) * (1 - f); c.fillStyle = '#12060c'; c.fillRect(0, 0, W, H); c.translate(W / 2, H / 2); for (i = 0; i < 14; i++) { c.save(); c.rotate(i / 14 * 6.2832 + q * .35); c.fillStyle = i % 2 ? 'rgba(255,79,147,.3)' : 'rgba(255,212,0,.25)'; C.poli(c, [[0, 0], [W * k, -W * .11 * k], [W * k, W * .11 * k]]); c.restore(); }
-    if (L.width) { lw = Math.min(W * .74, H * .74 * L.width / L.height) * Math.max(0, k); lh = lw * L.height / L.width; c.drawImage(L, -lw / 2, -lh / 2, lw, lh); } c.restore();
+    c.save(); c.globalAlpha = Math.min(1, e * 1.6) * (1 - f); c.fillStyle = '#12060c'; c.fillRect(0, 0, W, H); c.translate(cx || W / 2, cy || H / 2); for (i = 0; i < 14; i++) { c.save(); c.rotate(i / 14 * 6.2832 + q * .35); c.fillStyle = i % 2 ? 'rgba(255,79,147,.3)' : 'rgba(255,212,0,.25)'; C.poli(c, [[0, 0], [W * k, -W * .11 * k], [W * k, W * .11 * k]]); c.restore(); }
+    if (L.width) { lw = Math.min(W * .74, H * .74 * L.width / L.height) * Math.max(0, k) * (esc || 1); lh = lw * L.height / L.width; c.drawImage(L, -lw / 2, -lh / 2, lw, lh); } c.restore();
   }
   /* mudança de cenário: guarda a imagem do que estava no ecrã, passa o logotipo à frente e só depois mostra o cenário novo.
      A meio de um jogo não se pára a imagem: só o fundo espera que o logotipo tape o ecrã */
@@ -436,14 +436,18 @@
   /* comentários durante o jogo, só quando o FF está calado */
   function comenta(t) { var f = K.t0 + K.dur - t, l; if (S.aFalar || G.def[E.jogo].conta || E.jogo === 'chefe' || E.jogo === 'buraco' || E.jogo === 'anoes' || E.jogo === 'solo' || E.jogo === 'semaforo') return; if (f < 11 && f > 9 && !E.dez) { E.dez = true; S.falar('Faltam dez segundos!'); return; } if (t - K.t0 > 9 && f > 14 && (!E.tC || t - E.tC > 12)) { l = jogs.slice().sort(function (a, b) { return b.pontos - a.pontos; }); if (jogs.length > 1 && E.lider == null && t - K.t0 > 16) { E.lider = 1; E.tC = t; S.falar('Muito bem! Vamos lá, mexam-se!'); } else if (!E.viva && !l[0].pontos) { E.viva = true; E.tC = t; S.falar('Vamos lá, mexam-se!'); } } }
   var tA = agora(), tPts = 0, tCara = 0, velho = '', trans = 0, antes = '';
-  /* página de abertura: o FF salta para o ecrã, acena, dança e aponta para o código. O que ele tiver mesmo para dizer passa à frente */
-  var en = null, enT = null;
+  /* página de abertura: a cena do quebra-cabeças (quebra.js), até o telefone do ADM ligar */
+  var qc = null, qF = '', qE = 0;
   function pintaEntrada(t) {
-    var cv = $('ffL'), x, q, r, f = null, bl = $('ffT'), k = 440, sobe; if (!cv || !cv.offsetWidth) return; if (!en) en = { t0: t, x: cv.getContext('2d') }; x = en.x; x.clearRect(0, 0, 640, 760); q = t - en.t0; r = q < 4 ? q : 4 + (q - 4) % 20;
-    if (falando(t)) f = fala; else if (r > .7 && r < 3.6) f = { t: 'Olá! Eu sou o FF, o vosso apresentador.', em: en.t0 + .7, g: 'saudacao' }; else if (r > 15 && r < 19) f = { t: 'Leiam o código com o telemóvel.', em: t - (r - 15), g: 'aponta' };
-    sobe = q < .55 ? 1 - Math.pow(1 - q / .55, 3) * 1 : 1; var pula = q < .55 ? (1 - sobe) * 760 : q < .95 ? -Math.sin((q - .55) / .4 * Math.PI) * 34 : 0;
-    if (f || q < .7 || (r > 19 && r < 21)) Apresentador.desenha(x, 320, 742 + pula - k * Apresentador.PE, k, t, { fala: !!f, texto: f ? f.t : '', em: f ? f.em : 0, gesto: f ? f.g : q < .7 ? 'entusiasmado' : 'gargalhada' }); else Apresentador.danca(x, 320, 738, 650, t, {});
-    var tx = f ? f.t : ''; if (tx !== enT) { enT = tx; bl.textContent = tx; bl.style.display = tx ? 'block' : 'none'; }
+    var alto = W / H < 1, A = alto ? { x: 0, y: H * .075, w: W, h: H * .455, alto: true } : { x: 0, y: 0, w: W - Math.max(W * .3, Math.min(W, H) * .48), h: H }, real = falando(t) && fala.t !== qF, cheio;
+    if (!qc) qc = new Quebra(true); if (vi && vi.novo && t - vi.t0 > vi.a) { vi.novo = false; qc.novo(A, t); }
+    cheio = qc.pinta(c, A, t, W, H, { ff: function (x, y, h, o) {
+      if (o.fala && !real) { if (qF !== o.fala || !qE) { qF = o.fala; qE = t; } } else if (!o.fala) qE = 0; var tx = real ? fala.t : o.fala, em = real ? fala.em : qE, k = h / (1 + Apresentador.PE), l, tam, w = 0, X; if (real && (o.anda || !qc.cheio)) { x = A.x + A.w * .82; o.anda = 0; }
+      Apresentador.desenha(c, x, y - k * Apresentador.PE, k, t, { fala: !!tx && (real || t - em < tx.length * .07 + .4), texto: tx, em: em, anda: o.anda, passo: x / (k * .785) * 6.2832, gesto: tx ? null : o.gesto, calado: 'falar' }); if (!tx || o.anda) return;
+      tam = Math.max(12, A.h * .032); l = linhas(tx, A.w * .3, tam); l.forEach(function (z) { w = Math.max(w, c.measureText(z).width); }); w += tam * 1.4; h = l.length * tam * 1.28 + tam; X = Math.min(A.x + A.w - w - tam * .4, x - w * .5); y -= k * 1.52 + tam; c.fillStyle = '#fff'; c.fillRect(X, y - h, w, h); C.poli(c, [[x - tam * .4, y - 1], [x + tam * .8, y - 1], [x, y + tam * .9]]); c.fillStyle = '#1a0a10'; c.textAlign = 'left'; c.textBaseline = 'top'; l.forEach(function (z, i) { c.fillText(z, X + tam * .7, y - h + tam * .55 + i * tam * 1.28); });
+    } });
+    if (cheio && !vi) { vi = { t0: t, vivo: true, novo: true, n: nVi++, a: .5, b: 1, c: .5 }; }
+    if (vi) { pintaLogo(t - vi.t0, vi.a, vi.b, vi.c, vi.n, A.x + A.w / 2, A.y + A.h / 2, alto ? 1 : A.w / W * .95); if (t - vi.t0 > vi.b + vi.c) vi = null; }
   }
   function quadro() {
     requestAnimationFrame(quadro);
@@ -560,7 +564,7 @@
   /* câmara do próprio computador (ou webcam ligada à TV) */
   $('bLocal').onclick = function () {
     var er = $('erL'), b = this; b.disabled = true; er.textContent = 'A ligar a câmara…';
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=15'; s.onerror = function () { falha('mod'); };
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=16'; s.onerror = function () { falha('mod'); };
     function falha(e) { b.disabled = false; er.textContent = e && e.name === 'NotAllowedError' ? 'A câmara está bloqueada. Autorize-a no navegador e tente de novo.' : e && (e.name === 'NotFoundError' || e.message === 'sem-camara') ? 'Este aparelho não tem câmara. Use o telefone.' : 'Não foi possível usar a câmara aqui. Use o telefone.'; }
     function segue() { FFDet.abrirCamara('user').then(function (st) { var v = $('cam'); v.srcObject = st; return v.play().then(function () { er.textContent = 'A carregar o reconhecimento de pessoas… (só demora na primeira vez)'; return FFDet.criar({ video: v, max: E.max, motor: param('motor') || undefined, aoVer: aoPoses }); }); }).then(function (d) { local = d; window.__det = d; fase('sala'); pintaSala(); ola(); }).catch(falha); }
     if (window.FFDet) segue(); else { addEventListener('ffdet', segue, { once: true }); document.head.appendChild(s); }
