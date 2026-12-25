@@ -84,7 +84,7 @@
     if (prim && q < ta + te * 2 + 5) { // traz o tripé, sai pela direita, volta pela esquerda com o microfone
       if (q < ta) { fx = A.x - A.w * .16 + vel * q; an = 1; tripe(c, fx + ft * .3, g.gy, hT, false, .12 + Math.sin(q * 9) * .03); } else { var r = q - ta; tripe(c, xT, g.gy, hT, r > te + 1 + (xF - A.x + A.w * .16) / vel); if (r < .5) fx = xT - ft * .3; else if (r < .5 + te) { fx = xT - ft * .3 + vel * 1.3 * (r - .5); an = 1; } else { fx = Math.min(xF, A.x - A.w * .16 + vel * (r - .9 - te)); an = fx < xF ? 1 : 0; } }
     } else tripe(c, xT, g.gy, hT, true);
-    this.cheio = !prim || (!an && q > ta + 3); var fala = !an && this.cheio ? (prim && q < ta + te + 9.5 ? 'Olá! Eu sou o FF, o vosso apresentador.' : q > this.pronto + .2 && q < this.pronto + 3.1 ? 'Leiam o código com o telemóvel.' : '') : '';
+    this.cheio = !prim || (!an && q > ta + 3); var fala = !an && this.cheio ? (q > this.pronto + .2 && q < this.pronto + 3.1 ? 'Leiam o código com o telemóvel.' : '') : '';
     op.ff(fx, g.gy + g.S * .3, ft, { anda: an, fala: fala, gesto: caidos ? ['gargalhada', 'ri_barriga', 'ri_joelho'][Math.floor(q / 2) % 3] : q > this.pronto ? 'entusiasmado' : null });
     GR2.forEach(function (z) { var m = z[3] * z[0].length * .33; solta(c, z[0], Math.min(A.x + A.w - m, Math.max(A.x + m, z[1])), z[2], z[3]); }); GR2 = [];
     // a imagem pronta cresce e passa a ser o cenário

@@ -47,7 +47,8 @@
     return bat.seg;
   };
   S.pulso = function (t) { var b = S.batida(); if (!querTocar || !atual) return 0; b = b || .5; var f = (t % b) / b; return 1 - f; };
-  S.desperta = function () { ctx(); if (c && c.state !== 'running') c.resume().catch(function () { }); if (S.bloqueado) { bloq(false); if (atual && !atual.bpm && querTocar) toca(); } };
+  S.desperta = function () { ctx(); if (c && c.state !== 'running') c.resume().then(function () { if (S.aoLigar) S.aoLigar(); }).catch(function () { }); if (S.bloqueado) { bloq(false); if (atual && !atual.bpm && querTocar) toca(); } };
+  S.mudo = function () { ctx(); return !c || c.state !== 'running'; };
   S.motor = function () { for (var i = 0; i < 26; i++) tom(62 + (i % 3) * 7, .15, { tipo: 'sawtooth', vol: .09, em: i * .11 }); tom(520, .22, { tipo: 'square', vol: .07, em: 1.9 }); tom(520, .4, { tipo: 'square', vol: .07, em: 2.2 }); };
   S.vento = function () { if (!ctx() || c.state !== 'running') return; for (var i = 0; i < 22; i++) ruido(.45, .035, 500, c.currentTime + i * .15); };
   S.agua = function () { if (!ctx() || c.state !== 'running') return; for (var i = 0; i < 7; i++) { ruido(.5, .06, 300, c.currentTime + i * .8); ruido(.18, .05, 1400, c.currentTime + i * .8 + .22); } };
@@ -61,9 +62,9 @@
   var mapa = null, bufs = {}, vezN = 0, tocando = [], fimFala = Promise.resolve();
   S.nomes = {}; // nome sem acentos -> AudioBuffer
   S.norma = function (s) { s = String(s).toLowerCase(); if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return s.replace(/[^a-z0-9 ]+/g, ' ').replace(/ +/g, ' ').trim(); };
-  fetch('voz/lista.json?v=19').then(function (r) { return r.json(); }).then(function (j) { mapa = j; }).catch(function () { mapa = {}; });
+  fetch('voz/lista.json?v=20').then(function (r) { return r.json(); }).then(function (j) { mapa = j; }).catch(function () { mapa = {}; });
   function descod(ab) { return new Promise(function (ok, mau) { ctx().decodeAudioData(ab, ok, mau); }); }
-  function clip(n) { if (!bufs[n]) bufs[n] = fetch('voz/' + n + '.mp3?v=19').then(function (r) { return r.arrayBuffer(); }).then(descod).catch(function () { bufs[n] = null; return null; }); return bufs[n]; }
+  function clip(n) { if (!bufs[n]) bufs[n] = fetch('voz/' + n + '.mp3?v=20').then(function (r) { return r.arrayBuffer(); }).then(descod).catch(function () { bufs[n] = null; return null; }); return bufs[n]; }
   S.gravarNome = function (nome, ab) { if (!ctx()) return Promise.resolve(); return descod(ab).then(function (b) { if (b.duration < 6) S.nomes[S.norma(nome)] = b; }).catch(function () { }); };
   function tem(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   S.partes = function (t) { // corta a frase nos pedaços gravados, sempre o maior possível

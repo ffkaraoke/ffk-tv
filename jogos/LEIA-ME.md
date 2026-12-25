@@ -14,9 +14,13 @@ A câmara precisa de https (o GitHub Pages já tem) ou localhost.
 - `corpos/` e `corpos.js`: os 15 corpos feitos com imagens, cortados em partes. `corpos.json` guarda as articulações (quadrículas de 64 px).
 - `apresentador/` e `apresentador.js`: os 12 gestos do FF e as regras que escolhem o gesto pelo texto que ele diz.
 
+## Preparação (um só telefone)
+
+Só o ADM lê o QR; um segundo telefone é avisado de que já há um. O telefone segue quatro passos (`vai` em `telefone.html`) e a TV acompanha na fase `montar` (`monta` e `pintaMontar` em `tv.js`): `num` quantos jogam, `foto` selfie e nome de cada um, `camara` telefone deitado, `contar` botão "Contagem de registo". O FF conta 3, 2, 1, 0, chama um de cada vez (`comecaRegisto`) e abre o jogo. Todas as contagens para começar são 3, 2, 1, 0 (`entraFoco`). Antes de o telefone ligar, o FF explica tudo na página do QR (`GUIA`).
+
 ## Abertura
 
-`lugares.js` tem seis lugares de Angola e as três chegadas do FF (paraquedas, candongueiro, carro de mão). Quando a última vaga é preenchida com a câmara do ADM já ligada, a TV começa a abertura sozinha: lugar, chegada, apresentação do FF, concorrentes, registo de corpos e primeira prova. Também há o botão "Apresentação do FF".
+`lugares.js` tem seis lugares de Angola e as três chegadas do FF (paraquedas, candongueiro, carro de mão). A abertura começa sozinha quando acaba o registo dos corpos: lugar, chegada, apresentação do FF, concorrentes e primeira prova. Também há o botão "Apresentação do FF".
 
 Boca e olhos do FF: `apresentador/c_geral.webp` e mais três folhas (9 bocas e 6 pares de olhos) e `caras.json` (onde encaixam). A boca é escolhida em `Som.boca`, pela letra que está a ser dita e pelo volume da voz.
 
