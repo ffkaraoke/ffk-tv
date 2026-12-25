@@ -176,7 +176,7 @@
     function um(n) { if (!vivo() || n >= E.max) return; ab.f = 'conc'; ab.i = n; ab.t0 = agora(); S.vai(); return pausa(3.6).then(function () { if (vivo()) S.palmas(); return pausa(.6); }).then(function () { return um(n + 1); }); }
   }
   /* ---------- entre provas: tabela, "mantenham-se nos vossos lugares", logotipo e nome do próximo jogo ---------- */
-  var tb = null, LOGOS = ['marca/logo.webp?v=16', '../logo.png'].map(function (u) { var i = new Image(); i.src = u; return i; }); // alternam entre provas
+  var tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=17';
   function mostraTabela(o, hp, topo, emp) {
     var cp = E.camp.p, g = o.slice().sort(function (a, b) { return cp[b.n] - cp[a.n]; }), lug = 0, ant = -1, eu;
     eu = tb = { f: 'tabela', cena: cenaAgora(agora()), t0: agora(), n: E.camp.i, h: E.camp.h.slice(), l: g.map(function (j, i) { if (cp[j.n] !== ant) { lug = i + 1; ant = cp[j.n]; } return { n: j.n, nome: j.nome, cor: j.cor, lug: lug, tot: cp[j.n], mais: hp[j.n] }; }) };
@@ -193,7 +193,7 @@
   function escreve(x, px, py, w, p, z) { c.save(); c.translate(px, py); cabe(x, w, p, z); c.restore(); }
   /* o logotipo à frente: cresce do centro em "ent" segundos, fica até "ate" e desaparece em "sai" */
   function pintaLogo(q, ent, ate, sai, n, cx, cy, esc) {
-    var e = Math.min(1, q / ent), k = e < 1 ? 1 - Math.pow(1 - e, 3) * Math.cos(e * 5) : 1, f = Math.min(1, Math.max(0, (q - ate) / sai)), i, L = LOGOS[n % 2], lw, lh; if (f >= 1) return; k *= (1 + .03 * Math.sin(q * 3)) * (1 + f * f * 1.6);
+    var e = Math.min(1, q / ent), k = e < 1 ? 1 - Math.pow(1 - e, 3) * Math.cos(e * 5) : 1, f = Math.min(1, Math.max(0, (q - ate) / sai)), i, L = LOGO, lw, lh; if (f >= 1) return; k *= (1 + .03 * Math.sin(q * 3)) * (1 + f * f * 1.6);
     c.save(); c.globalAlpha = Math.min(1, e * 1.6) * (1 - f); c.fillStyle = '#12060c'; c.fillRect(0, 0, W, H); c.translate(cx || W / 2, cy || H / 2); for (i = 0; i < 14; i++) { c.save(); c.rotate(i / 14 * 6.2832 + q * .35); c.fillStyle = i % 2 ? 'rgba(255,79,147,.3)' : 'rgba(255,212,0,.25)'; C.poli(c, [[0, 0], [W * k, -W * .11 * k], [W * k, W * .11 * k]]); c.restore(); }
     if (L.width) { lw = Math.min(W * .74, H * .74 * L.width / L.height) * Math.max(0, k) * (esc || 1); lh = lw * L.height / L.width; c.drawImage(L, -lw / 2, -lh / 2, lw, lh); } c.restore();
   }
@@ -564,7 +564,7 @@
   /* câmara do próprio computador (ou webcam ligada à TV) */
   $('bLocal').onclick = function () {
     var er = $('erL'), b = this; b.disabled = true; er.textContent = 'A ligar a câmara…';
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=16'; s.onerror = function () { falha('mod'); };
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=17'; s.onerror = function () { falha('mod'); };
     function falha(e) { b.disabled = false; er.textContent = e && e.name === 'NotAllowedError' ? 'A câmara está bloqueada. Autorize-a no navegador e tente de novo.' : e && (e.name === 'NotFoundError' || e.message === 'sem-camara') ? 'Este aparelho não tem câmara. Use o telefone.' : 'Não foi possível usar a câmara aqui. Use o telefone.'; }
     function segue() { FFDet.abrirCamara('user').then(function (st) { var v = $('cam'); v.srcObject = st; return v.play().then(function () { er.textContent = 'A carregar o reconhecimento de pessoas… (só demora na primeira vez)'; return FFDet.criar({ video: v, max: E.max, motor: param('motor') || undefined, aoVer: aoPoses }); }); }).then(function (d) { local = d; window.__det = d; fase('sala'); pintaSala(); ola(); }).catch(falha); }
     if (window.FFDet) segue(); else { addEventListener('ffdet', segue, { once: true }); document.head.appendChild(s); }
