@@ -10,3 +10,5 @@
 Ligação TV-telefone: primeiro directa (PeerJS). Se não abrir em 4 s, por `relevo.js`, através de `/canais/` na base Firebase
 (precisa das regras `canais` publicadas). As mensagens apagam-se ao serem lidas.
 A câmara precisa de https (o GitHub Pages já tem) ou localhost.
+
+- `corpos/` e `corpos.js`: os 15 corpos feitos com imagens, cortados em partes. `corpos.json` guarda as articulações (quadrículas de 64 px).

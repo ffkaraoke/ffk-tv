@@ -28,7 +28,7 @@
     }
   };
   J.solo = {
-    nome: 'Um de cada vez', desc: 'Cada concorrente tem o palco só para si.', regra: 'Quando o FF disser o vosso nome, mostrem o que valem!', cena: 'palco', musica: true, tempo: true,
+    grupo: true, nome: 'Um de cada vez', desc: 'Cada concorrente tem o palco só para si.', regra: 'Quando o FF disser o vosso nome, mostrem o que valem!', cena: 'palco', musica: true, tempo: true,
     cria: function (K) {
       var v = -1, cada = K.dur / K.jogs.length; K.jogs.forEach(function (j) { j.pt = new M.Pontuacao(cada - 1); });
       function vez(t) { return Math.min(K.jogs.length - 1, Math.floor((t - K.t0) / cada)); }
@@ -166,7 +166,7 @@
   J.verdade = mat('Verdade ou mentira', 'A conta está certa? Esquerda: verdade. Direita: mentira.', 'verdade', 'rua');
   J.sequencia = mat('O que vem a seguir?', 'Descubram o número que falta na fila.', 'sequencia', 'espaco');
   J.bomba = {
-    nome: 'Passa a bomba', desc: 'Só passa a bomba quem acertar na conta. Não a deixem rebentar!', regra: 'Quem tem a bomba responde com os braços. Acertou, passa!', cena: 'pedreira', dur: 90, zoom: .092, conta: true,
+    grupo: true, nome: 'Passa a bomba', desc: 'Só passa a bomba quem acertar na conta. Não a deixem rebentar!', regra: 'Quem tem a bomba responde com os braços. Acertou, passa!', cena: 'pedreira', dur: 90, zoom: .092, conta: true,
     cria: function (K) {
       var q = int(0, K.jogs.length - 1), p = null, t0 = 0, bum = 0, voo = null, pausa = K.t0 + 1, fogo = 0, nota = '', ti = 0;
       function rastilho(t) { bum = t + 20 + Math.random() * 16; }
@@ -222,7 +222,7 @@
     }
   };
   J.puxa = {
-    nome: 'Puxa a corda', desc: 'Duas equipas. Mexam os braços com toda a força!', regra: 'Equipa rosa contra equipa azul. Puxem com os braços!', cena: 'pedreira', dur: 30, musica: true,
+    grupo: true, nome: 'Puxa a corda', desc: 'Duas equipas. Mexam os braços com toda a força!', regra: 'Equipa rosa contra equipa azul. Puxem com os braços!', cena: 'pedreira', dur: 30, musica: true,
     cria: function (K) {
       var x = 0, m = Math.ceil(K.jogs.length / 2); K.jogs.forEach(function (j, i) { j.eq = i < m ? 0 : 1; }); var acabou = false;
       return {

@@ -6,3 +6,5 @@ Bibliotecas usadas pelos FF JOGOS
 - Voz do apresentador (pasta voz/): gravada com Piper, voz "faber" pt_BR (dados CC0). O modelo foi afinado a partir
   da voz inglesa "lessac", cujos dados originais tem condicoes proprias: confirmar antes de vender o produto.
 - Firebase JS SDK (Google): Apache 2.0
+- BlazeFace (Google): Apache 2.0. Copia convertida por vladmandic/human-models (MIT).
+- Imagens dos corpos: fornecidas pelo dono do projecto; ampliadas com Real-ESRGAN (BSD 3-Clause).

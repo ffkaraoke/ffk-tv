@@ -110,6 +110,7 @@
   var CALCA = ['#22305e', '#3b2352', '#1d4a45', '#5a2a1c', '#2e2e38', '#4a1f3a'], PELE = ['#8a5232', '#6d3d24', '#a4683f', '#593019', '#7b4629', '#94592f'];
   /* P: 15 pontos em píxeis; s: tamanho do tronco em píxeis; o:{estilo,cor,n,veste,feliz} */
   function boneco(c, P, s, o) {
+    if (o.estilo === 'fantasia' && G.CorposFoto) { var np = G.CorposFoto.desenha(c, P, s, o); if (np) return np; }
     var cor = o.cor, i = o.n || 0, om = [(P[3][0] + P[4][0]) / 2, (P[3][1] + P[4][1]) / 2], an = [(P[9][0] + P[10][0]) / 2, (P[9][1] + P[10][1]) / 2];
     var ca = [(P[1][0] + P[2][0]) / 2, (P[1][1] + P[2][1]) / 2], r = s * .36, incl = Math.atan2(ca[0] - om[0], om[1] - ca[1]) * .8;
     // a cabeça nunca se separa do pescoço

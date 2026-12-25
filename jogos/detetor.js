@@ -132,10 +132,10 @@ async function criar(op) {
       const roupa = [cor((k[3][0] + k[4][0] + k[9][0] + k[10][0]) / 4, (k[3][1] + k[4][1] + k[9][1] + k[10][1]) / 4, .16 * r.tor), lado(3, 5, .45, .05), lado(5, 7, .55, .045), lado(9, 11, .5, .07), lado(11, 13, .55, .05), pele];
       // cara
       const om = Math.hypot((k[3][0] - k[4][0]) * W, (k[3][1] - k[4][1]) * H), or = Math.hypot((k[1][0] - k[2][0]) * W, (k[1][1] - k[2][1]) * H);
-      const raio = Math.max(or * .86, om * .36, H * .015), x = (k[1][0] + k[2][0]) / 2 * W, y = (k[1][1] + k[2][1]) / 2 * H - raio * .06;
+      const raio = Math.max(or * .62, om * .26, H * .012), ra = raio * 1.16, x = (k[1][0] + k[2][0]) / 2 * W, y = (k[1][1] + k[2][1]) / 2 * H + raio * .14;
       cv.width = cv.height = 128;
       const c = cv.getContext('2d'); c.fillStyle = pele || '#7a4a2e'; c.fillRect(0, 0, 128, 128);
-      c.drawImage(foto, x - raio, y - raio, raio * 2, raio * 2, 0, 0, 128, 128);
+      c.drawImage(foto, x - raio, y - ra, raio * 2, ra * 2, 0, 0, 128, 128);
       // de costas, de lado ou cortada pela borda: segue sem fotografia e a TV desenha uma cara com a cor da pele
       const boa = k[0][2] > .45 && Math.max(k[1][2], k[2][2]) > .4 && or > r.tor * H * .12 && x - raio * .7 > 0 && x + raio * .7 < W && y - raio * .7 > 0 && y + raio * .7 < H;
       const j = boa ? cv.toDataURL('image/jpeg', .74) : '';
