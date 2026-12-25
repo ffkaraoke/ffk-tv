@@ -5,7 +5,7 @@
   var U = 64, D = null, IM = {}, SELF = new WeakMap();
   /* até onde desce o chapéu, capacete ou bico, que fica por cima da selfie */
   var ABA = { barrigudo: 1.98, viking: 2.18, zulu: 1.98, cozinheiro: 2.0, policia: 1.98, pirata: 2.08, galinha: 2.2, palhaco: 1.76, rei: 1.95, bailarina: 1.5 };
-  fetch('corpos/corpos.json?v=4').then(function (r) { return r.json(); }).then(function (j) { D = j; Object.keys(j).forEach(function (k) { var i = new Image(); i.onload = function () { IM[k] = i; }; i.src = 'corpos/' + k + '.webp?v=4'; }); }).catch(function () { });
+  fetch('corpos/corpos.json?v=5').then(function (r) { return r.json(); }).then(function (j) { D = j; Object.keys(j).forEach(function (k) { var i = new Image(); i.onload = function () { IM[k] = i; }; i.src = 'corpos/' + k + '.webp?v=5'; }); }).catch(function () { });
   function lim(v, a, b) { return v < a ? a : v > b ? b : v; }
   function med(a, b) { return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }
   function parte(c, im, q) { if (q) c.drawImage(im, q[0], q[1], q[2], q[3], q[4] / U, q[5] / U, q[2] / U, q[3] / U); }

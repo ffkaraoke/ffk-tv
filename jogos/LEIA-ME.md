@@ -12,3 +12,4 @@ Ligação TV-telefone: primeiro directa (PeerJS). Se não abrir em 4 s, por `rel
 A câmara precisa de https (o GitHub Pages já tem) ou localhost.
 
 - `corpos/` e `corpos.js`: os 15 corpos feitos com imagens, cortados em partes. `corpos.json` guarda as articulações (quadrículas de 64 px).
+- `apresentador/` e `apresentador.js`: os 12 gestos do FF e as regras que escolhem o gesto pelo texto que ele diz.
