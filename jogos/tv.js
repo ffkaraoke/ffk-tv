@@ -176,7 +176,7 @@
     function um(n) { if (!vivo() || n >= E.max) return; ab.f = 'conc'; ab.i = n; ab.t0 = agora(); S.vai(); return pausa(3.6).then(function () { if (vivo()) S.palmas(); return pausa(.6); }).then(function () { return um(n + 1); }); }
   }
   /* ---------- entre provas: tabela, "mantenham-se nos vossos lugares", logotipo e nome do próximo jogo ---------- */
-  var tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=17';
+  var tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=18';
   function mostraTabela(o, hp, topo, emp) {
     var cp = E.camp.p, g = o.slice().sort(function (a, b) { return cp[b.n] - cp[a.n]; }), lug = 0, ant = -1, eu;
     eu = tb = { f: 'tabela', cena: cenaAgora(agora()), t0: agora(), n: E.camp.i, h: E.camp.h.slice(), l: g.map(function (j, i) { if (cp[j.n] !== ant) { lug = i + 1; ant = cp[j.n]; } return { n: j.n, nome: j.nome, cor: j.cor, lug: lug, tot: cp[j.n], mais: hp[j.n] }; }) };
@@ -233,22 +233,26 @@
     function cobre(z) { k = Math.max(w / im.width, h / im.height) * z * (o.z || 1); sw = im.width * k; sh = im.height * k; c.drawImage(im, x - (sw - w) * o.x, y - (sh - h) * Math.min(1, Math.max(0, o.y + (pan || 0))), sw, sh); }
     cobre(zm); c.restore();
   }
-  /* a fotografia do que ele está a dizer enche o ecrã; com várias, passam uma a uma. Imagens ao alto ficam do lado livre */
-  function fundoFoto(f, q, t, dir) {
-    var l = Fotos.de(ab.l, ab.n), dur = Math.max(3, f[0].length * .07) + (Math.abs(ab.x - ab.de) > .3 ? .4 : 0), o = l.length ? l[Math.min(l.length - 1, Math.floor(q / dur * l.length))] : null, g;
-    if (o !== ab.fo) { ab.fa = ab.fo; ab.fo = o; ab.ft = t; } var a = Math.min(1, (t - (ab.ft || 0)) / .5);
-    function uma(o, al) { if (!o || al <= 0) return; var im = o.im, r = im.width / im.height, z = t - ab.ti, k, w, h; c.save(); c.globalAlpha = al; foto(o, 0, 0, W, H, 1.06 + .035 * Math.sin(z * .31), Math.sin(z * .4) * .25); if (r < 1.1) { c.fillStyle = 'rgba(18,6,12,.62)'; c.fillRect(0, 0, W, H); h = H * .54; k = h / im.height; w = im.width * k; c.drawImage(im, W * (dir ? .35 : .65) - w / 2, H * .035, w, h); } c.restore(); }
-    if (a < 1) uma(ab.fa, 1); uma(o, a); if (o) { g = c.createLinearGradient(0, H * .7, 0, H); g.addColorStop(0, 'rgba(18,6,12,0)'); g.addColorStop(1, 'rgba(18,6,12,.6)'); c.fillStyle = g; c.fillRect(0, H * .7, W, H * .3); }
+  /* a fotografia do que ele está a dizer aparece numa tela à parte, montada no local do lado contrário ao FF; o cenário fica sempre à vista.
+     Com várias fotografias, passam uma a uma */
+  function telaFoto(f, q, t, dir, e) {
+    var l = Fotos.de(ab.l, ab.n), dur = Math.max(3, f[0].length * .07) + (Math.abs(ab.x - ab.de) > .3 ? .4 : 0), o = l.length ? l[Math.min(l.length - 1, Math.floor(q / dur * l.length))] : null, a, w = W * .46, h = H * .5, x = dir ? W * .09 : W * .45, y = H * .05, b = H * .014, cr, m;
+    if (o !== ab.fo) { ab.fa = ab.fo; ab.fo = o; ab.ft = t; } if (!o || e <= 0) return; a = Math.min(1, (t - (ab.ft || 0)) / .45);
+    function uma(o, al) { if (!o) return; var im = o.im, z = t - ab.ti, k, pw; c.save(); c.globalAlpha = al * e; c.beginPath(); c.rect(x, y, w, h); c.clip(); foto(o, x, y, w, h, 1.05 + .03 * Math.sin(z * .31), Math.sin(z * .4) * .22); if (im.width / im.height < 1.1) { c.fillStyle = 'rgba(18,6,12,.68)'; c.fillRect(x, y, w, h); k = h * .96 / im.height; pw = im.width * k; c.drawImage(im, x + (w - pw) / 2, y + h * .02, pw, h * .96); } c.restore(); }
+    c.save(); c.globalAlpha = e; c.translate(0, (1 - e) * -H * .08); c.strokeStyle = '#2b2f36'; c.lineWidth = H * .016; c.lineCap = 'round'; [.14, .86].forEach(function (u) { c.beginPath(); c.moveTo(x + w * u, y + h); c.lineTo(x + w * u, H * .85); c.stroke(); c.beginPath(); c.moveTo(x + w * u - H * .04, H * .855); c.lineTo(x + w * u + H * .04, H * .855); c.stroke(); });
+    c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(x - b + H * .012, y - b + H * .014, w + b * 2, h + b * 2); c.fillStyle = '#17171d'; c.fillRect(x - b, y - b, w + b * 2, h + b * 2); c.strokeStyle = '#ff4f93'; c.lineWidth = H * .004; c.strokeRect(x - b, y - b, w + b * 2, h + b * 2); c.fillStyle = '#000'; c.fillRect(x, y, w, h);
+    if (a < 1) uma(ab.fa, 1); uma(o, a); c.globalAlpha = e; c.textBaseline = 'middle';
+    cr = 'Foto: ' + o.a + ' · ' + o.l; letra('600', H * .02); m = c.measureText(cr).width + H * .02; c.fillStyle = 'rgba(18,6,12,.72)'; c.fillRect(x + w - m, y + h - H * .032, m, H * .032); c.fillStyle = '#fff'; c.textAlign = 'right'; c.fillText(cr, x + w - H * .01, y + h - H * .0155);
+    if (o.v) { c.fillStyle = '#7a4a1c'; c.fillRect(x, y, H * .21, H * .044); c.fillStyle = '#fff'; c.textAlign = 'left'; escreve('Imagem antiga', x + H * .012, y + H * .023, H * .19, '800', H * .025); } c.restore();
   }
-  /* título e frase, do lado contrário ao FF, e o autor da fotografia em baixo */
+  /* título e frase, do lado contrário ao FF, por baixo da tela */
   function cartao(x, y, w, f, e, dir, N) {
-    var i, tam = H * .041, lt, lh, a, topo = H * .092, o = ab.fo, cr; c.save(); c.globalAlpha = e; c.translate((dir ? -1 : 1) * W * .06 * (1 - e), 0); lt = linhas(f[0], w - H * .06, tam).slice(0, 3); lh = lt.length * tam * 1.26 + tam * .8; y -= topo + lh; // y é o fundo do cartão: em baixo, para não tapar as caras de quem passa
+    var i, tam = H * .041, lt, lh, topo = H * .092; c.save(); c.globalAlpha = e; c.translate((dir ? -1 : 1) * W * .06 * (1 - e), 0); lt = linhas(f[0], w - H * .06, tam).slice(0, 3); lh = lt.length * tam * 1.26 + tam * .8; y -= topo + lh; // y é o fundo do cartão: em baixo, para não tapar as caras de quem passa
     c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(x + H * .01, y + H * .012, w, topo + lh); c.fillStyle = '#12060c'; c.fillRect(x, y, w, topo); c.fillStyle = '#ff4f93'; c.fillRect(x, y, w, H * .01); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = '#FFD400'; escreve(f[1], x + H * .03, y + topo * .56, w - H * .06 - N * H * .026, '900', H * .054);
     for (i = 0; i < N; i++) { c.fillStyle = i === ab.n ? '#FFD400' : i < ab.n ? '#fff' : 'rgba(255,255,255,.35)'; C.circ(c, x + w - H * .025 - (N - 1 - i) * H * .024, y + topo * .56, H * (i === ab.n ? .009 : .006)); }
     c.fillStyle = '#fff'; c.fillRect(x, y + topo, w, lh); C.poli(c, dir ? [[x + w - 1, y + topo + lh * .25], [x + w + H * .04, y + topo + lh * .6], [x + w - 1, y + topo + lh * .65]] : [[x + 1, y + topo + lh * .25], [x - H * .04, y + topo + lh * .6], [x + 1, y + topo + lh * .65]]);
     c.fillStyle = '#1a0a10'; c.textBaseline = 'top'; letra('700', tam); lt.forEach(function (z, i) { c.fillText(z, x + H * .03, y + topo + tam * .5 + i * tam * 1.26); });
-    if (o && o.v) { c.fillStyle = '#7a4a1c'; c.fillRect(x, y - H * .044, H * .21, H * .044); c.fillStyle = '#fff'; c.textBaseline = 'middle'; escreve('Imagem antiga', x + H * .012, y - H * .021, H * .19, '800', H * .025); } c.restore();
-    if (o) { cr = 'Foto: ' + o.a + ' · ' + o.l; letra('600', H * .02); a = c.measureText(cr).width + H * .02; c.fillStyle = 'rgba(18,6,12,.7)'; c.fillRect(0, H * .966, a, H * .034); c.fillStyle = '#fff'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(cr, H * .01, H * .984); }
+    c.restore();
   }
   function pintaAbertura(t) {
     var d = Lugares.def[ab.l], q = t - ab.t0, i, x, s, P, e; function ff(x, y, h, g, pe, ar) { Apresentador.desenha(c, x, y, h, t, { busto: !pe, ar: ar, fala: false, texto: '', em: 0, gesto: g, ri: g === 'saudacao' }); }
@@ -257,10 +261,8 @@
     if (ab.f === 'chega') Lugares.chegada(c, W, H, ab.ch, q, t, ff, function (x, y, h, g, ar) { var k = h / (1 + Apresentador.PE); ff(x, y - k * Apresentador.PE, k, g, true, ar); }, { ajudante: ab.aj });
     if (ab.f === 'info') { // a história do lugar: o fundo passeia devagar e cada facto tem o seu título
       var u = t - ab.ti, zz = 1.13 + .05 * Math.sin(u * .23), tx = W * .06 * Math.sin(u * .19), ty = H * .045 * Math.sin(u * .27), N = d.i.length; c.drawImage(C.fundo(ab.l, W, H), W / 2 - W * zz / 2 + tx, H / 2 - H * zz / 2 + ty, W * zz, H * zz);
-      fundoFoto(d.i[ab.n], q, t, ab.x > .5);
       if (Passam.antigo(ab.l, ab.n)) { ab.sep = Math.min(1, (ab.sep || 0) + .03); } else ab.sep = Math.max(0, (ab.sep || 0) - .03); if (ab.sep) { c.fillStyle = 'rgba(112,66,20,' + .38 * ab.sep + ')'; c.fillRect(0, 0, W, H); }
-      ab.pas = Passam.pinta(c, W, H, ab.pas, t);
-      var A = anda(ab.de, ab.x, q, Math.abs(ab.x - ab.de) * 3.7), dir = ab.x > .5, vz = dir ? 'hidden' : '', muda = Math.abs(ab.x - ab.de) > .3; e = Math.min(1, Math.max(0, q - (muda ? 1.5 : 0)) * 2.6); e = 1 - Math.pow(1 - e, 3); 
+      var A = anda(ab.de, ab.x, q, Math.abs(ab.x - ab.de) * 3.7), dir = ab.x > .5, vz = dir ? 'hidden' : '', muda = Math.abs(ab.x - ab.de) > .3; e = Math.min(1, Math.max(0, q - (muda ? 1.5 : 0)) * 2.6); e = 1 - Math.pow(1 - e, 3); telaFoto(d.i[ab.n], q, t, dir, e); ab.pas = Passam.pinta(c, W, H, ab.pas, t);
       ffPe(W * A[0], H * .885, H * .71, t, null, A[1]); if (e > 0) cartao(dir ? W * .05 : W * .41, dir ? H * .945 : H * .865, W * .54, d.i[ab.n], e, dir, N); if ($('rel').style.visibility !== vz) $('rel').style.visibility = vz;
     } else if (ab.f === 'fala' && $('rel').style.visibility) $('rel').style.visibility = '';
     if (ab.f === 'fala') { // já está no sítio onde o deixaram; no fim da história volta ao meio e a câmara aproxima-se
@@ -564,7 +566,7 @@
   /* câmara do próprio computador (ou webcam ligada à TV) */
   $('bLocal').onclick = function () {
     var er = $('erL'), b = this; b.disabled = true; er.textContent = 'A ligar a câmara…';
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=17'; s.onerror = function () { falha('mod'); };
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=18'; s.onerror = function () { falha('mod'); };
     function falha(e) { b.disabled = false; er.textContent = e && e.name === 'NotAllowedError' ? 'A câmara está bloqueada. Autorize-a no navegador e tente de novo.' : e && (e.name === 'NotFoundError' || e.message === 'sem-camara') ? 'Este aparelho não tem câmara. Use o telefone.' : 'Não foi possível usar a câmara aqui. Use o telefone.'; }
     function segue() { FFDet.abrirCamara('user').then(function (st) { var v = $('cam'); v.srcObject = st; return v.play().then(function () { er.textContent = 'A carregar o reconhecimento de pessoas… (só demora na primeira vez)'; return FFDet.criar({ video: v, max: E.max, motor: param('motor') || undefined, aoVer: aoPoses }); }); }).then(function (d) { local = d; window.__det = d; fase('sala'); pintaSala(); ola(); }).catch(falha); }
     if (window.FFDet) segue(); else { addEventListener('ffdet', segue, { once: true }); document.head.appendChild(s); }
