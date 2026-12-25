@@ -61,7 +61,7 @@ input#cod{font-size:30px;letter-spacing:8px;text-transform:uppercase;text-align:
  <p style="font-size:14px;margin-top:12px">A foto e a voz seguem só para esta TV e apagam-se quando ela fechar o jogo.</p></div>
 
 <div class="v" id="vEu"><h1 id="eT"></h1><div class="rk" style="font-size:18px"><div><span>O seu corpo</span><span id="eF"></span></div><div style="color:#fff;font-weight:400;font-size:17px"><span>O seu lugar</span><span id="eL"></span></div></div>
- <button class="b2" id="eS">Sortear outro corpo</button><button class="b2" id="eM">Mudar nome ou selfie</button><button class="b2" id="eX">Sair do concurso</button><button class="b2" id="eA" style="display:none">Voltar ao comando</button><div id="rk2" style="margin-top:14px"></div></div>
+ <button class="b2" id="eM">Mudar nome ou selfie</button><button class="b2" id="eX">Sair do concurso</button><button class="b2" id="eA" style="display:none">Voltar ao comando</button><div id="rk2" style="margin-top:14px"></div></div>
 
 <div class="v" id="vCam">
 <div class="palco" id="palco">
@@ -83,7 +83,6 @@ input#cod{font-size:30px;letter-spacing:8px;text-transform:uppercase;text-align:
  <div class="dois"><div><div class="rot">Boneco</div><select id="sE" aria-label="Boneco"><option value="fantasia">Personagens sorteadas</option><option value="rosto">Eu (cara e roupa)</option><option value="boneco">Boneco</option><option value="risco">Risco de luz</option><option value="sombra">Sombra</option></select></div>
  <div><div class="rot">Cenário</div><select id="sC" aria-label="Cenário"><option value="auto">Muda sozinho</option><option value="palco">Palco</option><option value="praia">Praia</option><option value="rua">Rua em festa</option><option value="ceu">Céu</option><option value="espaco">Espaço</option><option value="pedreira">Pedreira</option><option value="camara">Câmara real</option></select></div></div>
  <div class="dois"><div><div class="rot">Contas</div><select id="sN" aria-label="Dificuldade das contas"><option value="1">Fáceis</option><option value="2">Médias</option><option value="3">Difíceis</option></select></div><div><div class="rot">FF explica os passos</div><select id="sX" aria-label="Explicação"><option value="1">Sim</option><option value="0">Não</option></select></div></div>
- <button class="b2" id="bSor">Sortear corpos de todos</button>
  <div class="rot">Tempo da dança</div><div class="num" id="tmp"></div>
  <div class="rot">Música (toca em todos os jogos): <span id="mAt" style="color:#fff"></span></div><div id="pl"></div><button class="b2" id="bMt" style="margin:0 0 10px">Usar uma música deste telefone</button><input id="fMt" type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav" style="display:none"><div id="mt"></div><input id="mq" placeholder="Procurar música ou artista" autocomplete="off" aria-label="Procurar música"><div id="lm"></div>
  <div class="rot">Inscritos: <span id="nI" style="color:#fff"></span></div><p style="font-size:15px;margin:0">Cada um lê o QR da TV e inscreve-se. Quem não tem telemóvel pode ter o nome escrito aqui em baixo.</p><div id="tg"></div>
@@ -91,8 +90,8 @@ input#cod{font-size:30px;letter-spacing:8px;text-transform:uppercase;text-align:
 </div>
 <div class="er" id="er" role="status"></div>
 </div>
-<script src="lib/peerjs.min.js"></script><script src="lib/firebase-db.min.js"></script><script src="relevo.js?v=5"></script><script src="musicas.js?v=5"></script>
-<script>window.Cen={poli(){}};window.Motor={};window.Som={};</script><script src="jogos.js?v=5"></script><script src="jogos2.js?v=5"></script>
+<script src="lib/peerjs.min.js"></script><script src="lib/firebase-db.min.js"></script><script src="relevo.js?v=6"></script><script src="musicas.js?v=6"></script>
+<script>window.Cen={poli(){}};window.Motor={};window.Som={};</script><script src="jogos.js?v=6"></script><script src="jogos2.js?v=6"></script>
 <script>
 (function(){'use strict';
 const $=i=>document.getElementById(i),P=new URLSearchParams(location.search);
@@ -135,7 +134,7 @@ function video(){if(cham){cham.close();cham=null}if(querVideo&&fluxo&&con&&con.o
 async function abrir(){
   $('est').textContent='A abrir a câmara…';
   if(fluxo)fluxo.getTracks().forEach(t=>t.stop());
-  try{if(!window.FFDet){await new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='detetor.js?v=5';s.onerror=mau;addEventListener('ffdet',ok,{once:true});document.head.appendChild(s)})}
+  try{if(!window.FFDet){await new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='detetor.js?v=6';s.onerror=mau;addEventListener('ffdet',ok,{once:true});document.head.appendChild(s)})}
     fluxo=await FFDet.abrirCamara(lado,lente);$('vd').srcObject=fluxo;await $('vd').play();$('vd').style.transform=lado==='user'?'scaleX(-1)':'';
     if(!det){$('est').textContent='A preparar o reconhecimento… (só demora na primeira vez)';det=await FFDet.criar({video:$('vd'),max,motor:P.get('motor')||undefined,aoVer:aoVer,aoGirar:()=>{posicao();video()}})}
     cam=true;if(con&&con.open)anuncia();acordado();posicao();FFDet.lentes().then(l=>{$('bLente').style.display=lado!=='user'&&l.length>1?'':'none'})
@@ -187,7 +186,7 @@ function pinta(){ if(!st)return;$('bAdm').disabled=st.adm&&!adm;$('admS').textCo
   const tg=$('tg');tg.innerHTML='';st.insc.forEach((v,i)=>{if(!v)return;const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('button');d.className='tag';a.textContent=(i+1)+'. '+st.nomes[i];b.textContent='Tirar';b.onclick=()=>cmd('tira',i);d.append(a,b);tg.appendChild(d)});$('nI').textContent=st.insc.filter(Boolean).length+' de '+max
   for(const r of [$('rk'),$('rk2')]){r.innerHTML='';if(st.rank){r.className='rk';st.rank.forEach((q,i)=>{const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');a.textContent=(i+1)+'.º '+q[0];b.textContent=q[1];d.append(a,b);r.appendChild(d)})}else r.className=''}
 }
-$('sE').onchange=e=>cmd('estilo',e.target.value);$('sC').onchange=e=>cmd('cena',e.target.value);$('sN').onchange=e=>cmd('nivel',+e.target.value);$('sX').onchange=e=>cmd('expl',e.target.value==='1');$('bSor').onclick=()=>cmd('sortear');$('bCamp').onclick=()=>cmd('camp');
+$('sE').onchange=e=>cmd('estilo',e.target.value);$('sC').onchange=e=>cmd('cena',e.target.value);$('sN').onchange=e=>cmd('nivel',+e.target.value);$('sX').onchange=e=>cmd('expl',e.target.value==='1');$('bCamp').onclick=()=>cmd('camp');
 function linMus(k,t,a,fim){const d=document.createElement('div'),b=document.createElement('button'),p=document.createElement('button');d.className='lmu';b.textContent=t;if(a){const s=document.createElement('small');s.textContent=a;b.appendChild(s)}b.onclick=()=>{cmd('mus',k);if(fim)fim()};p.textContent='+ Playlist';p.className='mais';p.onclick=()=>{cmd('plmais',k);p.textContent='Junta';setTimeout(()=>p.textContent='+ Playlist',900)};d.append(b,p);return d}
 let tm=0;$('mq').oninput=()=>{clearTimeout(tm);tm=setTimeout(lista,250)};
 function lista(){const q=$('mq').value;Musicas.procurar(q).then(l=>{if(q!==$('mq').value)return;const o=$('lm');o.innerHTML='';if(!l.length)o.textContent='Nada encontrado. Tente só uma parte do nome.';l.slice(0,q?20:5).forEach(m=>o.appendChild(linMus(m.k,m.t,m.a,()=>{$('mq').value='';lista()})))})}
@@ -215,7 +214,7 @@ async function selfie(){$('iC').style.display='none';foto='';$('iT').textContent
 function largaSf(){if(sf)sf.getTracks().forEach(t=>t.stop());sf=null;$('iV').srcObject=null}
 /* só o rosto: a foto enche a cara toda do boneco */
 let rostoP=null;
-function comRosto(){if(!rostoP)rostoP=new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='rosto.js?v=5';s.onerror=()=>{rostoP=null;mau()};addEventListener('ffrosto',()=>FFRosto.preparar().then(ok,mau),{once:true});document.head.appendChild(s)});return rostoP}
+function comRosto(){if(!rostoP)rostoP=new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='rosto.js?v=6';s.onerror=()=>{rostoP=null;mau()};addEventListener('ffrosto',()=>FFRosto.preparar().then(ok,mau),{once:true});document.head.appendChild(s)});return rostoP}
 async function guardaFoto(src,w,h){const c=$('iC'),x=c.getContext('2d'),l=Math.min(w,h),k=Math.min(1,900/Math.max(w,h)),f=document.createElement('canvas');f.width=Math.round(w*k);f.height=Math.round(h*k);f.getContext('2d').drawImage(src,0,0,f.width,f.height);
   x.drawImage(src,(w-l)/2,(h-l)/2,l,l,0,0,200,200);c.style.display='block';$('iT').disabled=true;$('iT').textContent='A procurar a cara…';let r=null,sem=false;
   try{await Promise.race([comRosto(),new Promise((_,m)=>setTimeout(m,25000))]);r=await FFRosto.recortar(f);sem=!r}catch(e){}
@@ -231,7 +230,7 @@ $('iG').onclick=async()=>{if(gravar)return;gravar=true;const b=$('iG');try{const
   b.textContent='Diga o seu nome agora…';g.start();setTimeout(()=>g.stop(),2000)}catch(e){gravar=false;b.textContent='Microfone bloqueado. Pode seguir sem gravar'}};
 $('iE').onclick=()=>{const n=$('iN').value.trim();if(!n){er('Escreva o seu nome.');$('iN').focus();return}if(!foto&&!(minha&&minha.j)){er('Falta a selfie. Carregue em «Tirar a selfie».');return}if(!con||!con.open){er('Ainda sem ligação à TV. Espere um momento.');return}
   minha={t:'insc',uid,nome:n,j:foto||minha.j};largaSf();er('A enviar…');manda(minha);if(som)setTimeout(()=>manda({t:'somnome',uid,som}),150);acordado()};
-$('eS').onclick=()=>manda({t:'meufato'});$('eX').onclick=()=>{manda({t:'sair'});minha=null;foto='';if(adm)ver(...ADMV());else{papel='';ver('vEsc')}};
+$('eX').onclick=()=>{manda({t:'sair'});minha=null;foto='';if(adm)ver(...ADMV());else{papel='';ver('vEsc')}};
 $('dR').onclick=()=>{if(st&&st.fase==='fim')cmd('sala');cmd('registar')};$('dC').onclick=()=>{if(st&&st.fase==='fim')cmd('sala');cmd('posicionar')};$('bVira').onclick=async()=>{if(aVirar)return;aVirar=true;lente='';lado=lado==='user'?'environment':'user';await abrir();aVirar=false};
 $('bCod').onclick=()=>{cod=$('cod').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(cod.length!==6){er('O código tem 6 letras ou números.');return}er('');ligar()};$('cod').onkeydown=e=>{if(e.key==='Enter')$('bCod').click()};
 numeros();$('pes2').style.display='';
