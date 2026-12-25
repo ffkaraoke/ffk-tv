@@ -21,3 +21,7 @@ A câmara precisa de https (o GitHub Pages já tem) ou localhost.
 Boca e olhos do FF: `apresentador/c_geral.webp` e mais três folhas (9 bocas e 6 pares de olhos) e `caras.json` (onde encaixam). A boca é escolhida em `Som.boca`, pela letra que está a ser dita e pelo volume da voz.
 
 Cada lugar tem em `i` a lista de factos `[frase, título]` (mais de 30 segundos de voz por lugar). Frases novas têm de ser gravadas em `voz/`. O FF muda de lado de dois em dois factos, a andar (`pernas.webp`, `caminha` em `apresentador.js`).
+
+## Entre provas
+
+`mostraTabela` em `tv.js` (fase `tabela`): tabela de pontos, "Mantenham-se nos vossos lugares…", logotipo a crescer do centro e nome do próximo jogo. Andar de lado: `anda0..3.webp` (tronco) e `pernas.webp` (perna articulada); risos: `ri*.webp` e `gargalhada.webp`.

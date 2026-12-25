@@ -90,8 +90,8 @@ input#cod{font-size:30px;letter-spacing:8px;text-transform:uppercase;text-align:
 </div>
 <div class="er" id="er" role="status"></div>
 </div>
-<script src="lib/peerjs.min.js"></script><script src="lib/firebase-db.min.js"></script><script src="relevo.js?v=9"></script><script src="musicas.js?v=9"></script>
-<script>window.Cen={poli(){}};window.Motor={};window.Som={};</script><script src="jogos.js?v=9"></script><script src="jogos2.js?v=9"></script>
+<script src="lib/peerjs.min.js"></script><script src="lib/firebase-db.min.js"></script><script src="relevo.js?v=10"></script><script src="musicas.js?v=10"></script>
+<script>window.Cen={poli(){}};window.Motor={};window.Som={};</script><script src="jogos.js?v=10"></script><script src="jogos2.js?v=10"></script>
 <script>
 (function(){'use strict';
 const $=i=>document.getElementById(i),P=new URLSearchParams(location.search);
@@ -134,7 +134,7 @@ function video(){if(cham){cham.close();cham=null}if(querVideo&&fluxo&&con&&con.o
 async function abrir(){
   $('est').textContent='A abrir a câmara…';
   if(fluxo)fluxo.getTracks().forEach(t=>t.stop());
-  try{if(!window.FFDet){await new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='detetor.js?v=9';s.onerror=mau;addEventListener('ffdet',ok,{once:true});document.head.appendChild(s)})}
+  try{if(!window.FFDet){await new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='detetor.js?v=10';s.onerror=mau;addEventListener('ffdet',ok,{once:true});document.head.appendChild(s)})}
     fluxo=await FFDet.abrirCamara(lado,lente);$('vd').srcObject=fluxo;await $('vd').play();$('vd').style.transform=lado==='user'?'scaleX(-1)':'';
     if(!det){$('est').textContent='A preparar o reconhecimento… (só demora na primeira vez)';det=await FFDet.criar({video:$('vd'),max,motor:P.get('motor')||undefined,aoVer:aoVer,aoGirar:()=>{posicao();video()}})}
     cam=true;if(con&&con.open)anuncia();acordado();posicao();FFDet.lentes().then(l=>{$('bLente').style.display=lado!=='user'&&l.length>1?'':'none'})
@@ -174,9 +174,9 @@ const ADMV=()=>cam||fluxo?['vCam','vPan']:['vPan'];
 function eu2(m){er('');$('eT').textContent=m.nome+', está no concurso!';$('eF').textContent=m.fato;$('eL').textContent=(m.n+1)+'.º a contar da esquerda, na TV';$('eF').style.color=m.cor;$('eA').style.display=adm?'':'none';if($('vIns').classList.contains('on')||!adm)ver('vEu')}
 function pinta(){ if(!st)return;$('bAdm').disabled=st.adm&&!adm;$('admS').textContent=st.adm&&!adm?'Já há um ADM ligado a esta TV.':'Escolhe quantos concorrem e os jogos. Depois fica fixo, a filmar.';
   if(st.max!==max&&st.max>=2&&st.max<=6){max=st.max;if(det)det.maximo(max)}numeros();$('pes2').style.display=cam||fluxo?'none':'';
-  const jogar=st.fase==='abertura'||st.fase==='registo'||st.fase==='explica'||st.fase==='foco'||st.fase==='jogo'||st.fase==='rufo';
+  const jogar=st.fase==='abertura'||st.fase==='tabela'||st.fase==='registo'||st.fase==='explica'||st.fase==='foco'||st.fase==='jogo'||st.fase==='rufo';
   $('bGo').textContent=!st.cam?'À espera da câmara…':jogar?'Parar':st.fase==='fim'?(!st.camp?'Outra vez':st.camp<5?'Próxima prova':'Terminar'):'Começar este jogo';$('bGo').disabled=!st.cam;$('bGo').onclick=()=>cmd(jogar?'parar':'comecar');
-  $('bAbe').style.display=st.cam&&st.fase==='sala'?'':'none';$('bCamp').style.display=st.cam&&st.fase==='sala'?'':'none';$('bEuT').style.display=jogar?'none':'';$('bEuT').textContent=minha?'Ver a minha inscrição':'Também quero jogar: inscrever-me';$('bAssim').style.display=st.falta||st.fase==='abertura'||st.fase==='explica'||st.fase==='registo'?'':'none';$('bAssim').textContent=st.fase==='abertura'?'Saltar a apresentação':st.fase==='registo'?'Saltar esta pessoa':st.fase==='explica'?'Saltar a explicação':st.vez?'Saltar '+st.vez:'Jogar com os que estão';$('bAssim').onclick=()=>cmd(st.fase==='abertura'||st.fase==='explica'||st.fase==='registo'?'saltar':'assim')?'':'none';$('esc').style.display=jogar?'none':'';$('passoPos').style.display=jogar?'none':'';$('dR').style.display=$('dC').style.display=jogar?'none':'';$('dG').style.display=st.cam?'':'none';$('dG').textContent=jogar?'Parar':st.fase==='fim'?(st.camp?'Continuar':'Outra vez'):'Começar o jogo';$('dG').onclick=()=>cmd(jogar?'parar':'comecar');
+  $('bAbe').style.display=st.cam&&st.fase==='sala'?'':'none';$('bCamp').style.display=st.cam&&st.fase==='sala'?'':'none';$('bEuT').style.display=jogar?'none':'';$('bEuT').textContent=minha?'Ver a minha inscrição':'Também quero jogar: inscrever-me';$('bAssim').style.display=st.falta||st.fase==='abertura'||st.fase==='tabela'||st.fase==='explica'||st.fase==='registo'?'':'none';$('bAssim').textContent=st.fase==='abertura'?'Saltar a apresentação':st.fase==='tabela'?'Saltar para o próximo jogo':st.fase==='registo'?'Saltar esta pessoa':st.fase==='explica'?'Saltar a explicação':st.vez?'Saltar '+st.vez:'Jogar com os que estão';$('bAssim').onclick=()=>cmd(st.fase==='abertura'||st.fase==='tabela'||st.fase==='explica'||st.fase==='registo'?'saltar':'assim')?'':'none';$('esc').style.display=jogar?'none':'';$('passoPos').style.display=jogar?'none':'';$('dR').style.display=$('dC').style.display=jogar?'none':'';$('dG').style.display=st.cam?'':'none';$('dG').textContent=jogar?'Parar':st.fase==='fim'?(st.camp?'Continuar':'Outra vez'):'Começar o jogo';$('dG').onclick=()=>cmd(jogar?'parar':'comecar');
   const ct=$('ct');ct.innerHTML='';Jogos.cats.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.t;b.className=i===st.cat?'on':'';b.onclick=()=>{if(st.fase==='fim')cmd('sala');cmd('cat',i)};ct.appendChild(b)});
   const j=$('jg');j.innerHTML='';for(const k of Jogos.cats[st.cat].js){const b=document.createElement('button');b.textContent=Jogos.def[k].nome;b.className=k===st.jogo?'on':'';b.onclick=()=>{if(st.fase==='fim')cmd('sala');cmd('jogo',k)};j.appendChild(b)}
   const t=$('tmp');t.innerHTML='';for(const n of [60,120,180]){const b=document.createElement('button');b.textContent=n/60+' min';b.className=n===st.dur?'on':'';b.onclick=()=>cmd('dur',n);t.appendChild(b)}
@@ -214,7 +214,7 @@ async function selfie(){$('iC').style.display='none';foto='';$('iT').textContent
 function largaSf(){if(sf)sf.getTracks().forEach(t=>t.stop());sf=null;$('iV').srcObject=null}
 /* só o rosto: a foto enche a cara toda do boneco */
 let rostoP=null;
-function comRosto(){if(!rostoP)rostoP=new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='rosto.js?v=9';s.onerror=()=>{rostoP=null;mau()};addEventListener('ffrosto',()=>FFRosto.preparar().then(ok,mau),{once:true});document.head.appendChild(s)});return rostoP}
+function comRosto(){if(!rostoP)rostoP=new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='rosto.js?v=10';s.onerror=()=>{rostoP=null;mau()};addEventListener('ffrosto',()=>FFRosto.preparar().then(ok,mau),{once:true});document.head.appendChild(s)});return rostoP}
 async function guardaFoto(src,w,h){const c=$('iC'),x=c.getContext('2d'),l=Math.min(w,h),k=Math.min(1,900/Math.max(w,h)),f=document.createElement('canvas');f.width=Math.round(w*k);f.height=Math.round(h*k);f.getContext('2d').drawImage(src,0,0,f.width,f.height);
   x.drawImage(src,(w-l)/2,(h-l)/2,l,l,0,0,200,200);c.style.display='block';$('iT').disabled=true;$('iT').textContent='A procurar a cara…';let r=null,sem=false;
   try{await Promise.race([comRosto(),new Promise((_,m)=>setTimeout(m,25000))]);r=await FFRosto.recortar(f);sem=!r}catch(e){}
