@@ -2,9 +2,9 @@
 (function (G) {
   'use strict';
   var N = 'saudacao explicando apresentando ouvindo pensativo entusiasmado surpreso convidando silencio contando duvida agradecimento falar aponta risinho ri_mao ri ri_aponta ri_barriga gargalhada ri_joelho anda0 anda1 anda2 anda3'.split(' '), IM = {}, CARAS = {}, AT = {}, pisca = 0, olhar = -1, tOlhar = 0, atual = 'falar', antes = '', tM = -9;
-  N.forEach(function (n) { var i = new Image(); i.onload = function () { IM[n] = i; }; i.src = 'apresentador/' + n + '.webp?v=18'; });
+  N.forEach(function (n) { var i = new Image(); i.onload = function () { IM[n] = i; }; i.src = 'apresentador/' + n + '.webp?v=19'; });
   /* cara falante: 9 bocas e 6 pares de olhos, já encaixados em cada gesto (c_geral.webp serve os gestos que têm a cabeça no mesmo sítio) */
-  fetch('apresentador/caras.json?v=18').then(function (r) { return r.json(); }).then(function (j) { CARAS = j; ['geral', 'ouvindo', 'surpreso', 'contando', 'anda0', 'anda1', 'anda2', 'anda3'].forEach(function (n) { var i = new Image(); i.onload = function () { AT[n] = i; }; i.src = 'apresentador/c_' + n + '.webp?v=18'; }); }).catch(function () { });
+  fetch('apresentador/caras.json?v=19').then(function (r) { return r.json(); }).then(function (j) { CARAS = j; ['geral', 'ouvindo', 'surpreso', 'contando', 'anda0', 'anda1', 'anda2', 'anda3'].forEach(function (n) { var i = new Image(); i.onload = function () { AT[n] = i; }; i.src = 'apresentador/c_' + n + '.webp?v=19'; }); }).catch(function () { });
   function cara(c, n, w, h, t, o) {
     var d = CARAS[n], im = d && AT[d.a], k = h / 480, b = o.fala ? G.Som.boca(o.texto, t - o.em) : o.ri ? 8 : -1, e = -1, B, O; if (!d || !im) return; B = d.b; O = d.o;
     if (t > pisca) pisca = t + 2.2 + Math.random() * 2.8; var f = pisca - t; if (f < .19) e = f > .14 || f < .05 ? 0 : 1; // piscar
@@ -41,7 +41,7 @@
   }
   /* pernas a caminhar: d = 1 para a direita, -1 para a esquerda; f = fase do passo.
      A perna dobra na anca, no joelho e no tornozelo; caminha() devolve quanto o corpo desce para o pé de apoio tocar no chão */
-  var PER = new Image(); PER.src = 'apresentador/pernas.webp?v=18';
+  var PER = new Image(); PER.src = 'apresentador/pernas.webp?v=19';
   function passo(f) { var a = Math.sin(f) * .42, co = Math.cos(f), si = Math.sin(f), s = a - Math.max(0, co) * .85 - .05, z = co < 0 ? .2 * Math.pow(Math.max(0, si), 3) - .27 * Math.pow(Math.max(0, -si), 3) : s * .6, y = 427 + 124 * Math.cos(a) + 107 * Math.cos(s); return { a: a, s: s, z: z, y: y + Math.max(-86 * -Math.sin(z) * -1 + 50 * Math.cos(z), 12 * Math.sin(z) + 55 * Math.cos(z)) }; }
   function perna(c, q, longe) {
     var y0 = longe ? 290 : 0; c.save(); c.translate(320 + (longe ? -10 : 8), 427); c.rotate(q.a); c.save(); c.translate(0, 124); c.rotate(q.s - q.a);

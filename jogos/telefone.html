@@ -2,7 +2,7 @@
 <html lang="pt"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#12060c">
-<title>FF JOGOS · Telefone</title><link rel="icon" type="image/png" href="marca/icone-64.png?v=18"><link rel="apple-touch-icon" href="marca/icone-180.png?v=18"><link rel="manifest" href="marca/app.webmanifest"><meta name="apple-mobile-web-app-title" content="FF JOGOS">
+<title>FF JOGOS · Telefone</title><link rel="icon" type="image/png" href="marca/icone-64.png?v=19"><link rel="apple-touch-icon" href="marca/icone-180.png?v=19"><link rel="manifest" href="marca/app.webmanifest"><meta name="apple-mobile-web-app-title" content="FF JOGOS">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#12060c;color:#fff;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;font-size:17px;line-height:1.4}
@@ -42,7 +42,7 @@ input#cod{font-size:30px;letter-spacing:8px;text-transform:uppercase;text-align:
 .rk{background:#331224;border-radius:14px;padding:12px 16px;margin-bottom:12px}.rk div{display:flex;justify-content:space-between;padding:3px 0}.rk div:first-child{color:#FFD400;font-weight:800;font-size:19px}
 @media (orientation:landscape) and (max-height:520px){.vid{max-width:calc(78vh * 1.78);margin:0 auto 12px}}
 </style></head><body><div class="w">
-<div class="top"><img src="marca/logo-p.webp?v=18" alt="FF"><b>FF JOGOS</b><span id="lig"></span></div>
+<div class="top"><img src="marca/logo-p.webp?v=19" alt="FF"><b>FF JOGOS</b><span id="lig"></span></div>
 
 <div class="v" id="vCod"><h1>Escreva o código que está na TV</h1><p>Abra na TV: <b id="endTv"></b></p><input id="cod" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código da TV"><button class="go" id="bCod" style="margin-top:14px">Ligar à TV</button></div>
 
@@ -90,8 +90,8 @@ input#cod{font-size:30px;letter-spacing:8px;text-transform:uppercase;text-align:
 </div>
 <div class="er" id="er" role="status"></div>
 </div>
-<script src="lib/peerjs.min.js"></script><script src="lib/firebase-db.min.js"></script><script src="relevo.js?v=18"></script><script src="musicas.js?v=18"></script>
-<script>window.Cen={poli(){}};window.Motor={};window.Som={};</script><script src="jogos.js?v=18"></script><script src="jogos2.js?v=18"></script>
+<script src="lib/peerjs.min.js"></script><script src="lib/firebase-db.min.js"></script><script src="relevo.js?v=19"></script><script src="musicas.js?v=19"></script>
+<script>window.Cen={poli(){}};window.Motor={};window.Som={};</script><script src="jogos.js?v=19"></script><script src="jogos2.js?v=19"></script>
 <script>
 (function(){'use strict';
 const $=i=>document.getElementById(i),P=new URLSearchParams(location.search);
@@ -134,7 +134,7 @@ function video(){if(cham){cham.close();cham=null}if(querVideo&&fluxo&&con&&con.o
 async function abrir(){
   $('est').textContent='A abrir a câmara…';
   if(fluxo)fluxo.getTracks().forEach(t=>t.stop());
-  try{if(!window.FFDet){await new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='detetor.js?v=18';s.onerror=mau;addEventListener('ffdet',ok,{once:true});document.head.appendChild(s)})}
+  try{if(!window.FFDet){await new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='detetor.js?v=19';s.onerror=mau;addEventListener('ffdet',ok,{once:true});document.head.appendChild(s)})}
     fluxo=await FFDet.abrirCamara(lado,lente);$('vd').srcObject=fluxo;await $('vd').play();$('vd').style.transform=lado==='user'?'scaleX(-1)':'';
     if(!det){$('est').textContent='A preparar o reconhecimento… (só demora na primeira vez)';det=await FFDet.criar({video:$('vd'),max,motor:P.get('motor')||undefined,aoVer:aoVer,aoGirar:()=>{posicao();video()}})}
     cam=true;if(con&&con.open)anuncia();acordado();posicao();FFDet.lentes().then(l=>{$('bLente').style.display=lado!=='user'&&l.length>1?'':'none'})
@@ -214,7 +214,7 @@ async function selfie(){$('iC').style.display='none';foto='';$('iT').textContent
 function largaSf(){if(sf)sf.getTracks().forEach(t=>t.stop());sf=null;$('iV').srcObject=null}
 /* só o rosto: a foto enche a cara toda do boneco */
 let rostoP=null;
-function comRosto(){if(!rostoP)rostoP=new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='rosto.js?v=18';s.onerror=()=>{rostoP=null;mau()};addEventListener('ffrosto',()=>FFRosto.preparar().then(ok,mau),{once:true});document.head.appendChild(s)});return rostoP}
+function comRosto(){if(!rostoP)rostoP=new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='rosto.js?v=19';s.onerror=()=>{rostoP=null;mau()};addEventListener('ffrosto',()=>FFRosto.preparar().then(ok,mau),{once:true});document.head.appendChild(s)});return rostoP}
 async function guardaFoto(src,w,h){const c=$('iC'),x=c.getContext('2d'),l=Math.min(w,h),k=Math.min(1,900/Math.max(w,h)),f=document.createElement('canvas');f.width=Math.round(w*k);f.height=Math.round(h*k);f.getContext('2d').drawImage(src,0,0,f.width,f.height);
   x.drawImage(src,(w-l)/2,(h-l)/2,l,l,0,0,200,200);c.style.display='block';$('iT').disabled=true;$('iT').textContent='A procurar a cara…';let r=null,sem=false;
   try{await Promise.race([comRosto(),new Promise((_,m)=>setTimeout(m,25000))]);r=await FFRosto.recortar(f);sem=!r}catch(e){}

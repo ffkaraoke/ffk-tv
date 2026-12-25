@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#12060c">
 <title>FF JOGOS · TV</title>
-<link rel="icon" type="image/png" href="marca/icone-64.png?v=18"><link rel="apple-touch-icon" href="marca/icone-180.png?v=18"><link rel="manifest" href="marca/app.webmanifest">
+<link rel="icon" type="image/png" href="marca/icone-64.png?v=19"><link rel="apple-touch-icon" href="marca/icone-180.png?v=19"><link rel="manifest" href="marca/app.webmanifest">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#12060c;color:#fff;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;overflow:hidden}
@@ -54,7 +54,7 @@ h1{margin:0;font-size:4.4vmin;color:#ff4f93;font-weight:800;letter-spacing:.2vmi
 .ops .go{font-size:3.2vmin;font-weight:800;padding:1.1vmin 4.4vmin;margin-left:auto;margin-right:0;border-color:transparent}
 /* jogo */
 .rel{font-size:6vmin;font-weight:800;line-height:1;background:rgba(18,6,12,.86);border-radius:1.6vmin;padding:1vmin 2.2vmin;margin-right:1.6vmin;min-width:17vmin;text-align:center;font-variant-numeric:tabular-nums}
-.rel.marca{background:url(marca/logo-p.webp?v=18) center/contain no-repeat;min-width:21vmin;height:12vmin;padding:0;border-radius:0}
+.rel.marca{background:url(marca/logo-p.webp?v=19) center/contain no-repeat;min-width:21vmin;height:12vmin;padding:0;border-radius:0}
 .rel.fim{background:#d3202f}
 .pts{display:flex;flex:1;min-width:0}
 .pj{flex:1;max-width:30vmin;margin-right:1vmin;background:rgba(18,6,12,.86);border-radius:1.4vmin;padding:.8vmin 1.2vmin;border-bottom:.7vmin solid;min-width:0}
@@ -84,13 +84,14 @@ h1{margin:0;font-size:4.4vmin;color:#ff4f93;font-weight:800;letter-spacing:.2vmi
 .lmu{display:flex}.lmu button:first-child{flex:1}#lm .mais{width:auto;flex:none;margin-left:1vmin;border-color:#FFD400;color:#FFD400}
 #lm small{color:#e4cfd8;font-weight:400}
 #aviso{position:fixed;left:50%;top:15vmin;transform:translateX(-50%);background:#FFD400;color:#000;font-weight:800;font-size:2.9vmin;border-radius:99px;padding:1.3vmin 3.6vmin;display:none;z-index:9;text-align:center;max-width:90%}
+@media (max-aspect-ratio:13/10){#vLigar .top small{display:none}.qr canvas{width:26vmin;height:26vmin}.cod{font-size:5.4vmin}.lig ol{font-size:2.2vmin}}
 @media (max-aspect-ratio:1/1){.s{font-size:3.6vmin}.top small{font-size:3vmin}.qr canvas{width:46vmin;height:46vmin}.end{font-size:3vmin}#vLigar .top{margin-right:0}.lig{left:0;top:auto;width:auto;height:47%;flex-direction:row;flex-wrap:wrap;align-content:center;border-left:0;border-top:.7vmin solid #ff4f93;padding:3vmin 4vmin}.lig .q{width:48vmin;margin:0 3vmin 0 0}.lig .t{width:auto;flex:1 1 30vmin}.lig ol{font-size:3.3vmin}.lig li b{width:4.6vmin;height:4.6vmin;line-height:4.6vmin;font-size:2.8vmin}.lig .lin button{font-size:3vmin}.jogs{flex-wrap:wrap}.jogs button{flex:1 0 30%;margin-bottom:1vmin}#vFim{padding:50vh 4vmin 4vmin}}
 </style></head><body>
 <video id="cam" muted playsinline autoplay></video>
 <canvas id="tela"></canvas>
 
 <div class="v on" id="vLigar">
- <div class="top"><img src="marca/logo-p.webp?v=18" alt="FF"><div><h1>FF JOGOS</h1><small>26 jogos de corpo inteiro, apresentados pelo FF</small></div></div>
+ <div class="top"><img src="marca/logo-p.webp?v=19" alt="FF"><div><h1>FF JOGOS</h1><small>26 jogos de corpo inteiro, apresentados pelo FF</small></div></div>
  <div class="lig">
   <div class="q"><div class="qr"><canvas id="qr1"></canvas></div><div class="cod" id="cod1">······</div><div class="end" id="end1"></div></div>
   <div class="t"><ol><li><b>1</b>O ADM lê o QR, escolhe quantos concorrem e o telefone dele fica a filmar.</li><li><b>2</b>Cada concorrente lê o mesmo QR e inscreve-se com nome e selfie.</li><li><b>3</b>Todos no lugar: o FF conta até 10 e o concurso começa.</li></ol><div class="insc" id="ins1"></div>
@@ -99,7 +100,7 @@ h1{margin:0;font-size:4.4vmin;color:#ff4f93;font-weight:800;letter-spacing:.2vmi
 </div>
 
 <div class="v" id="vSala">
- <div class="top"><img src="marca/logo-p.webp?v=18" alt="FF"><div><h1>FF JOGOS</h1><small id="vejo">À procura de pessoas…</small></div><div class="mini" style="flex:none"><canvas id="qr2"></canvas><div>Inscrição<br>pelo telemóvel<b id="cod2"></b></div></div></div>
+ <div class="top"><img src="marca/logo-p.webp?v=19" alt="FF"><div><h1>FF JOGOS</h1><small id="vejo">À procura de pessoas…</small></div><div class="mini" style="flex:none"><canvas id="qr2"></canvas><div>Inscrição<br>pelo telemóvel<b id="cod2"></b></div></div></div>
  <div class="esp"></div>
  <div class="painel"><div class="cats" id="cats"></div><div class="jogs" id="jogs"></div><div class="ops" id="ops"></div></div>
 </div>
@@ -115,6 +116,6 @@ h1{margin:0;font-size:4.4vmin;color:#ff4f93;font-weight:800;letter-spacing:.2vmi
 <div class="v" id="vMus"><div class="top"><div><h1>Música</h1><small>Toca em todos os jogos. Escolha uma ou junte várias à playlist</small></div><button class="s" id="bFich">Música deste aparelho</button>&nbsp;<button class="s" id="bFecha">Fechar</button></div><input id="mq" type="text" placeholder="Nome da música ou do artista" autocomplete="off"><div id="lm"></div><input id="fich" type="file" accept="audio/*,video/mp4" style="display:none"></div>
 <div id="aviso"></div>
 <audio id="mus" preload="auto"></audio>
-<script src="lib/qrcode.js"></script><script src="lib/peerjs.min.js"></script><script src="lib/firebase-db.min.js"></script><script src="relevo.js?v=18"></script>
-<script src="motor.js?v=18"></script><script src="musicas.js?v=18"></script><script src="cenarios.js?v=18"></script><script src="fatos.js?v=18"></script><script src="corpos.js?v=18"></script><script src="apresentador.js?v=18"></script><script src="lugares.js?v=18"></script><script src="fotos.js?v=18"></script><script src="passam.js?v=18"></script><script src="quebra.js?v=18"></script><script src="passos.js?v=18"></script><script src="som.js?v=18"></script><script src="jogos.js?v=18"></script><script src="jogos2.js?v=18"></script><script src="tv.js?v=18"></script>
+<script src="lib/qrcode.js"></script><script src="lib/peerjs.min.js"></script><script src="lib/firebase-db.min.js"></script><script src="relevo.js?v=19"></script>
+<script src="motor.js?v=19"></script><script src="musicas.js?v=19"></script><script src="cenarios.js?v=19"></script><script src="fatos.js?v=19"></script><script src="corpos.js?v=19"></script><script src="apresentador.js?v=19"></script><script src="lugares.js?v=19"></script><script src="fotos.js?v=19"></script><script src="passam.js?v=19"></script><script src="quebra.js?v=19"></script><script src="passos.js?v=19"></script><script src="som.js?v=19"></script><script src="jogos.js?v=19"></script><script src="jogos2.js?v=19"></script><script src="tv.js?v=19"></script>
 </body></html>
