@@ -76,12 +76,12 @@ input#cod{font-size:30px;letter-spacing:8px;text-transform:uppercase;text-align:
 <div class="v" id="vPan">
  <div id="rk"></div>
  <button class="go" id="bGo">Começar</button><button class="b2" id="bAssim" style="display:none">Jogar com os que estão</button>
- <div class="rot">Como jogam</div><div class="num" id="md"></div><button class="b2" id="bCamp" style="margin-top:0">Campeonato: 5 provas, uma de cada categoria</button><button class="b2" id="bEuT">Também quero jogar: inscrever-me</button>
+ <div class="rot">Como jogam</div><div class="num" id="md"></div><button class="go" id="bAbe" style="margin-bottom:10px">Apresentação do FF e 1.ª prova</button><button class="b2" id="bCamp" style="margin-top:0">Campeonato: 5 provas, uma de cada categoria</button><button class="b2" id="bEuT">Também quero jogar: inscrever-me</button>
  <div id="esc">
  <div class="rot">Categoria e jogo</div><div class="ct" id="ct"></div><div class="jg" id="jg"></div>
  <div id="pes2"><div class="rot">Concorrentes</div><div class="num" id="num2"></div></div>
  <div class="dois"><div><div class="rot">Boneco</div><select id="sE" aria-label="Boneco"><option value="fantasia">Personagens sorteadas</option><option value="rosto">Eu (cara e roupa)</option><option value="boneco">Boneco</option><option value="risco">Risco de luz</option><option value="sombra">Sombra</option></select></div>
- <div><div class="rot">Cenário</div><select id="sC" aria-label="Cenário"><option value="auto">Muda sozinho</option><option value="palco">Palco</option><option value="praia">Praia</option><option value="rua">Rua em festa</option><option value="ceu">Céu</option><option value="espaco">Espaço</option><option value="pedreira">Pedreira</option><option value="camara">Câmara real</option></select></div></div>
+ <div><div class="rot">Cenário</div><select id="sC" aria-label="Cenário"><option value="auto">Muda sozinho</option><option value="palco">Palco</option><option value="praia">Praia</option><option value="rua">Rua em festa</option><option value="ceu">Céu</option><option value="espaco">Espaço</option><option value="pedreira">Pedreira</option><option value="leba">Serra da Leba</option><option value="kalandula">Quedas de Kalandula</option><option value="pungo">Pedras Negras</option><option value="tundavala">Fenda da Tundavala</option><option value="namibe">Deserto do Namibe</option><option value="baia">Baía de Luanda</option><option value="camara">Câmara real</option></select></div></div>
  <div class="dois"><div><div class="rot">Contas</div><select id="sN" aria-label="Dificuldade das contas"><option value="1">Fáceis</option><option value="2">Médias</option><option value="3">Difíceis</option></select></div><div><div class="rot">FF explica os passos</div><select id="sX" aria-label="Explicação"><option value="1">Sim</option><option value="0">Não</option></select></div></div>
  <div class="rot">Tempo da dança</div><div class="num" id="tmp"></div>
  <div class="rot">Música (toca em todos os jogos): <span id="mAt" style="color:#fff"></span></div><div id="pl"></div><button class="b2" id="bMt" style="margin:0 0 10px">Usar uma música deste telefone</button><input id="fMt" type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav" style="display:none"><div id="mt"></div><input id="mq" placeholder="Procurar música ou artista" autocomplete="off" aria-label="Procurar música"><div id="lm"></div>
@@ -90,8 +90,8 @@ input#cod{font-size:30px;letter-spacing:8px;text-transform:uppercase;text-align:
 </div>
 <div class="er" id="er" role="status"></div>
 </div>
-<script src="lib/peerjs.min.js"></script><script src="lib/firebase-db.min.js"></script><script src="relevo.js?v=6"></script><script src="musicas.js?v=6"></script>
-<script>window.Cen={poli(){}};window.Motor={};window.Som={};</script><script src="jogos.js?v=6"></script><script src="jogos2.js?v=6"></script>
+<script src="lib/peerjs.min.js"></script><script src="lib/firebase-db.min.js"></script><script src="relevo.js?v=7"></script><script src="musicas.js?v=7"></script>
+<script>window.Cen={poli(){}};window.Motor={};window.Som={};</script><script src="jogos.js?v=7"></script><script src="jogos2.js?v=7"></script>
 <script>
 (function(){'use strict';
 const $=i=>document.getElementById(i),P=new URLSearchParams(location.search);
@@ -134,7 +134,7 @@ function video(){if(cham){cham.close();cham=null}if(querVideo&&fluxo&&con&&con.o
 async function abrir(){
   $('est').textContent='A abrir a câmara…';
   if(fluxo)fluxo.getTracks().forEach(t=>t.stop());
-  try{if(!window.FFDet){await new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='detetor.js?v=6';s.onerror=mau;addEventListener('ffdet',ok,{once:true});document.head.appendChild(s)})}
+  try{if(!window.FFDet){await new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='detetor.js?v=7';s.onerror=mau;addEventListener('ffdet',ok,{once:true});document.head.appendChild(s)})}
     fluxo=await FFDet.abrirCamara(lado,lente);$('vd').srcObject=fluxo;await $('vd').play();$('vd').style.transform=lado==='user'?'scaleX(-1)':'';
     if(!det){$('est').textContent='A preparar o reconhecimento… (só demora na primeira vez)';det=await FFDet.criar({video:$('vd'),max,motor:P.get('motor')||undefined,aoVer:aoVer,aoGirar:()=>{posicao();video()}})}
     cam=true;if(con&&con.open)anuncia();acordado();posicao();FFDet.lentes().then(l=>{$('bLente').style.display=lado!=='user'&&l.length>1?'':'none'})
@@ -174,9 +174,9 @@ const ADMV=()=>cam||fluxo?['vCam','vPan']:['vPan'];
 function eu2(m){er('');$('eT').textContent=m.nome+', está no concurso!';$('eF').textContent=m.fato;$('eL').textContent=(m.n+1)+'.º a contar da esquerda, na TV';$('eF').style.color=m.cor;$('eA').style.display=adm?'':'none';if($('vIns').classList.contains('on')||!adm)ver('vEu')}
 function pinta(){ if(!st)return;$('bAdm').disabled=st.adm&&!adm;$('admS').textContent=st.adm&&!adm?'Já há um ADM ligado a esta TV.':'Escolhe quantos concorrem e os jogos. Depois fica fixo, a filmar.';
   if(st.max!==max&&st.max>=2&&st.max<=6){max=st.max;if(det)det.maximo(max)}numeros();$('pes2').style.display=cam||fluxo?'none':'';
-  const jogar=st.fase==='registo'||st.fase==='explica'||st.fase==='foco'||st.fase==='jogo'||st.fase==='rufo';
+  const jogar=st.fase==='abertura'||st.fase==='registo'||st.fase==='explica'||st.fase==='foco'||st.fase==='jogo'||st.fase==='rufo';
   $('bGo').textContent=!st.cam?'À espera da câmara…':jogar?'Parar':st.fase==='fim'?(!st.camp?'Outra vez':st.camp<5?'Próxima prova':'Terminar'):'Começar este jogo';$('bGo').disabled=!st.cam;$('bGo').onclick=()=>cmd(jogar?'parar':'comecar');
-  $('bCamp').style.display=st.cam&&st.fase==='sala'?'':'none';$('bEuT').style.display=jogar?'none':'';$('bEuT').textContent=minha?'Ver a minha inscrição':'Também quero jogar: inscrever-me';$('bAssim').style.display=st.falta||st.fase==='explica'||st.fase==='registo'?'':'none';$('bAssim').textContent=st.fase==='registo'?'Saltar esta pessoa':st.fase==='explica'?'Saltar a explicação':st.vez?'Saltar '+st.vez:'Jogar com os que estão';$('bAssim').onclick=()=>cmd(st.fase==='explica'||st.fase==='registo'?'saltar':'assim')?'':'none';$('esc').style.display=jogar?'none':'';$('passoPos').style.display=jogar?'none':'';$('dR').style.display=$('dC').style.display=jogar?'none':'';$('dG').style.display=st.cam?'':'none';$('dG').textContent=jogar?'Parar':st.fase==='fim'?(st.camp?'Continuar':'Outra vez'):'Começar o jogo';$('dG').onclick=()=>cmd(jogar?'parar':'comecar');
+  $('bAbe').style.display=st.cam&&st.fase==='sala'?'':'none';$('bCamp').style.display=st.cam&&st.fase==='sala'?'':'none';$('bEuT').style.display=jogar?'none':'';$('bEuT').textContent=minha?'Ver a minha inscrição':'Também quero jogar: inscrever-me';$('bAssim').style.display=st.falta||st.fase==='abertura'||st.fase==='explica'||st.fase==='registo'?'':'none';$('bAssim').textContent=st.fase==='abertura'?'Saltar a apresentação':st.fase==='registo'?'Saltar esta pessoa':st.fase==='explica'?'Saltar a explicação':st.vez?'Saltar '+st.vez:'Jogar com os que estão';$('bAssim').onclick=()=>cmd(st.fase==='abertura'||st.fase==='explica'||st.fase==='registo'?'saltar':'assim')?'':'none';$('esc').style.display=jogar?'none':'';$('passoPos').style.display=jogar?'none':'';$('dR').style.display=$('dC').style.display=jogar?'none':'';$('dG').style.display=st.cam?'':'none';$('dG').textContent=jogar?'Parar':st.fase==='fim'?(st.camp?'Continuar':'Outra vez'):'Começar o jogo';$('dG').onclick=()=>cmd(jogar?'parar':'comecar');
   const ct=$('ct');ct.innerHTML='';Jogos.cats.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.t;b.className=i===st.cat?'on':'';b.onclick=()=>{if(st.fase==='fim')cmd('sala');cmd('cat',i)};ct.appendChild(b)});
   const j=$('jg');j.innerHTML='';for(const k of Jogos.cats[st.cat].js){const b=document.createElement('button');b.textContent=Jogos.def[k].nome;b.className=k===st.jogo?'on':'';b.onclick=()=>{if(st.fase==='fim')cmd('sala');cmd('jogo',k)};j.appendChild(b)}
   const t=$('tmp');t.innerHTML='';for(const n of [60,120,180]){const b=document.createElement('button');b.textContent=n/60+' min';b.className=n===st.dur?'on':'';b.onclick=()=>cmd('dur',n);t.appendChild(b)}
@@ -186,7 +186,7 @@ function pinta(){ if(!st)return;$('bAdm').disabled=st.adm&&!adm;$('admS').textCo
   const tg=$('tg');tg.innerHTML='';st.insc.forEach((v,i)=>{if(!v)return;const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('button');d.className='tag';a.textContent=(i+1)+'. '+st.nomes[i];b.textContent='Tirar';b.onclick=()=>cmd('tira',i);d.append(a,b);tg.appendChild(d)});$('nI').textContent=st.insc.filter(Boolean).length+' de '+max
   for(const r of [$('rk'),$('rk2')]){r.innerHTML='';if(st.rank){r.className='rk';st.rank.forEach((q,i)=>{const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');a.textContent=(i+1)+'.º '+q[0];b.textContent=q[1];d.append(a,b);r.appendChild(d)})}else r.className=''}
 }
-$('sE').onchange=e=>cmd('estilo',e.target.value);$('sC').onchange=e=>cmd('cena',e.target.value);$('sN').onchange=e=>cmd('nivel',+e.target.value);$('sX').onchange=e=>cmd('expl',e.target.value==='1');$('bCamp').onclick=()=>cmd('camp');
+$('sE').onchange=e=>cmd('estilo',e.target.value);$('sC').onchange=e=>cmd('cena',e.target.value);$('sN').onchange=e=>cmd('nivel',+e.target.value);$('sX').onchange=e=>cmd('expl',e.target.value==='1');$('bCamp').onclick=()=>cmd('camp');$('bAbe').onclick=()=>cmd('abertura');
 function linMus(k,t,a,fim){const d=document.createElement('div'),b=document.createElement('button'),p=document.createElement('button');d.className='lmu';b.textContent=t;if(a){const s=document.createElement('small');s.textContent=a;b.appendChild(s)}b.onclick=()=>{cmd('mus',k);if(fim)fim()};p.textContent='+ Playlist';p.className='mais';p.onclick=()=>{cmd('plmais',k);p.textContent='Junta';setTimeout(()=>p.textContent='+ Playlist',900)};d.append(b,p);return d}
 let tm=0;$('mq').oninput=()=>{clearTimeout(tm);tm=setTimeout(lista,250)};
 function lista(){const q=$('mq').value;Musicas.procurar(q).then(l=>{if(q!==$('mq').value)return;const o=$('lm');o.innerHTML='';if(!l.length)o.textContent='Nada encontrado. Tente só uma parte do nome.';l.slice(0,q?20:5).forEach(m=>o.appendChild(linMus(m.k,m.t,m.a,()=>{$('mq').value='';lista()})))})}
@@ -214,7 +214,7 @@ async function selfie(){$('iC').style.display='none';foto='';$('iT').textContent
 function largaSf(){if(sf)sf.getTracks().forEach(t=>t.stop());sf=null;$('iV').srcObject=null}
 /* só o rosto: a foto enche a cara toda do boneco */
 let rostoP=null;
-function comRosto(){if(!rostoP)rostoP=new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='rosto.js?v=6';s.onerror=()=>{rostoP=null;mau()};addEventListener('ffrosto',()=>FFRosto.preparar().then(ok,mau),{once:true});document.head.appendChild(s)});return rostoP}
+function comRosto(){if(!rostoP)rostoP=new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='rosto.js?v=7';s.onerror=()=>{rostoP=null;mau()};addEventListener('ffrosto',()=>FFRosto.preparar().then(ok,mau),{once:true});document.head.appendChild(s)});return rostoP}
 async function guardaFoto(src,w,h){const c=$('iC'),x=c.getContext('2d'),l=Math.min(w,h),k=Math.min(1,900/Math.max(w,h)),f=document.createElement('canvas');f.width=Math.round(w*k);f.height=Math.round(h*k);f.getContext('2d').drawImage(src,0,0,f.width,f.height);
   x.drawImage(src,(w-l)/2,(h-l)/2,l,l,0,0,200,200);c.style.display='block';$('iT').disabled=true;$('iT').textContent='A procurar a cara…';let r=null,sem=false;
   try{await Promise.race([comRosto(),new Promise((_,m)=>setTimeout(m,25000))]);r=await FFRosto.recortar(f);sem=!r}catch(e){}

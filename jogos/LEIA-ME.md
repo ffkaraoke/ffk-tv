@@ -13,3 +13,9 @@ A câmara precisa de https (o GitHub Pages já tem) ou localhost.
 
 - `corpos/` e `corpos.js`: os 15 corpos feitos com imagens, cortados em partes. `corpos.json` guarda as articulações (quadrículas de 64 px).
 - `apresentador/` e `apresentador.js`: os 12 gestos do FF e as regras que escolhem o gesto pelo texto que ele diz.
+
+## Abertura
+
+`lugares.js` tem seis lugares de Angola e as três chegadas do FF (paraquedas, candongueiro, carro de mão). Quando a última vaga é preenchida com a câmara do ADM já ligada, a TV começa a abertura sozinha: lugar, chegada, apresentação do FF, concorrentes, registo de corpos e primeira prova. Também há o botão "Apresentação do FF".
+
+Boca e olhos do FF: `apresentador/c_<gesto>.webp` (9 bocas e 6 pares de olhos por gesto) e `caras.json` (onde encaixam). A boca é escolhida em `Som.boca`, pela letra que está a ser dita e pelo volume da voz.
