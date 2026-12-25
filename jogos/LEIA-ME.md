@@ -27,3 +27,5 @@ Cada lugar tem em `i` a lista de factos `[frase, título]` (mais de 30 segundos 
 `mostraTabela` em `tv.js` (fase `tabela`): tabela de pontos, "Mantenham-se nos vossos lugares…", logotipo a crescer do centro e nome do próximo jogo. Andar de lado: `anda0..3.webp` (tronco) e `pernas.webp` (perna articulada); risos: `ri*.webp` e `gargalhada.webp`.
 
 Símbolo do FF JOGOS: pasta `marca/` (logotipo da mão com o microfone, ícones e `app.webmanifest`).
+
+Fotografias: `fotos.js` (ligações ao Wikimedia Commons, com autor e licença) e a lista em `fotos.html`. Quem passa no cenário: `passam.js`. Chegadas: `Lugares.chegada` (o veículo deixa o FF no sítio dele e sai do ecrã; canoa nos lugares com mar). Mudança de cenário: `mudaCena` e `pintaLogo` em `tv.js`.

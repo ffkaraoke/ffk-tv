@@ -2,9 +2,9 @@
 (function (G) {
   'use strict';
   var N = 'saudacao explicando apresentando ouvindo pensativo entusiasmado surpreso convidando silencio contando duvida agradecimento falar aponta risinho ri_mao ri ri_aponta ri_barriga gargalhada ri_joelho anda0 anda1 anda2 anda3'.split(' '), IM = {}, CARAS = {}, AT = {}, pisca = 0, olhar = -1, tOlhar = 0, atual = 'falar', antes = '', tM = -9;
-  N.forEach(function (n) { var i = new Image(); i.onload = function () { IM[n] = i; }; i.src = 'apresentador/' + n + '.webp?v=11'; });
+  N.forEach(function (n) { var i = new Image(); i.onload = function () { IM[n] = i; }; i.src = 'apresentador/' + n + '.webp?v=12'; });
   /* cara falante: 9 bocas e 6 pares de olhos, já encaixados em cada gesto (c_geral.webp serve os gestos que têm a cabeça no mesmo sítio) */
-  fetch('apresentador/caras.json?v=11').then(function (r) { return r.json(); }).then(function (j) { CARAS = j; ['geral', 'ouvindo', 'surpreso', 'contando', 'anda0', 'anda1', 'anda2', 'anda3'].forEach(function (n) { var i = new Image(); i.onload = function () { AT[n] = i; }; i.src = 'apresentador/c_' + n + '.webp?v=11'; }); }).catch(function () { });
+  fetch('apresentador/caras.json?v=12').then(function (r) { return r.json(); }).then(function (j) { CARAS = j; ['geral', 'ouvindo', 'surpreso', 'contando', 'anda0', 'anda1', 'anda2', 'anda3'].forEach(function (n) { var i = new Image(); i.onload = function () { AT[n] = i; }; i.src = 'apresentador/c_' + n + '.webp?v=12'; }); }).catch(function () { });
   function cara(c, n, w, h, t, o) {
     var d = CARAS[n], im = d && AT[d.a], k = h / 480, b = o.fala ? G.Som.boca(o.texto, t - o.em) : o.ri ? 8 : -1, e = -1, B, O; if (!d || !im) return; B = d.b; O = d.o;
     if (t > pisca) pisca = t + 2.2 + Math.random() * 2.8; var f = pisca - t; if (f < .19) e = f > .14 || f < .05 ? 0 : 1; // piscar
@@ -41,7 +41,7 @@
   }
   /* pernas a caminhar: d = 1 para a direita, -1 para a esquerda; f = fase do passo.
      A perna dobra na anca, no joelho e no tornozelo; caminha() devolve quanto o corpo desce para o pé de apoio tocar no chão */
-  var PER = new Image(); PER.src = 'apresentador/pernas.webp?v=11';
+  var PER = new Image(); PER.src = 'apresentador/pernas.webp?v=12';
   function passo(f) { var a = Math.sin(f) * .42, co = Math.cos(f), si = Math.sin(f), s = a - Math.max(0, co) * .85 - .05, z = co < 0 ? .2 * Math.pow(Math.max(0, si), 3) - .27 * Math.pow(Math.max(0, -si), 3) : s * .6, y = 427 + 124 * Math.cos(a) + 107 * Math.cos(s); return { a: a, s: s, z: z, y: y + Math.max(-86 * -Math.sin(z) * -1 + 50 * Math.cos(z), 12 * Math.sin(z) + 55 * Math.cos(z)) }; }
   function perna(c, q, longe) {
     var y0 = longe ? 290 : 0; c.save(); c.translate(320 + (longe ? -10 : 8), 427); c.rotate(q.a); c.save(); c.translate(0, 124); c.rotate(q.s - q.a);
@@ -53,7 +53,7 @@
   /* desenha com a cintura em y; h é a altura do boné à cintura; as pernas ficam por baixo (até y + PE*h). o.busto: sem pernas; o.anda: a caminhar (1 direita, -1 esquerda), o.passo: fase do passo */
   function desenha(c, x, y, h, t, o) {
     escolhe(o, t); var q = Math.min(1, (t - tM) / .22), w = h * 4 / 3, b = o.fala ? Math.abs(Math.sin(t * 7.5)) * .012 : Math.sin(t * 1.6) * .004, im = IM[atual], ia = IM[antes], and = o.anda && PER.width ? o.anda : 0, ri = /^(ri|garg)/.test(atual) && !o.fala; if (!im) return false;
-    if (!o.busto) { c.fillStyle = 'rgba(0,0,0,.28)'; c.beginPath(); c.ellipse(x, y + h * PE, h * .32, h * .04, 0, 0, 6.2832); c.fill(); }
+    if (!o.busto && !o.ar) { c.fillStyle = 'rgba(0,0,0,.28)'; c.beginPath(); c.ellipse(x, y + h * PE, h * .32, h * .04, 0, 0, 6.2832); c.fill(); }
     function p(i, a, k) { c.save(); c.globalAlpha = a; c.translate(x, y + h * PE - (ri ? Math.abs(Math.sin(t * 10.5)) * h * .022 : 0)); c.rotate(and * .025 + (ri ? Math.sin(t * 5.2) * .022 : 0) + (o.fala ? Math.sin(t * 3.1) * .01 : 0)); c.translate(0, -h * PE); c.scale(k, k * (1 + b)); if (and && i === im) { c.translate(-w / 2, -h); c.scale(h / 480, h / 480); caminha(c, and, o.passo); c.scale(480 / h, 480 / h); c.translate(w / 2, h); } var alt = o.busto ? 480 : i.height; c.drawImage(i, 0, 0, 640, alt, -w / 2, -h, w, h * alt / 480); if (i === im && a > .5) cara(c, atual, w, h, t, o); c.restore(); }
     if (ia && q < 1) { p(ia, 1 - q, 1); p(im, q, 1 + Math.sin(q * Math.PI) * .035); } else p(im, 1, 1); return true;
   }
