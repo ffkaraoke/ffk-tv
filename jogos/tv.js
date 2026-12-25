@@ -7,15 +7,29 @@
   var M = window.Motor, C = window.Cen, S = window.Som, G = window.Jogos;
   var CORES = ['#ff4f93', '#FFD400', '#3db7ff', '#53d06a', '#ff8a3c', '#b98cff'];
   var ESTILOS = ['fantasia', 'rosto', 'boneco', 'risco', 'sombra'], TE = { fantasia: 'Personagens sorteadas', boneco: 'Boneco', rosto: 'Eu (cara e roupa)', risco: 'Risco de luz', sombra: 'Sombra' };
-  var E = { fase: 'ligar', jogo: 'danca', estilo: 'fantasia', cena: 'auto', real: false, dur: 120, max: 2, mus: { k: 'ffbatida', t: 'Batida FF (rápida)', bpm: 132 }, nomes: ['', '', '', '', '', ''], lista: [], li: 0, cat: 0, nivel: 1, expl: true, modo: 'todos', camp: null, passo: 'num', quem: 0 };
+  var E = { fase: 'ligar', jogo: 'danca', estilo: 'fantasia', cena: 'auto', real: false, dur: 120, max: 2, mus: { k: 'ffbatida', t: 'Batida FF (rápida)', bpm: 132 }, nomes: ['', '', '', '', '', ''], lista: [], li: 0, cat: 0, nivel: 1, expl: true, modo: 'todos', camp: null, passo: 'num', quem: 0, plano: [1, 1, 1, 1, 1], quais: [[], [], [], [], []], uso: {}, regOk: false, tel: false };
   var insc = [null, null, null, null, null, null], fatos = Fatos.baralha(), adm = null, exp = null, fala = { t: '', em: -9 }, NIV = ['', 'Fáceis', 'Médias', 'Difíceis'];
   var vivos = {}, jogs = [], K = null, jogo = null, foco = null, efeitos = [], conf = [], camOk = 0, posicionado = false, Z = 0, noite = [], fimT = 0, resultado = null;
   var tela = $('tela'), c = tela.getContext('2d'), W = 0, H = 0;
-  try { var g0 = JSON.parse(localStorage.getItem('ffjogos') || '{}'); if (ESTILOS.indexOf(g0.estilo) >= 0) E.estilo = g0.estilo; if (g0.max >= 2 && g0.max <= 6) E.max = g0.max | 0; } catch (e) { }
+  try { var g0 = JSON.parse(localStorage.getItem('ffjogos') || '{}'); if (ESTILOS.indexOf(g0.estilo) >= 0) E.estilo = g0.estilo; if (g0.max >= 2 && g0.max <= 6) E.max = g0.max | 0; plano(g0.plano); quais(g0.quais); } catch (e) { }
+  /* o ADM diz quantos jogos quer de cada modalidade (plano) e, se quiser, quais; os que faltam são sorteados, primeiro os menos jogados */
+  function plano(v) { if (Array.isArray(v) && v.length === G.cats.length) E.plano = v.map(function (n, i) { return Math.max(0, Math.min(G.cats[i].js.length, Math.floor(Number(n)) || 0)); }); }
+  function quais(v) { if (Array.isArray(v) && v.length === G.cats.length) E.quais = v.map(function (l, i) { return Array.isArray(l) ? G.cats[i].js.filter(function (k) { return l.indexOf(k) >= 0; }) : []; }); }
+  function totalP() { return E.plano.reduce(function (a, b) { return a + b; }, 0); }
+  function sorteia() { // uma de cada modalidade à vez, para variar
+    var g = G.cats.map(function (x, i) { var q = E.quais[i], o = x.js.filter(function (k) { return q.indexOf(k) < 0; }).map(function (k) { return [(E.uso[k] || 0) + Math.random() * .9, k]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (z) { return z[1]; }); return q.concat(o).slice(0, E.plano[i]); }), l = [], n, i;
+    for (n = 0; n < 9; n++) for (i = 0; i < g.length; i++) if (g[i][n]) l.push(g[i][n]); l.forEach(function (k) { E.uso[k] = (E.uso[k] || 0) + 1; }); return l.length ? l : ['danca'];
+  }
+  function novoCamp() { E.camp = { i: 0, js: sorteia(), p: [0, 0, 0, 0, 0, 0] }; E.jogo = E.camp.js[0]; E.cat = G.catDe(E.jogo); }
+  function nProvas() { return E.camp ? E.camp.js.length : 0; }
+  function ultima() { return !!E.camp && E.camp.i >= nProvas() - 1; }
+  function ordem() { var i = E.camp.i; return (i > 1 && ultima() ? 'Última' : ['Primeira', 'Segunda', 'Terceira', 'Quarta', 'Quinta', 'Sexta', 'Sétima', 'Oitava', 'Nona', 'Décima'][i] || 'Próxima') + ' prova: '; }
+  /* com o telefone do ADM ligado não há menu na TV: volta-se sempre ao ecrã de preparação, que está no telefone */
+  function menu() { if (E.tel) monta('num', 0); else { fase('sala'); pintaSala(); } }
   /* playlist: cada jogo começa com a música seguinte e, quando uma acaba, entra a próxima */
   function tocaMus() { S.tocar(E.mus, E.lista.length > 1); E.tM = agora(); }
   function proxMus(toca) { if (E.lista.length < 1) return; E.li = (E.li + 1) % E.lista.length; E.mus = E.lista[E.li]; if (toca) tocaMus(); enviar(); }
-  function guarda() { try { localStorage.setItem('ffjogos', JSON.stringify({ estilo: E.estilo, max: E.max })); } catch (e) { } }
+  function guarda() { try { localStorage.setItem('ffjogos', JSON.stringify({ estilo: E.estilo, max: E.max, plano: E.plano, quais: E.quais })); } catch (e) { } }
   function veste(n, cara) { var i = insc[n]; if (!i || !i.foto) return cara; return E.estilo === 'rosto' ? { j: i.foto.j, b: cara && cara.b, r: cara ? cara.r : i.foto.r } : i.foto; }
   function ocupados() { return insc.filter(Boolean).length; }
   function nome(n) { return (insc[n] && insc[n].nome) || E.nomes[n] || 'Jogador ' + (n + 1); }
@@ -28,8 +42,8 @@
   function fase(f) {
     E.fase = f; $('rel').style.visibility = ''; ['vLigar', 'vSala', 'vJogo', 'vFim'].forEach(function (v) { $(v).className = 'v' + (VS[f] === v ? ' on' : ''); });
     $('gM').style.order = 0; $('gN').style.fontSize = f === 'foco' ? '17vmin' : ''; $('gN').textContent = $('gM').textContent = $('gR').textContent = ''; $('bAssim').style.display = 'none'; $('bSalta').style.display = f === 'explica' || f === 'abertura' || f === 'tabela' ? '' : 'none'; if (f === 'explica' || f === 'abertura' || f === 'tabela') { $('rel').textContent = ''; $('rel').className = 'rel marca'; $('pts').innerHTML = ''; }
-    $('bConta').style.display = 'none'; $('bParar').textContent = f === 'montar' ? 'Ir ao menu dos jogos' : 'Parar'; if (f === 'montar') { $('rel').textContent = ''; $('rel').className = 'rel marca'; $('pts').innerHTML = ''; }
-    setTimeout(function () { var a = { ligar: 'bLocal', montar: 'bParar', sala: 'bGo', abertura: 'bSalta', tabela: 'bSalta', explica: 'bSalta', foco: 'bParar', jogo: 'bParar', fim: 'bOutra' }[f], e = a && $(a); if (e && f !== 'ligar') e.focus(); }, 60); enviar();
+    $('bConta').style.display = 'none'; $('bParar').style.display = f === 'montar' ? 'none' : ''; if (f === 'montar') { $('rel').textContent = ''; $('rel').className = 'rel marca'; $('pts').innerHTML = ''; }
+    setTimeout(function () { var a = { ligar: 'bLocal', sala: 'bGo', abertura: 'bSalta', tabela: 'bSalta', explica: 'bSalta', foco: 'bParar', jogo: 'bParar', fim: 'bOutra' }[f], e = a && $(a); if (e && f !== 'ligar') e.focus(); }, 60); enviar();
   }
   function roda(l, v) { return l[(l.indexOf(v) + 1) % l.length]; }
   function bt(html, f, cl, id) { var b = document.createElement('button'); b.type = 'button'; if (cl) b.className = cl; if (id) b.id = id; html.forEach(function (h) { if (typeof h === 'string') b.appendChild(document.createTextNode(h)); else { var x = document.createElement(h[0]); x.textContent = h[1]; b.appendChild(x); } }); b.onclick = f; return b; }
@@ -38,7 +52,7 @@
     function mete(p, k, b) { b.setAttribute('data-f', k); p.appendChild(b); if (k === foc && E.fase === 'sala') b.focus(); }
     G.cats.forEach(function (x, i) { mete(ct, 'c' + i, bt([x.t], function () { cmd({ a: 'cat', v: i }); }, i === E.cat ? 'on' : '')); });
     mete(ct, 'abe', bt(['Apresentação do FF'], function () { cmd({ a: 'abertura' }); }, 'camp'));
-    mete(ct, 'camp', bt(['Campeonato: 5 provas'], function () { cmd({ a: 'camp' }); }, 'camp'));
+    mete(ct, 'camp', bt(['Campeonato: ' + totalP() + ' provas'], function () { cmd({ a: 'camp' }); }, 'camp'));
     G.cats[E.cat].js.forEach(function (k) { var d = G.def[k]; mete(a, 'j' + k, bt([d.nome, ['span', d.desc]], function () { cmd({ a: 'jogo', v: k }); }, k === E.jogo ? 'on' : '')); });
     mete(o, 'max', bt(['Pessoas: ', ['b', String(E.max)]], function () { cmd({ a: 'max', v: E.max >= 6 ? 2 : E.max + 1 }); }));
     mete(o, 'modo', bt(['Jogam: ', ['b', E.modo === 'um' ? 'um de cada vez' : 'todos juntos']], function () { cmd({ a: 'modo', v: E.modo === 'um' ? 'todos' : 'um' }); }));
@@ -65,15 +79,17 @@
       case 'nivel': if (v === 1 || v === 2 || v === 3) E.nivel = v; break;
       case 'expl': E.expl = !!v; break;
       case 'tira': if (insc[v]) { insc[v] = null; avisaInsc(); } break;
-      case 'camp': if (E.fase === 'sala') { E.camp = { i: 0, js: G.cats.map(function (x) { return x.js[Math.floor(Math.random() * x.js.length)]; }), p: [0, 0, 0, 0, 0, 0] }; E.jogo = E.camp.js[0]; E.cat = G.catDe(E.jogo); S.falar('Campeonato de cinco jogos!'); arranca(true); } break;
+      case 'camp': if (E.fase === 'sala') { novoCamp(); arranca(); } break;
+      case 'plano': plano(v); break;
+      case 'quais': quais(v); break;
       case 'passo': if ((E.fase === 'ligar' || E.fase === 'sala' || E.fase === 'fim' || E.fase === 'montar') && /^(num|foto|camara|contar)$/.test(v)) { d = Math.floor(Number(m.i)) || 0; monta(v, d >= 0 && d < E.max ? d : 0); } break;
-      case 'limpa': if (E.fase === 'ligar' || E.fase === 'sala' || E.fase === 'fim' || E.fase === 'montar') { insc.forEach(function (o, i) { insc[i] = null; }); perfil = [null, null, null, null, null, null]; E.nomes = ['', '', '', '', '', '']; fatos = Fatos.baralha(); avisaInsc(); } break;
+      case 'limpa': if (E.fase === 'ligar' || E.fase === 'sala' || E.fase === 'fim' || E.fase === 'montar') { insc.forEach(function (o, i) { insc[i] = null; }); perfil = [null, null, null, null, null, null]; E.nomes = ['', '', '', '', '', '']; fatos = Fatos.baralha(); E.regOk = false; avisaInsc(); } break;
       case 'abertura': if (E.fase === 'sala' || E.fase === 'fim') abertura(); break;
       case 'saltar': if (tb) { tb = null; S.calar(); arranca(false, false); } else if (ab) fimAbertura(); else if (reg && !reg.pausa) proximoReg(); else if (exp) exp.fim = true; break;
       case 'estilo': if (ESTILOS.indexOf(v) >= 0) { E.estilo = v; if (v === 'rosto' || v === 'fantasia') pedeCaras(); } break;
       case 'cena': if (v === 'camara') { if (demo) { aviso('A demonstração não tem câmara.', 3); E.cena = 'auto'; } else if (camCon && camCon.relevo) { aviso('A câmara real só funciona com os dois aparelhos no mesmo Wi-Fi.', 5); } else E.real = true; } else if (CENAS.indexOf(v) >= 0) { E.real = false; E.cena = v; } vista(); break;
       case 'dur': if ([60, 120, 180].indexOf(v) >= 0) E.dur = v; break;
-      case 'max': v = Math.round(Number(v)); if (v >= 2 && v <= 6) { E.max = v; insc.forEach(function (o, i) { if (o && i >= v) insc[i] = null; }); avisaInsc(); if (local) local.maximo(v); if (demo) demo.n = v; } break;
+      case 'max': v = Math.round(Number(v)); if (v >= 2 && v <= 6) { if (v > E.max) E.regOk = false; E.max = v; insc.forEach(function (o, i) { if (o && i >= v) insc[i] = null; }); avisaInsc(); if (local) local.maximo(v); if (demo) demo.n = v; } break;
       case 'plmais': if (typeof v === 'string' && E.lista.length < 40) { var jaT = E.mus && E.mus.k === v ? Promise.resolve(E.mus) : Musicas.porChave(v); jaT.then(function (x) { if (!x || E.lista.some(function (y) { return y.k === x.k; })) return; E.lista.push(x); if (E.lista.length === 1) { E.li = 0; E.mus = x; } if (E.fase === 'sala') pintaSala(); enviar(); }); } break;
       case 'plmenos': if (E.lista[v]) { E.lista.splice(v, 1); if (E.li >= v && E.li > 0) E.li--; if (E.lista.length) E.mus = E.lista[E.li]; } break;
       case 'pllimpa': E.lista = []; E.li = 0; break;
@@ -82,10 +98,12 @@
       case 'nome': d = Number(m.i); if (d >= 0 && d < 6 && d === Math.floor(d) && typeof v === 'string') { E.nomes[d] = v.replace(/[\u0000-\u001f]/g, '').trim().slice(0, 14); jogs.forEach(function (j) { j.nome = nome(j.n); }); if (K) pintaPts(); } break;
       case 'registar': if (E.fase === 'sala' || (E.fase === 'montar' && camCon)) { if (demo) { aviso('A demonstração não precisa de registo.', 3); break; } comecaRegisto(); } break;
       case 'posicionar': if (E.fase === 'sala') entraFoco('sala'); break;
-      case 'comecar': if (E.fase === 'sala') E.camp = null; if (E.fase === 'fim' && E.camp) { if (E.camp.i >= 4) { E.camp = null; acabaSom(); fase('sala'); break; } E.camp.i++; E.jogo = E.camp.js[E.camp.i]; E.cat = G.catDe(E.jogo); arranca(); } else if (E.fase === 'sala' || E.fase === 'fim') arranca(); break;
+      case 'comecar':
+        if (E.fase === 'montar') { if (E.regOk && ocupados() === E.max && totalP()) { mt = null; E.camp = null; primeiraProva(); } }
+        else if (E.fase === 'fim' && E.camp) primeiraProva();
+        else if (E.fase === 'sala' || E.fase === 'fim') { E.camp = null; arranca(); } break;
       case 'assim': if (foco) foco.assim = true; break;
-      case 'parar': if (E.fase === 'montar') { cmd({ a: 'sala' }); return; } if (E.fase === 'abertura' || E.fase === 'tabela' || E.fase === 'registo' || E.fase === 'explica' || E.fase === 'foco' || E.fase === 'jogo' || E.fase === 'rufo') { E.camp = null; serie = null; E.segue = false; S.calar(); acabaSom(); fase('sala'); } break;
-      case 'sala': mt = null; if (E.fase !== 'sala' && E.fase !== 'ligar') { E.camp = null; serie = null; E.segue = false; S.calar(); acabaSom(); fase('sala'); } break;
+      case 'parar': case 'sala': if (E.fase !== 'ligar' && E.fase !== 'montar' && E.fase !== 'sala') { E.camp = null; serie = null; E.segue = false; S.calar(); acabaSom(); menu(); } break;
     }
     guarda(); if (E.fase === 'sala') pintaSala(); enviar();
   }
@@ -130,7 +148,7 @@
 
   /* ---------- o FF explica os passos ---------- */
   function arranca(junta, dito) { acabaSom(); serie = E.modo === 'um' && !G.def[E.jogo].grupo ? { i: 0, res: [] } : null; if (!E.expl) { entraFoco('jogo'); return; } exp = { i: -1, fim: false, id: {} }; var d = G.def[E.jogo], ps = Passos[E.jogo], eu = exp; fase('explica');
-    (dito ? Promise.resolve() : S.falar((E.camp ? ['Primeira', 'Segunda', 'Terceira', 'Quarta', 'Quinta'][E.camp.i] + ' prova: ' : 'O próximo jogo é ') + d.nome + '.', junta)).then(function () { return passo(0); });
+    (dito ? Promise.resolve() : S.falar((E.camp ? ordem() : 'O próximo jogo é ') + d.nome + '.', junta)).then(function () { return passo(0); });
     function passo(i) { if (exp !== eu) return; if (eu.fim || i >= ps.length) { eu.fim = true; return; } eu.i = i; return S.falar(ps[i][0], true).then(function () { return new Promise(function (ok) { setTimeout(ok, 450); }); }).then(function () { return passo(i + 1); }); } }
   function linhas(tx, max, tam) { c.font = '700 ' + Math.round(tam) + 'px "Segoe UI",system-ui,Roboto,Arial,sans-serif'; var w = tx.split(' '), l = [], a = ''; w.forEach(function (x) { if (a && c.measureText(a + ' ' + x).width > max) { l.push(a); a = x; } else a = a ? a + ' ' + x : x; }); if (a) l.push(a); return l; }
   /* o FF aparece sempre que fala, com o gesto certo e a legenda ao lado */
@@ -157,7 +175,7 @@
   function pintaExplica(t) {
     var ps = Passos[E.jogo], d = G.def[E.jogo], i, y = H * .27, x = W * .31, tam = H * .038; c.fillStyle = 'rgba(18,6,12,.5)'; c.fillRect(0, 0, W, H); ffPe(W * .15, H * .95, H * .77, t);
     c.fillStyle = 'rgba(18,6,12,.9)'; c.fillRect(x - H * .04, H * .14, W * .43, H * .74); c.textAlign = 'left'; c.textBaseline = 'top'; c.fillStyle = '#FFD400'; c.font = '800 ' + Math.round(H * .055) + 'px "Segoe UI",system-ui,Roboto,Arial,sans-serif'; c.fillText(d.nome, x, H * .165);
-    if (E.camp) { c.fillStyle = '#ff9ac2'; c.font = '700 ' + Math.round(H * .026) + 'px "Segoe UI",system-ui,Roboto,Arial,sans-serif'; c.fillText('Prova ' + (E.camp.i + 1) + ' de 5: ' + G.cats[E.cat].t, x, H * .235); }
+    if (E.camp) { c.fillStyle = '#ff9ac2'; c.font = '700 ' + Math.round(H * .026) + 'px "Segoe UI",system-ui,Roboto,Arial,sans-serif'; c.fillText('Prova ' + (E.camp.i + 1) + ' de ' + nProvas() + ': ' + G.cats[E.cat].t, x, H * .235); }
     y = H * .3; for (i = 0; i < ps.length; i++) { var on = i === exp.i, l = linhas(ps[i][0], W * .335, tam); c.globalAlpha = i > exp.i ? .3 : on ? 1 : .7; c.fillStyle = on ? '#ff4f93' : '#6b4658'; C.circ(c, x + H * .026, y + H * .026, H * .032); c.fillStyle = on ? '#000' : '#fff'; c.textAlign = 'center'; c.fillText(i + 1, x + H * .026, y + H * .004); c.textAlign = 'left'; c.fillStyle = '#fff'; l.forEach(function (q, n) { c.fillText(q, x + H * .08, y + n * tam * 1.25); }); y += Math.max(1, l.length) * tam * 1.25 + H * .045; c.globalAlpha = 1; }
     var m = ps[Math.max(0, exp.i)][1], s = H * .13, bx = W * .87, by = H * .84; c.fillStyle = 'rgba(255,212,0,.9)'; c.beginPath(); c.ellipse(bx, by + s * .1, s * 1.15, s * .3, 0, 0, 7); c.fill(); C.boneco(c, Mimo(m, t).map(function (p) { return [bx + p[0] * s, by + (p[1] - 1.4) * s]; }), s, { estilo: 'fantasia', fato: 'heroi', cor: '#3db7ff', n: 2, feliz: .7, t: t });
   }
@@ -180,7 +198,7 @@
   }
   /* ---------- preparação: o ADM faz tudo num só telefone e o FF vai dizendo o que falta ----------
      num: quantos jogam · foto: selfie e nome de cada um · camara: pôr o telefone no sítio · contar: carregar em "Contagem de registo" */
-  var GUIA = [['Olá! Eu sou o FF, o vosso novo amigo!', 0], ['Para jogar, basta um telefone: o do ADM.', 0], ['Leiam este código com a câmara do telefone e abram a ligação.', 1], ['No telefone, escolham quantos vão jogar.', 2], ['Tirem a selfie de cada um e escrevam o nome.', 3], ['Depois, ponham o telefone deitado, a filmar todos.', 4], ['No fim, carreguem em Contagem de registo. Eu chamo um de cada vez, e o jogo abre sozinho!', 5]];
+  var GUIA = [['Olá! Eu sou o FF, o vosso novo amigo!', 0], ['Para jogar, basta um telefone: o do ADM.', 0], ['Leiam este código com a câmara do telefone e abram a ligação.', 1], ['No telefone, escolham quantos vão jogar e quantos jogos de cada modalidade.', 2], ['Tirem a selfie de cada um e escrevam o nome.', 3], ['Depois, ponham o telefone deitado, a filmar todos.', 4], ['No fim, carreguem em Contagem de registo. Eu chamo um de cada vez, e o jogo abre sozinho!', 5]];
   function guia() {
     var eu = guia.on = {}, li = $('vLigar').querySelectorAll('.lig li'); S.calar(); if (S.mudo()) aviso('Carreguem em OK ou toquem no ecrã para ouvir o FF', 7);
     function luz(n) { for (var i = 0; i < li.length; i++) li[i].className = i === n - 1 ? 'on' : ''; }
@@ -191,8 +209,8 @@
   function monta(p, n) {
     var igual = mt && E.fase === 'montar' && E.passo === p && E.quem === n, antes = mt, nm; if (igual) return; if (E.fase !== 'montar') { S.calar(); acabaSom(); guia.on = null; aviso(''); E.local = ''; mt = { t0: agora() }; fase('montar'); } else mt = { t0: agora(), novo: antes && antes.novo };
     nm = p !== 'num' && antes && antes.novo && !antes.novo.dito ? antes.novo : null; if (nm) nm.dito = 1; E.passo = p; E.quem = n; E.ola = true;
-    function txt() { return p === 'num' ? 'O telefone está ligado! Agora escolham quantos vão jogar.' : p === 'foto' ? 'Agora a selfie do ' + QUAL[n] + ' concorrente. Depois escrevam o nome.' : p === 'camara' ? 'Agora vamos posicionar a câmara. Ponham o telefone deitado, encostado a algo firme, a dois ou três metros de vocês.' : 'A câmara está pronta! Agora carreguem neste botão: Contagem de registo.'; }
-    if (nm) { S.falar(nome(nm.n) + ' já está no jogo!'); if (p === 'camara') S.falar('Todos os concorrentes estão inscritos!', true); S.falar(txt(), true); } else S.falar(txt());
+    function txt() { return p === 'num' ? (E.regOk && ocupados() === E.max ? 'Está tudo pronto! Carreguem em Começar os jogos.' : 'Agora escolham quantos vão jogar, e quantos jogos querem de cada modalidade.') : p === 'foto' ? 'Agora a selfie do ' + QUAL[n] + ' concorrente. Depois escrevam o nome.' : p === 'camara' ? 'Agora vamos posicionar a câmara. Ponham o telefone deitado, encostado a algo firme, a dois ou três metros de vocês.' : 'A câmara está pronta! Agora carreguem neste botão: Contagem de registo.'; }
+    if (nm) { S.falar(nome(nm.n) + ' já está no jogo!'); if (p === 'camara') S.falar('Todos os concorrentes estão inscritos!', true); S.falar(txt(), true); } else { if (p === 'num' && !E.disse) { E.disse = true; S.falar('O telefone está ligado!'); S.falar(txt(), true); } else S.falar(txt()); }
     $('bConta').style.display = p === 'contar' ? '' : 'none'; if (p === 'contar') setTimeout(function () { $('bConta').focus(); }, 80); enviar();
   }
   /* telefone deitado, encostado a uma pilha de livros, a apanhar as pessoas */
@@ -202,10 +220,16 @@
     c.translate(s * .32, 0); c.rotate(-.12); c.fillStyle = '#0c0c10'; c.fillRect(-s * .62, -s * .72, s * 1.24, s * .7); c.strokeStyle = '#c9ced3'; c.lineWidth = s * .05; c.strokeRect(-s * .62, -s * .72, s * 1.24, s * .7); c.fillStyle = '#3db7ff'; C.circ(c, s * .42, -s * .52, s * .09); c.fillStyle = Math.sin(t * 5) > 0 ? '#ff3344' : '#5a1118'; C.circ(c, s * .42, -s * .28, s * .045); c.restore();
   }
   function pintaMontar(t) {
-    if (!mt) return; var p = E.passo, n = E.max, i, x, y, s, X = W * .285, L = W * .685, Y = H * .17, A = H * .66, cx = X + L / 2, q = t - mt.t0, T = { num: 'Quantos vão jogar?', foto: 'Selfie e nome: ' + (E.quem + 1) + ' de ' + n, camara: 'Posicionar a câmara', contar: 'Tudo pronto para o registo' }[p], k = { num: 1, foto: 2, camara: 3, contar: 4 }[p];
+    if (!mt) return; var p = E.passo, n = E.max, i, x, y, s, X = W * .285, L = W * .685, Y = H * .17, A = H * .66, cx = X + L / 2, q = t - mt.t0, T = { num: E.regOk && ocupados() === n ? 'Tudo pronto para jogar' : 'Preparem o jogo no telefone', foto: 'Selfie e nome: ' + (E.quem + 1) + ' de ' + n, camara: 'Posicionar a câmara', contar: 'Tudo pronto para o registo' }[p], k = { num: 1, foto: 2, camara: 3, contar: 4 }[p];
     c.fillStyle = 'rgba(18,6,12,.35)'; c.fillRect(0, 0, W, H); c.fillStyle = 'rgba(18,6,12,.88)'; c.fillRect(X, Y, L, A); c.fillStyle = '#ff4f93'; c.fillRect(X, Y, L * k / 4, H * .012); c.textBaseline = 'middle'; c.textAlign = 'center';
-    c.fillStyle = '#ff9ac2'; escreve('Passo ' + k + ' de 4, no telefone do ADM', cx, Y + H * .055, L * .9, '700', H * .03); c.fillStyle = '#FFD400'; escreve(T, cx, Y + H * .12, L * .92, '900', H * .066);
-    if (p === 'num') for (i = 2; i <= 6; i++) { x = cx + (i - 4) * L * .175; y = Y + A * .57; s = i === n ? H * (.1 + .006 * Math.sin(t * 5)) : H * .072; s = Math.min(s, L * .085); c.fillStyle = i === n ? '#FFD400' : '#4a2036'; C.circ(c, x, y, s); c.fillStyle = i === n ? '#000' : '#fff'; escreve(String(i), x, y + s * .06, s * 1.6, '900', s * 1.25); }
+    c.fillStyle = '#ff9ac2'; escreve(p === 'num' && E.regOk && ocupados() === n ? 'Podem mudar os jogos e as pessoas no telefone' : 'Passo ' + k + ' de 4, no telefone do ADM', cx, Y + H * .055, L * .9, '700', H * .03); c.fillStyle = '#FFD400'; escreve(T, cx, Y + H * .12, L * .92, '900', H * .066);
+    if (p === 'num') {
+      c.fillStyle = '#fff'; escreve('Quantos vão jogar', cx, Y + A * .3, L * .8, '700', H * .03);
+      for (i = 2; i <= 6; i++) { x = cx + (i - 4) * L * .13; y = Y + A * .42; s = Math.min(H * (i === n ? .054 : .04), L * .055); c.fillStyle = i === n ? '#FFD400' : '#4a2036'; C.circ(c, x, y, s); c.fillStyle = i === n ? '#000' : '#fff'; escreve(String(i), x, y + s * .06, s * 1.6, '900', s * 1.25); }
+      c.fillStyle = '#fff'; escreve('Jogos de cada modalidade', cx, Y + A * .565, L * .8, '700', H * .03); s = L * .184;
+      G.cats.forEach(function (z, m) { var u = E.plano[m], a = X + L * .04 + m * s, b = Y + A * .62; c.globalAlpha = u ? 1 : .45; c.fillStyle = '#4a2036'; c.fillRect(a + s * .04, b, s * .92, A * .25); c.fillStyle = CORES[m]; c.fillRect(a + s * .04, b, s * .92, H * .008); escreve(String(u), a + s / 2, b + A * .1, s * .8, '900', H * .075); c.fillStyle = '#fff'; escreve(z.t, a + s / 2, b + A * .205, s * .84, '700', H * .028); c.globalAlpha = 1; });
+      i = totalP(); c.fillStyle = '#FFD400'; escreve(i ? 'Ao todo: ' + i + (i === 1 ? ' jogo' : ' jogos') : 'Escolham pelo menos um jogo', cx, Y + A * .935, L * .8, '800', H * .034);
+    }
     if (p === 'foto' || p === 'contar') {
       s = Math.min(H * .062, L / n * .2); y = Y + A * (p === 'foto' ? .87 : .93); if (p === 'contar') s *= .74;
       for (i = 0; i < n; i++) { x = X + L * (i + .5) / n; if (insc[i]) { var nv = mt.novo && mt.novo.n === i && t - mt.novo.t < 3; C.boneco(c, Mimo(nv ? 'salta' : 'parado', t + i).map(function (z) { return [x + z[0] * s, y + (z[1] - 1.4) * s]; }), s, { estilo: 'fantasia', cor: CORES[i], n: i, veste: insc[i].foto, fato: fatos[i], t: t, feliz: .7 }); }
@@ -223,18 +247,20 @@
   }
 
   /* ---------- entre provas: tabela, "mantenham-se nos vossos lugares", logotipo e nome do próximo jogo ---------- */
-  var tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=20';
+  var tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=21';
   function mostraTabela(o, hp, topo, emp) {
     var cp = E.camp.p, g = o.slice().sort(function (a, b) { return cp[b.n] - cp[a.n]; }), lug = 0, ant = -1, eu;
-    eu = tb = { f: 'tabela', cena: cenaAgora(agora()), t0: agora(), n: E.camp.i, h: E.camp.h.slice(), l: g.map(function (j, i) { if (cp[j.n] !== ant) { lug = i + 1; ant = cp[j.n]; } return { n: j.n, nome: j.nome, cor: j.cor, lug: lug, tot: cp[j.n], mais: hp[j.n] }; }) };
+    eu = tb = { f: 'tabela', cena: cenaAgora(agora()), t0: agora(), n: E.camp.i, h: colunas(E.camp.h), l: g.map(function (j, i) { if (cp[j.n] !== ant) { lug = i + 1; ant = cp[j.n]; } return { n: j.n, nome: j.nome, cor: j.cor, lug: lug, tot: cp[j.n], mais: hp[j.n] }; }) };
     E.camp.i++; E.jogo = E.camp.js[E.camp.i]; E.cat = G.catDe(E.jogo); $('bSalta').textContent = 'Saltar'; fase('tabela'); if (topo) S.palmas();
     function vivo() { return tb === eu; } function pausa(s) { return new Promise(function (ok) { setTimeout(ok, s * 1000); }); } function diz(x) { return vivo() ? S.falar(x, true) : null; }
     diz(!topo ? 'Ninguém pontuou desta vez!' : emp.length > 1 ? 'Empate entre ' + juntaN(emp) + '!' : 'Ganhou ' + emp[0].nome + '!');
     Promise.resolve(diz('Vejam como está a pontuação.')).then(function () { return pausa(3.2); }).then(function () { return diz('Mantenham-se nos vossos lugares, porque em seguida teremos o próximo jogo, que será…'); })
       .then(function () { if (!vivo()) return; tb.f = 'logo'; tb.t0 = agora(); $('rel').className = 'rel';  $('rel').style.visibility = 'hidden'; S.logo(); return pausa(3.3); })
-      .then(function () { if (!vivo()) return; tb.f = 'nome'; tb.t0 = agora(); $('rel').className = 'rel marca'; $('rel').style.visibility = ''; S.vai(); return diz(['Primeira', 'Segunda', 'Terceira', 'Quarta', 'Quinta'][E.camp.i] + ' prova: ' + G.def[E.jogo].nome + '.'); })
+      .then(function () { if (!vivo()) return; tb.f = 'nome'; tb.t0 = agora(); $('rel').className = 'rel marca'; $('rel').style.visibility = ''; S.vai(); return diz(ordem() + G.def[E.jogo].nome + '.'); })
       .then(function () { return pausa(1.5); }).then(function () { if (vivo()) { tb = null; arranca(true, true); } });
   }
+  /* com muitas provas a tabela mostra as últimas cinco e junta as anteriores numa só coluna */
+  function colunas(h) { if (h.length < 7) return h.slice(); var a = { t: 'Antes', p: {} }; h.slice(0, -5).forEach(function (x) { for (var k in x.p) a.p[k] = (a.p[k] || 0) + x.p[k]; }); return [a].concat(h.slice(-5)); }
   function letra(p, z) { c.font = p + ' ' + Math.round(z) + 'px "Segoe UI",system-ui,Roboto,Arial,sans-serif'; }
   function cabe(x, w, p, z) { letra(p, z); var m = c.measureText(x).width; if (m > w) letra(p, z * w / m); c.fillText(x, 0, 0); }
   function escreve(x, px, py, w, p, z) { c.save(); c.translate(px, py); cabe(x, w, p, z); c.restore(); }
@@ -249,11 +275,11 @@
   var vi = null, nVi = 0, CP = document.createElement('canvas');
   function mudaCena(t, vivo) { vi = { t0: t, vivo: vivo, n: nVi++, a: vivo ? .35 : .55, b: vivo ? .6 : 1.15, c: vivo ? .35 : .55 }; if (!vivo) { CP.width = W; CP.height = H; CP.getContext('2d').drawImage(c.canvas, 0, 0); } S.passa(); }
   function pintaTabela(t) {
-    var q = t - tb.t0, i, k, e, N = tb.l.length, x0 = W * .27, larg = W * .69, y0 = H * .115, hc = H * .075, hl = Math.min(H * .112, H * .6 / N), m = tb.h.length, xT = x0 + larg - W * .07, cw = Math.min(W * .1, W * .36 / m), xP = xT - W * .055 - cw * m; c.textBaseline = 'middle';
+    var q = t - tb.t0, i, k, e, N = tb.l.length, x0 = W * .27, larg = W * .69, y0 = H * .115, hc = H * .075, hl = Math.min(H * .112, H * .6 / N), m = tb.h.length, xT = x0 + larg - W * .07, cw = Math.min(W * .1, W * .4 / m), CU = { 'Bolas e alvos': 'Bolas', 'Matemática': 'Contas', 'Força e corrida': 'Força' }, xP = xT - W * .055 - cw * m; c.textBaseline = 'middle';
     c.fillStyle = 'rgba(18,6,12,.55)'; c.fillRect(0, 0, W, H);
     if (tb.f === 'tabela') {
-      c.textAlign = 'left'; c.fillStyle = '#FFD400'; escreve('Pontuação', x0, y0 - H * .035, W * .3, '900', H * .068); c.textAlign = 'right'; c.fillStyle = '#ff9ac2'; escreve('Prova ' + (tb.n + 1) + ' de 5 terminada', x0 + larg, y0 - H * .03, W * .3, '700', H * .034);
-      c.fillStyle = 'rgba(18,6,12,.92)'; c.fillRect(x0, y0 + H * .02, larg, hc + hl * N + H * .015); c.fillStyle = '#ff4f93'; c.fillRect(x0, y0 + H * .02, larg, hc); c.fillStyle = '#1a0a10'; var yc = y0 + H * .02 + hc / 2; c.textAlign = 'left'; escreve('Concorrente', x0 + W * .055, yc, W * .2, '800', H * .032); c.textAlign = 'center'; for (k = 0; k < m; k++) escreve(tb.h[k].t, xP + cw * (k + .5), yc, cw * .9, '800', H * .028); escreve('Total', xT, yc, W * .1, '900', H * .036);
+      c.textAlign = 'left'; c.fillStyle = '#FFD400'; escreve('Pontuação', x0, y0 - H * .035, W * .3, '900', H * .068); c.textAlign = 'right'; c.fillStyle = '#ff9ac2'; escreve('Prova ' + (tb.n + 1) + ' de ' + nProvas() + ' terminada', x0 + larg, y0 - H * .03, W * .3, '700', H * .034);
+      c.fillStyle = 'rgba(18,6,12,.92)'; c.fillRect(x0, y0 + H * .02, larg, hc + hl * N + H * .015); c.fillStyle = '#ff4f93'; c.fillRect(x0, y0 + H * .02, larg, hc); c.fillStyle = '#1a0a10'; var yc = y0 + H * .02 + hc / 2; c.textAlign = 'left'; escreve('Concorrente', x0 + W * .055, yc, W * .2, '800', H * .032); c.textAlign = 'center'; for (k = 0; k < m; k++) escreve(m > 3 ? CU[tb.h[k].t] || tb.h[k].t : tb.h[k].t, xP + cw * (k + .5), yc, cw * .94, '800', H * (m > 5 ? .023 : .028)); escreve('Total', xT, yc, W * .1, '900', H * .036);
       for (i = 0; i < N; i++) {
         var r = tb.l[i], y = y0 + H * .02 + hc + hl * (i + .5); e = Math.min(1, Math.max(0, (q - .25 - (N - 1 - i) * .22) * 3)); e = 1 - Math.pow(1 - e, 3); if (!e) continue; c.save(); c.globalAlpha = e; c.translate(W * .08 * (1 - e), 0);
         if (i % 2) { c.fillStyle = 'rgba(255,255,255,.05)'; c.fillRect(x0, y - hl / 2, larg, hl); } if (r.lug === 1 && r.tot) { c.fillStyle = 'rgba(255,212,0,.16)'; c.fillRect(x0, y - hl / 2, larg, hl); }
@@ -265,15 +291,12 @@
     } else if (tb.f === 'logo') { pintaLogo(q, .9, 2.65, .6, tb.n); // nasce no centro, enche o ecrã e desaparece
     } else {
       e = Math.min(1, q * 2.4); e = 1 - Math.pow(1 - e, 3); c.save(); c.globalAlpha = e; c.translate(W * .62, H * .45); c.scale(.6 + .4 * e, .6 + .4 * e); c.fillStyle = 'rgba(18,6,12,.9)'; c.fillRect(-W * .33, -H * .22, W * .66, H * .44); c.fillStyle = '#ff4f93'; c.fillRect(-W * .33, -H * .22, W * .66, H * .016); c.textAlign = 'center';
-      c.fillStyle = '#ff9ac2'; escreve('Próximo jogo · prova ' + (E.camp.i + 1) + ' de 5', 0, -H * .125, W * .58, '700', H * .042); c.fillStyle = '#FFD400'; escreve(G.def[E.jogo].nome, 0, H * .005, W * .6, '900', H * .13); c.fillStyle = '#fff'; escreve(G.cats[E.cat].t, 0, H * .135, W * .58, '700', H * .045); c.restore(); ffPe(W * .14, H * .97, H * .78, t);
+      c.fillStyle = '#ff9ac2'; escreve('Próximo jogo · prova ' + (E.camp.i + 1) + ' de ' + nProvas(), 0, -H * .125, W * .58, '700', H * .042); c.fillStyle = '#FFD400'; escreve(G.def[E.jogo].nome, 0, H * .005, W * .6, '900', H * .13); c.fillStyle = '#fff'; escreve(G.cats[E.cat].t, 0, H * .135, W * .58, '700', H * .045); c.restore(); ffPe(W * .14, H * .97, H * .78, t);
     }
   }
   /* depois da abertura: registo de corpos (se faltar) e logo a primeira prova */
   function fimAbertura() { ab = null; S.calar(); S.parar(); if (camCon && !demo && !perfil.some(Boolean) && !E.saltou) { E.segue = true; comecaRegisto(); } else primeiraProva(); }
-  function primeiraProva() {
-    var c0 = G.catDe(E.jogo), js = G.cats.map(function (x, i) { return i === c0 ? E.jogo : x.js[Math.floor(Math.random() * x.js.length)]; }); E.segue = false;
-    js.unshift(js.splice(c0, 1)[0]); E.camp = { i: 0, js: js, p: [0, 0, 0, 0, 0, 0] }; arranca(true);
-  }
+  function primeiraProva() { E.segue = false; novoCamp(); arranca(true); }
   /* cartão da história: fotografia do que ele está a dizer, título, frase e autor da fotografia */
   function foto(o, x, y, w, h, zm, pan) {
     var im = o.im, k, sw, sh; c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); zm = zm || 1;
@@ -332,10 +355,10 @@
   var perfil = [null, null, null, null, null, null], reg = null;
   var PASSOS_REG = [['Levante os dois braços', 'cima', function (c) { return c.braco(0) && c.braco(1); }], ['Agora só o braço esquerdo', 'esq', function (c) { return c.braco(0) && !c.braco(1); }], ['Agora só o braço direito', 'dir', function (c) { return c.braco(1) && !c.braco(0); }]];
   /* depois da contagem chama um de cada vez; quando o último acaba, o jogo abre sozinho */
-  function comecaRegisto() { S.calar(); acabaSom(); mt = null; E.saltou = false; perfil = [null, null, null, null, null, null]; reg = { n: -1, p: 0, seg: 0, v: null, pausa: 0, cd: 4, prox: agora() + 3.4 }; fase('registo'); $('gN').style.fontSize = '17vmin'; $('rel').className = 'rel'; $('rel').textContent = '3'; $('pts').innerHTML = ''; $('bSalta').style.display = ''; $('bSalta').textContent = 'Saltar a contagem'; $('gM').textContent = 'Preparem-se: vou chamar um de cada vez'; S.falar('Vai começar o registo. Preparem-se!'); }
+  function comecaRegisto() { S.calar(); acabaSom(); mt = null; E.saltou = false; E.regOk = false; perfil = [null, null, null, null, null, null]; reg = { n: -1, p: 0, seg: 0, v: null, pausa: 0, cd: 4, prox: agora() + 3.4 }; fase('registo'); $('gN').style.fontSize = '17vmin'; $('rel').className = 'rel'; $('rel').textContent = '3'; $('pts').innerHTML = ''; $('bSalta').style.display = ''; $('bSalta').textContent = 'Saltar a contagem'; $('gM').textContent = 'Preparem-se: vou chamar um de cada vez'; S.falar('Vai começar o registo. Preparem-se!'); }
   function proximoReg() {
     reg.n++; reg.p = 0; reg.seg = 0; reg.v = null; reg.foto = null; reg.pausa = 0; reg.cd = null; $('gN').textContent = ''; $('bSalta').textContent = 'Saltar esta pessoa';
-    if (reg.n >= E.max) { var eu = reg, ha = perfil.some(Boolean), abre = function () { if (reg !== eu) return; reg = null; if (E.segue) primeiraProva(); else abertura(); }; E.saltou = !ha; reg.fim = true; reg.ve = null; $('bSalta').style.display = 'none'; $('rel').textContent = ''; $('rel').className = 'rel marca'; $('gM').textContent = 'O jogo vai abrir…'; enviar(); S.falar(ha ? 'Muito bem! Já estão todos registados. O jogo vai começar!' : 'O jogo vai começar!').then(abre); return; }
+    if (reg.n >= E.max) { var eu = reg, ha = perfil.some(Boolean), abre = function () { if (reg !== eu) return; reg = null; if (E.segue) primeiraProva(); else abertura(); }; E.saltou = !ha; E.regOk = true; reg.fim = true; reg.ve = null; $('bSalta').style.display = 'none'; $('rel').textContent = ''; $('rel').className = 'rel marca'; $('gM').textContent = 'O jogo vai abrir…'; enviar(); S.falar(ha ? 'Muito bem! Já estão todos registados. O jogo vai começar!' : 'O jogo vai começar!').then(abre); return; }
     $('rel').textContent = (reg.n + 1) + '/' + E.max; S.falar((reg.n ? 'Agora é a vez de ' : 'Vamos registar os corpos, um de cada vez. Primeiro, ') + nome(reg.n) + '! Venha para a frente da câmara e levante os dois braços.'); enviar();
   }
   function passoReg(t, dt) {
@@ -377,7 +400,7 @@
   function seguinteSerie(j) {
     if (j) serie.res.push(j); serie.i++;
     if (serie.i < E.max) { S.falar((j ? 'Muito bem! ' : '') + 'Agora é a vez de ' + nome(serie.i) + '!'); entraFoco('jogo', true); return; }
-    var l = serie.res; serie = null; if (!l.length) { acabaSom(); fase('sala'); return; } if (K) { jogs = l; K.jogs = l; } else { jogs = l; K = { jogs: l, dur: 1, t0: agora(), visto: function () { return false; } }; }
+    var l = serie.res; serie = null; if (!l.length) { acabaSom(); if (E.camp && !ultima()) { E.camp.i++; E.jogo = E.camp.js[E.camp.i]; E.cat = G.catDe(E.jogo); arranca(); } else { E.camp = null; menu(); } return; } if (K) { jogs = l; K.jogs = l; } else { jogs = l; K = { jogs: l, dur: 1, t0: agora(), visto: function () { return false; } }; }
     foco = null; if (E.fase !== 'jogo') fase('jogo'); fecha();
   }
   /* para onde deve ir a pessoa: alvo = sítio certo na imagem (0 a 1, da esquerda para a direita do ecrã) */
@@ -411,8 +434,7 @@
     foco.n++; var cn = foco.de + 1 - foco.n; $('gN').textContent = cn < 0 ? '' : cn; $('rel').textContent = Math.max(0, cn);
     if (cn >= 0) { S.conta(); S.falar(String(cn)); if (foco.n === 1) pedeCaras(); return; }
     l.forEach(function (v) { v.corpo.firme(); }); posicionado = true; S.vai(); var alvo = foco.alvo; foco = null;
-    if (alvo === 'sala' && E.segue) { S.falar('Posição certa!'); primeiraProva(); return; }
-    if (alvo === 'sala') { fase('sala'); pintaSala(); S.falar('Posição certa! Agora escolham o jogo.'); aviso('Posição certa! ' + n + (n === 1 ? ' pessoa' : ' pessoas') + '. Agora escolham o jogo.', 5); } else comeca(l);
+        if (alvo === 'sala') { fase('sala'); pintaSala(); S.falar('Posição certa! Agora escolham o jogo.'); aviso('Posição certa! ' + n + (n === 1 ? ' pessoa' : ' pessoas') + '. Agora escolham o jogo.', 5); } else comeca(l);
   }
   function comeca(l) {
     var d = G.def[E.jogo], t = agora();
@@ -435,7 +457,7 @@
   }
   function semPontos(tx, bom) { tx = String(tx).replace(/\s*[+\u2212-]\d+/g, '').trim(); return !tx || /^\d+$/.test(tx) ? (bom ? 'Boa!' : 'Ui!') : tx; }
   function acabaJogo() { if (serie) { var j = jogs[0]; S.parar(); jogo = null; S.bom(); seguinteSerie(j); return; } fecha(); }
-  function fecha() { var meio = E.camp && E.camp.i < 4; S.parar(); $('gN').textContent = ''; $('gM').textContent = meio ? 'Prova ' + (E.camp.i + 1) + ' de 5 terminada' : 'E quem ganhou foi…'; E.fase = 'rufo'; fimT = agora() + 2.4; if (!meio) S.rufo(); else S.falar('Muito bem!'); jogo = null; enviar(); }
+  function fecha() { var meio = E.camp && !ultima(); S.parar(); $('gN').textContent = ''; $('gM').textContent = meio ? 'Prova ' + (E.camp.i + 1) + ' de ' + nProvas() + ' terminada' : 'E quem ganhou foi…'; E.fase = 'rufo'; fimT = agora() + 2.4; if (!meio) S.rufo(); else S.falar('Muito bem!'); jogo = null; enviar(); }
   function juntaN(l) { var n = l.map(function (j) { return j.nome; }); return n.length < 2 ? n[0] : n.slice(0, -1).join(', ') + ' e ' + n[n.length - 1]; }
   function mostraFim() {
     var o = jogs.slice().sort(function (a, b) { return b.pontos - a.pontos; }), topo = o[0].pontos, emp = o.filter(function (j) { return j.pontos === topo; }), d = G.def[E.jogo], l = $('fL'), lug = 0, ant = -1; resultado = o;
@@ -444,20 +466,19 @@
     // campeonato: guarda os pontos em segredo e passa à prova seguinte; no fim mostra tudo
     if (E.camp) {
       var hp = {}; o.forEach(function (j) { hp[j.n] = j.pontos ? [0, 10, 7, 5, 3, 2, 1][j.lugar] : 0; E.camp.p[j.n] += hp[j.n]; }); E.camp.h = (E.camp.h || []).concat([{ t: G.cats[E.cat].t, p: hp }]);
-      if (E.camp.i < 4) { mostraTabela(o, hp, topo, emp); return; } if (E.camp.i === 4) { var cp = E.camp.p; o.sort(function (a, b) { return cp[b.n] - cp[a.n]; }); lug = 0; ant = -1; o.forEach(function (j, i) { if (cp[j.n] !== ant) { lug = i + 1; ant = cp[j.n]; } j.lugar = lug; j.pt = null; j.pontos = cp[j.n]; }); topo = o[0].pontos; } }
-    l.innerHTML = ''; o.forEach(function (j) { var r = document.createElement('div'), i = document.createElement('i'), m = document.createElement('div'), b = document.createElement('b'), sm; r.className = 'rl'; i.textContent = j.lugar; i.style.background = j.cor; m.textContent = j.nome; if (E.camp) { sm = document.createElement('small'); sm.textContent = E.camp.h.map(function (h) { return h.t + ' ' + (h.p[j.n] || 0); }).join(' · '); m.appendChild(sm); } else if (j.pt) { var n = j.pt.notas(); sm = document.createElement('small'); sm.textContent = 'Energia ' + n.energia + ' · Ritmo ' + n.ritmo + ' · Variedade ' + n.variedade; m.appendChild(sm); } b.textContent = j.pontos; r.appendChild(i); r.appendChild(m); r.appendChild(b); l.appendChild(r); });
-    if (topo) noite.push({ jogo: E.camp && E.camp.i === 4 ? 'Campeonato' : d.nome, nome: juntaN(o.filter(function (j) { return j.lugar === 1; })), p: topo });
+      if (!ultima()) { mostraTabela(o, hp, topo, emp); return; } var cp = E.camp.p; o.sort(function (a, b) { return cp[b.n] - cp[a.n]; }); lug = 0; ant = -1; o.forEach(function (j, i) { if (cp[j.n] !== ant) { lug = i + 1; ant = cp[j.n]; } j.lugar = lug; j.pt = null; j.pontos = cp[j.n]; }); topo = o[0].pontos; }
+    l.innerHTML = ''; o.forEach(function (j) { var r = document.createElement('div'), i = document.createElement('i'), m = document.createElement('div'), b = document.createElement('b'), sm; r.className = 'rl'; i.textContent = j.lugar; i.style.background = j.cor; m.textContent = j.nome; if (E.camp) { sm = document.createElement('small'); sm.textContent = G.cats.map(function (x) { var l = E.camp.h.filter(function (h) { return h.t === x.t; }); return l.length ? x.t + ' ' + l.reduce(function (a, h) { return a + (h.p[j.n] || 0); }, 0) : ''; }).filter(Boolean).join(' · '); m.appendChild(sm); } else if (j.pt) { var n = j.pt.notas(); sm = document.createElement('small'); sm.textContent = 'Energia ' + n.energia + ' · Ritmo ' + n.ritmo + ' · Variedade ' + n.variedade; m.appendChild(sm); } b.textContent = j.pontos; r.appendChild(i); r.appendChild(m); r.appendChild(b); l.appendChild(r); });
+    if (topo) noite.push({ jogo: E.camp ? 'Campeonato' : d.nome, nome: juntaN(o.filter(function (j) { return j.lugar === 1; })), p: topo });
     var q = $('fQ'), frase; q.innerHTML = '';
-    if (E.camp && E.camp.i === 4) { $('fT').textContent = topo ? 'Grande campeão: ' + juntaN(o.filter(function (j) { return j.lugar === 1; })) + '!' : 'Ninguém pontuou. Outra vez?'; frase = 'O grande campeão é ' + juntaN(o.filter(function (j) { return j.lugar === 1; })) + '! Parabéns! Obrigado por jogarem com o FF!'; }
-    else if (E.camp) { var g = jogs.slice().sort(function (a, b) { return E.camp.p[b.n] - E.camp.p[a.n]; }), ult = E.camp.i === 4, tc = document.createElement('b'), mx = E.camp.p[g[0].n]; tc.textContent = ult ? 'Classificação final' : 'Campeonato, ' + (E.camp.i + 1) + ' de 5 provas'; q.appendChild(tc); g.forEach(function (j) { var e = document.createElement('div'); e.textContent = j.nome + ': ' + E.camp.p[j.n] + ' pontos'; q.appendChild(e); }); if (ult) { g = g.filter(function (j) { return E.camp.p[j.n] === mx; }); $('fT').textContent = 'Grande campeão: ' + juntaN(g) + '!'; frase = 'O grande campeão é ' + juntaN(g) + '! Parabéns!'; } }
+    if (E.camp) { $('fT').textContent = topo ? 'Grande campeão: ' + juntaN(o.filter(function (j) { return j.lugar === 1; })) + '!' : 'Ninguém pontuou. Outra vez?'; frase = 'O grande campeão é ' + juntaN(o.filter(function (j) { return j.lugar === 1; })) + '! Parabéns! Obrigado por jogarem com o FF!'; }
     else if (noite.length > 1) { var tt = document.createElement('b'); tt.textContent = 'Vencedores de hoje'; q.appendChild(tt); noite.slice(-4).reverse().forEach(function (x) { var e = document.createElement('div'); e.textContent = x.jogo + ': ' + x.nome + ' (' + x.p + ')'; q.appendChild(e); }); }
     if (topo) { S.vitoria(); S.falar(frase || (emp.length > 1 ? 'Empate entre ' + juntaN(emp) + '!' : $('fT').textContent + ' Palmas para ' + o[0].nome + '!')); S.falar('Mantenham-se nos vossos lugares!', true); S.falar('Levantem os dois braços para continuar.', true); for (var i = 0; i < 90; i++) conf.push({ x: Math.random() * W * .58, y: -Math.random() * H * .8, v: H * (.2 + Math.random() * .3), a: Math.random() * 6, cor: CORES[i % 6], r: H * (.008 + Math.random() * .008) }); }
-    $('bOutra').textContent = !E.camp ? 'Outra vez' : E.camp.i < 4 ? 'Próxima prova' : 'Terminar'; fimT = t0f(); fase('fim');
+    $('bOutra').textContent = E.camp ? 'Jogar outra vez' : 'Outra vez'; $('bSala').textContent = E.tel ? 'Preparar outro jogo' : 'Outro jogo'; fimT = t0f(); fase('fim');
   }
   function t0f() { gesto = 0; return agora(); }
   var gesto = 0;
   /* com o telefone fixo no chão, segue-se em frente levantando os dois braços durante 2 segundos */
-  function gestoFim(t, dt) { if (demo || t - fimT < 6) return; var s = jogs.some(function (j) { var v = vivos[j.rasto]; return v && t - v.t < .5 && v.corpo.bracosNoAr(); }); gesto = s ? gesto + dt : Math.max(0, gesto - dt * 2); if (gesto > .3) { c.fillStyle = 'rgba(18,6,12,.8)'; c.fillRect(W * .13, H * .04, W * .32, H * .05); c.fillStyle = '#FFD400'; c.fillRect(W * .13, H * .04, W * .32 * Math.min(1, gesto / 2), H * .05); } if (gesto >= 2) { gesto = 0; cmd({ a: 'comecar' }); } }
+  function gestoFim(t, dt) { if (demo || t - fimT < 6) return; var s = jogs.some(function (j) { var v = vivos[j.rasto]; return v && t - v.t < .5 && v.corpo.bracosNoAr(); }); gesto = s ? gesto + dt : Math.max(0, gesto - dt * 2); if (gesto > .3) { c.fillStyle = 'rgba(18,6,12,.8)'; c.fillRect(W * .13, H * .04, W * .32, H * .05); c.fillStyle = '#FFD400'; c.fillRect(W * .13, H * .04, W * .32 * Math.min(1, gesto / 2), H * .05); } if (gesto >= 2) { gesto = 0; cmd({ a: E.camp ? 'sala' : 'comecar' }); } }
 
   /* ---------- desenho ---------- */
   function cenaAgora(t) { if (E.cena !== 'auto') return E.cena; if (E.fase === 'montar') return 'palco'; if (E.fase === 'registo' && !E.local) return 'palco'; if (E.fase === 'tabela' && tb && tb.f === 'tabela' && tb.cena) return tb.cena; if (E.local && E.fase !== 'sala') return E.local; if (E.fase === 'jogo' || E.fase === 'rufo') { var d = G.def[E.jogo]; if (d.tempo) return ['palco', 'praia', 'rua', 'espaco'][Math.floor((t - K.t0) / 25) % 4]; return d.cena; } if (E.fase === 'fim') return 'palco'; return G.def[E.jogo].cena; }
@@ -568,7 +589,7 @@
   }
   function ligacao(x) {
     x.on('open', function () { ligs.push(x); ultEstado = ''; enviar(); });
-    x.on('data', function (m) { if (!m || typeof m !== 'object') return; if (m.t === 'p') { if (x === camCon) aoPoses(m); } else if (m.t === 'f') { if (x === camCon) aoCara(m); } else if (m.t === 'camara') { camCon = x; if (x.relevo) E.real = false; vivos = {}; posicionado = false; perfil.forEach(function (p) { if (p) p.rasto = -1; }); if (E.fase === 'ligar') monta('camara', 0); if (m.max >= 2 && m.max <= 6) cmd({ a: 'max', v: m.max }); vista(); enviar(); } else if (m.t === 'adm') { if (adm && adm !== x && adm.open && adm.uid !== String(m.uid)) { manda(x, { t: 'naoadm' }); return; } x.uid = String(m.uid).slice(0, 40); adm = x; ultEstado = ''; if (E.fase === 'ligar') monta('num', 0); enviar(); } else if (m.t === 'insc') { if (x === adm) inscreve(m); } else if (m.t === 'somnome') { var sa = x === adm && insc[m.i] && typeof m.som === 'string' && m.som.length < 16000 && /^data:audio\/[^,]{1,60};base64,([A-Za-z0-9+\/=]+)$/.exec(m.som); if (sa) try { S.gravarNome(insc[m.i].nome, b64(sa[1])); } catch (e) { } } else if (m.t === 'mus0' || m.t === 'mus1') { if (x === adm || (x === camCon && !adm)) recebeMusica(x, m); } else if (m.t === 'cmd') { if (x === adm || (x === camCon && (!adm || /^(posicionar|registar)$/.test(m.a)))) cmd(m); } });
+    x.on('data', function (m) { if (!m || typeof m !== 'object') return; if (m.t === 'p') { if (x === camCon) aoPoses(m); } else if (m.t === 'f') { if (x === camCon) aoCara(m); } else if (m.t === 'camara') { camCon = x; E.tel = true; if (x.relevo) E.real = false; vivos = {}; posicionado = false; perfil.forEach(function (p) { if (p) p.rasto = -1; }); if (E.fase === 'ligar') monta('camara', 0); if (m.max >= 2 && m.max <= 6) cmd({ a: 'max', v: m.max }); vista(); enviar(); } else if (m.t === 'adm') { if (adm && adm !== x && adm.open && adm.uid !== String(m.uid)) { manda(x, { t: 'naoadm' }); return; } x.uid = String(m.uid).slice(0, 40); adm = x; E.tel = true; ultEstado = ''; if (E.fase === 'ligar') monta('num', 0); enviar(); } else if (m.t === 'insc') { if (x === adm) inscreve(m); } else if (m.t === 'somnome') { var sa = x === adm && insc[m.i] && typeof m.som === 'string' && m.som.length < 16000 && /^data:audio\/[^,]{1,60};base64,([A-Za-z0-9+\/=]+)$/.exec(m.som); if (sa) try { S.gravarNome(insc[m.i].nome, b64(sa[1])); } catch (e) { } } else if (m.t === 'mus0' || m.t === 'mus1') { if (x === adm || (x === camCon && !adm)) recebeMusica(x, m); } else if (m.t === 'cmd') { if (x === adm || (x === camCon && (!adm || /^(posicionar|registar)$/.test(m.a)))) cmd(m); } });
     function foi() { ligs = ligs.filter(function (y) { return y !== x; }); if (x === adm) adm = null; if (x === camCon) { camCon = null; aviso('O telefone-câmara desligou-se. À espera que volte…', 6); } enviar(); }
     x.on('close', foi); x.on('error', foi);
   }
@@ -596,7 +617,7 @@
   /* o ADM fotografa e escreve o nome de cada um no telefone dele. m.r = volta a enviar depois de uma falha de ligação: não se fala outra vez */
   function inscreve(m) {
     var nm = String(m.nome || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 14), i = Number(m.i), o, novo; if (!nm || !(i >= 0 && i < E.max) || i !== Math.floor(i)) return;
-    novo = !insc[i] && !m.r; o = { nome: nm, foto: insc[i] && insc[i].foto }; insc[i] = o; perfil[i] = m.r ? perfil[i] : null;
+    novo = !insc[i] && !m.r; o = { nome: nm, foto: insc[i] && insc[i].foto, j: String(m.j || (insc[i] && insc[i].j) || '') }; if (!insc[i] || (o.j !== insc[i].j && !m.r)) { perfil[i] = null; E.regOk = false; } insc[i] = o;
     if (typeof m.j === 'string' && m.j.length < 40000 && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(m.j)) { var im = new Image(); im.onload = function () { o.foto = { j: im, b: null, r: ['', '', '', '', '', pele(im)] }; }; im.src = m.j; }
     if (novo) { S.palmas(); if (mt) mt.novo = { n: i, t: agora() }; }
     avisaInsc();
@@ -604,7 +625,7 @@
   function pele(im) { try { var v = document.createElement('canvas'), x, d, R = [], Gg = [], B = [], i; v.width = v.height = 40; x = v.getContext('2d'); x.drawImage(im, 0, 0, 40, 40); d = x.getImageData(12, 18, 16, 8).data; for (i = 0; i < d.length; i += 4) { R.push(d[i]); Gg.push(d[i + 1]); B.push(d[i + 2]); } function m(l) { return l.sort(function (a, b) { return a - b; })[l.length >> 1]; } R = m(R); Gg = m(Gg); B = m(B); return R > B + 6 && R > 40 ? '#' + [R, Gg, B].map(function (n) { return ('0' + n.toString(16)).slice(-2); }).join('') : ''; } catch (e) { return ''; } }
   function avisaInsc() { ultEstado = ''; enviar(); }
   function enviar() {
-    var m = { t: 'st', fase: E.fase, jogo: E.jogo, estilo: E.estilo, cena: E.real ? 'camara' : E.cena, dur: E.dur, max: E.max, mus: E.mus.t, pl: E.lista.map(function (q) { return q.t; }), pi: E.li, mt: Musicas.doTelefone().map(function (q) { return [q.k, q.t]; }), nomes: [0, 1, 2, 3, 4, 5].map(function (i) { return insc[i] ? insc[i].nome : E.nomes[i]; }), insc: insc.map(function (o) { return o ? 1 : 0; }), cat: E.cat, nivel: E.nivel, expl: E.expl, reg: reg ? reg.n + 1 : 0, passo: E.passo, quem: E.quem, veem: gente().length, camp: E.camp ? E.camp.i + 1 : 0, modo: E.modo, vez: foco && foco.um != null ? nome(foco.um) : '', adm: !!(adm && adm.open), n: jogs.length, cam: !!(camCon || local || demo), falta: !!foco && $('bAssim').style.display !== 'none', rank: E.fase === 'fim' && resultado ? resultado.map(function (j) { return [j.nome, j.pontos]; }) : null }, s = JSON.stringify(m);
+    var m = { t: 'st', fase: E.fase, jogo: E.jogo, estilo: E.estilo, cena: E.real ? 'camara' : E.cena, dur: E.dur, max: E.max, mus: E.mus.t, pl: E.lista.map(function (q) { return q.t; }), pi: E.li, mt: Musicas.doTelefone().map(function (q) { return [q.k, q.t]; }), nomes: [0, 1, 2, 3, 4, 5].map(function (i) { return insc[i] ? insc[i].nome : E.nomes[i]; }), insc: insc.map(function (o) { return o ? 1 : 0; }), cat: E.cat, nivel: E.nivel, expl: E.expl, reg: reg ? reg.n + 1 : 0, passo: E.passo, quem: E.quem, plano: E.plano, quais: E.quais, nc: nProvas(), pronto: E.regOk && ocupados() === E.max, camp: E.camp ? E.camp.i + 1 : 0, modo: E.modo, vez: foco && foco.um != null ? nome(foco.um) : '', adm: !!(adm && adm.open), n: jogs.length, cam: !!(camCon || local || demo), falta: !!foco && $('bAssim').style.display !== 'none', rank: E.fase === 'fim' && resultado ? resultado.map(function (j) { return [j.nome, j.pontos]; }) : null }, s = JSON.stringify(m);
     if (s === ultEstado) return; ultEstado = s; ligs.forEach(function (x) { manda(x, m); });
   }
   setInterval(enviar, 500);
@@ -612,7 +633,7 @@
   /* câmara do próprio computador (ou webcam ligada à TV) */
   $('bLocal').onclick = function () {
     var er = $('erL'), b = this; b.disabled = true; er.textContent = 'A ligar a câmara…';
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=20'; s.onerror = function () { falha('mod'); };
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=21'; s.onerror = function () { falha('mod'); };
     function falha(e) { b.disabled = false; er.textContent = e && e.name === 'NotAllowedError' ? 'A câmara está bloqueada. Autorize-a no navegador e tente de novo.' : e && (e.name === 'NotFoundError' || e.message === 'sem-camara') ? 'Este aparelho não tem câmara. Use o telefone.' : 'Não foi possível usar a câmara aqui. Use o telefone.'; }
     function segue() { FFDet.abrirCamara('user').then(function (st) { var v = $('cam'); v.srcObject = st; return v.play().then(function () { er.textContent = 'A carregar o reconhecimento de pessoas… (só demora na primeira vez)'; return FFDet.criar({ video: v, max: E.max, motor: param('motor') || undefined, aoVer: aoPoses }); }); }).then(function (d) { local = d; window.__det = d; fase('sala'); pintaSala(); ola(); }).catch(falha); }
     if (window.FFDet) segue(); else { addEventListener('ffdet', segue, { once: true }); document.head.appendChild(s); }

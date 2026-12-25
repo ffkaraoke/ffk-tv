@@ -16,7 +16,7 @@ A câmara precisa de https (o GitHub Pages já tem) ou localhost.
 
 ## Preparação (um só telefone)
 
-Só o ADM lê o QR; um segundo telefone é avisado de que já há um. O telefone segue quatro passos (`vai` em `telefone.html`) e a TV acompanha na fase `montar` (`monta` e `pintaMontar` em `tv.js`): `num` quantos jogam, `foto` selfie e nome de cada um, `camara` telefone deitado, `contar` botão "Contagem de registo". O FF conta 3, 2, 1, 0, chama um de cada vez (`comecaRegisto`) e abre o jogo. Todas as contagens para começar são 3, 2, 1, 0 (`entraFoco`). Antes de o telefone ligar, o FF explica tudo na página do QR (`GUIA`).
+Só o ADM lê o QR; um segundo telefone é avisado de que já há um. No telefone está tudo num só ecrã: quantos jogam, jogos de cada modalidade (`plano` e `quais`), rosto e nome, registo do corpo, e música e opções fechadas em baixo; o botão grande (`seguinte`) faz sempre o que falta. Com o telefone ligado a TV nunca abre o menu dos jogos (`menu` em `tv.js`); as provas são sorteadas em `sorteia`, pelo plano do ADM, alternando as modalidades. O telefone segue quatro passos (`vai` em `telefone.html`) e a TV acompanha na fase `montar` (`monta` e `pintaMontar` em `tv.js`): `num` quantos jogam, `foto` selfie e nome de cada um, `camara` telefone deitado, `contar` botão "Contagem de registo". O FF conta 3, 2, 1, 0, chama um de cada vez (`comecaRegisto`) e abre o jogo. Todas as contagens para começar são 3, 2, 1, 0 (`entraFoco`). Antes de o telefone ligar, o FF explica tudo na página do QR (`GUIA`).
 
 ## Abertura
 
