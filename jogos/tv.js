@@ -27,8 +27,12 @@
   /* com o telefone do ADM ligado não há menu na TV: volta-se sempre ao ecrã de preparação, que está no telefone */
   function menu() { if (E.tel) monta('num', 0); else { fase('sala'); pintaSala(); } }
   /* playlist: cada jogo começa com a música seguinte e, quando uma acaba, entra a próxima */
-  /* a Matemática tem música própria; se o ADM escolheu música ou playlist, manda a escolha dele */
-  function tocaMus() { if (!E.minha && G.cats[G.catDe(E.jogo)].k === 'contas') S.tocar(Musicas.contas); else S.tocar(E.mus, E.lista.length > 1); E.tM = agora(); }
+  /* cada jogo novo leva a música seguinte da roda (na série individual todos têm a mesma, para ser justo). A Matemática tem música própria.
+     Se o ADM escolheu música ou playlist, manda a escolha dele */
+  var nRoda = Math.floor(Math.random() * Musicas.roda.length), daCasa = null;
+  function rodaMus() { if (G.cats[G.catDe(E.jogo)].k === 'contas') daCasa = Musicas.contas; else { nRoda = (nRoda + 1) % Musicas.roda.length; daCasa = Musicas.roda[nRoda]; } }
+  function nomeMus() { return E.minha ? E.mus.t : 'Músicas do FF (alternam)'; }
+  function tocaMus() { if (!E.minha && !daCasa) rodaMus(); if (!E.minha) S.tocar(daCasa); else S.tocar(E.mus, E.lista.length > 1); E.tM = agora(); }
   function proxMus(toca) { if (E.lista.length < 1) return; E.li = (E.li + 1) % E.lista.length; E.mus = E.lista[E.li]; if (toca) tocaMus(); enviar(); }
   function guarda() { try { localStorage.setItem('ffjogos', JSON.stringify({ estilo: E.estilo, max: E.max, plano: E.plano, quais: E.quais })); } catch (e) { } }
   function veste(n, cara) { var i = insc[n]; if (!i || !i.foto) return cara; return E.estilo === 'rosto' ? { j: i.foto.j, b: cara && cara.b, r: cara ? cara.r : i.foto.r } : i.foto; }
@@ -62,7 +66,7 @@
     mete(o, 'cen', bt(['Cenário: ', ['b', tituloCena()]], function () { cmd({ a: 'cena', v: roda(CENAS, E.real ? 'camara' : E.cena) }); }));
     if (G.def[E.jogo].conta) mete(o, 'niv', bt(['Contas: ', ['b', NIV[E.nivel]]], function () { cmd({ a: 'nivel', v: E.nivel % 3 + 1 }); }));
     mete(o, 'exp', bt(['Explicação: ', ['b', E.expl ? 'Sim' : 'Não']], function () { cmd({ a: 'expl', v: !E.expl }); }));
-    mete(o, 'mus', bt([E.lista.length > 1 ? 'Playlist (' + E.lista.length + '): ' : 'Música: ', ['b', E.mus.t]], abreMus));
+    mete(o, 'mus', bt([E.lista.length > 1 ? 'Playlist (' + E.lista.length + '): ' : 'Música: ', ['b', nomeMus()]], abreMus));
     if (G.def[E.jogo].tempo) mete(o, 'dur', bt(['Tempo: ', ['b', E.dur / 60 + ' min']], function () { cmd({ a: 'dur', v: roda([60, 120, 180], E.dur) }); }));
     mete(o, 'pos', bt(['Registar corpos'], function () { cmd({ a: 'registar' }); }));
     mete(o, 'go', bt(['Começar'], function () { cmd({ a: 'comecar' }); }, 'go', 'bGo'));
@@ -92,11 +96,11 @@
       case 'cena': if (v === 'camara') { if (demo) { aviso('A demonstração não tem câmara.', 3); E.cena = 'auto'; } else if (camCon && camCon.relevo) { aviso('A câmara real só funciona com os dois aparelhos no mesmo Wi-Fi.', 5); } else E.real = true; } else if (CENAS.indexOf(v) >= 0) { E.real = false; E.cena = v; } vista(); break;
       case 'dur': if ([60, 120, 180].indexOf(v) >= 0) E.dur = v; break;
       case 'max': v = Math.round(Number(v)); if (v >= 2 && v <= 6) { if (v > E.max) E.regOk = false; E.max = v; insc.forEach(function (o, i) { if (o && i >= v) insc[i] = null; }); avisaInsc(); if (local) local.maximo(v); if (demo) demo.n = v; } break;
-      case 'plmais': if (typeof v === 'string' && E.lista.length < 40) { var jaT = E.mus && E.mus.k === v ? Promise.resolve(E.mus) : Musicas.porChave(v); jaT.then(function (x) { if (!x || E.lista.some(function (y) { return y.k === x.k; })) return; E.minha = true; E.lista.push(x); if (E.lista.length === 1) { E.li = 0; E.mus = x; } if (E.fase === 'sala') pintaSala(); enviar(); }); } break;
-      case 'plmenos': if (E.lista[v]) { E.lista.splice(v, 1); if (E.li >= v && E.li > 0) E.li--; if (E.lista.length) E.mus = E.lista[E.li]; } break;
-      case 'pllimpa': E.lista = []; E.li = 0; break;
+      case 'plmais': if (typeof v === 'string' && E.lista.length < 40) { var jaT = E.mus && E.mus.k === v ? Promise.resolve(E.mus) : Musicas.porChave(v); jaT.then(function (x) { if (!x || x.k === 'ffroda' || E.lista.some(function (y) { return y.k === x.k; })) return; E.minha = true; E.lista.push(x); if (E.lista.length === 1) { E.li = 0; E.mus = x; } if (E.fase === 'sala') pintaSala(); enviar(); }); } break;
+      case 'plmenos': if (E.lista[v]) { E.lista.splice(v, 1); if (E.li >= v && E.li > 0) E.li--; if (E.lista.length) E.mus = E.lista[E.li]; else E.minha = false; } break;
+      case 'pllimpa': E.minha = false; E.lista = []; E.li = 0; break;
       case 'plprox': proxMus(!!(K && E.fase === 'jogo')); break;
-      case 'mus': if (typeof v === 'string') Musicas.porChave(v).then(function (x) { if (x) { E.minha = true; E.mus = x; E.lista.forEach(function (y, i) { if (y.k === x.k) E.li = i; }); if (K && E.fase === 'jogo') tocaMus(); pintaSala(); enviar(); } }); break;
+      case 'mus': if (typeof v === 'string') Musicas.porChave(v).then(function (x) { if (x) { E.minha = x.k !== 'ffroda'; if (E.minha) E.mus = x; else E.lista = []; E.lista.forEach(function (y, i) { if (y.k === x.k) E.li = i; }); if (K && E.fase === 'jogo') tocaMus(); pintaSala(); enviar(); } }); break;
       case 'nome': d = Number(m.i); if (d >= 0 && d < 6 && d === Math.floor(d) && typeof v === 'string') { E.nomes[d] = v.replace(/[\u0000-\u001f]/g, '').trim().slice(0, 14); jogs.forEach(function (j) { j.nome = nome(j.n); }); if (K) pintaPts(); } break;
       case 'registar': if (E.fase === 'sala' || (E.fase === 'montar' && camCon)) { if (demo) { aviso('A demonstração não precisa de registo.', 3); break; } comecaRegisto(); } break;
       case 'posicionar': if (E.fase === 'sala') entraFoco('sala'); break;
@@ -149,7 +153,7 @@
   function pedeCaras() { if (local) local.caras(function (l) { l.forEach(aoCara); }); else if (camCon) manda(camCon, { t: 'caras' }); }
 
   /* ---------- o FF explica os passos ---------- */
-  function arranca(junta, dito) { acabaSom(); serie = E.modo === 'um' && !G.def[E.jogo].grupo ? { i: 0, res: [] } : null; if (!E.expl) { entraFoco('jogo'); return; } exp = { i: -1, fim: false, id: {} }; var d = G.def[E.jogo], ps = Passos[E.jogo], eu = exp; fase('explica');
+  function arranca(junta, dito) { acabaSom(); rodaMus(); serie = E.modo === 'um' && !G.def[E.jogo].grupo ? { i: 0, res: [] } : null; if (!E.expl) { entraFoco('jogo'); return; } exp = { i: -1, fim: false, id: {} }; var d = G.def[E.jogo], ps = Passos[E.jogo], eu = exp; fase('explica');
     (dito ? Promise.resolve() : S.falar((E.camp ? ordem() : 'O próximo jogo é ') + d.nome + '.', junta)).then(function () { return passo(0); });
     function passo(i) { if (exp !== eu) return; if (eu.fim || i >= ps.length) { eu.fim = true; return; } eu.i = i; return S.falar(ps[i][0], true).then(function () { return new Promise(function (ok) { setTimeout(ok, 450); }); }).then(function () { return passo(i + 1); }); } }
   function linhas(tx, max, tam) { c.font = '700 ' + Math.round(tam) + 'px "Segoe UI",system-ui,Roboto,Arial,sans-serif'; var w = tx.split(' '), l = [], a = ''; w.forEach(function (x) { if (a && c.measureText(a + ' ' + x).width > max) { l.push(a); a = x; } else a = a ? a + ' ' + x : x; }); if (a) l.push(a); return l; }
@@ -249,7 +253,7 @@
   }
 
   /* ---------- entre provas: tabela, "mantenham-se nos vossos lugares", logotipo e nome do próximo jogo ---------- */
-  var tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=22';
+  var tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=24';
   function mostraTabela(o, hp, topo, emp) {
     var cp = E.camp.p, g = o.slice().sort(function (a, b) { return cp[b.n] - cp[a.n]; }), lug = 0, ant = -1, eu;
     eu = tb = { f: 'tabela', cena: cenaAgora(agora()), t0: agora(), n: E.camp.i, h: colunas(E.camp.h), l: g.map(function (j, i) { if (cp[j.n] !== ant) { lug = i + 1; ant = cp[j.n]; } return { n: j.n, nome: j.nome, cor: j.cor, lug: lug, tot: cp[j.n], mais: hp[j.n] }; }) };
@@ -627,7 +631,7 @@
   function pele(im) { try { var v = document.createElement('canvas'), x, d, R = [], Gg = [], B = [], i; v.width = v.height = 40; x = v.getContext('2d'); x.drawImage(im, 0, 0, 40, 40); d = x.getImageData(12, 18, 16, 8).data; for (i = 0; i < d.length; i += 4) { R.push(d[i]); Gg.push(d[i + 1]); B.push(d[i + 2]); } function m(l) { return l.sort(function (a, b) { return a - b; })[l.length >> 1]; } R = m(R); Gg = m(Gg); B = m(B); return R > B + 6 && R > 40 ? '#' + [R, Gg, B].map(function (n) { return ('0' + n.toString(16)).slice(-2); }).join('') : ''; } catch (e) { return ''; } }
   function avisaInsc() { ultEstado = ''; enviar(); }
   function enviar() {
-    var m = { t: 'st', fase: E.fase, jogo: E.jogo, estilo: E.estilo, cena: E.real ? 'camara' : E.cena, dur: E.dur, max: E.max, mus: E.mus.t, pl: E.lista.map(function (q) { return q.t; }), pi: E.li, mt: Musicas.doTelefone().map(function (q) { return [q.k, q.t]; }), nomes: [0, 1, 2, 3, 4, 5].map(function (i) { return insc[i] ? insc[i].nome : E.nomes[i]; }), insc: insc.map(function (o) { return o ? 1 : 0; }), cat: E.cat, nivel: E.nivel, expl: E.expl, reg: reg ? reg.n + 1 : 0, passo: E.passo, quem: E.quem, plano: E.plano, quais: E.quais, nc: nProvas(), pronto: E.regOk && ocupados() === E.max, camp: E.camp ? E.camp.i + 1 : 0, modo: E.modo, vez: foco && foco.um != null ? nome(foco.um) : '', adm: !!(adm && adm.open), n: jogs.length, cam: !!(camCon || local || demo), falta: !!foco && $('bAssim').style.display !== 'none', rank: E.fase === 'fim' && resultado ? resultado.map(function (j) { return [j.nome, j.pontos]; }) : null }, s = JSON.stringify(m);
+    var m = { t: 'st', fase: E.fase, jogo: E.jogo, estilo: E.estilo, cena: E.real ? 'camara' : E.cena, dur: E.dur, max: E.max, mus: nomeMus(), pl: E.lista.map(function (q) { return q.t; }), pi: E.li, mt: Musicas.doTelefone().map(function (q) { return [q.k, q.t]; }), nomes: [0, 1, 2, 3, 4, 5].map(function (i) { return insc[i] ? insc[i].nome : E.nomes[i]; }), insc: insc.map(function (o) { return o ? 1 : 0; }), cat: E.cat, nivel: E.nivel, expl: E.expl, reg: reg ? reg.n + 1 : 0, passo: E.passo, quem: E.quem, plano: E.plano, quais: E.quais, nc: nProvas(), pronto: E.regOk && ocupados() === E.max, camp: E.camp ? E.camp.i + 1 : 0, modo: E.modo, vez: foco && foco.um != null ? nome(foco.um) : '', adm: !!(adm && adm.open), n: jogs.length, cam: !!(camCon || local || demo), falta: !!foco && $('bAssim').style.display !== 'none', rank: E.fase === 'fim' && resultado ? resultado.map(function (j) { return [j.nome, j.pontos]; }) : null }, s = JSON.stringify(m);
     if (s === ultEstado) return; ultEstado = s; ligs.forEach(function (x) { manda(x, m); });
   }
   setInterval(enviar, 500);
@@ -635,7 +639,7 @@
   /* câmara do próprio computador (ou webcam ligada à TV) */
   $('bLocal').onclick = function () {
     var er = $('erL'), b = this; b.disabled = true; er.textContent = 'A ligar a câmara…';
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=22'; s.onerror = function () { falha('mod'); };
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=24'; s.onerror = function () { falha('mod'); };
     function falha(e) { b.disabled = false; er.textContent = e && e.name === 'NotAllowedError' ? 'A câmara está bloqueada. Autorize-a no navegador e tente de novo.' : e && (e.name === 'NotFoundError' || e.message === 'sem-camara') ? 'Este aparelho não tem câmara. Use o telefone.' : 'Não foi possível usar a câmara aqui. Use o telefone.'; }
     function segue() { FFDet.abrirCamara('user').then(function (st) { var v = $('cam'); v.srcObject = st; return v.play().then(function () { er.textContent = 'A carregar o reconhecimento de pessoas… (só demora na primeira vez)'; return FFDet.criar({ video: v, max: E.max, motor: param('motor') || undefined, aoVer: aoPoses }); }); }).then(function (d) { local = d; window.__det = d; fase('sala'); pintaSala(); ola(); }).catch(falha); }
     if (window.FFDet) segue(); else { addEventListener('ffdet', segue, { once: true }); document.head.appendChild(s); }
@@ -669,7 +673,7 @@
 
   /* ---------- músicas ---------- */
   var mT = 0;
-  function listaMus() { var q = $('mq').value; Musicas.procurar(q).then(function (l) { if (q !== $('mq').value) return; var o = $('lm'); o.innerHTML = ''; if (!l.length) o.textContent = 'Nada encontrado. Tente só uma parte do nome.'; l.forEach(function (m) { var d = document.createElement('div'), ja = E.lista.some(function (y) { return y.k === m.k; }); d.className = 'lmu'; d.appendChild(bt([m.t + ' ', ['small', m.a || '']], function () { cmd({ a: 'mus', v: m.k }); fechaMus(); })); d.appendChild(bt([ja ? 'Tirar' : '+ Playlist'], function () { var b = this, i = -1; E.lista.forEach(function (y, q) { if (y.k === m.k) i = q; }); if (i >= 0) { cmd({ a: 'plmenos', v: i }); b.textContent = '+ Playlist'; } else { cmd({ a: 'plmais', v: m.k }); b.textContent = 'Tirar'; } }, 'mais')); o.appendChild(d); }); }); }
+  function listaMus() { var q = $('mq').value; Musicas.procurar(q).then(function (l) { if (q !== $('mq').value) return; var o = $('lm'); o.innerHTML = ''; if (!l.length) o.textContent = 'Nada encontrado. Tente só uma parte do nome.'; l.forEach(function (m) { var d = document.createElement('div'), ja = E.lista.some(function (y) { return y.k === m.k; }); d.className = 'lmu'; d.appendChild(bt([m.t + ' ', ['small', m.a || '']], function () { cmd({ a: 'mus', v: m.k }); fechaMus(); })); if (m.k !== 'ffroda') d.appendChild(bt([ja ? 'Tirar' : '+ Playlist'], function () { var b = this, i = -1; E.lista.forEach(function (y, q) { if (y.k === m.k) i = q; }); if (i >= 0) { cmd({ a: 'plmenos', v: i }); b.textContent = '+ Playlist'; } else { cmd({ a: 'plmais', v: m.k }); b.textContent = 'Tirar'; } }, 'mais')); o.appendChild(d); }); }); }
   function abreMus() { $('vMus').className = 'v on'; $('mq').value = ''; listaMus(); setTimeout(function () { $('mq').focus(); }, 50); }
   function fechaMus() { $('vMus').className = 'v'; pintaSala(); var b = document.querySelector('[data-f=mus]'); if (b) b.focus(); enviar(); }
   $('mq').oninput = function () { clearTimeout(mT); mT = setTimeout(listaMus, 250); }; $('bFecha').onclick = fechaMus; $('bFich').onclick = function () { $('fich').click(); };
@@ -687,7 +691,7 @@
     if (b) { b.focus(); if (b.scrollIntoView && raiz.id === 'vMus') b.scrollIntoView({ block: 'nearest' }); }
   });
   addEventListener('click', S.desperta); S.aoLigar = function () { if (E.fase === 'ligar' && guia.on) guia(); };
-  S.aoAcabar = function () { if (K) proxMus(true); }; S.aoFalar = function (t) { fala.t = t; fala.em = agora();  }; S.preparar($('mus')); S.aoBloquear = function (v) { aviso(v ? 'Carreguem em OK no comando da TV para ligar o som' : ''); }; S.aoErro = function () { if (E.fase === 'ligar') return; if (!E.minha && S.eToca(Musicas.contas.k)) { S.tocar(E.mus); return; } if (E.lista.length > 1 && (E.falhas = (E.falhas || 0) + 1) < 5) { aviso('Esta música não abriu. Passa à seguinte.', 3); proxMus(!!K); return; } aviso('Esta música não abriu. Fica a batida FF.', 4); E.mus = { k: 'ffbatida', t: 'Batida FF (rápida)', bpm: 132 }; if (K) S.tocar(E.mus); };
+  S.aoAcabar = function () { if (K) proxMus(true); }; S.aoFalar = function (t) { fala.t = t; fala.em = agora();  }; S.preparar($('mus')); S.aoBloquear = function (v) { aviso(v ? 'Carreguem em OK no comando da TV para ligar o som' : ''); }; S.aoErro = function () { if (E.fase === 'ligar') return; if (!E.minha && daCasa && S.eToca(daCasa.k)) { S.tocar(E.mus); return; } if (E.lista.length > 1 && (E.falhas = (E.falhas || 0) + 1) < 5) { aviso('Esta música não abriu. Passa à seguinte.', 3); proxMus(!!K); return; } aviso('Esta música não abriu. Fica a batida FF.', 4); E.mus = { k: 'ffbatida', t: 'Batida FF (rápida)', bpm: 132 }; if (K) S.tocar(E.mus); };
   function acordada() { try { if (navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').catch(function () { }); } catch (e) { } } acordada(); document.addEventListener('visibilitychange', acordada);
   if (/^localhost$|^127\./.test(location.hostname)) window.__ff = { E: E, cmd: cmd, poses: aoPoses, cara: aoCara, get perfil() { return perfil; }, get reg() { return reg; }, entra: function () { fase('sala'); pintaSala(); }, get jogs() { return jogs; }, get K() { return K; }, get jogo() { return jogo; }, insc: insc, get fatos() { return fatos; }, gente: gente };
   ligar(); quadro(); S.tocar(Musicas.abertura);

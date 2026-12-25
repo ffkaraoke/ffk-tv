@@ -2,7 +2,7 @@
 <html lang="pt"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#12060c">
-<title>FF JOGOS · Telefone</title><link rel="icon" type="image/png" href="marca/icone-64.png?v=22"><link rel="apple-touch-icon" href="marca/icone-180.png?v=22"><link rel="manifest" href="marca/app.webmanifest"><meta name="apple-mobile-web-app-title" content="FF JOGOS">
+<title>FF JOGOS · Telefone</title><link rel="icon" type="image/png" href="marca/icone-64.png?v=24"><link rel="apple-touch-icon" href="marca/icone-180.png?v=24"><link rel="manifest" href="marca/app.webmanifest"><meta name="apple-mobile-web-app-title" content="FF JOGOS">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#12060c;color:#fff;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;font-size:17px;line-height:1.4}
@@ -50,7 +50,7 @@ input#cod{font-size:30px;letter-spacing:8px;text-transform:uppercase;text-align:
 .rk{background:#331224;border-radius:14px;padding:12px 16px;margin-bottom:12px}.rk div{display:flex;justify-content:space-between;padding:3px 0}.rk div:first-child{color:#FFD400;font-weight:800;font-size:19px}
 @media (orientation:landscape) and (max-height:520px){.vid{max-width:calc(78vh * 1.78);margin:0 auto 12px}}
 </style></head><body><div class="w">
-<div class="top"><img src="marca/logo-p.webp?v=22" alt="FF"><b>FF JOGOS</b><span id="lig"></span></div>
+<div class="top"><img src="marca/logo-p.webp?v=24" alt="FF"><b>FF JOGOS</b><span id="lig"></span></div>
 
 <div class="v" id="vCod"><h1>Escreva o código que está na TV</h1><p>Abra na TV: <b id="endTv"></b></p><input id="cod" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código da TV"><button class="go" id="bCod" style="margin-top:14px">Ligar à TV</button></div>
 
@@ -73,8 +73,8 @@ input#cod{font-size:30px;letter-spacing:8px;text-transform:uppercase;text-align:
 <p id="cX"></p><div id="cBox">
 <div class="palco" id="palco">
  <div class="vid"><video id="vd" muted playsinline autoplay></video><canvas id="cv"></canvas><div class="est" id="est">A abrir a câmara…</div></div>
- <div class="dbar"><div class="apo" id="dR"><img src="apresentador/aponta.webp?v=22" alt=""><button class="go">Contagem de registo</button></div><button id="dG" style="display:none">Começar</button><button id="dV">Voltar ao ecrã</button></div><div class="vire" id="vire"><b></b>Vire o telefone de lado<small>Deitado cabem mais pessoas na imagem.</small></div></div>
-<div id="passoPos"> <button class="go" id="bDeita">Pôr a câmara deitada</button><div class="apo" id="bCont"><img src="apresentador/aponta.webp?v=22" alt="O FF aponta para o botão"><button class="go">Contagem de registo</button></div></div>
+ <div class="dbar"><div class="apo" id="dR"><img src="apresentador/aponta.webp?v=24" alt=""><button class="go">Contagem de registo</button></div><button id="dG" style="display:none">Começar</button><button id="dV">Voltar ao ecrã</button></div><div class="vire" id="vire"><b></b>Vire o telefone de lado<small>Deitado cabem mais pessoas na imagem.</small></div></div>
+<div id="passoPos"> <button class="go" id="bDeita">Pôr a câmara deitada</button><div class="apo" id="bCont"><img src="apresentador/aponta.webp?v=24" alt="O FF aponta para o botão"><button class="go">Contagem de registo</button></div></div>
   <button class="b2" id="bRep" style="display:none">Registar os corpos outra vez</button><button class="b2" id="bVira" style="margin-top:12px">Trocar de câmara (frente/trás)</button><button class="b2" id="bLente" style="display:none;margin:0 0 12px">Mudar de lente (mais aberta)</button></div></section>
 </div>
 
@@ -93,8 +93,8 @@ input#cod{font-size:30px;letter-spacing:8px;text-transform:uppercase;text-align:
 </div>
 </div>
 <div class="baixo" id="baixo"><div class="er" id="er" role="status"></div><button class="go" id="bSeg"></button></div>
-<script src="lib/peerjs.min.js"></script><script src="lib/firebase-db.min.js"></script><script src="relevo.js?v=22"></script><script src="musicas.js?v=22"></script>
-<script>window.Cen={poli(){}};window.Motor={};window.Som={};</script><script src="jogos.js?v=22"></script><script src="jogos2.js?v=22"></script>
+<script src="lib/peerjs.min.js"></script><script src="lib/firebase-db.min.js"></script><script src="relevo.js?v=24"></script><script src="musicas.js?v=24"></script>
+<script>window.Cen={poli(){}};window.Motor={};window.Som={};</script><script src="jogos.js?v=24"></script><script src="jogos2.js?v=24"></script>
 <script>
 (function(){'use strict';
 const $=i=>document.getElementById(i),P=new URLSearchParams(location.search);
@@ -139,7 +139,7 @@ async function abrir(){const eu=++aAbrir;baixo();try{await abrir2()}finally{if(e
 async function abrir2(){
   $('est').textContent='A abrir a câmara…';
   if(fluxo)fluxo.getTracks().forEach(t=>t.stop());
-  try{if(!window.FFDet){await new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='detetor.js?v=22';s.onerror=mau;addEventListener('ffdet',ok,{once:true});document.head.appendChild(s)})}
+  try{if(!window.FFDet){await new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='detetor.js?v=24';s.onerror=mau;addEventListener('ffdet',ok,{once:true});document.head.appendChild(s)})}
     fluxo=await FFDet.abrirCamara(lado,lente);$('vd').srcObject=fluxo;await $('vd').play();$('vd').style.transform=lado==='user'?'scaleX(-1)':'';
     if(!det){$('est').textContent='A preparar o reconhecimento… (só demora na primeira vez)';det=await FFDet.criar({video:$('vd'),max,motor:P.get('motor')||undefined,aoVer:aoVer,aoGirar:()=>{posicao();video()}})}
     cam=true;if(con&&con.open)anuncia();if(st)pinta();acordado();posicao();FFDet.lentes().then(l=>{$('bLente').style.display=lado!=='user'&&l.length>1?'':'none'})
@@ -224,9 +224,9 @@ function pinta(){if(!st||!papel)return;
   for(const r of [$('rk')]){r.innerHTML='';if(st.rank){r.className='rk';st.rank.forEach((q,i)=>{const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');a.textContent=(i+1)+'.º '+q[0];b.textContent=q[1];d.append(a,b);r.appendChild(d)})}else r.className=''}
 }
 $('sE').onchange=e=>cmd('estilo',e.target.value);$('sC').onchange=e=>cmd('cena',e.target.value);$('sN').onchange=e=>cmd('nivel',+e.target.value);$('sX').onchange=e=>cmd('expl',e.target.value==='1');
-function linMus(k,t,a,fim){const d=document.createElement('div'),b=document.createElement('button'),p=document.createElement('button');d.className='lmu';b.textContent=t;if(a){const s=document.createElement('small');s.textContent=a;b.appendChild(s)}b.onclick=()=>{cmd('mus',k);if(fim)fim()};p.textContent='+ Playlist';p.className='mais';p.onclick=()=>{cmd('plmais',k);p.textContent='Junta';setTimeout(()=>p.textContent='+ Playlist',900)};d.append(b,p);return d}
+function linMus(k,t,a,fim){const d=document.createElement('div'),b=document.createElement('button'),p=document.createElement('button');d.className='lmu';b.textContent=t;if(a){const s=document.createElement('small');s.textContent=a;b.appendChild(s)}b.onclick=()=>{cmd('mus',k);if(fim)fim()};p.textContent='+ Playlist';p.className='mais';p.onclick=()=>{cmd('plmais',k);p.textContent='Junta';setTimeout(()=>p.textContent='+ Playlist',900)};d.append(b);if(k!=='ffroda')d.append(p);return d}
 let tm=0;$('mq').oninput=()=>{clearTimeout(tm);tm=setTimeout(lista,250)};
-function lista(){const q=$('mq').value;Musicas.procurar(q).then(l=>{if(q!==$('mq').value)return;const o=$('lm');o.innerHTML='';if(!l.length)o.textContent='Nada encontrado. Tente só uma parte do nome.';l.slice(0,q?20:5).forEach(m=>o.appendChild(linMus(m.k,m.t,m.a,()=>{$('mq').value='';lista()})))})}
+function lista(){const q=$('mq').value;Musicas.procurar(q).then(l=>{if(q!==$('mq').value)return;const o=$('lm');o.innerHTML='';if(!l.length)o.textContent='Nada encontrado. Tente só uma parte do nome.';l.slice(0,q?20:9).forEach(m=>o.appendChild(linMus(m.k,m.t,m.a,()=>{$('mq').value='';lista()})))})}
 /* música guardada neste telefone: segue para a TV aos bocados */
 let aEnviar=false;const txMt=t=>$('bMt').textContent=t;
 $('bMt').onclick=()=>{if(!aEnviar)$('fMt').click()};
@@ -251,7 +251,7 @@ async function selfie(){const eu=++vezS;$('iC').style.display='none';foto='';$('
 function largaSf(){if(sf)sf.getTracks().forEach(t=>t.stop());sf=null;$('iV').srcObject=null}
 /* só o rosto: a foto enche a cara toda do boneco */
 let rostoP=null;
-function comRosto(){if(!rostoP)rostoP=new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='rosto.js?v=22';s.onerror=()=>{rostoP=null;mau()};addEventListener('ffrosto',()=>FFRosto.preparar().then(ok,mau),{once:true});document.head.appendChild(s)});return rostoP}
+function comRosto(){if(!rostoP)rostoP=new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='rosto.js?v=24';s.onerror=()=>{rostoP=null;mau()};addEventListener('ffrosto',()=>FFRosto.preparar().then(ok,mau),{once:true});document.head.appendChild(s)});return rostoP}
 async function guardaFoto(src,w,h){const c=$('iC'),x=c.getContext('2d'),l=Math.min(w,h),k=Math.min(1,900/Math.max(w,h)),f=document.createElement('canvas');f.width=Math.round(w*k);f.height=Math.round(h*k);f.getContext('2d').drawImage(src,0,0,f.width,f.height);
   x.drawImage(src,(w-l)/2,(h-l)/2,l,l,0,0,200,200);c.style.display='block';$('iT').disabled=true;$('iT').textContent='A procurar a cara…';let r=null,sem=false;
   try{await Promise.race([comRosto(),new Promise((_,m)=>setTimeout(m,25000))]);r=await FFRosto.recortar(f);sem=!r}catch(e){}

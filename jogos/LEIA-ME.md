@@ -40,4 +40,4 @@ Página de abertura: `quebra.js` (tripé, microfone e quebra-cabeças que vira c
 
 ## Músicas próprias
 
-Estão em `musica/`. `Musicas.abertura` toca em ciclo na página do QR, baixa enquanto o FF fala e apaga-se (`Som.some`) quando o ADM liga. `Musicas.contas` toca nos jogos de Matemática, a não ser que o ADM escolha música ou playlist (`E.minha`). Por agora as duas são o mesmo ficheiro, `oooiee.mp3`; para pôr outra na Matemática, basta juntar o ficheiro e mudar `CONTAS` em `musicas.js`.
+Estão em `musica/`. `Musicas.abertura` toca em ciclo na página do QR, baixa enquanto o FF fala e apaga-se (`Som.some`) quando o ADM liga. `Musicas.contas` toca nos jogos de Matemática, a não ser que o ADM escolha música ou playlist (`E.minha`). Os outros jogos usam `Musicas.roda` (`ff1` a `ff5`), uma por jogo, à vez (`rodaMus` em `tv.js`). Todas estão a -15 LUFS. A da abertura e a da Matemática são, por agora, o mesmo ficheiro, `oooiee.mp3`; para pôr outra na Matemática, basta juntar o ficheiro e mudar `CONTAS` em `musicas.js`.
