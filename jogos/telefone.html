@@ -90,8 +90,8 @@ input#cod{font-size:30px;letter-spacing:8px;text-transform:uppercase;text-align:
 </div>
 <div class="er" id="er" role="status"></div>
 </div>
-<script src="lib/peerjs.min.js"></script><script src="lib/firebase-db.min.js"></script><script src="relevo.js?v=8"></script><script src="musicas.js?v=8"></script>
-<script>window.Cen={poli(){}};window.Motor={};window.Som={};</script><script src="jogos.js?v=8"></script><script src="jogos2.js?v=8"></script>
+<script src="lib/peerjs.min.js"></script><script src="lib/firebase-db.min.js"></script><script src="relevo.js?v=9"></script><script src="musicas.js?v=9"></script>
+<script>window.Cen={poli(){}};window.Motor={};window.Som={};</script><script src="jogos.js?v=9"></script><script src="jogos2.js?v=9"></script>
 <script>
 (function(){'use strict';
 const $=i=>document.getElementById(i),P=new URLSearchParams(location.search);
@@ -134,7 +134,7 @@ function video(){if(cham){cham.close();cham=null}if(querVideo&&fluxo&&con&&con.o
 async function abrir(){
   $('est').textContent='A abrir a câmara…';
   if(fluxo)fluxo.getTracks().forEach(t=>t.stop());
-  try{if(!window.FFDet){await new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='detetor.js?v=8';s.onerror=mau;addEventListener('ffdet',ok,{once:true});document.head.appendChild(s)})}
+  try{if(!window.FFDet){await new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='detetor.js?v=9';s.onerror=mau;addEventListener('ffdet',ok,{once:true});document.head.appendChild(s)})}
     fluxo=await FFDet.abrirCamara(lado,lente);$('vd').srcObject=fluxo;await $('vd').play();$('vd').style.transform=lado==='user'?'scaleX(-1)':'';
     if(!det){$('est').textContent='A preparar o reconhecimento… (só demora na primeira vez)';det=await FFDet.criar({video:$('vd'),max,motor:P.get('motor')||undefined,aoVer:aoVer,aoGirar:()=>{posicao();video()}})}
     cam=true;if(con&&con.open)anuncia();acordado();posicao();FFDet.lentes().then(l=>{$('bLente').style.display=lado!=='user'&&l.length>1?'':'none'})
@@ -214,7 +214,7 @@ async function selfie(){$('iC').style.display='none';foto='';$('iT').textContent
 function largaSf(){if(sf)sf.getTracks().forEach(t=>t.stop());sf=null;$('iV').srcObject=null}
 /* só o rosto: a foto enche a cara toda do boneco */
 let rostoP=null;
-function comRosto(){if(!rostoP)rostoP=new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='rosto.js?v=8';s.onerror=()=>{rostoP=null;mau()};addEventListener('ffrosto',()=>FFRosto.preparar().then(ok,mau),{once:true});document.head.appendChild(s)});return rostoP}
+function comRosto(){if(!rostoP)rostoP=new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='rosto.js?v=9';s.onerror=()=>{rostoP=null;mau()};addEventListener('ffrosto',()=>FFRosto.preparar().then(ok,mau),{once:true});document.head.appendChild(s)});return rostoP}
 async function guardaFoto(src,w,h){const c=$('iC'),x=c.getContext('2d'),l=Math.min(w,h),k=Math.min(1,900/Math.max(w,h)),f=document.createElement('canvas');f.width=Math.round(w*k);f.height=Math.round(h*k);f.getContext('2d').drawImage(src,0,0,f.width,f.height);
   x.drawImage(src,(w-l)/2,(h-l)/2,l,l,0,0,200,200);c.style.display='block';$('iT').disabled=true;$('iT').textContent='A procurar a cara…';let r=null,sem=false;
   try{await Promise.race([comRosto(),new Promise((_,m)=>setTimeout(m,25000))]);r=await FFRosto.recortar(f);sem=!r}catch(e){}

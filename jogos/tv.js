@@ -133,7 +133,9 @@
   /* o FF aparece sempre que fala, com o gesto certo e a legenda ao lado */
   function falando(t) { return !!fala.t && (S.aFalar || t - fala.em < Math.max(1.6, fala.t.length * .055)); }
   /* FF de corpo inteiro, com os pés em y e altura total h */
-  function ffPe(x, y, h, t, calado, anda) { var k = h / (1 + Apresentador.PE); return Apresentador.desenha(c, x, y - k * Apresentador.PE, k, t, { fala: falando(t), texto: fala.t, em: fala.em, calado: calado, anda: anda }); }
+  function ffPe(x, y, h, t, calado, anda) { var k = h / (1 + Apresentador.PE); return Apresentador.desenha(c, x, y - k * Apresentador.PE, k, t, { fala: falando(t), texto: fala.t, em: fala.em, calado: calado, anda: anda, passo: x / (k * .86) * 6.2832 * (anda || 1) }); }
+  /* vai de a até b (frações da largura) em s segundos: devolve a posição e o sentido */
+  function anda(a, b, q, s) { var u = Math.min(1, Math.max(0, q / s)); if (a === b || u >= 1) return [b, 0]; return [a + (b - a) * (u < .1 ? u * u * 5 : u > .9 ? .9 - (1 - u) * (1 - u) * 5 : u - .05) / .9, b > a ? 1 : -1]; }
   function apresentador(x, y, h, t, calado) { return Apresentador.desenha(c, x, y, h, t, { fala: falando(t), texto: fala.t, em: fala.em, calado: calado, busto: true }); }
   function balao(x, y, t, larg, curto, gr) {
     if (!falando(t) || /^\d+$/.test(fala.t)) return; var tx = fala.t, tam = H * (gr || .025), l, i, h, w = 0; if (curto) tx = (tx.match(/^[^.!?]*[.!?]?(\s[^.!?]*\?)?/) || [tx])[0]; l = linhas(tx, larg || W * .2, tam); if (l.length > 5) l = l.slice(0, 5); h = l.length * tam * 1.28 + tam; for (i = 0; i < l.length; i++) w = Math.max(w, c.measureText(l[i]).width); w += tam * 1.4;
@@ -158,8 +160,9 @@
     function diz(t) { return vivo() ? S.falar(t, true) : null; }
     pausa(3.4).then(function () { if (!vivo()) return; ab.f = 'chega'; ab.t0 = agora(); if (ab.ch === 'paraquedas') S.vento(); else S.motor(); return pausa(4.6); })
       .then(function () { if (!vivo()) return; S.palmas(); return pausa(1); })
-      .then(function () { if (!vivo()) return; ab.f = 'fala'; ab.t0 = agora(); return diz('Olá! Eu sou o FF e serei o vosso apresentador.'); }).then(function () { return diz(Lugares.def[l].f); }).then(function () { return diz('E hoje os jogos serão aqui!'); }).then(function () { return diz('Vamos conhecer os concorrentes!'); })
+      .then(function () { if (!vivo()) return; ab.f = 'fala'; ab.t0 = agora(); return diz('Olá! Eu sou o FF e serei o vosso apresentador.'); }).then(function () { return diz(Lugares.def[l].f); }).then(function () { return conta(0); }).then(function () { return diz('E hoje os jogos serão aqui!'); }).then(function () { return diz('Vamos conhecer os concorrentes!'); })
       .then(function () { return um(0); }).then(function () { if (!vivo()) return; ab.f = 'todos'; ab.t0 = agora(); S.palmas(); return pausa(1.6); }).then(function () { if (vivo()) fimAbertura(); });
+    function conta(n) { var d = Lugares.def[l].i; if (!vivo() || n >= d.length) { if (vivo()) { ab.f = 'fala'; ab.t0 = agora(); ab.de = ab.x; } return; } if (!n) ab.ti = agora(); ab.f = 'info'; ab.n = n; ab.t0 = agora(); ab.de = ab.x || .31; ab.x = Math.floor(n / 2) % 2 ? .8 : .2; return diz(d[n][0]).then(function () { return pausa(.45); }).then(function () { return conta(n + 1); }); }
     function um(n) { if (!vivo() || n >= E.max) return; ab.f = 'conc'; ab.i = n; ab.t0 = agora(); S.conta(); return diz('Concorrente número ' + (n + 1) + ': ' + nome(n) + '! Vai ser ' + Fatos.def[fatos[n]].t + '!').then(function () { return pausa(.55); }).then(function () { return um(n + 1); }); }
   }
   /* depois da abertura: registo de corpos (se faltar) e logo a primeira prova */
@@ -173,7 +176,16 @@
     if (ab.f === 'lugar') { var z = 1.16 - .16 * Math.min(1, q / 3.4); c.drawImage(C.fundo(ab.l, W, H), -W * (z - 1) / 2, -H * (z - 1) / 2, W * z, H * z); }
     if (ab.f === 'lugar' || ab.f === 'chega') { e = ab.f === 'lugar' ? Math.min(1, Math.max(0, (q - .4) * 2.2)) : Math.max(0, 1 - q * 1.2); if (e > 0) { c.globalAlpha = e; c.textAlign = 'center'; c.fillStyle = 'rgba(18,6,12,.72)'; c.fillRect(0, H * .36, W, H * .27); c.fillStyle = '#FFD400'; c.textBaseline = 'middle'; c.font = '900 ' + Math.round(H * .115) + 'px "Segoe UI",system-ui,Roboto,Arial,sans-serif'; c.fillText(d.t, W / 2, H * .465); c.fillStyle = '#fff'; c.font = '700 ' + Math.round(H * .046) + 'px "Segoe UI",system-ui,Roboto,Arial,sans-serif'; c.fillText('Província ' + ({ Malanje: 'de ', Luanda: 'de ', Namibe: 'do ' }[d.p] || 'da ') + d.p, W / 2, H * .57); c.globalAlpha = 1; } }
     if (ab.f === 'chega') Lugares.chegadas[ab.ch](c, W, H, Math.min(1, q / 4.4), t, ff, { ajudante: ab.aj });
-    if (ab.f === 'fala') { e = Math.min(1, q / 1.1); var zm = Math.min(1, Math.max(0, (q - 4.6) / .9)), al = H * .8; zm = zm * zm * (3 - 2 * zm); al += H * .46 * zm; ffPe(W * (-.12 + .43 * e), H * .95 + H * .43 * zm, al, t, null, e < 1); if (e === 1) balao(W * .55, H * .5, t, W * .4, false, .052); }
+    if (ab.f === 'info') { // a história do lugar: o fundo passeia devagar e cada facto tem o seu título
+      var u = t - ab.ti, zz = 1.13 + .05 * Math.sin(u * .23), tx = W * .06 * Math.sin(u * .19), ty = H * .045 * Math.sin(u * .27), N = d.i.length; c.drawImage(C.fundo(ab.l, W, H), W / 2 - W * zz / 2 + tx, H / 2 - H * zz / 2 + ty, W * zz, H * zz);
+      var A = anda(ab.de, ab.x, q, Math.abs(ab.x - ab.de) * 3.7), dir = ab.x > .5, bx = dir ? W * .06 : W * .37; ffPe(W * A[0], H * .885, H * .75, t, null, A[1]); e = Math.min(1, Math.max(0, q - (Math.abs(ab.x - ab.de) > .3 ? 1.5 : 0)) * 2.6); e = 1 - Math.pow(1 - e, 3); c.save(); c.globalAlpha = e; c.translate((dir ? -1 : 1) * W * .06 * (1 - e), 0);
+      c.font = '900 ' + Math.round(H * .066) + 'px "Segoe UI",system-ui,Roboto,Arial,sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; var lt = Math.min(W * .57, c.measureText(d.i[ab.n][1]).width); c.fillStyle = 'rgba(18,6,12,.86)'; c.fillRect(bx, H * .17, lt + H * .08, H * .13); c.fillStyle = '#ff4f93'; c.fillRect(bx, H * .17, H * .014, H * .13); c.fillStyle = '#FFD400'; c.fillText(d.i[ab.n][1], bx + H * .045, H * .238, W * .57); c.restore();
+      if (e > 0) balao(bx, H * .7, t, W * .54, false, .047); for (i = 0; i < N; i++) { c.fillStyle = i === ab.n ? '#FFD400' : i < ab.n ? '#fff' : 'rgba(255,255,255,.4)'; C.circ(c, bx + H * .02 + i * H * .038, H * .8, H * (i === ab.n ? .012 : .008)); }
+    }
+    if (ab.f === 'fala') { // entra a andar; no fim da história volta ao meio e a câmara aproxima-se
+      var vem = ab.de == null, F = anda(vem ? -.14 : ab.de, .31, q, vem ? 1.8 : Math.abs(ab.de - .31) * 3.4), zm = vem ? 0 : Math.min(1, Math.max(0, (q - 1.9) / .9)), al; zm = zm * zm * (3 - 2 * zm); al = H * (.75 + .51 * zm);
+      ffPe(W * F[0], H * .885 + H * .495 * zm, al, t, null, F[1]); if (!F[1]) balao(W * .55, H * .5, t, W * .4, false, .052);
+    }
     if (ab.f === 'conc' || ab.f === 'todos') {
       for (i = 0; i <= (ab.f === 'todos' ? E.max - 1 : ab.i); i++) {
         var meio = ab.f === 'conc' && i === ab.i; e = meio ? Math.min(1, q * 1.7) : 1; e = 1 - Math.pow(1 - e, 3); s = meio ? H * .15 : H * .1; x = meio ? W * (1.2 - .44 * e) : ab.f === 'conc' ? W * (.27 + .32 * (i + .5) / Math.max(1, E.max - 1)) : W * (ESQ + LARG * (i + .5) / E.max); var y = meio ? H * .9 : H * .8;
@@ -451,7 +463,7 @@
   /* câmara do próprio computador (ou webcam ligada à TV) */
   $('bLocal').onclick = function () {
     var er = $('erL'), b = this; b.disabled = true; er.textContent = 'A ligar a câmara…';
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=8'; s.onerror = function () { falha('mod'); };
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=9'; s.onerror = function () { falha('mod'); };
     function falha(e) { b.disabled = false; er.textContent = e && e.name === 'NotAllowedError' ? 'A câmara está bloqueada. Autorize-a no navegador e tente de novo.' : e && (e.name === 'NotFoundError' || e.message === 'sem-camara') ? 'Este aparelho não tem câmara. Use o telefone.' : 'Não foi possível usar a câmara aqui. Use o telefone.'; }
     function segue() { FFDet.abrirCamara('user').then(function (st) { var v = $('cam'); v.srcObject = st; return v.play().then(function () { er.textContent = 'A carregar o reconhecimento de pessoas… (só demora na primeira vez)'; return FFDet.criar({ video: v, max: E.max, motor: param('motor') || undefined, aoVer: aoPoses }); }); }).then(function (d) { local = d; window.__det = d; fase('sala'); pintaSala(); ola(); }).catch(falha); }
     if (window.FFDet) segue(); else { addEventListener('ffdet', segue, { once: true }); document.head.appendChild(s); }
@@ -503,7 +515,7 @@
     if (b) { b.focus(); if (b.scrollIntoView && raiz.id === 'vMus') b.scrollIntoView({ block: 'nearest' }); }
   });
   addEventListener('click', S.desperta);
-  S.aoAcabar = function () { if (K) proxMus(true); }; S.aoFalar = function (t) { fala.t = t; fala.em = agora(); if (E.fase === 'ligar') { var i = $('ffL'), b = $('ffT'); i.src = 'apresentador/' + Apresentador.gesto(t) + '.webp?v=8'; b.textContent = t; b.style.display = 'block'; clearTimeout(E.tL); E.tL = setTimeout(function () { i.src = 'apresentador/saudacao.webp?v=8'; b.style.display = 'none'; }, 4500); } }; S.preparar($('mus')); S.aoBloquear = function (v) { aviso(v ? 'Carreguem em OK no comando da TV para ligar o som' : ''); }; S.aoErro = function () { if (E.lista.length > 1 && (E.falhas = (E.falhas || 0) + 1) < 5) { aviso('Esta música não abriu. Passa à seguinte.', 3); proxMus(!!K); return; } aviso('Esta música não abriu. Fica a batida FF.', 4); E.mus = { k: 'ffbatida', t: 'Batida FF (rápida)', bpm: 132 }; if (K) S.tocar(E.mus); };
+  S.aoAcabar = function () { if (K) proxMus(true); }; S.aoFalar = function (t) { fala.t = t; fala.em = agora(); if (E.fase === 'ligar') { var i = $('ffL'), b = $('ffT'); i.src = 'apresentador/' + Apresentador.gesto(t) + '.webp?v=9'; b.textContent = t; b.style.display = 'block'; clearTimeout(E.tL); E.tL = setTimeout(function () { i.src = 'apresentador/saudacao.webp?v=9'; b.style.display = 'none'; }, 4500); } }; S.preparar($('mus')); S.aoBloquear = function (v) { aviso(v ? 'Carreguem em OK no comando da TV para ligar o som' : ''); }; S.aoErro = function () { if (E.lista.length > 1 && (E.falhas = (E.falhas || 0) + 1) < 5) { aviso('Esta música não abriu. Passa à seguinte.', 3); proxMus(!!K); return; } aviso('Esta música não abriu. Fica a batida FF.', 4); E.mus = { k: 'ffbatida', t: 'Batida FF (rápida)', bpm: 132 }; if (K) S.tocar(E.mus); };
   function acordada() { try { if (navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').catch(function () { }); } catch (e) { } } acordada(); document.addEventListener('visibilitychange', acordada);
   if (/^localhost$|^127\./.test(location.hostname)) window.__ff = { E: E, cmd: cmd, poses: aoPoses, cara: aoCara, get perfil() { return perfil; }, get reg() { return reg; }, entra: function () { fase('sala'); pintaSala(); }, get jogs() { return jogs; }, get K() { return K; }, get jogo() { return jogo; }, insc: insc, get fatos() { return fatos; }, gente: gente };
   ligar(); quadro();

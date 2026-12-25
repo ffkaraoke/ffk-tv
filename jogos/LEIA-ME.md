@@ -19,3 +19,5 @@ A câmara precisa de https (o GitHub Pages já tem) ou localhost.
 `lugares.js` tem seis lugares de Angola e as três chegadas do FF (paraquedas, candongueiro, carro de mão). Quando a última vaga é preenchida com a câmara do ADM já ligada, a TV começa a abertura sozinha: lugar, chegada, apresentação do FF, concorrentes, registo de corpos e primeira prova. Também há o botão "Apresentação do FF".
 
 Boca e olhos do FF: `apresentador/c_geral.webp` e mais três folhas (9 bocas e 6 pares de olhos) e `caras.json` (onde encaixam). A boca é escolhida em `Som.boca`, pela letra que está a ser dita e pelo volume da voz.
+
+Cada lugar tem em `i` a lista de factos `[frase, título]` (mais de 30 segundos de voz por lugar). Frases novas têm de ser gravadas em `voz/`. O FF muda de lado de dois em dois factos, a andar (`pernas.webp`, `caminha` em `apresentador.js`).
