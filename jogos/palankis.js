@@ -1,4 +1,4 @@
-/* FF JOGOS · Pálankis, o super-herói da natureza. Apresenta o lugar turístico: vem a voar da Amazónia, passa por belezas naturais,
+/* FF JOGOS · Pálankis, o super-herói da natureza. Apresenta o lugar turístico: vem a voar da Floresta do Maiombe, passa por belezas naturais,
    salva os animais dos bandidos e chega ao pé do FF. O filme segue o tempo da música (musica/palankis.mp3) e a letra passa em karaoke. */
 (function (G) {
   'use strict';
@@ -42,7 +42,7 @@
   function ceu(c, W, H, l) { var g = c.createLinearGradient(0, 0, 0, H); l.forEach(function (k, i) { g.addColorStop(i / (l.length - 1), k); }); c.fillStyle = g; c.fillRect(0, 0, W, H); }
   function copas(c, W, H, y, r, n, cor, luz, sem) { for (var i = 0; i < n; i++) { var x = W * (i + acaso(i + sem) * .8) / n, yy = y - acaso(i * 3 + sem) * r * 1.3, R = r * (.75 + acaso(i * 7 + sem) * .6); c.fillStyle = cor; c.fillRect(x - R * .09, yy, R * .18, H - yy); circ(c, x, yy, R); circ(c, x - R * .7, yy + R * .35, R * .7); circ(c, x + R * .7, yy + R * .3, R * .72); c.fillStyle = luz; circ(c, x - R * .25, yy - R * .35, R * .45); circ(c, x + R * .55, yy, R * .3); } c.fillStyle = cor; c.fillRect(0, y + r * .5, W, H); }
   function palmeira(c, x, y, h, cor) { lin(c, [x, y, x + h * .06, y - h * .5, x + h * .02, y - h], h * .045, '#4a3420'); for (var i = 0; i < 7; i++) { var a = Math.PI + i / 6 * Math.PI, X = x + h * .02, Y = y - h; c.strokeStyle = cor; c.lineWidth = h * .05; c.lineCap = 'round'; c.beginPath(); c.moveTo(X, Y); c.quadraticCurveTo(X + Math.cos(a) * h * .25, Y + Math.sin(a) * h * .28 - h * .05, X + Math.cos(a) * h * .42, Y + Math.sin(a) * h * .12 + h * .1); c.stroke(); } }
-  var MATA = { amazonia: { ceu: ['#8fd6e8', '#d9f2d0', '#7cc59a'], l: [['#5fae86', '#79c39a'], ['#2f8557', '#49a06d'], ['#145237', '#1f6e4a']], sem: 3 }, maiombe: { ceu: ['#f2c879', '#f6e3ae', '#8fc48a'], l: [['#86b06a', '#a2c67f'], ['#4a8a45', '#66a659'], ['#1f5230', '#2f6e3f']], sem: 40 } };
+  var MATA = { maiombe: { ceu: ['#f2c879', '#f6e3ae', '#8fc48a'], l: [['#86b06a', '#a2c67f'], ['#4a8a45', '#66a659'], ['#1f5230', '#2f6e3f']], sem: 40 } };
   function mata(c, W, H, nome, u) {
     var m = MATA[nome]; c.drawImage(tela(nome + 'c', W, H, function (x, w, h) { ceu(x, w, h, m.ceu); x.fillStyle = 'rgba(255,250,210,.8)'; circ(x, w * .78, h * .2, h * .08); x.fillStyle = 'rgba(255,250,210,.25)'; circ(x, w * .78, h * .2, h * .17); }), 0, 0);
     [[.42, .1, 9, .018], [.56, .13, 8, .05], [.76, .16, 7, .11]].forEach(function (l, i) {
@@ -107,7 +107,7 @@
   }
 
   /* ---------- o filme ---------- */
-  var CENAS = [[0, 'amazonia', 'Floresta da Amazónia', 'A casa do Pálankis'], [7.5, 'mar', 'Oceano Atlântico', 'A caminho de Angola'], [11.4, 'kalandula', 'Quedas de Kalandula', 'Malanje'], [14.8, 'pungo', 'Pedras Negras', 'Malanje'], [18.1, 'maiombe', 'Floresta do Maiombe', 'Cabinda'], [21.3, 'namibe', 'Deserto do Namibe', 'Namibe'], [24.9, 'kissama', 'Parque da Kissama', 'Icolo e Bengo'], [42.9, 'leba', 'Serra da Leba', 'Huíla']], FIM = 50.2;
+  var CENAS = [[0, 'casa', 'Floresta do Maiombe', 'Cabinda, a casa do Pálankis'], [7.5, 'mar', 'Oceano Atlântico', 'A caminho do Sul'], [11.4, 'kalandula', 'Quedas de Kalandula', 'Malanje'], [14.8, 'pungo', 'Pedras Negras', 'Malanje'], [18.1, 'tundavala', 'Fenda da Tundavala', 'Huíla'], [21.3, 'namibe', 'Deserto do Namibe', 'Namibe'], [24.9, 'kissama', 'Parque da Kissama', 'Icolo e Bengo'], [42.9, 'leba', 'Serra da Leba', 'Huíla']], FIM = 50.2;
   var LETRA = [[5.8, 7.7, 'De Norte a Sul'], [8, 11.2, 'já não há quem o para'], [11.5, 14.7, 'De Cabinda ao Cunene'], [14.9, 17.8, 'o céu não se cala'], [18.2, 21.1, 'Do Maiombe à Kissama'], [21.4, 24.1, 'do Namibe ao Iona'], [25.5, 28.5, 'Ninguém estraga aquilo'], [28.5, 31.5, 'que ele guarda e apaixona'], [33.1, 36.3, 'Pálankis, Pálankis'], [36.4, 39.9, 'O nosso herói é o som que não cai'], [40.1, 43.2, 'Salvando o mundo num bater de asas'], [43.3, 46.4, 'A natureza é luz'], [46.6, 48.8, 'É casa, é paz']];
   /* passagem de cenário: o logotipo atravessa o ecrã à frente de tudo; k vai de 0 a 1 e a .5 está tudo tapado */
   function passa(c, W, H, k, logo) {
@@ -116,10 +116,9 @@
   function lugar(c, W, H, nome, q, d) { var z = 1.28, k = lim(q / d, 0, 1); c.drawImage(C.fundo(nome, W, H), -W * (z - 1) * k, -H * (z - 1) * (.5 + .2 * Math.sin(k * 3)), W * z, H * z); }
   function filme(c, W, H, u, t, logo) {
     var i = 0, n, q, d, s = H * .084, x, y, F = G.Passam.figura; while (i < CENAS.length - 1 && u >= CENAS[i + 1][0]) i++; n = CENAS[i][1]; q = u - CENAS[i][0]; d = (i < CENAS.length - 1 ? CENAS[i + 1][0] : FIM) - CENAS[i][0];
-    if (n === 'amazonia' || n === 'maiombe') {
-      mata(c, W, H, n, n === 'amazonia' ? Math.max(0, q - 3) * 1.4 : q * 1.4 + 2); F(c, 'aves', W * (.2 + q * .09), H * .16, H * .1, 1, t * 6);
-      if (n === 'amazonia') { if (q < 3.4) { pe(c, W * .32, H * .75, s, t, q < 1.6 ? 'aceno' : 'forca'); } else { y = sv((q - 3.4) / 1.6); voa(c, mix(W * .32, W * .52, y), mix(H * .75 - s * 2, H * .42, y) + Math.sin(t * 2.4) * H * .015, s, mix(0, 1.15, y), t, { rasto: y > .4 }); } arara(c, W * (1.1 - q * .13), H * (.17 + .03 * Math.sin(t * 2)), H * .05, t); arara(c, W * (1.25 - q * .13), H * (.24 + .03 * Math.sin(t * 2 + 1)), H * .04, t + 1); }
-      else { gorila(c, W * (.82 - q * .1), H * .74, H * .26, t); x = W * (.18 + q * .13); voa(c, x, H * (.4 + .03 * Math.sin(t * 2.4)), s, 1.15, t, { rasto: true }); }
+    if (n === 'casa') {
+      mata(c, W, H, 'maiombe', Math.max(0, q - 3) * 1.4); gorila(c, W * .8, H * .75, H * .26, t); F(c, 'aves', W * (.2 + q * .09), H * .16, H * .1, 1, t * 6);
+      if (q < 3.4) { pe(c, W * .32, H * .75, s, t, q < 1.6 ? 'aceno' : 'forca'); } else { y = sv((q - 3.4) / 1.6); voa(c, mix(W * .32, W * .52, y), mix(H * .75 - s * 2, H * .42, y) + Math.sin(t * 2.4) * H * .015, s, mix(0, 1.15, y), t, { rasto: y > .4 }); } papagaio(c, W * (1.1 - q * .13), H * (.17 + .03 * Math.sin(t * 2)), H * .05, t); papagaio(c, W * (1.25 - q * .13), H * (.24 + .03 * Math.sin(t * 2 + 1)), H * .04, t + 1);
     } else if (n === 'mar') { mar(c, W, H, q); voa(c, W * (.24 + q * .1), H * (.36 + .025 * Math.sin(t * 2.6)), s, 1.2, t, { rasto: true }); F(c, 'gaivotas', W * (.12 + q * .1), H * .22, H * .11, 1, t * 6); }
     else if (n === 'kissama') salva(c, W, H, q, t);
     else {
@@ -130,7 +129,8 @@
     karaoke(c, W, H, u, t);
     CENAS.forEach(function (z, k) { passa(c, W, H, (u - z[0]) / .9 + .5, logo); }); passa(c, W, H, (u - FIM) / .9 + .5, logo);
   }
-  function arara(c, x, y, s, t) { var a = Math.sin(t * 9) * .9; c.save(); c.translate(x, y); c.scale(-s, s); c.fillStyle = '#1d63c9'; pol(c, [-.5, .05, -1.7, .32, -1.6, .1]); c.fillStyle = '#d3202f'; elip(c, 0, 0, .62, .27, -.12); circ(c, .62, -.18, .22); c.fillStyle = '#17171d'; pol(c, [.8, -.26, 1.04, -.12, .82, -.04]); c.fillStyle = '#fff'; circ(c, .68, -.22, .07); c.fillStyle = '#17171d'; circ(c, .7, -.22, .035); c.fillStyle = '#FFD400'; pol(c, [.3, -.08, -.35, -.02, -.35, -.2 - a * .9]); c.fillStyle = '#1d63c9'; pol(c, [.2, -.08, -.4, 0, -.65, -.1 - a * 1.25]); c.restore(); }
+  /* papagaio-cinzento de cauda vermelha, que vive no Maiombe */
+  function papagaio(c, x, y, s, t) { var a = Math.sin(t * 9) * .9; c.save(); c.translate(x, y); c.scale(-s, s); c.fillStyle = '#c4161f'; pol(c, [-.5, .05, -1.2, .3, -1.15, .02]); c.fillStyle = '#9aa1a9'; elip(c, 0, 0, .62, .27, -.12); circ(c, .62, -.18, .22); c.fillStyle = '#17171d'; pol(c, [.8, -.26, 1.04, -.12, .82, -.04]); c.fillStyle = '#fff'; circ(c, .68, -.22, .07); c.fillStyle = '#17171d'; circ(c, .7, -.22, .035); c.fillStyle = '#7d858e'; pol(c, [.3, -.08, -.35, -.02, -.35, -.2 - a * .9]); c.fillStyle = '#5d656e'; pol(c, [.2, -.08, -.4, 0, -.65, -.1 - a * 1.25]); c.restore(); }
   function gorila(c, x, y, h, t) { c.save(); c.translate(x, y); c.scale(h, h); c.fillStyle = 'rgba(0,0,0,.25)'; elip(c, 0, 0, .5, .04); var b = Math.sin(t * 7) * .06; c.fillStyle = '#23252b'; elip(c, -.17, -.12, .13, .14); elip(c, .17, -.12, .13, .14); elip(c, 0, -.42, .33, .36); lin(c, [-.28, -.6, -.4, -.4 + b, -.16, -.45 + b], .14, '#2d3038'); lin(c, [.28, -.6, .4, -.4 - b, .16, -.45 - b], .14, '#2d3038'); c.fillStyle = '#23252b'; circ(c, 0, -.83, .19); elip(c, 0, -.98, .11, .09); c.fillStyle = '#6a625e'; elip(c, 0, -.77, .13, .11); c.fillStyle = '#fff'; circ(c, -.055, -.86, .024); circ(c, .055, -.86, .024); c.fillStyle = '#111'; circ(c, -.055, -.86, .013); circ(c, .055, -.86, .013); lin(c, [-.05, -.73, 0, -.715, .05, -.73], .014, '#231d1b'); c.restore(); }
 
   /* a letra: o verso de agora enche-se de amarelo ao ritmo da voz e por baixo já se lê o seguinte */

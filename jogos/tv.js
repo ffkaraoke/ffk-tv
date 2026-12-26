@@ -203,7 +203,7 @@
       .then(function () { if (!vivo()) return; ab.f = 'fala'; ab.t0 = agora(); ab.de = Lugares.px; ab.vem = true; return diz('Cá estou eu novamente!'); }).then(function () { return diz('E para esse momento vou chamar o nosso super-herói, Pálankis, que vai nos explicar que lugar é esse que estamos.'); }).then(function () { return pausa(.3); }).then(filme)
       .then(function () { if (!vivo()) return; ab.f = 'pousa'; ab.t0 = agora(); ab.x = .62; S.vento(); return pausa(1.5); }).then(function () { if (vivo()) S.palmas(); return pausa(2); })
       .then(function () { if (!vivo()) return; ab.f = 'pal'; ab.t0 = agora(); S.some(1.2); setTimeout(function () { if (vivo()) musLugar(); }, 1300); return diz('Olá, amigos! Eu sou o Pálankis, o super-herói da natureza!'); }).then(function () { return diz(Lugares.def[l].f); }).then(function () { return conta(0); })
-      .then(function () { if (vivo()) { ab.f = 'adeus'; ab.t0 = agora(); } return diz('E hoje os jogos serão aqui!'); }).then(function () { return diz('Cuidem bem da natureza. Agora tenho de voltar para a Amazónia. Adeus, amigos!'); }).then(function () { if (!vivo()) return; ab.f = 'parte'; ab.t0 = agora(); S.vento(); return pausa(1.9); })
+      .then(function () { if (vivo()) { ab.f = 'adeus'; ab.t0 = agora(); } return diz('E hoje os jogos serão aqui!'); }).then(function () { return diz('Cuidem bem da natureza. Agora tenho de voltar para a Floresta do Maiombe. Adeus, amigos!'); }).then(function () { if (!vivo()) return; ab.f = 'parte'; ab.t0 = agora(); S.vento(); return pausa(1.9); })
       .then(function () { if (vivo()) { ab.f = 'conc'; ab.i = -1; ab.t0 = agora(); } return diz('Vamos conhecer os concorrentes!'); })
       .then(function () { return um(0); }).then(function () { if (!vivo()) return; ab.f = 'todos'; ab.t0 = agora(); S.palmas(); return diz('Palmas para todos eles!'); }).then(function () { return pausa(.3); }).then(function () { return diz('Estão prontos? Então, vamos aos jogos!'); }).then(function () { return diz('Em três, dois, um… Comecem o desafio!'); }).then(function () { if (vivo()) fimAbertura(); });
     function conta(n) { var d = Lugares.def[l].i; if (!vivo() || n >= d.length) { return; } if (!n) ab.ti = agora(); ab.f = 'info'; ab.n = n; ab.t0 = agora(); ab.de = ab.x || .31; ab.x = Math.floor(n / 2) % 2 ? .8 : .2; ab.pas = ab.pas.concat(Passam.lote(l, n, agora())); return diz(d[n][0]).then(function () { return pausa(.45); }).then(function () { return conta(n + 1); }); }
@@ -263,7 +263,7 @@
   }
 
   /* ---------- entre provas: tabela, "mantenham-se nos vossos lugares", logotipo e nome do próximo jogo ---------- */
-  var tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=28';
+  var tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=29';
   function mostraTabela(o, hp, topo, emp) {
     var cp = E.camp.p, g = o.slice().sort(function (a, b) { return cp[b.n] - cp[a.n]; }), lug = 0, ant = -1, eu;
     eu = tb = { f: 'tabela', cena: cenaAgora(agora()), t0: agora(), n: E.camp.i, h: colunas(E.camp.h), l: g.map(function (j, i) { if (cp[j.n] !== ant) { lug = i + 1; ant = cp[j.n]; } return { n: j.n, nome: j.nome, cor: j.cor, lug: lug, tot: cp[j.n], mais: hp[j.n] }; }) };
@@ -357,13 +357,13 @@
     if (ab.f === 'info') { // a história do lugar: o fundo passeia devagar e cada facto tem o seu título
       var u = t - ab.ti, zz = 1.13 + .05 * Math.sin(u * .23), tx = W * .06 * Math.sin(u * .19), ty = H * .045 * Math.sin(u * .27), N = d.i.length; c.drawImage(C.fundo(ab.l, W, H), W / 2 - W * zz / 2 + tx, H / 2 - H * zz / 2 + ty, W * zz, H * zz);
       if (Passam.antigo(ab.l, ab.n)) { ab.sep = Math.min(1, (ab.sep || 0) + .03); } else ab.sep = Math.max(0, (ab.sep || 0) - .03); if (ab.sep) { c.fillStyle = 'rgba(112,66,20,' + .38 * ab.sep + ')'; c.fillRect(0, 0, W, H); }
-      var A = anda(ab.de, ab.x, q, Math.abs(ab.x - ab.de) * 3.7), dir = ab.x > .5, vz = dir ? 'hidden' : '', muda = Math.abs(ab.x - ab.de) > .3; e = Math.min(1, Math.max(0, q - (muda ? 1.5 : 0)) * 2.6); e = 1 - Math.pow(1 - e, 3); telaFoto(d.i[ab.n], q, t, dir, e); ab.pas = Passam.pinta(c, W, H, ab.pas, t);
-      heroi(A[0], t, A[1], dir ? ['esquerda', 'abre', 'explica', 'conta'] : ['mostra', 'ali', 'aponta', 'explica']); if (e > 0) cartao(dir ? W * .05 : W * .41, dir ? H * .945 : H * .865, W * .54, d.i[ab.n], e, dir, N); if ($('rel').style.visibility !== vz) $('rel').style.visibility = vz;
-    } else if ($('rel').style.visibility) $('rel').style.visibility = '';
-    if (ab.f === 'voo') { e = Math.min(.25, t - ab.tu); ab.tu = t; ab.u += e; x = S.tempo(Palankis.musica.k); if (x > .2 && Math.abs(x - ab.u) > .12) ab.u = x > ab.u ? x : Math.max(x, ab.u - e * .5); Palankis.filme(c, W, H, ab.u, t, LOGO); if (ab.u >= Palankis.fim && ab.acaba) { x = ab.acaba; ab.acaba = null; x(); } return; }
+      var A = anda(ab.de, ab.x, q, Math.abs(ab.x - ab.de) * 3.7), dir = ab.x > .5, muda = Math.abs(ab.x - ab.de) > .3; e = Math.min(1, Math.max(0, q - (muda ? 1.5 : 0)) * 2.6); e = 1 - Math.pow(1 - e, 3); telaFoto(d.i[ab.n], q, t, dir, e); ab.pas = Passam.pinta(c, W, H, ab.pas, t);
+      heroi(A[0], t, A[1], dir ? ['esquerda', 'abre', 'explica', 'conta'] : ['mostra', 'ali', 'aponta', 'explica']); if (e > 0) cartao(dir ? W * .05 : W * .41, dir ? H * .945 : H * .865, W * .54, d.i[ab.n], e, dir, N); if ($('rel').style.visibility !== 'hidden') $('rel').style.visibility = 'hidden';
+    } else { x = /^(voo|pousa|pal|adeus|parte)$/.test(ab.f) ? 'hidden' : ''; if ($('rel').style.visibility !== x) $('rel').style.visibility = x; } // sem logotipo enquanto o Pálankis apresenta: tapava os nomes dos sítios
+    if (ab.f === 'voo') { e = Math.min(.25, t - ab.tu); ab.tu = t; ab.u += e; x = S.tempo(Palankis.musica.k); if (x > .2 && Math.abs(x - ab.u) > .12) ab.u = x > ab.u ? x : Math.max(x, ab.u - e * .5); Palankis.filme(c, W, H, ab.u, t); if (ab.u >= Palankis.fim && ab.acaba) { x = ab.acaba; ab.acaba = null; x(); } return; }
     if (ab.f === 'pousa') { // chega a voar; o FF recebe-o e sai do ecrã
       F2 = q < 1.6 ? [.31, 0] : anda(.31, -.2, q - 1.6, 1.8); if (F2[0] > -.19) ffPe(W * F2[0], H * .885, H * .71, t, F2[1] ? null : 'entusiasmado', F2[1]);
-      e = Math.min(1, q / 1.5); e = 1 - Math.pow(1 - e, 2); if (e < 1) Palankis.voa(c, W * (1.15 - .53 * e), H * (-.1 + .682 * e), H * .129, -1.2 * (1 - e), t, { rasto: e < .7 }); else heroi(.62, t, 0, ['forca']); Palankis.passa(c, W, H, q / .9 + .5, LOGO);
+      e = Math.min(1, q / 1.5); e = 1 - Math.pow(1 - e, 2); if (e < 1) Palankis.voa(c, W * (1.15 - .53 * e), H * (-.1 + .682 * e), H * .129, -1.2 * (1 - e), t, { rasto: e < .7 }); else heroi(.62, t, 0, ['forca']); Palankis.passa(c, W, H, q / .9 + .5);
     }
     if (ab.f === 'pal' || ab.f === 'adeus') { if (ab.pas.length) ab.pas = Passam.pinta(c, W, H, ab.pas, t); heroi(ab.x, t, 0, ab.f === 'pal' ? (q < 4 ? ['aceno'] : ['mostra', 'abre']) : q < 3 ? ['forca'] : q < 5.4 ? ['coracao'] : ['aceno']); balaoP(ab.x, t); }
     if (ab.f === 'parte') { e = q / 1.7; e = e * e; Palankis.voa(c, W * (ab.x + (ab.x > .5 ? .55 : 1.05) * e), H * (.582 - .75 * e), H * .129, 1.1 * Math.min(1, e * 4), t, { rasto: e > .08 }); }
@@ -665,7 +665,7 @@
   /* câmara do próprio computador (ou webcam ligada à TV) */
   $('bLocal').onclick = function () {
     var er = $('erL'), b = this; b.disabled = true; er.textContent = 'A ligar a câmara…';
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=28'; s.onerror = function () { falha('mod'); };
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=29'; s.onerror = function () { falha('mod'); };
     function falha(e) { b.disabled = false; er.textContent = e && e.name === 'NotAllowedError' ? 'A câmara está bloqueada. Autorize-a no navegador e tente de novo.' : e && (e.name === 'NotFoundError' || e.message === 'sem-camara') ? 'Este aparelho não tem câmara. Use o telefone.' : 'Não foi possível usar a câmara aqui. Use o telefone.'; }
     function segue() { FFDet.abrirCamara('user').then(function (st) { var v = $('cam'); v.srcObject = st; return v.play().then(function () { er.textContent = 'A carregar o reconhecimento de pessoas… (só demora na primeira vez)'; return FFDet.criar({ video: v, max: E.max, motor: param('motor') || undefined, aoVer: aoPoses }); }); }).then(function (d) { local = d; window.__det = d; fase('sala'); pintaSala(); ola(); }).catch(falha); }
     if (window.FFDet) segue(); else { addEventListener('ffdet', segue, { once: true }); document.head.appendChild(s); }

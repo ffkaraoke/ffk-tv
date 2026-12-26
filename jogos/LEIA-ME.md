@@ -51,4 +51,4 @@ A maior parte das frases em `voz/` foi feita com o Piper (voz "faber" para o FF,
 
 ## Pálankis
 
-Quem apresenta a zona turística é o super-herói Pálankis (`palankis.js`, imagens em `palankis/`). O FF chega e chama-o; passa o filme (da Amazónia até ao FF, com a música `musica/palankis.mp3` em karaoke e o salvamento dos animais), que anda ao tempo da música (`Som.tempo`). O FF sai, o Pálankis explica o lugar, despede-se e voa; o FF volta para chamar os concorrentes. "Saltar o filme" passa só o filme. A letra e os tempos estão em `LETRA`, as cenas em `CENAS`.
+Quem apresenta a zona turística é o super-herói Pálankis (`palankis.js`, imagens em `palankis/`). O FF chega e chama-o; passa o filme (da Floresta do Maiombe, onde ele mora, até ao FF, com a música `musica/palankis.mp3` em karaoke e o salvamento dos animais), que anda ao tempo da música (`Som.tempo`). O FF sai, o Pálankis explica o lugar, despede-se e voa; o FF volta para chamar os concorrentes. "Saltar o filme" passa só o filme. O logotipo fica escondido em toda esta parte. A letra e os tempos estão em `LETRA`, as cenas em `CENAS`.
