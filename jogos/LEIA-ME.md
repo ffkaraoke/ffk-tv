@@ -3,7 +3,7 @@
 - `index.html`: ecrã da TV. `telefone.html`: câmara ou comando (abre pelo QR ou pelo código de 6 letras).
 - `detetor.js`: reconhece até 6 pessoas, dentro do telefone. `motor.js`: pontuação, saltos e agachamentos.
 - `jogos.js` e `jogos2.js`: os 26 jogos e as 5 categorias. Para criar outro: juntar uma entrada em `J`, o nome em `cats` e a explicação em `passos.js`.
-- `fatos.js`: os 15 corpos sorteados e o apresentador FF. `voz/`: frases gravadas do FF (`lista.json` diz qual é qual).
+- `fatos.js`: os 16 corpos sorteados (um deles é o Pálankis) e o apresentador FF. `voz/`: frases gravadas do FF (`lista.json` diz qual é qual).
 - `cenarios.js`: cenários e bonecos. `som.js`: batida, efeitos e voz. `musicas.js`: lê `../fundo/lista.json` e a lista do ffk-musicas.
 - `lib/`: bibliotecas e modelo guardados aqui, para não depender de outros sites.
 
@@ -44,6 +44,11 @@ Estão em `musica/`. `Musicas.abertura` toca em ciclo na página do QR, baixa en
 
 ## Voz
 
-A maior parte das frases em `voz/` foi feita com o Piper. As da página de abertura (`GUIA`) e a chamada dos concorrentes são a gravação "vozes 1" enviada pelo dono, e as piadas do FF (`PIADAS` em `tv.js`) são do ElevenLabs. Para trocar mais frases, corta-se a gravação e muda-se a entrada em `voz/lista.json` (chave: frase sem acentos nem pontuação).
+A maior parte das frases em `voz/` foi feita com o Piper (voz "faber" para o FF, "cadu" para o Pálankis). As da página de abertura (`GUIA`), a chamada dos concorrentes ("vozes 1") e a chamada do Pálankis são gravações enviadas pelo dono. Na apresentação dos concorrentes o FF só se ri (`risos/`).
 
 `risos/` tem 14 risadas curtas (`Som.risada`): ouvem-se nas quedas do puzzle, na dança dos concorrentes, quando o FF se ri e, às vezes, quando alguém perde pontos.
+
+
+## Pálankis
+
+Quem apresenta a zona turística é o super-herói Pálankis (`palankis.js`, imagens em `palankis/`). O FF chega e chama-o; passa o filme (da Amazónia até ao FF, com a música `musica/palankis.mp3` em karaoke e o salvamento dos animais), que anda ao tempo da música (`Som.tempo`). O FF sai, o Pálankis explica o lugar, despede-se e voa; o FF volta para chamar os concorrentes. "Saltar o filme" passa só o filme. A letra e os tempos estão em `LETRA`, as cenas em `CENAS`.
