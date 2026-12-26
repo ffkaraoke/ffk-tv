@@ -30,7 +30,8 @@
   /* cada jogo novo leva a música seguinte da roda (na série individual todos têm a mesma, para ser justo). A Matemática tem música própria.
      Se o ADM escolheu música ou playlist, manda a escolha dele */
   var nRoda = Math.floor(Math.random() * Musicas.roda.length), daCasa = null;
-  function rodaMus() { if (G.cats[G.catDe(E.jogo)].k === 'contas') daCasa = Musicas.contas; else { nRoda = (nRoda + 1) % Musicas.roda.length; daCasa = Musicas.roda[nRoda]; } }
+  function rodaMus() { if (G.cats[G.catDe(E.jogo)].k === 'contas') daCasa = Musicas.contas; else proxRoda(); }
+  function proxRoda() { nRoda = (nRoda + 1) % Musicas.roda.length; daCasa = Musicas.roda[nRoda]; }
   function nomeMus() { return E.minha ? E.mus.t : 'Músicas do FF (alternam)'; }
   function tocaMus() { if (!E.minha && !daCasa) rodaMus(); if (!E.minha) S.tocar(daCasa); else S.tocar(E.mus, E.lista.length > 1); E.tM = agora(); }
   function proxMus(toca) { if (E.lista.length < 1) return; E.li = (E.li + 1) % E.lista.length; E.mus = E.lista[E.li]; if (toca) tocaMus(); enviar(); }
@@ -191,7 +192,7 @@
   function abertura() {
     var ch = Lugares.tipos, eu, l; if (!ORDL || !ORDL.length) ORDL = Lugares.lista.slice().sort(function () { return Math.random() - .5; });
     S.calar(); acabaSom(); E.camp = null; serie = null; l = ORDL.pop(); E.local = l; E.nCh = ((E.nCh == null ? Math.floor(Math.random() * 3) : E.nCh) + 1) % ch.length; E.ola = true;
-    eu = ab = { l: l, ch: Lugares.mar[l] || ch[E.nCh], pas: [], f: 'lugar', t0: agora(), i: -1, aj: Fatos.lista[Math.floor(Math.random() * Fatos.lista.length)] }; Fotos.carrega(l); $('bSalta').textContent = 'Saltar apresentação'; fase('abertura'); S.tocar(E.mus);
+    eu = ab = { l: l, ch: Lugares.mar[l] || ch[E.nCh], pas: [], f: 'lugar', t0: agora(), i: -1, aj: Fatos.lista[Math.floor(Math.random() * Fatos.lista.length)] }; Fotos.carrega(l); $('bSalta').textContent = 'Saltar apresentação'; fase('abertura'); if (E.minha) S.tocar(E.mus); else { proxRoda(); S.tocar(daCasa); }
     function vivo() { return ab === eu; } function pausa(s) { return new Promise(function (ok) { setTimeout(ok, s * 1000); }); }
     function diz(t) { return vivo() ? S.falar(t, true) : null; }
     pausa(4.4).then(function () { if (!vivo()) return; ab.f = 'chega'; ab.t0 = agora(); if (ab.ch === 'paraquedas') S.vento(); else if (ab.ch === 'canoa') S.agua(); else S.motor(); return pausa(3); })
@@ -258,7 +259,7 @@
   }
 
   /* ---------- entre provas: tabela, "mantenham-se nos vossos lugares", logotipo e nome do próximo jogo ---------- */
-  var tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=25';
+  var tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=26';
   function mostraTabela(o, hp, topo, emp) {
     var cp = E.camp.p, g = o.slice().sort(function (a, b) { return cp[b.n] - cp[a.n]; }), lug = 0, ant = -1, eu;
     eu = tb = { f: 'tabela', cena: cenaAgora(agora()), t0: agora(), n: E.camp.i, h: colunas(E.camp.h), l: g.map(function (j, i) { if (cp[j.n] !== ant) { lug = i + 1; ant = cp[j.n]; } return { n: j.n, nome: j.nome, cor: j.cor, lug: lug, tot: cp[j.n], mais: hp[j.n] }; }) };
@@ -644,7 +645,7 @@
   /* câmara do próprio computador (ou webcam ligada à TV) */
   $('bLocal').onclick = function () {
     var er = $('erL'), b = this; b.disabled = true; er.textContent = 'A ligar a câmara…';
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=25'; s.onerror = function () { falha('mod'); };
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=26'; s.onerror = function () { falha('mod'); };
     function falha(e) { b.disabled = false; er.textContent = e && e.name === 'NotAllowedError' ? 'A câmara está bloqueada. Autorize-a no navegador e tente de novo.' : e && (e.name === 'NotFoundError' || e.message === 'sem-camara') ? 'Este aparelho não tem câmara. Use o telefone.' : 'Não foi possível usar a câmara aqui. Use o telefone.'; }
     function segue() { FFDet.abrirCamara('user').then(function (st) { var v = $('cam'); v.srcObject = st; return v.play().then(function () { er.textContent = 'A carregar o reconhecimento de pessoas… (só demora na primeira vez)'; return FFDet.criar({ video: v, max: E.max, motor: param('motor') || undefined, aoVer: aoPoses }); }); }).then(function (d) { local = d; window.__det = d; fase('sala'); pintaSala(); ola(); }).catch(falha); }
     if (window.FFDet) segue(); else { addEventListener('ffdet', segue, { once: true }); document.head.appendChild(s); }
