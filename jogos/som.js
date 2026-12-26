@@ -63,14 +63,23 @@
   S.palmas = function () { if (!ctx() || c.state !== 'running') return; for (var i = 0; i < 70; i++) ruido(.05, .05 + Math.random() * .07, 1200, c.currentTime + Math.random() * 2.2); };
   S.tique = function () { tom(1500, .035, { tipo: 'square', vol: .06 }); };
   S.bum = function () { ruido(.5, .8, 60); tom(120, .7, { tipo: 'sawtooth', ate: 28, vol: .6 }); };
+  /* risadas (pasta risos/): 1 a 9 são mais graves e servem ao FF, 10 a 14 são de público. Saem baralhadas, com um intervalo mínimo entre elas,
+     nunca começam por cima de uma frase e baixam se ele começar a falar */
+  var RISO = { ff: [1, 2, 3, 4, 5, 6, 7, 8, 9], todos: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] }, sacoR = { ff: [], todos: [] }, tRiso = -99, gRiso = null, bRiso = {};
+  S.risada = function (quem, ja) {
+    var t = performance.now() / 1000, l = sacoR[quem] || (quem = 'todos', sacoR.todos), n; if (!ctx() || c.state !== 'running' || (S.aFalar && !ja) || t - tRiso < (ja ? 2.5 : 9)) return false;
+    if (!l.length) l = sacoR[quem] = RISO[quem].slice().sort(function () { return Math.random() - .5; }); n = l.pop(); tRiso = t;
+    if (!bRiso[n]) bRiso[n] = fetch('risos/' + (n < 10 ? '0' : '') + n + '.mp3?v=27').then(function (r) { return r.arrayBuffer(); }).then(descod).catch(function () { bRiso[n] = null; return null; });
+    bRiso[n].then(function (b) { if (!b || performance.now() / 1000 - t > 1.5) return; var s = c.createBufferSource(), g = c.createGain(); g.gain.value = S.aFalar ? .3 : .8; s.buffer = b; s.connect(g); g.connect(mestre); s.start(); gRiso = g; s.onended = function () { if (gRiso === g) gRiso = null; }; if (S.aoRir) S.aoRir(n); }); return true;
+  };
   /* voz do apresentador FF: junta frases gravadas (pasta voz/). O nome de cada pessoa é a gravação que ela fez;
      sem gravação, usa a voz portuguesa do aparelho, se existir. */
   var mapa = null, bufs = {}, vezN = 0, tocando = [], fimFala = Promise.resolve();
   S.nomes = {}; // nome sem acentos -> AudioBuffer
   S.norma = function (s) { s = String(s).toLowerCase(); if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return s.replace(/[^a-z0-9 ]+/g, ' ').replace(/ +/g, ' ').trim(); };
-  fetch('voz/lista.json?v=26').then(function (r) { return r.json(); }).then(function (j) { mapa = j; }).catch(function () { mapa = {}; });
+  fetch('voz/lista.json?v=27').then(function (r) { return r.json(); }).then(function (j) { mapa = j; }).catch(function () { mapa = {}; });
   function descod(ab) { return new Promise(function (ok, mau) { ctx().decodeAudioData(ab, ok, mau); }); }
-  function clip(n) { if (!bufs[n]) bufs[n] = fetch('voz/' + n + '.mp3?v=26').then(function (r) { return r.arrayBuffer(); }).then(descod).catch(function () { bufs[n] = null; return null; }); return bufs[n]; }
+  function clip(n) { if (!bufs[n]) bufs[n] = fetch('voz/' + n + '.mp3?v=27').then(function (r) { return r.arrayBuffer(); }).then(descod).catch(function () { bufs[n] = null; return null; }); return bufs[n]; }
   S.gravarNome = function (nome, ab) { if (!ctx()) return Promise.resolve(); return descod(ab).then(function (b) { if (b.duration < 6) S.nomes[S.norma(nome)] = b; }).catch(function () { }); };
   function tem(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   S.partes = function (t) { // corta a frase nos pedaços gravados, sempre o maior possível
@@ -93,7 +102,7 @@
   function diz(t, id) {
     if (id !== vezN) return Promise.resolve(false); if (S.aoFalar) S.aoFalar(t);
     if (!ctx() || c.state !== 'running') return espera(700 + t.length * 62); // sem som: dá tempo de ler
-    var ps = S.partes(t); S.aFalar = true; volume(atual && atual.baixo || .3);
+    var ps = S.partes(t); S.aFalar = true; volume(atual && atual.baixo || .3); if (gRiso) gRiso.gain.setTargetAtTime(.25, c.currentTime, .12);
     return Promise.all(ps.map(function (p) { return p.clip ? clip(p.clip) : p.buf || null; })).then(function (bs) {
       if (!bs.some(Boolean) && !S.voz()) { S.aFalar = false; volume(.8); return espera(700 + t.length * 62); }
       var i = 0; function seg() {

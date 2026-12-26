@@ -198,11 +198,11 @@
     pausa(4.4).then(function () { if (!vivo()) return; ab.f = 'chega'; ab.t0 = agora(); if (ab.ch === 'paraquedas') S.vento(); else if (ab.ch === 'canoa') S.agua(); else S.motor(); return pausa(3); })
       .then(function () { if (!vivo()) return; S.palmas(); return pausa(Lugares.dur - 3); })
       .then(function () { if (!vivo()) return; ab.f = 'fala'; ab.t0 = agora(); ab.de = Lugares.px; ab.vem = true; return diz('Olá! Eu sou o FF, o vosso novo amigo!'); }).then(function () { return diz(Lugares.def[l].f); }).then(function () { return conta(0); }).then(function () { return diz('E hoje os jogos serão aqui!'); }).then(function () { if (vivo()) { ab.f = 'conc'; ab.i = -1; ab.t0 = agora(); } return diz('Vamos conhecer os concorrentes!'); })
-      .then(function () { return um(0); }).then(function () { if (!vivo()) return; ab.f = 'todos'; ab.t0 = agora(); S.palmas(); return diz('Palmas para todos eles!'); }).then(function () { return pausa(.3); }).then(function () { return diz('Estão prontos? Então, vamos aos jogos!'); }).then(function () { if (vivo()) fimAbertura(); });
+      .then(function () { return um(0); }).then(function () { if (!vivo()) return; ab.f = 'todos'; ab.t0 = agora(); S.palmas(); return diz('Palmas para todos eles!'); }).then(function () { return pausa(.3); }).then(function () { return diz('Estão prontos? Então, vamos aos jogos!'); }).then(function () { return diz('Em três, dois, um… Comecem o desafio!'); }).then(function () { if (vivo()) fimAbertura(); });
     function conta(n) { var d = Lugares.def[l].i; if (!vivo() || n >= d.length) { if (vivo()) { ab.f = 'fala'; ab.t0 = agora(); ab.de = ab.x; ab.vem = false; } return; } if (!n) ab.ti = agora(); ab.f = 'info'; ab.n = n; ab.t0 = agora(); ab.de = ab.x || .31; ab.x = Math.floor(n / 2) % 2 ? .8 : .2; ab.pas = ab.pas.concat(Passam.lote(l, n, agora())); return diz(d[n][0]).then(function () { return pausa(.45); }).then(function () { return conta(n + 1); }); }
     /* o FF chama sem dizer o nome (só aparece escrito); cada um entra a correr, dá o seu toque de dança e o FF ri-se com uma piada */
     function um(n) { if (!vivo() || n >= E.max) return; var ch = diz(!n ? 'Que entre o primeiro!' : n === E.max - 1 ? 'E para fechar, o último!' : n % 2 ? 'E agora, o próximo!' : 'Venha daí mais um!');
-      return pausa(.8).then(function () { if (!vivo()) return; ab.i = n; ab.t0 = agora(); ab.cima = false; S.vai(); return ch; }).then(function () { return pausa(1.5); }).then(function () { return diz(piada()); }).then(function () { return pausa(.5); }).then(function () { if (vivo()) { ab.cima = true; S.palmas(); } return pausa(.7); }).then(function () { return um(n + 1); });
+      return pausa(.8).then(function () { if (!vivo()) return; ab.i = n; ab.t0 = agora(); ab.cima = false; S.vai(); return ch; }).then(function () { return pausa(.4); }).then(function () { if (vivo()) S.risada('todos', true); return pausa(1.9); }).then(function () { return diz(piada()); }).then(function () { return pausa(.5); }).then(function () { if (vivo()) { ab.cima = true; S.palmas(); } return pausa(.7); }).then(function () { return um(n + 1); });
     }
   }
   /* piadas do FF enquanto os concorrentes dançam: só repete quando já disse todas */
@@ -210,7 +210,7 @@
   function piada() { if (!saco.length) saco = PIADAS.slice().sort(function () { return Math.random() - .5; }); return saco.pop(); }
   /* ---------- preparação: o ADM faz tudo num só telefone e o FF vai dizendo o que falta ----------
      num: quantos jogam · foto: selfie e nome de cada um · camara: pôr o telefone no sítio · contar: carregar em "Contagem de registo" */
-  var GUIA = [['Olá! Eu sou o FF, o vosso novo amigo!', 0], ['Bem-vindos aos FF Jogos!', 0], ['Para jogar, basta um telefone: o do ADM.', 0], ['Leiam este código com a câmara do telefone e abram a ligação.', 1], ['No telefone, escolham quantos vão jogar e quantos jogos de cada modalidade.', 2], ['Tirem a selfie de cada um e escrevam o nome.', 3], ['Depois, ponham o telefone deitado, a filmar todos.', 4], ['No fim, carreguem em Contagem de registo. Eu chamo um de cada vez, e o jogo abre sozinho!', 5]];
+  var GUIA = [['Olá! Eu sou o FF, o vosso novo amigo!', 0], ['Para jogar é muito simples.', 0], ['Basta utilizar um telemóvel como principal.', 0], ['Apontem a câmara ao código QR que está na tela para abrir a ligação.', 1], ['No telefone, escolham quantos vão jogar e quantos jogos de cada modalidade.', 2], ['Tirem uma foto para cada concorrente e escrevam o nome.', 3], ['Depois, ponham o telefone na horizontal, para que a câmara de frente apanhe todos para o registo da posição de cada um.', 4], ['No fim, carreguem em Contagem de registo. Irei chamar um de cada vez, e o jogo abre sozinho!', 5], ['Estão preparados? Podemos começar!', 0]];
   function guia() {
     var eu = guia.on = {}, li = $('vLigar').querySelectorAll('.lig li'); S.calar(); if (S.mudo()) aviso('Carreguem em OK ou toquem no ecrã para ouvir o FF', 7);
     function luz(n) { for (var i = 0; i < li.length; i++) li[i].className = i === n - 1 ? 'on' : ''; }
@@ -259,7 +259,7 @@
   }
 
   /* ---------- entre provas: tabela, "mantenham-se nos vossos lugares", logotipo e nome do próximo jogo ---------- */
-  var tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=26';
+  var tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=27';
   function mostraTabela(o, hp, topo, emp) {
     var cp = E.camp.p, g = o.slice().sort(function (a, b) { return cp[b.n] - cp[a.n]; }), lug = 0, ant = -1, eu;
     eu = tb = { f: 'tabela', cena: cenaAgora(agora()), t0: agora(), n: E.camp.i, h: colunas(E.camp.h), l: g.map(function (j, i) { if (cp[j.n] !== ant) { lug = i + 1; ant = cp[j.n]; } return { n: j.n, nome: j.nome, cor: j.cor, lug: lug, tot: cp[j.n], mais: hp[j.n] }; }) };
@@ -370,7 +370,7 @@
   function comecaRegisto() { S.calar(); acabaSom(); mt = null; E.saltou = false; E.regOk = false; perfil = [null, null, null, null, null, null]; reg = { n: -1, p: 0, seg: 0, v: null, pausa: 0, cd: 4, prox: agora() + 3.4 }; fase('registo'); $('gN').style.fontSize = '17vmin'; $('rel').className = 'rel'; $('rel').textContent = '3'; $('pts').innerHTML = ''; $('bSalta').style.display = ''; $('bSalta').textContent = 'Saltar a contagem'; $('gM').textContent = 'Preparem-se: vou chamar um de cada vez'; S.falar('Vai começar o registo. Preparem-se!'); }
   function proximoReg() {
     reg.n++; reg.p = 0; reg.seg = 0; reg.v = null; reg.foto = null; reg.pausa = 0; reg.cd = null; $('gN').textContent = ''; $('bSalta').textContent = 'Saltar esta pessoa';
-    if (reg.n >= E.max) { var eu = reg, ha = perfil.some(Boolean), abre = function () { if (reg !== eu) return; reg = null; if (E.segue) primeiraProva(); else abertura(); }; E.saltou = !ha; E.regOk = true; reg.fim = true; reg.ve = null; $('bSalta').style.display = 'none'; $('rel').textContent = ''; $('rel').className = 'rel marca'; $('gM').textContent = 'O jogo vai abrir…'; enviar(); S.falar(ha ? 'Muito bem! Já estão todos registados. O jogo vai começar!' : 'O jogo vai começar!').then(abre); return; }
+    if (reg.n >= E.max) { var eu = reg, ha = perfil.some(Boolean), abre = function () { if (reg !== eu) return; reg = null; if (E.segue) primeiraProva(); else abertura(); }; E.saltou = !ha; E.regOk = true; reg.fim = true; reg.ve = null; $('bSalta').style.display = 'none'; $('rel').textContent = ''; $('rel').className = 'rel marca'; $('gM').textContent = 'O jogo vai abrir…'; enviar(); S.falar(ha ? 'Estão preparados? Podemos começar!' : 'O jogo vai começar!').then(abre); return; }
     $('rel').textContent = (reg.n + 1) + '/' + E.max; S.falar((reg.n ? 'Agora é a vez de ' : 'Vamos registar os corpos, um de cada vez. Primeiro, ') + nome(reg.n) + '! Venha para a frente da câmara e levante os dois braços.'); enviar();
   }
   function passoReg(t, dt) {
@@ -456,7 +456,7 @@
       visto: function (j) { var v = vivos[j.rasto]; return !!v && agora() - v.t < .7; },
       pos: function (j) { return { x: j.sx || W / 2, y: j.sy || H * C.CHAO, s: j.s || H * .1 }; },
       salta: function (j, tx, cor) { efeitos.push({ tx: semPontos(tx, cor !== '#ff9a9a'), x: j.P ? j.P[0][0] : W / 2, y: (j.P ? j.P[0][1] : H / 2) - j.s * .7, t: agora(), cor: cor }); },
-      ganha: function (j, n, tx) { j.pontos += n; j.feliz = 1; S.bom(); this.salta(j, tx, '#8ff29b'); }, perde: function (j, n, tx) { j.pontos = Math.max(0, j.pontos - n); j.feliz = 0; S.mau(); this.salta(j, tx, '#ff9a9a'); },
+      ganha: function (j, n, tx) { j.pontos += n; j.feliz = 1; S.bom(); this.salta(j, tx, '#8ff29b'); }, perde: function (j, n, tx) { j.pontos = Math.max(0, j.pontos - n); j.feliz = 0; S.mau(); if (Math.random() < .5) setTimeout(function () { S.risada('todos'); }, 350); this.salta(j, tx, '#ff9a9a'); },
       lat: camCon && camCon.relevo ? .18 : 0, nivel: E.nivel, etq: etiqueta, fala: function (x) { S.falar(x); },
       diz: function (tx, voz, sub) { $('gN').textContent = tx; $('gM').textContent = sub && sub !== ' ' ? sub : ''; $('gM').style.order = -1; $('gN').style.fontSize = tx.length > 14 ? '9.5vmin' : tx.length > 6 ? '12vmin' : '18vmin'; if (voz) S.falar(voz); }
     };
@@ -588,7 +588,7 @@
 
   /* ---------- ligação aos telefones ---------- */
   var ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', codigo = '', par = null, ligs = [], camCon = null, local = null, demo = null, ultEstado = '';
-  function ola() { if (E.ola) return; E.ola = true; S.falar('Olá! Eu sou o FF, o vosso novo amigo! Bem-vindos aos FF Jogos!'); }
+  function ola() { if (E.ola) return; E.ola = true; S.falar('Olá! Eu sou o FF, o vosso novo amigo!'); }
   function novoCodigo() { var s = '', a = new Uint32Array(6), i; crypto.getRandomValues(a); for (i = 0; i < 6; i++) s += ABC[a[i] % 32]; return s; }
   function opcoes() { var s = /^(localhost|127\.0\.0\.1):(\d+)$/.exec(param('servidor')); return s ? { host: s[1], port: +s[2], path: '/', secure: false, debug: 0 } : { debug: 0 }; } // "servidor" só serve para testes no próprio computador
   function manda(x, m) { try { if (x && x.open) x.send(m); } catch (e) { } }
@@ -645,7 +645,7 @@
   /* câmara do próprio computador (ou webcam ligada à TV) */
   $('bLocal').onclick = function () {
     var er = $('erL'), b = this; b.disabled = true; er.textContent = 'A ligar a câmara…';
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=26'; s.onerror = function () { falha('mod'); };
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=27'; s.onerror = function () { falha('mod'); };
     function falha(e) { b.disabled = false; er.textContent = e && e.name === 'NotAllowedError' ? 'A câmara está bloqueada. Autorize-a no navegador e tente de novo.' : e && (e.name === 'NotFoundError' || e.message === 'sem-camara') ? 'Este aparelho não tem câmara. Use o telefone.' : 'Não foi possível usar a câmara aqui. Use o telefone.'; }
     function segue() { FFDet.abrirCamara('user').then(function (st) { var v = $('cam'); v.srcObject = st; return v.play().then(function () { er.textContent = 'A carregar o reconhecimento de pessoas… (só demora na primeira vez)'; return FFDet.criar({ video: v, max: E.max, motor: param('motor') || undefined, aoVer: aoPoses }); }); }).then(function (d) { local = d; window.__det = d; fase('sala'); pintaSala(); ola(); }).catch(falha); }
     if (window.FFDet) segue(); else { addEventListener('ffdet', segue, { once: true }); document.head.appendChild(s); }

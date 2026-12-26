@@ -2,9 +2,9 @@
 (function (G) {
   'use strict';
   var N = 'saudacao explicando apresentando ouvindo pensativo entusiasmado surpreso convidando silencio contando duvida agradecimento falar aponta risinho ri_mao ri ri_aponta ri_barriga gargalhada ri_joelho anda0 anda1 anda2 anda3'.split(' '), IM = {}, CARAS = {}, AT = {}, pisca = 0, olhar = -1, tOlhar = 0, atual = 'falar', antes = '', tM = -9;
-  N.forEach(function (n) { var i = new Image(); i.onload = function () { IM[n] = i; }; i.src = 'apresentador/' + n + '.webp?v=26'; });
+  N.forEach(function (n) { var i = new Image(); i.onload = function () { IM[n] = i; }; i.src = 'apresentador/' + n + '.webp?v=27'; });
   /* cara falante: 9 bocas e 6 pares de olhos, já encaixados em cada gesto (c_geral.webp serve os gestos que têm a cabeça no mesmo sítio) */
-  fetch('apresentador/caras.json?v=26').then(function (r) { return r.json(); }).then(function (j) { CARAS = j; ['geral', 'ouvindo', 'surpreso', 'contando', 'anda0', 'anda1', 'anda2', 'anda3'].forEach(function (n) { var i = new Image(); i.onload = function () { AT[n] = i; }; i.src = 'apresentador/c_' + n + '.webp?v=26'; }); }).catch(function () { });
+  fetch('apresentador/caras.json?v=27').then(function (r) { return r.json(); }).then(function (j) { CARAS = j; ['geral', 'ouvindo', 'surpreso', 'contando', 'anda0', 'anda1', 'anda2', 'anda3'].forEach(function (n) { var i = new Image(); i.onload = function () { AT[n] = i; }; i.src = 'apresentador/c_' + n + '.webp?v=27'; }); }).catch(function () { });
   function cara(c, n, w, h, t, o) {
     var d = CARAS[n], im = d && AT[d.a], k = h / 480, b = o.fala ? G.Som.boca(o.texto, t - o.em) : o.ri ? 8 : -1, e = -1, B, O; if (!d || !im) return; B = d.b; O = d.o;
     if (t > pisca) pisca = t + 2.2 + Math.random() * 2.8; var f = pisca - t; if (f < .19) e = f > .14 || f < .05 ? 0 : 1; // piscar
@@ -15,7 +15,7 @@
   }
   /* da regra mais específica para a mais geral; o texto chega sem acentos nem pontuação */
   var R = [
-    [/contagem de registo|este codigo/, 'aponta'], [/vosso novo amigo/, 'saudacao'],
+    [/contagem de registo|codigo qr/, 'aponta'], [/vosso novo amigo/, 'saudacao'],
     [/obrigado|palmas para/, 'agradecimento'], [/bem vindos|^ola|ja esta no jogo/, 'saudacao'],
     [/rebentou|\bbum\b|baixa$|^baixa|tronco|rebentar|bombas|cuidado/, 'surpreso'],
     [/ninguem acertou|ninguem pontuou|empate|mexam se$|errar|mentira levantem|perde|enganar/, 'duvida'],
@@ -34,7 +34,7 @@
   function escolhe(o, t) {
     var g; if (o.anda) { if (!/^anda/.test(atual) || (o.anda > 0) !== /[23]$/.test(atual)) { vezA++; muda('anda' + (o.anda > 0 ? 2 + vezA % 2 : vezA % 2), t); } return; }
     // depois de uma boa notícia ou de uma asneira engraçada, ri-se um bocado
-    if (o.fala) { g = gesto(o.texto); riso = g === 'entusiasmado' ? 1 : /rebentou|baixa|enganar|errar|mexam/.test(G.Som.norma(o.texto)) ? 2 : 0; } else if (riso && !o.gesto) { var L = riso === 1 ? ['ri', 'gargalhada', 'ri_barriga'] : ['risinho', 'ri_joelho', 'ri_barriga']; riQ = L[Math.floor(Math.random() * 3)]; riAte = t + 2.8; riso = 0; }
+    if (o.fala) { g = gesto(o.texto); riso = g === 'entusiasmado' ? 1 : /rebentou|baixa|enganar|errar|mexam/.test(G.Som.norma(o.texto)) ? 2 : 0; } else if (riso && !o.gesto) { var L = riso === 1 ? ['ri', 'gargalhada', 'ri_barriga'] : ['risinho', 'ri_joelho', 'ri_barriga']; riQ = L[Math.floor(Math.random() * 3)]; riAte = t + 2.8; riso = 0; if (G.Som.risada) G.Som.risada('ff'); }
     if (!o.fala && !o.gesto && t < riAte) { muda(riQ, t); return; }
     if (!o.fala && o.calado === 'agradecimento') { muda(['agradecimento', 'ri', 'ri_barriga', 'falar', 'gargalhada', 'ri_joelho'][Math.floor(t / 2.8) % 6], t); return; } if (o.gesto) g = o.gesto; else if (!o.fala) g = o.calado || 'falar';
     else { var ps = o.texto.split(/[.!?:]\s+/).filter(Boolean), k = 0, n = 0, tot = o.texto.length, em = (t - o.em) * 14; for (; k < ps.length - 1; k++) { n += ps[k].length + 2; if (em < n) break; } g = gesto(ps[Math.min(k, ps.length - 1)] || o.texto); if (t - o.em > 1.3 && (g === 'silencio' || g === 'pensativo')) g = 'falar'; else { k = Math.floor((t - o.em) / 2.2) % 3; if (g === 'entusiasmado' && k) g = k === 1 ? 'ri_mao' : 'ri_aponta'; if (g === 'explicando' && k) g = k === 1 ? 'aponta' : 'convidando'; } }
@@ -42,7 +42,7 @@
   }
   /* pernas a caminhar: d = 1 para a direita, -1 para a esquerda; f = fase do passo.
      A perna dobra na anca, no joelho e no tornozelo; caminha() devolve quanto o corpo desce para o pé de apoio tocar no chão */
-  var PER = new Image(); PER.src = 'apresentador/pernas.webp?v=26';
+  var PER = new Image(); PER.src = 'apresentador/pernas.webp?v=27';
   function passo(f) { var a = Math.sin(f) * .42, co = Math.cos(f), si = Math.sin(f), s = a - Math.max(0, co) * .85 - .05, z = co < 0 ? .2 * Math.pow(Math.max(0, si), 3) - .27 * Math.pow(Math.max(0, -si), 3) : s * .6, y = 427 + 124 * Math.cos(a) + 107 * Math.cos(s); return { a: a, s: s, z: z, y: y + Math.max(-86 * -Math.sin(z) * -1 + 50 * Math.cos(z), 12 * Math.sin(z) + 55 * Math.cos(z)) }; }
   function perna(c, q, longe) {
     var y0 = longe ? 290 : 0; c.save(); c.translate(320 + (longe ? -10 : 8), 427); c.rotate(q.a); c.save(); c.translate(0, 124); c.rotate(q.s - q.a);

@@ -44,4 +44,6 @@ Estão em `musica/`. `Musicas.abertura` toca em ciclo na página do QR, baixa en
 
 ## Voz
 
-A maior parte das frases em `voz/` foi feita com o Piper. As da página de abertura, a chamada dos concorrentes e as piadas do FF (`PIADAS` em `tv.js`) são gravações do ElevenLabs enviadas pelo dono. Para trocar mais frases, corta-se a gravação e muda-se a entrada em `voz/lista.json` (chave: frase sem acentos nem pontuação).
+A maior parte das frases em `voz/` foi feita com o Piper. As da página de abertura (`GUIA`) e a chamada dos concorrentes são a gravação "vozes 1" enviada pelo dono, e as piadas do FF (`PIADAS` em `tv.js`) são do ElevenLabs. Para trocar mais frases, corta-se a gravação e muda-se a entrada em `voz/lista.json` (chave: frase sem acentos nem pontuação).
+
+`risos/` tem 14 risadas curtas (`Som.risada`): ouvem-se nas quedas do puzzle, na dança dos concorrentes, quando o FF se ri e, às vezes, quando alguém perde pontos.

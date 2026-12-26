@@ -80,11 +80,12 @@
     // tripé, FF e personagens
     var ft = A.h * (A.alto ? .52 : .5), xT = A.x + A.w * .95, xF = A.x + A.w * .82, hT = ft * .8, prim = this.n === 1 && this.ff1, fx = xF, an = 0, vel = A.w * .3, ta = (xT - A.x + A.w * .16) / vel, te = .7;
     this.L.forEach(function (o, k) { if (q > o.t0 && q < o.fim + 5) caidos += s.leva(c, o, k, q); });
+    if (caidos && !this.riu && G.Som && G.Som.risada) G.Som.risada('todos'); this.riu = caidos > 0; // o público ri-se de cada queda
     if (q > this.pronto) this.festa.forEach(function (f, i) { var r = q - s.pronto, d = i % 2 ? -1 : 1, al = g.bx + g.bw * (.08 + i * .28), x0 = d > 0 ? A.x - A.w * .15 : A.x + A.w * 1.15, x = x0 + (al - x0) * sv(r / 1); pessoa(c, f, x, g.gy + (i % 2) * g.S * .15, g.S, q + i, r < 1 ? 'corre' : ['cima', 'danca2', 'salta', 'danca3'][i], 0, null, i); });
     if (prim && q < ta + te * 2 + 5) { // traz o tripé, sai pela direita, volta pela esquerda com o microfone
       if (q < ta) { fx = A.x - A.w * .16 + vel * q; an = 1; tripe(c, fx + ft * .3, g.gy, hT, false, .12 + Math.sin(q * 9) * .03); } else { var r = q - ta; tripe(c, xT, g.gy, hT, r > te + 1 + (xF - A.x + A.w * .16) / vel); if (r < .5) fx = xT - ft * .3; else if (r < .5 + te) { fx = xT - ft * .3 + vel * 1.3 * (r - .5); an = 1; } else { fx = Math.min(xF, A.x - A.w * .16 + vel * (r - .9 - te)); an = fx < xF ? 1 : 0; } }
     } else tripe(c, xT, g.gy, hT, true);
-    this.cheio = !prim || (!an && q > ta + 3); var fala = !an && this.cheio ? (q > this.pronto + .2 && q < this.pronto + 3.1 ? 'Leiam o código com o telemóvel.' : '') : '';
+    this.cheio = !prim || (!an && q > ta + 3); var fala = '';
     op.ff(fx, g.gy + g.S * .3, ft, { anda: an, fala: fala, gesto: caidos ? ['gargalhada', 'ri_barriga', 'ri_joelho'][Math.floor(q / 2) % 3] : q > this.pronto ? 'entusiasmado' : null });
     GR2.forEach(function (z) { var m = z[3] * z[0].length * .33; solta(c, z[0], Math.min(A.x + A.w - m, Math.max(A.x + m, z[1])), z[2], z[3]); }); GR2 = [];
     // a imagem pronta cresce e passa a ser o cenário
