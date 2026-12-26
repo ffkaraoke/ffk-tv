@@ -26,6 +26,11 @@
     mumia: { t: 'Múmia', cam: '#e9dfc7', man: '#e9dfc7', ant: '#dcd0b3', cl: '#e9dfc7', can: '#dcd0b3', pe: '#cbbd9a', pele: '#dcd0b3', tronco: function (c) { for (var i = 0; i < 5; i++) li(c, '#b8a981', .035, [[-.42, -.42 + i * .21], [.42, -.32 + i * .2 - (i % 2) * .14]]); }, frente: function (c) { li(c, '#e9dfc7', .34, [[-.85, -.72], [.88, -.55]]); li(c, '#dcd0b3', .3, [[-.75, -.98], [.7, -.9]]); li(c, '#e9dfc7', .3, [[-.8, .85], [.75, .68]]); li(c, '#dcd0b3', .16, [[.8, .7], [1.4, 1.2], [1.25, 1.6]]); } }
   };
   F.palankis = { t: 'Pálankis', cam: '#a3201f', man: '#1f2023', ant: '#a3201f', cl: '#1f2023', can: '#1f2023', pe: '#141416', capa: '#b5171c', pele: '#3a2a22' };
+  F.rainha = { t: 'Rainha Njinga', cam: '#c08a45', man: '', ant: '', cl: '#a8743c', can: '', pe: '#6b4426', capa: '#c9741f' };
+  F.zungueira = { t: 'Zungueira', cam: '#f4f2ee', man: '#f4f2ee', ant: '', cl: '#a8242a', can: '', pe: '#c9a25a' };
+  F.capota = { t: 'Galinha-do-mato', cam: '#3a3a40', man: '#3a3a40', ant: '#3a3a40', cl: '#3a3a40', can: '#d9a548', pe: '#d9a548', barriga: .6 };
+  F.general = { t: 'General', cam: '#4a5038', man: '#4a5038', ant: '#4a5038', cl: '#444a34', can: '#444a34', pe: '#15151a' };
+  F.fevereiro = { t: 'Herói do 4 de Fevereiro', cam: '#22232a', man: '#22232a', ant: '', cl: '#26272d', can: '#26272d', pe: '#111115' };
   var LISTA = Object.keys(F);
   /* o apresentador não entra no sorteio */
   F.ff = { t: 'FF', cam: '#17171d', man: '#17171d', ant: '#17171d', cl: '#17171d', can: '#17171d', pe: '#000', tronco: function (c) { pt(c, '#fff', [[-.2, -.55], [.2, -.55], [0, .15]]); pt(c, '#ff4f93', [[-.2, -.55], [0, -.45], [-.2, -.33]]); pt(c, '#ff4f93', [[.2, -.55], [0, -.45], [.2, -.33]]); c.save(); c.scale(.01, .01); c.fillStyle = '#FFD400'; c.font = '900 20px Arial'; c.textAlign = 'center'; c.fillText('FF', 27, 5); c.restore(); }, frente: function (c) { r(c, -.78, -1.95, 1.56, 1.1, '#17171d'); r(c, -.78, -1.18, 1.56, .26, '#ff4f93'); r(c, -1.25, -.95, 2.5, .2, '#17171d'); }, mao: function (c, s) { li(c, '#8b97a6', s * .09, [[0, 0], [0, -s * .22]]); o(c, 0, -s * .32, s * .13, s * .15, '#d9dee4'); } };

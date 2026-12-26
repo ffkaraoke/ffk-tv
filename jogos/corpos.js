@@ -5,7 +5,7 @@
   var U = 64, D = null, IM = {}, SELF = new WeakMap();
   /* até onde desce o chapéu, capacete ou bico, que fica por cima da selfie */
   var ABA = { barrigudo: 1.98, viking: 2.18, zulu: 1.98, cozinheiro: 2.0, policia: 1.98, pirata: 2.08, galinha: 2.2, palhaco: 1.76, rei: 1.95, bailarina: 1.5 };
-  fetch('corpos/corpos.json?v=7').then(function (r) { return r.json(); }).then(function (j) { D = j; Object.keys(j).forEach(function (k) { var i = new Image(); i.onload = function () { IM[k] = i; }; i.src = 'corpos/' + k + '.webp?v=7'; }); }).catch(function () { });
+  fetch('corpos/corpos.json?v=8').then(function (r) { return r.json(); }).then(function (j) { D = j; Object.keys(j).forEach(function (k) { var i = new Image(); i.onload = function () { IM[k] = i; }; i.src = 'corpos/' + k + '.webp?v=8'; }); }).catch(function () { });
   function lim(v, a, b) { return v < a ? a : v > b ? b : v; }
   function med(a, b) { return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }
   function parte(c, im, q) { if (q) c.drawImage(im, q[0], q[1], q[2], q[3], q[4] / U, q[5] / U, q[2] / U, q[3] / U); }
@@ -46,7 +46,7 @@
     c.save(); c.translate(X + n[0], Y + n[1]); c.rotate(hi); c.scale(u, u); c.translate(-pc[0], -pc[1]); parte(c, im, q.cab);
     if (foto && foto.width) {
       var f = d.cara; c.save(); c.translate(f[0], f[1]); c.scale(-1, 1); c.drawImage(esbate(foto), -f[2] / .82, -f[3] / .94, f[2] * 2 / .82, f[3] * 2 / .94); c.restore();
-      if (ABA[o.fato]) { c.beginPath(); c.moveTo(f[0] - 2.2, -1); c.lineTo(f[0] + 2.2, -1); c.lineTo(f[0] + 2.2, ABA[o.fato]); c.lineTo(f[0] + 1, ABA[o.fato]); c.quadraticCurveTo(f[0], ABA[o.fato] - .12, f[0] - 1, ABA[o.fato]); c.lineTo(f[0] - 2.2, ABA[o.fato]); c.clip(); parte(c, im, q.cab); }
+      var aba = ABA[o.fato] || d.aba; if (aba) { c.beginPath(); c.moveTo(f[0] - 4, -6); c.lineTo(f[0] + 4, -6); c.lineTo(f[0] + 4, aba); c.lineTo(f[0] + 1, aba); c.quadraticCurveTo(f[0], aba - .12, f[0] - 1, aba); c.lineTo(f[0] - 4, aba); c.clip(); parte(c, im, q.cab); }
     }
     c.restore();
     for (i = 0; i < 2; i++) osso(c, im, q[(i ? 'bD' : 'bE') + 2], d.c[i], d.p[i], C[i], W[i], u, .6);
