@@ -216,9 +216,9 @@
      num: quantos jogam · foto: selfie e nome de cada um · camara: pôr o telefone no sítio · contar: carregar em "Contagem de registo" */
   var GUIA = [['Olá! Eu sou o FF, o vosso novo amigo!', 0], ['Para jogar é muito simples.', 0], ['Basta utilizar um telemóvel como principal.', 0], ['Apontem a câmara ao código QR que está na tela para abrir a ligação.', 1], ['No telefone, escolham quantos vão jogar e quantos jogos de cada modalidade.', 2], ['Tirem uma foto para cada concorrente e escrevam o nome.', 3], ['Depois, ponham o telefone na horizontal, para que a câmara de frente apanhe todos para o registo da posição de cada um.', 4], ['No fim, carreguem em Contagem de registo. Irei chamar um de cada vez, e o jogo abre sozinho!', 5], ['Estão preparados? Podemos começar!', 0]];
   function guia() {
-    var eu = guia.on = {}, li = $('vLigar').querySelectorAll('.lig li'); S.calar(); if (S.mudo()) aviso('Carreguem em OK ou toquem no ecrã para ouvir o FF', 7);
+    var eu = guia.on = {}, li = $('vLigar').querySelectorAll('.lig li'); guia.k = 0; S.calar(); if (S.mudo()) aviso('Carreguem em OK ou toquem no ecrã para ouvir o FF', 7);
     function luz(n) { for (var i = 0; i < li.length; i++) li[i].className = i === n - 1 ? 'on' : ''; }
-    function um(i) { if (guia.on !== eu || E.fase !== 'ligar') { luz(0); return; } if (i >= GUIA.length) { luz(0); setTimeout(function () { if (guia.on === eu) um(0); }, 22000); return; } luz(GUIA[i][1]); S.falar(GUIA[i][0], true).then(function () { setTimeout(function () { um(i + 1); }, 350); }); }
+    function um(i) { if (guia.on !== eu || E.fase !== 'ligar') { luz(0); return; } guia.k = i < GUIA.length ? i : 0; if (i >= GUIA.length) { luz(0); setTimeout(function () { if (guia.on === eu) um(0); }, 22000); return; } luz(GUIA[i][1]); var t0 = guia.t0 = agora(); S.falar(GUIA[i][0], true).then(function () { setTimeout(function () { um(i + 1); }, Math.max(350, (Exemplo.MIN[i] - agora() + t0) * 1000)); }); }
     um(0);
   }
   var mt = null, QUAL = ['primeiro', 'segundo', 'terceiro', 'quarto', 'quinto', 'sexto'];
@@ -263,7 +263,7 @@
   }
 
   /* ---------- entre provas: tabela, "mantenham-se nos vossos lugares", logotipo e nome do próximo jogo ---------- */
-  var tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=30';
+  var tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=31';
   function mostraTabela(o, hp, topo, emp) {
     var cp = E.camp.p, g = o.slice().sort(function (a, b) { return cp[b.n] - cp[a.n]; }), lug = 0, ant = -1, eu;
     eu = tb = { f: 'tabela', cena: cenaAgora(agora()), t0: agora(), n: E.camp.i, h: colunas(E.camp.h), l: g.map(function (j, i) { if (cp[j.n] !== ant) { lug = i + 1; ant = cp[j.n]; } return { n: j.n, nome: j.nome, cor: j.cor, lug: lug, tot: cp[j.n], mais: hp[j.n] }; }) };
@@ -541,14 +541,20 @@
   var tA = agora(), tPts = 0, tCara = 0, velho = '', trans = 0, antes = '';
   /* página de abertura: a cena do quebra-cabeças (quebra.js), até o telefone do ADM ligar */
   var qc = null, qF = '', qE = 0;
+  var ex = null, exOn = false, exT = 0, exK = 0, exA = 0;
   function pintaEntrada(t) {
     var alto = W / H < 1, A = alto ? { x: 0, y: H * .075, w: W, h: H * .455, alto: true } : { x: 0, y: 0, w: W - Math.max(W * .3, Math.min(W, H) * .48), h: H }, real = falando(t) && fala.t !== qF, cheio;
-    if (!qc) qc = new Quebra(true); if (qc.cheio && !guia.on) guia(); if (vi && vi.novo && t - vi.t0 > vi.a) { vi.novo = false; qc.novo(A, t); }
-    cheio = qc.pinta(c, A, t, W, H, { ff: function (x, y, h, o) {
+    if (!qc) { qc = new Quebra(true); ex = new Exemplo(); } if (qc.cheio && !guia.on) guia(); if (vi && vi.novo && t - vi.t0 > vi.a) { vi.novo = false; qc.novo(A, t); }
+    /* "para jogar é muito simples": as personagens largam o quebra-cabeças e mostram na tela cada passo que o FF explica */
+    var k = guia.on && guia.k || 0; if (vi && vi.ex != null && t - vi.t0 > vi.a) { exOn = vi.ex; vi.ex = null; if (exOn) { ex.novo(); exT = t; } else qc.novo(A, t); } if (!vi && !!k !== exOn) vi = { t0: t, vivo: true, ex: !!k, n: nVi++, a: .35, b: .6, c: .4 };
+    var FFx = { ff: function (x, y, h, o) {
       if (o.fala && !real) { if (qF !== o.fala || !qE) { qF = o.fala; qE = t; } } else if (!o.fala) qE = 0; var tx = real ? fala.t : o.fala, em = real ? fala.em : qE, k = h / (1 + Apresentador.PE), l, tam, w = 0, X; if (real && (o.anda || !qc.cheio)) { x = A.x + A.w * .82; o.anda = 0; }
       Apresentador.desenha(c, x, y - k * Apresentador.PE, k, t, { fala: !!tx && (real || t - em < tx.length * .07 + .4), texto: tx, em: em, anda: o.anda, passo: x / (k * .785) * 6.2832, gesto: tx ? null : o.gesto, calado: 'falar' }); if (!tx || o.anda) return;
       tam = Math.max(12, A.h * .032); l = linhas(tx, A.w * .3, tam); l.forEach(function (z) { w = Math.max(w, c.measureText(z).width); }); w += tam * 1.4; h = l.length * tam * 1.28 + tam; X = Math.min(A.x + A.w - w - tam * .4, x - w * .5); y -= k * 1.52 + tam; c.fillStyle = '#fff'; c.fillRect(X, y - h, w, h); C.poli(c, [[x - tam * .4, y - 1], [x + tam * .8, y - 1], [x, y + tam * .9]]); c.fillStyle = '#1a0a10'; c.textAlign = 'left'; c.textBaseline = 'top'; l.forEach(function (z, i) { c.fillText(z, X + tam * .7, y - h + tam * .55 + i * tam * 1.28); });
-    } });
+    } };
+    if (exOn && qc.g) {
+      c.drawImage(C.fundo(qc.fundo, W, H), 0, 0, W, H); c.fillStyle = 'rgba(18,6,12,.42)'; c.fillRect(0, 0, W, H); var ft = A.h * (A.alto ? .52 : .5); Quebra.tripe(c, A.x + A.w * .95, qc.g.gy, ft * .8, true); if (k) exK = k; ex.pinta(c, A, exK || 1, t - Math.max(exT, guia.t0 || 0), t, Math.min(.1, t - (exA || t)), { qr: $('qr1'), fundo: function (n) { return C.fundo(n, 480, 270); } }); exA = t; FFx.ff(A.x + A.w * .82, qc.g.gy + qc.g.S * .3, ft, { anda: 0, gesto: k === 8 ? 'entusiasmado' : 'convidando' });
+    } else cheio = qc.pinta(c, A, t, W, H, FFx);
     if (cheio && !vi) { vi = { t0: t, vivo: true, novo: true, n: nVi++, a: .5, b: 1, c: .5 }; }
     if (vi) { pintaLogo(t - vi.t0, vi.a, vi.b, vi.c, vi.n, A.x + A.w / 2, A.y + A.h / 2, alto ? 1 : A.w / W * .95); if (t - vi.t0 > vi.b + vi.c) vi = null; }
   }
@@ -665,7 +671,7 @@
   /* câmara do próprio computador (ou webcam ligada à TV) */
   $('bLocal').onclick = function () {
     var er = $('erL'), b = this; b.disabled = true; er.textContent = 'A ligar a câmara…';
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=30'; s.onerror = function () { falha('mod'); };
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=31'; s.onerror = function () { falha('mod'); };
     function falha(e) { b.disabled = false; er.textContent = e && e.name === 'NotAllowedError' ? 'A câmara está bloqueada. Autorize-a no navegador e tente de novo.' : e && (e.name === 'NotFoundError' || e.message === 'sem-camara') ? 'Este aparelho não tem câmara. Use o telefone.' : 'Não foi possível usar a câmara aqui. Use o telefone.'; }
     function segue() { FFDet.abrirCamara('user').then(function (st) { var v = $('cam'); v.srcObject = st; return v.play().then(function () { er.textContent = 'A carregar o reconhecimento de pessoas… (só demora na primeira vez)'; return FFDet.criar({ video: v, max: E.max, motor: param('motor') || undefined, aoVer: aoPoses }); }); }).then(function (d) { local = d; window.__det = d; fase('sala'); pintaSala(); ola(); }).catch(falha); }
     if (window.FFDet) segue(); else { addEventListener('ffdet', segue, { once: true }); document.head.appendChild(s); }

@@ -52,3 +52,7 @@ A maior parte das frases em `voz/` foi feita com o Piper (voz "faber" para o FF,
 ## Pálankis
 
 Quem apresenta a zona turística é o super-herói Pálankis (`palankis.js`, imagens em `palankis/`). O FF chega e chama-o; passa o filme (da Floresta do Maiombe, onde ele mora, até ao FF, com a música `musica/palankis.mp3` em karaoke e o salvamento dos animais), que anda ao tempo da música (`Som.tempo`). O FF sai, o Pálankis explica o lugar, despede-se e voa; o FF volta para chamar os concorrentes. "Saltar o filme" passa só o filme. O logotipo fica escondido em toda esta parte. A letra e os tempos estão em `LETRA`, as cenas em `CENAS`.
+
+## Explicação na página de abertura
+
+Enquanto o FF diz as frases de `GUIA` (`tv.js`), três personagens sorteadas mostram na tela o que ele está a dizer (`exemplo.js`): jogar em frente à TV, o telefone principal, ler o código QR, escolher pessoas e jogos, foto e nome, telefone deitado, contagem de registo. `MIN` é a duração mínima de cada passo. Antes e depois passa o logotipo e volta o quebra-cabeças.

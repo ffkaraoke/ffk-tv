@@ -91,5 +91,5 @@
     // a imagem pronta cresce e passa a ser o cenário
     if (q > this.pronto + 3.2) { var f = sv((q - this.pronto - 3.2) / .9); c.drawImage(this.q.img, g.bx * (1 - f), g.by * (1 - f), g.bw + (W - g.bw) * f, g.bh + (H - g.bh) * f); if (f >= 1) return true; } return false;
   };
-  G.Quebra = Cena;
+  Cena.tripe = tripe; G.Quebra = Cena;
 })(this);
