@@ -56,3 +56,10 @@ Quem apresenta a zona turística é o super-herói Pálankis (`palankis.js`, ima
 ## Explicação na página de abertura
 
 Enquanto o FF diz as frases de `GUIA` (`tv.js`), três personagens sorteadas mostram na tela o que ele está a dizer (`exemplo.js`): jogar em frente à TV, o telefone principal, ler o código QR, escolher pessoas e jogos, foto e nome, telefone deitado, contagem de registo. `MIN` é a duração mínima de cada passo. Antes e depois passa o logotipo e volta o quebra-cabeças.
+
+## Telefone do ADM e passagem entre provas
+
+- Ao guardar a última selfie e ao carregar em «Começar os jogos» o telefone passa a ecrã inteiro na horizontal (`deitar`). Onde o navegador não deixa virar (iPhone), vira-se só o que está escrito (classes `roda` e `rodb`).
+- Na selfie escolhe-se a personagem (`txPers`, miniaturas em `corpos/mini/`); na TV é o comando `fato`. Uma personagem com dono não se repete.
+- O telefone já não tem música nem tipo de boneco: tocam as músicas do FF e joga-se sempre com as personagens.
+- Entre provas a tabela fica `ENTRE` segundos (5) e a seguinte abre sozinha. Quem falta na imagem não trava o jogo: 12 s de espera na primeira prova, 2 s nas outras.
