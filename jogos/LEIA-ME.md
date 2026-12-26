@@ -63,3 +63,4 @@ Enquanto o FF diz as frases de `GUIA` (`tv.js`), três personagens sorteadas mos
 - Na selfie escolhe-se a personagem (`txPers`, miniaturas em `corpos/mini/`); na TV é o comando `fato`. Uma personagem com dono não se repete.
 - O telefone já não tem música nem tipo de boneco: tocam as músicas do FF e joga-se sempre com as personagens.
 - Entre provas a tabela fica `ENTRE` segundos (5) e a seguinte abre sozinha. Quem falta na imagem não trava o jogo: 12 s de espera na primeira prova, 2 s nas outras.
+- «Sair» (telefone e TV, com segundo toque para confirmar) apaga selfies, nomes e pontos, larga o telefone e volta à página de abertura: `sair` em `tv.js`, `saiu` em `telefone.html`.

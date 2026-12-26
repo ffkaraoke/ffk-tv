@@ -68,6 +68,7 @@
     mete(o, 'mus', bt([E.lista.length > 1 ? 'Playlist (' + E.lista.length + '): ' : 'Música: ', ['b', nomeMus()]], abreMus));
     if (G.def[E.jogo].tempo) mete(o, 'dur', bt(['Tempo: ', ['b', E.dur / 60 + ' min']], function () { cmd({ a: 'dur', v: roda([60, 120, 180], E.dur) }); }));
     mete(o, 'pos', bt(['Registar corpos'], function () { cmd({ a: 'registar' }); }));
+    mete(o, 'sair', bt(['Sair'], function () { maisUma(this, sair); }));
     mete(o, 'go', bt(['Começar'], function () { cmd({ a: 'comecar' }); }, 'go', 'bGo'));
   }
   var CENAS = ['auto'].concat(C.nomes, ['camara']);
@@ -108,10 +109,21 @@
         else if (E.fase === 'fim' && E.camp) primeiraProva();
         else if (E.fase === 'sala' || E.fase === 'fim') { E.camp = null; arranca(); } break;
       case 'assim': if (foco) foco.assim = true; break;
+      case 'sair': sair(); break;
       case 'parar': case 'sala': if (E.fase !== 'ligar' && E.fase !== 'montar' && E.fase !== 'sala') { E.camp = null; serie = null; E.segue = false; S.calar(); acabaSom(); menu(); } break;
     }
     guarda(); if (E.fase === 'sala') pintaSala(); enviar();
   }
+  /* sair: apaga tudo (selfies, nomes, pontos), larga o telefone e volta à página de abertura, com o código QR */
+  function sair() {
+    if (E.fase === 'ligar') return; var a = adm, b = camCon; S.calar(); acabaSom(); E.camp = serie = null; E.segue = E.regOk = E.tel = E.saltou = E.disse = E.minha = E.real = false; E.local = ''; E.lista = []; E.li = 0; E.nomes = ['', '', '', '', '', '']; noite = []; resultado = null; jogs = []; vivos = {}; conf = [];
+    insc.forEach(function (x, i) { insc[i] = null; }); perfil = [null, null, null, null, null, null]; fatos = Fatos.baralha(); demo = null;
+    if (local) { local.parar(); local = null; var st = $('cam').srcObject; if (st) st.getTracks().forEach(function (x) { x.stop(); }); $('cam').srcObject = null; } $('bLocal').disabled = false; $('erL').textContent = '';
+    vista(); adm = camCon = null; manda(a, { t: 'saiu' }); if (b !== a) manda(b, { t: 'saiu' });
+    guia.on = null; guia.k = 0; qc = null; exOn = false; vi = null; aviso(''); fase('ligar'); S.tocar(Musicas.abertura);
+  }
+  /* pede um segundo toque, para ninguém sair sem querer */
+  function maisUma(b, f) { var tx = b.textContent; if (b._t) { clearTimeout(b._t); b._t = 0; b.textContent = b._x; f(); return; } b._x = tx; b.textContent = 'Sair mesmo?'; b._t = setTimeout(function () { b._t = 0; b.textContent = tx; }, 3500); }
   function acabaSom() { S.parar(); K = null; jogo = null; foco = null; resultado = null; exp = null; reg = null; ab = null; tb = null; mt = null; $('bSalta').textContent = 'Saltar explicação'; }
 
   /* ---------- pessoas ---------- */
@@ -262,7 +274,7 @@
   }
 
   /* ---------- entre provas: tabela, "mantenham-se nos vossos lugares", logotipo e nome do próximo jogo ---------- */
-  var ENTRE = 5, tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=32';
+  var ENTRE = 5, tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=33';
   function mostraTabela(o, hp, topo, emp) {
     var cp = E.camp.p, g = o.slice().sort(function (a, b) { return cp[b.n] - cp[a.n]; }), lug = 0, ant = -1, eu;
     eu = tb = { f: 'tabela', cena: cenaAgora(agora()), t0: agora(), n: E.camp.i, h: colunas(E.camp.h), l: g.map(function (j, i) { if (cp[j.n] !== ant) { lug = i + 1; ant = cp[j.n]; } return { n: j.n, nome: j.nome, cor: j.cor, lug: lug, tot: cp[j.n], mais: hp[j.n] }; }) };
@@ -677,7 +689,7 @@
   /* câmara do próprio computador (ou webcam ligada à TV) */
   $('bLocal').onclick = function () {
     var er = $('erL'), b = this; b.disabled = true; er.textContent = 'A ligar a câmara…';
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=32'; s.onerror = function () { falha('mod'); };
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=33'; s.onerror = function () { falha('mod'); };
     function falha(e) { b.disabled = false; er.textContent = e && e.name === 'NotAllowedError' ? 'A câmara está bloqueada. Autorize-a no navegador e tente de novo.' : e && (e.name === 'NotFoundError' || e.message === 'sem-camara') ? 'Este aparelho não tem câmara. Use o telefone.' : 'Não foi possível usar a câmara aqui. Use o telefone.'; }
     function segue() { FFDet.abrirCamara('user').then(function (st) { var v = $('cam'); v.srcObject = st; return v.play().then(function () { er.textContent = 'A carregar o reconhecimento de pessoas… (só demora na primeira vez)'; return FFDet.criar({ video: v, max: E.max, motor: param('motor') || undefined, aoVer: aoPoses }); }); }).then(function (d) { local = d; window.__det = d; fase('sala'); pintaSala(); ola(); }).catch(falha); }
     if (window.FFDet) segue(); else { addEventListener('ffdet', segue, { once: true }); document.head.appendChild(s); }
@@ -717,7 +729,7 @@
   $('mq').oninput = function () { clearTimeout(mT); mT = setTimeout(listaMus, 250); }; $('bFecha').onclick = fechaMus; $('bFich').onclick = function () { $('fich').click(); };
   $('fich').onchange = function () { var f = this.files && this.files[0]; if (f) { E.minha = true; E.mus = { k: 'tel' + Date.now(), a: 'deste aparelho', t: f.name.replace(/\.\w+$/, '').slice(0, 60), u: URL.createObjectURL(f), local: true }; Musicas.junta(E.mus); fechaMus(); } };
 
-  $('bParar').onclick = function () { cmd({ a: 'parar' }); }; $('bSalta').onclick = function () { cmd({ a: 'saltar' }); }; $('bAssim').onclick = function () { cmd({ a: 'assim' }); }; $('bConta').onclick = function () { cmd({ a: 'registar' }); }; $('bOutra').onclick = function () { cmd({ a: 'comecar' }); }; $('bSala').onclick = function () { cmd({ a: 'sala' }); };
+  $('bSair').onclick = $('bSair2').onclick = function () { maisUma(this, sair); }; $('bParar').onclick = function () { cmd({ a: 'parar' }); }; $('bSalta').onclick = function () { cmd({ a: 'saltar' }); }; $('bAssim').onclick = function () { cmd({ a: 'assim' }); }; $('bConta').onclick = function () { cmd({ a: 'registar' }); }; $('bOutra').onclick = function () { cmd({ a: 'comecar' }); }; $('bSala').onclick = function () { cmd({ a: 'sala' }); };
 
   /* comando da TV: setas saltam para o botão mais próximo nessa direcção; Voltar pára */
   addEventListener('keydown', function (e) {
