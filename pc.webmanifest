@@ -1,0 +1,2 @@
+{"id":"./pc.html","name":"FF Karaoke","short_name":"FF Karaoke","description":"Peça a sua música no karaoke.","lang":"pt","start_url":"./pc.html?app","scope":"./pc.html","display":"standalone","orientation":"portrait","background_color":"#0a070b","theme_color":"#0a070b","launch_handler":{"client_mode":"navigate-existing"},
+"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
