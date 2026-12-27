@@ -75,6 +75,7 @@
   var ANI = {
     zebra: { k: '#f4f1ea', b2: '#cfcac0', risca: '#1b1a1c', crina: '#1b1a1c', cauda: '#1b1a1c' }, orix: { k: '#b8a690', b2: '#7a6a58', bar: '#f2ede4', faixa: '#231c18', pern: '#efe8dc', chifre: 'longo', cara: '#231c18', cauda: '#231c18' },
     palanca: { k: '#2b1d18', b2: '#1c120e', bar: '#f2ede4', pern: '#2b1d18', chifre: 'palanca', cara: '#f2ede4', crina: '#120b08', cauda: '#120b08' },
+    bebe: { k: '#7d4a2b', b2: '#5e3520', bar: '#f2ede4', pern: '#6d4026', cara: '#f2ede4', crina: '#3a1f12', cauda: '#3a1f12' },
     cabra: { k: '#c98a4b', b2: '#a86f38', bar: '#fff', faixa: '#5a3115', pern: '#f0e0c8', chifre: 'lira', cara: '#fff', cauda: '#fff' }, boi: { k: '#8a4a26', b2: '#6a3618', malha: '#f0e6d4', chifre: 'boi' }
   };
   function avestruz(c, f) { var s = Math.sin(f), n = Math.sin(f * 2) * .02; perna(c, 0, -.62, .62, f + Math.PI, .5, .04, '#b98d78', '#8d6552'); perna(c, .02, -.62, .62, f, .5, .045, '#d6a690', '#a87a64'); cor(c, '#f4f1ea'); circ(c, -.33, -.83, .1); circ(c, -.27, -.75, .08); cor(c, '#17171d'); elip(c, -.02, -.8, .3, .2, -.12); cor(c, '#2c2c33'); elip(c, -.06, -.83, .2, .12, .1); c.strokeStyle = '#d6a690'; c.lineWidth = .05; c.lineCap = 'round'; c.beginPath(); c.moveTo(.22, -.88); c.quadraticCurveTo(.42 + n, -1.05, .32 + n, -1.4); c.stroke(); cor(c, '#d6a690'); elip(c, .355 + n, -1.43, .065, .045, .1); cor(c, '#e0b45a'); pol(c, [.4 + n, -1.45, .5 + n, -1.415, .4 + n, -1.405]); cor(c, '#100a08'); circ(c, .365 + n, -1.445, .014); }

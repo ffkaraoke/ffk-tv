@@ -64,3 +64,9 @@ Enquanto o FF diz as frases de `GUIA` (`tv.js`), três personagens sorteadas mos
 - O telefone já não tem música nem tipo de boneco: tocam as músicas do FF e joga-se sempre com as personagens.
 - Entre provas a tabela fica `ENTRE` segundos (5) e a seguinte abre sozinha. Quem falta na imagem não trava o jogo: 12 s de espera na primeira prova, 2 s nas outras.
 - «Sair» (telefone e TV, com segundo toque para confirmar) apaga selfies, nomes e pontos, larga o telefone e volta à página de abertura: `sair` em `tv.js`, `saiu` em `telefone.html`.
+
+## Estórias do Pálankis
+
+`estorias.html` é o cantinho das estórias (botão no canto da página de abertura, no menu da TV sem telefone e no telefone). São seis, com «Ver» e «Ler». Cada `estorias/<id>.mp3` já traz vozes (feitas por computador), música e sons (sintetizados); `estorias-dados.js` tem o texto e os tempos das falas e `estorias.js` desenha as cenas a seguir o tempo do áudio.
+
+As poses do Pálankis (p), do Caçador Sombra (v), dos capangas (c) e as caras do caçador (f) estão em `elenco/` e desenham-se com `Elenco.pinta` (`elenco.js`). O filme da zona turística, a aterragem (`Palankis.chega`) e a despedida (`Palankis.parte`) usam as mesmas poses.

@@ -68,6 +68,7 @@
     mete(o, 'mus', bt([E.lista.length > 1 ? 'Playlist (' + E.lista.length + '): ' : 'Música: ', ['b', nomeMus()]], abreMus));
     if (G.def[E.jogo].tempo) mete(o, 'dur', bt(['Tempo: ', ['b', E.dur / 60 + ' min']], function () { cmd({ a: 'dur', v: roda([60, 120, 180], E.dur) }); }));
     mete(o, 'pos', bt(['Registar corpos'], function () { cmd({ a: 'registar' }); }));
+    if (!E.tel) mete(o, 'est', bt(['Estórias do Pálankis'], function () { location.href = 'estorias.html'; }));
     mete(o, 'sair', bt(['Sair'], function () { maisUma(this, sair); }));
     mete(o, 'go', bt(['Começar'], function () { cmd({ a: 'comecar' }); }, 'go', 'bGo'));
   }
@@ -274,7 +275,7 @@
   }
 
   /* ---------- entre provas: tabela, "mantenham-se nos vossos lugares", logotipo e nome do próximo jogo ---------- */
-  var ENTRE = 5, tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=33';
+  var ENTRE = 5, tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=34';
   function mostraTabela(o, hp, topo, emp) {
     var cp = E.camp.p, g = o.slice().sort(function (a, b) { return cp[b.n] - cp[a.n]; }), lug = 0, ant = -1, eu;
     eu = tb = { f: 'tabela', cena: cenaAgora(agora()), t0: agora(), n: E.camp.i, h: colunas(E.camp.h), l: g.map(function (j, i) { if (cp[j.n] !== ant) { lug = i + 1; ant = cp[j.n]; } return { n: j.n, nome: j.nome, cor: j.cor, lug: lug, tot: cp[j.n], mais: hp[j.n] }; }) };
@@ -375,10 +376,10 @@
     if (ab.f === 'voo') { e = Math.min(.25, t - ab.tu); ab.tu = t; ab.u += e; x = S.tempo(Palankis.musica.k); if (x > .2 && Math.abs(x - ab.u) > .12) ab.u = x > ab.u ? x : Math.max(x, ab.u - e * .5); Palankis.filme(c, W, H, ab.u, t); if (ab.u >= Palankis.fim && ab.acaba) { x = ab.acaba; ab.acaba = null; x(); } return; }
     if (ab.f === 'pousa') { // chega a voar; o FF recebe-o e sai do ecrã
       F2 = q < 1.6 ? [.31, 0] : anda(.31, -.2, q - 1.6, 1.8); if (F2[0] > -.19) ffPe(W * F2[0], H * .885, H * .71, t, F2[1] ? null : 'entusiasmado', F2[1]);
-      e = Math.min(1, q / 1.5); e = 1 - Math.pow(1 - e, 2); if (e < 1) Palankis.voa(c, W * (1.15 - .53 * e), H * (-.1 + .682 * e), H * .129, -1.2 * (1 - e), t, { rasto: e < .7 }); else heroi(.62, t, 0, ['forca']); Palankis.passa(c, W, H, q / .9 + .5);
+      if (Palankis.chega(c, W * .62, H * .885, H * .74, W, H, q - .45, t)) heroi(.62, t, 0, ['forca']); Palankis.passa(c, W, H, q / .9 + .5);
     }
     if (ab.f === 'pal' || ab.f === 'adeus') { if (ab.pas.length) ab.pas = Passam.pinta(c, W, H, ab.pas, t); heroi(ab.x, t, 0, ab.f === 'pal' ? (q < 4 ? ['aceno'] : ['mostra', 'abre']) : q < 3 ? ['forca'] : q < 5.4 ? ['coracao'] : ['aceno']); balaoP(ab.x, t); }
-    if (ab.f === 'parte') { e = q / 1.7; e = e * e; Palankis.voa(c, W * (ab.x + (ab.x > .5 ? .55 : 1.05) * e), H * (.582 - .75 * e), H * .129, 1.1 * Math.min(1, e * 4), t, { rasto: e > .08 }); }
+    if (ab.f === 'parte') Palankis.parte(c, W * ab.x, H * .885, H * .74, W, H, q, t);
     if (ab.f === 'fala') { // já está no sítio onde o deixaram; no fim da história volta ao meio e a câmara aproxima-se
       var vem = ab.vem, F = anda(ab.de, .31, q, Math.abs(ab.de - .31) * 3.4), zm = vem ? 0 : Math.min(1, Math.max(0, (q - 1.9) / .9)), al; zm = zm * zm * (3 - 2 * zm); al = H * (.75 + .51 * zm);
       if (ab.pas.length) ab.pas = Passam.pinta(c, W, H, ab.pas, t); ffPe(W * F[0], H * .885 + H * .495 * zm, al, t, null, F[1]); if (!F[1]) balao(W * .55, H * .5, t, W * .4, false, .052);
@@ -689,7 +690,7 @@
   /* câmara do próprio computador (ou webcam ligada à TV) */
   $('bLocal').onclick = function () {
     var er = $('erL'), b = this; b.disabled = true; er.textContent = 'A ligar a câmara…';
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=33'; s.onerror = function () { falha('mod'); };
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=34'; s.onerror = function () { falha('mod'); };
     function falha(e) { b.disabled = false; er.textContent = e && e.name === 'NotAllowedError' ? 'A câmara está bloqueada. Autorize-a no navegador e tente de novo.' : e && (e.name === 'NotFoundError' || e.message === 'sem-camara') ? 'Este aparelho não tem câmara. Use o telefone.' : 'Não foi possível usar a câmara aqui. Use o telefone.'; }
     function segue() { FFDet.abrirCamara('user').then(function (st) { var v = $('cam'); v.srcObject = st; return v.play().then(function () { er.textContent = 'A carregar o reconhecimento de pessoas… (só demora na primeira vez)'; return FFDet.criar({ video: v, max: E.max, motor: param('motor') || undefined, aoVer: aoPoses }); }); }).then(function (d) { local = d; window.__det = d; fase('sala'); pintaSala(); ola(); }).catch(falha); }
     if (window.FFDet) segue(); else { addEventListener('ffdet', segue, { once: true }); document.head.appendChild(s); }
@@ -736,7 +737,7 @@
     S.desperta(); var k = e.keyCode, d = { 37: [-1, 0], 38: [0, -1], 39: [1, 0], 40: [0, 1] }[k], a = document.activeElement, txt = a && a.id === 'mq';
     if (k === 10009 || k === 461 || k === 27) { e.preventDefault(); if ($('vMus').className === 'v on') fechaMus(); else if (E.fase !== 'ligar' && E.fase !== 'sala') cmd({ a: 'sala' }); return; }
     if (!d || (txt && d[0])) return; e.preventDefault();
-    var raiz = $('vMus').className === 'v on' ? $('vMus') : document.querySelector('.v.on'), l = raiz.querySelectorAll('button,input:not([type=file])'), r = a && raiz.contains(a) ? a.getBoundingClientRect() : null, m = 1e9, b = null, i, q, dx, dy, s;
+    var raiz = $('vMus').className === 'v on' ? $('vMus') : document.querySelector('.v.on'), l = raiz.querySelectorAll('button,a,input:not([type=file])'), r = a && raiz.contains(a) ? a.getBoundingClientRect() : null, m = 1e9, b = null, i, q, dx, dy, s;
     for (i = 0; i < l.length; i++) { if (l[i] === a) continue; q = l[i].getBoundingClientRect(); if (!q.width) continue; if (!r) { b = l[i]; break; } dx = q.left + q.width / 2 - r.left - r.width / 2; dy = q.top + q.height / 2 - r.top - r.height / 2; s = d[0] ? dx * d[0] : dy * d[1]; if (s < 6) continue; if (d[0] && Math.abs(dy) > (q.height + r.height) / 2) continue; s += Math.abs(d[0] ? dy : dx) * (d[0] ? 2 : .5); if (s < m) { m = s; b = l[i]; } }
     if (b) { b.focus(); if (b.scrollIntoView && raiz.id === 'vMus') b.scrollIntoView({ block: 'nearest' }); }
   });
