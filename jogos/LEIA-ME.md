@@ -84,6 +84,9 @@ Ao publicar: subir `?v=N` em todos os html/js, o `V=` do primeiro script de inde
 
 Série «O Nelo e a Flor Dourada» (5 capítulos, Luanda): cenas em `escola.js`, cenários em `escola-cena.js`, personagens em `kwanza-gente.js`, som em `estorias/me1..5.mp3` e `estorias/r_me1..5.mp3`.
 
+## Página das estórias
+- `estorias.html` mostra só os títulos (`SR`); cada título abre os capítulos (`#s-gn`, `#s-gk`, `#s-gr`).
+
 ## Estórias 2 a 6 redesenhadas (v42)
 - `angola-cena.js` (`AC`): aldeia, savana, Serra da Leba, Kalandula, Namibe, animais (macaco, pangolim, tartaruga, boi, girafa), Kianda, Fumacão, Tronco-Frio, tambor, marimba, lusona, jaula, jipe.
 - `estorias26.js`: as cenas das cinco estórias; substitui as antigas de `estorias.js`.
