@@ -83,3 +83,8 @@ A estória 1 («A floresta chama») foi refeita em `estoria1.js`, com os cenári
 Ao publicar: subir `?v=N` em todos os html/js, o `V=` do primeiro script de index/telefone/estorias e o número em `versao.txt` (todos iguais). As páginas antigas guardadas no aparelho recarregam sozinhas.
 
 Série «O Nelo e a Flor Dourada» (5 capítulos, Luanda): cenas em `escola.js`, cenários em `escola-cena.js`, personagens em `kwanza-gente.js`, som em `estorias/me1..5.mp3` e `estorias/r_me1..5.mp3`.
+
+## Estórias 2 a 6 redesenhadas (v42)
+- `angola-cena.js` (`AC`): aldeia, savana, Serra da Leba, Kalandula, Namibe, animais (macaco, pangolim, tartaruga, boi, girafa), Kianda, Fumacão, Tronco-Frio, tambor, marimba, lusona, jaula, jipe.
+- `estorias26.js`: as cenas das cinco estórias; substitui as antigas de `estorias.js`.
+- `estorias.html`: `ritmo()` baixa a resolução do desenho (até 800 px) se o aparelho for lento.
