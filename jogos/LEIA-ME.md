@@ -79,3 +79,5 @@ Cada estória abre com `estorias-abre.js`: a entrada do Pálankis no Morro do M�
 Série «O Guardião do Rio Kwanza» (5 capítulos): `kwanza-gente.js` (personagens desenhadas: Kito, Bia, Zola, Vítor Malanga, guardas, Mama Nzinga e cria), `kwanza-cena.js` (cenários, bichos e efeitos) e um ficheiro por capítulo (`kwanza1.js`), com som em `estorias/kw1.mp3` e resumo em `estorias/r_kw1.mp3`.
 
 A estória 1 («A floresta chama») foi refeita em `estoria1.js`, com os cenários de `kwanza-cena.js`.
+
+Ao publicar: subir `?v=N` em todos os html/js, o `V=` do primeiro script de index/telefone/estorias e o número em `versao.txt` (todos iguais). As páginas antigas guardadas no aparelho recarregam sozinhas.
