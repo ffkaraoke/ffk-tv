@@ -4,6 +4,7 @@
   'use strict';
   var PI2 = Math.PI * 2, FIM = 14.6, IM = {}, N = ['b0', 'b1', 'b2', 'b3', 'w0', 'w2', 'w3'], A = G.Palankis.arte, cac = {}, FT = 'px "Segoe UI",system-ui,Roboto,Arial,sans-serif';
   N.forEach(function (n) { var i = new Image(); i.onload = function () { IM[n] = i; }; i.src = 'entrada/' + n + '.webp?v=1'; });
+  function mais(l) { l.forEach(function (n) { if (IM[n]) return; var i = new Image(); i.onload = function () { IM[n] = i; }; i.src = 'entrada/' + n + '.webp?v=1'; }); }
   function lim(v, a, b) { return v < a ? a : v > b ? b : v; } function sv(u) { u = lim(u, 0, 1); return u * u * (3 - 2 * u); } function mix(a, b, u) { return a + (b - a) * u; } function ac(n) { var x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }
   function tela(k, w, h, f) { k += w + 'x' + h; if (!cac[k]) { var v = document.createElement('canvas'); v.width = Math.max(1, Math.round(w)); v.height = Math.max(1, Math.round(h)); f(v.getContext('2d'), v.width, v.height); cac[k] = v; } return cac[k]; }
   function brilho(c, x, y, r, cor, a) { if (a <= 0 || r <= 0) return; c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = Math.min(1, a); var g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + cor + ',1)'); g.addColorStop(.35, 'rgba(' + cor + ',.42)'); g.addColorStop(1, 'rgba(' + cor + ',0)'); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); c.restore(); }
@@ -94,5 +95,5 @@
     s = H * .085 * (u < 12.2 ? sv(u / .6) : 1 - sv((u - 12.2) / .4)); c.fillStyle = '#000'; c.fillRect(0, 0, W, s); c.fillRect(0, H - s, W, s);
     G.Palankis.passa(c, W, H, u / .9 + .5); G.Palankis.passa(c, W, H, (u - FIM) / .9 + .5); c.restore();
   }
-  G.Entrada = { entra: entra, arvore: arvore, arte: { plano: plano, brilho: brilho, raios: raios, faiscas: faiscas, sombras: sombras, vulto: vulto, tela: tela }, fim: FIM, pronta: function () { return N.every(function (n) { return IM[n]; }); }, musica: { k: 'entrada', t: 'A entrada do Pálankis', u: 'musica/entrada.mp3?v=1', local: true }, limpa: function () { cac = {}; } };
+  G.Entrada = { entra: entra, arvore: arvore, arte: { plano: plano, brilho: brilho, raios: raios, faiscas: faiscas, sombras: sombras, vulto: vulto, tela: tela, luz: luz, mais: mais, tem: function (n) { return !!IM[n]; } }, fim: FIM, pronta: function () { return N.every(function (n) { return IM[n]; }); }, musica: { k: 'entrada', t: 'A entrada do Pálankis', u: 'musica/entrada.mp3?v=1', local: true }, limpa: function () { cac = {}; } };
 })(this);

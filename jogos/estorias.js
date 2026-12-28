@@ -124,8 +124,8 @@
 
   /* pinta a estória n no segundo u; ti = título escrito no começo */
   function pinta(cx, w, h, est, seg, relogio) {
-    c = cx; u = seg; t = relogio; L = est.f; c.save(); c.scale(w / W, h / H); S[est.id](); var q = u; if (q < 1.7 && est.id) { var k = sv(q / .35) * (1 - sv((q - 1.25) / .4)); c.fillStyle = 'rgba(18,6,12,' + .8 * k + ')'; c.fillRect(0, H * .34, W, H * .3); c.globalAlpha = k; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#FFD400'; c.font = '900 ' + H * .095 + 'px "Segoe UI",system-ui,Roboto,Arial,sans-serif'; c.fillText(est.t, W / 2, H * .46, W * .94); c.fillStyle = '#fff'; c.font = '700 ' + H * .042 + 'px "Segoe UI",system-ui,Roboto,Arial,sans-serif'; c.fillText(est.s, W / 2, H * .565); c.globalAlpha = 1; }
+    c = cx; u = seg; t = relogio; L = est.f; c.save(); c.scale(w / W, h / H); S[est.id](c, u, t, L); var q = u; if (q < 1.7 && est.id) { var k = sv(q / .35) * (1 - sv((q - 1.25) / .4)); c.fillStyle = 'rgba(18,6,12,' + .8 * k + ')'; c.fillRect(0, H * .34, W, H * .3); c.globalAlpha = k; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#FFD400'; c.font = '900 ' + H * .095 + 'px "Segoe UI",system-ui,Roboto,Arial,sans-serif'; c.fillText(est.t, W / 2, H * .46, W * .94); c.fillStyle = '#fff'; c.font = '700 ' + H * .042 + 'px "Segoe UI",system-ui,Roboto,Arial,sans-serif'; c.fillText(est.s, W / 2, H * .565); c.globalAlpha = 1; }
     c.restore();
   }
-  G.Estorias = { lista: G.DADOS_ESTORIAS, pinta: pinta, quem: { N: '', P: 'Pálankis', V: 'Caçador Sombra', C: 'Capanga', F: 'Fumacão', T: 'Tronco-Frio' } };
+  G.Estorias = { lista: G.DADOS_ESTORIAS, todas: G.DADOS_ESTORIAS.slice(), cenas: S, pinta: pinta, quem: { N: '', P: 'Pálankis', V: 'Caçador Sombra', C: 'Capanga', F: 'Fumacão', T: 'Tronco-Frio', K: 'Kito', B: 'Bia', Z: 'Zola', M: 'Vítor Malanga', G: 'Guarda' } };
 })(this);

@@ -29,7 +29,7 @@
   function letras(tx, x, y, tam, q, cor) { // cada letra cai no seu lugar
     c.font = '900 ' + tam + FT; c.textAlign = 'left'; c.textBaseline = 'middle'; var w = c.measureText(tx).width, px = x - w / 2, i, k; for (i = 0; i < tx.length; i++) { k = lim((q - i * .035) / .22, 0, 1); if (k > 0) { c.save(); c.globalAlpha = k; c.translate(px + c.measureText(tx.slice(0, i)).width, y); c.scale(1 + (1 - k) * 1.6, 1 + (1 - k) * 1.6); c.lineJoin = 'round'; c.strokeStyle = '#12060c'; c.lineWidth = tam * .16; c.strokeText(tx[i], 0, 0); c.fillStyle = cor; c.fillText(tx[i], 0, 0); c.restore(); } }
   }
-  function abre(cx, w, h, u, rel, cap, tit) {
+  function abre(cx, w, h, u, rel, cap, tit, l1, l2) {
     var q, k, x, y, s, f; c = cx; t = rel; c.save(); c.scale(w / W, h / H);
     if (u < 3.4) { // noite de trovoada; o raio cai no pico e o vulto aparece à frente da lua
       k = 1 + .5 * sv(u / 3.4); s = u > 1.5 && u < 1.9 ? Math.sin(u * 80) * 7 * (1.9 - u) / .4 : 0; c.save(); ceu(false); c.translate(W / 2 + s, 330); c.scale(k, k); c.translate(-W / 2, -330); lua(W / 2, 285, 190); pico(W / 2, 455, 1, false); if (u > 1.5 && N.pronta()) { f = X.vulto('w2'); c.save(); c.translate(W / 2, 462); c.scale(.235, .235); c.drawImage(f, -360, -1300); c.restore(); if (u > 2.4) X.brilho(c, W / 2 - 8, 213, 60 * sv((u - 2.4) / .4), '255,80,25', 1); } nuvens(545, u * 60 + 300, false); raio(W / 2, 455, u - 1.45, 3); raio(210, 420, u - .2, 21); c.restore(); clarao(u - 1.5, .95); clarao(u - .22, .4);
@@ -43,7 +43,7 @@
     } else { // aterra no pico, ao nascer do sol, e aparece o título
       q = u - 8.5; s = q < .4 ? Math.sin(q * 80) * 9 * (1 - q / .4) : 0; c.save(); c.translate(s, s * .6); ceu(true); sol(W / 2, 330, 84); X.raios(c, W / 2, 330, W, t, .14, 18); nuvens(430, u * 40, true, 0); x = mix(W / 2, W * .24, sv((q - .55) / .4)); pico(x, 610, 1.15, true); A.onda(c, x, 612, 330, q / .7); A.po(c, x, 612, 170, q / .9, '#f7c9a0');
       PK.pose(c, q < .55 ? 'aterra' : q < .95 ? 'pronto' : q < 2.4 ? 'maos' : 'punho', x, 616, 480, { e: q < .1 ? .86 + q : 1 + .006 * Math.sin(t * 4) }); c.restore(); clarao(q, .7);
-      if (q > .8) { letras('ESTÓRIAS', W * .68, 178, 92, q - .85, '#fff'); letras('DO PÁLANKIS', W * .68, 282, 104, q - 1.15, '#FFD400'); k = sv((q - 1.9) / .35); if (k > 0) { c.save(); c.globalAlpha = k; c.fillStyle = '#12060c'; c.fillRect(W * .43, 352, W * .5, 104); c.fillStyle = '#ff4f93'; c.fillRect(W * .43, 352, W * .5 * k, 6); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.font = '700 30' + FT; c.fillText('Capítulo ' + cap, W * .68, 384); c.fillStyle = '#FFD400'; c.font = '900 42' + FT; c.fillText(tit, W * .68, 428, W * .47); c.restore(); } }
+      if (q > .8) { letras(l1 || 'ESTÓRIAS', W * .68, 178, 92, q - .85, '#fff'); letras(l2 || 'DO PÁLANKIS', W * .68, 282, l2 ? 88 : 104, q - 1.15, '#FFD400'); k = sv((q - 1.9) / .35); if (k > 0) { c.save(); c.globalAlpha = k; c.fillStyle = '#12060c'; c.fillRect(W * .43, 352, W * .5, 104); c.fillStyle = '#ff4f93'; c.fillRect(W * .43, 352, W * .5 * k, 6); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.font = '700 30' + FT; c.fillText('Capítulo ' + cap, W * .68, 384); c.fillStyle = '#FFD400'; c.font = '900 42' + FT; c.fillText(tit, W * .68, 428, W * .47); c.restore(); } }
     }
     if (u < .5) { c.fillStyle = 'rgba(0,0,0,' + (1 - u / .5) + ')'; c.fillRect(0, 0, W, H); } if (u > DA - .5) { c.fillStyle = 'rgba(0,0,0,' + lim((u - DA + .5) / .45, 0, 1) + ')'; c.fillRect(0, 0, W, H); } c.restore();
   }
@@ -51,10 +51,10 @@
   /* ---------- o resumo ---------- */
   function resumo(cx, w, h, id, u, rel) {
     var r = RES[id], v = r.v, i = v.length - 1, q, k, e; while (i > 0 && u < v[i][0]) i--; q = u - v[i][0]; c = cx; t = rel;
-    if (v[i][1] === 'E') N.entra(c, w, h, Math.min(v[i][2] + q, N.fim - .6), t); else { e = G.Estorias.lista.filter(function (z) { return z.id === v[i][1]; })[0]; k = 1.04 + .018 * q; c.save(); c.translate(w / 2, h / 2); c.scale(k, k); c.translate(-w / 2, -h / 2); G.Estorias.pinta(c, w, h, e, v[i][2] + q, t); c.restore(); }
+    if (v[i][1] === 'E') N.entra(c, w, h, Math.min(v[i][2] + q, N.fim - .6), t); else { e = G.Estorias.todas.filter(function (z) { return z.id === v[i][1]; })[0]; k = 1.04 + .018 * q; c.save(); c.translate(w / 2, h / 2); c.scale(k, k); c.translate(-w / 2, -h / 2); G.Estorias.pinta(c, w, h, e, v[i][2] + q, t); c.restore(); }
     c.save(); c.scale(w / W, h / H); c.fillStyle = 'rgba(112,62,18,.26)'; c.fillRect(0, 0, W, H); X.sombras(c, W, H); if (q < .28) { c.fillStyle = 'rgba(255,246,224,' + (1 - q / .28) + ')'; c.fillRect(0, 0, W, H); }
     c.fillStyle = '#0b0407'; c.fillRect(0, 0, W, 46); for (i = 0; i < 27; i++) { c.fillStyle = '#d9c7a8'; c.fillRect(((i * 50 - t * 60) % 1350 + 1350) % 1350 - 50, 13, 26, 20); } // fita de cinema
     c.font = '900 34' + FT; c.textAlign = 'left'; c.textBaseline = 'middle'; k = sv(u / .4); q = c.measureText(r.t).width; c.fillStyle = '#FFD400'; c.fillRect(-20 - (1 - k) * 520, 70, q + 70, 58); c.fillStyle = '#12060c'; c.fillText(r.t, 28 - (1 - k) * 520, 100); if (u < .35) { c.fillStyle = 'rgba(0,0,0,' + (1 - u / .35) + ')'; c.fillRect(0, 0, W, H); } if (u > r.d - .4) { c.fillStyle = 'rgba(0,0,0,' + lim((u - r.d + .4) / .35, 0, 1) + ')'; c.fillRect(0, 0, W, H); } c.restore();
   }
-  G.Estorias.abre = { d: DA, f: LETRA.map(function (l) { return ['N', '♪ ' + l[2], l[0], l[1]]; }), pinta: abre }; G.Estorias.resumos = RES; G.Estorias.resumo = resumo;
+  G.Estorias.abre = { d: DA, f: LETRA.map(function (l) { return ['N', '♪ ' + l[2], l[0], l[1]]; }), pinta: abre }; G.Estorias.resumos = G.Estorias.resumos_ = RES; G.Estorias.resumo = resumo;
 })(this);
