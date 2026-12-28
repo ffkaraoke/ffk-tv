@@ -95,3 +95,7 @@ Série «O Nelo e a Flor Dourada» (5 capítulos, Luanda): cenas em `escola.js`,
 ## Kianda, a Princesa do Mar (v44)
 - `mar-cena.js` (`MC`): mar (dia, tarde, temporal, noite), recife, mangal, Mussulo, praia, barcos, convés, mercado, aquário, golfinho, baleia, pinguim, urso polar, raia, peixe dourado, escama, e `agua()` (a pessoa a virar água).
 - `kianda.js`: os quatro capítulos (`ki1`..`ki4`, `serie: 'kianda'`), com textos e tempos dentro de `DADOS`. Sons em `estorias/ki*.mp3` e `estorias/r_ki*.mp3`.
+
+## Registo por número e comandos com o corpo (v45)
+- `telefone.html`: passo `quem` (escolher o número do concorrente; os já registados saem dos números) e passo `foto` (foto, nome, personagem, «Próximo»). Botão «Virar a câmara» também com a câmara deitada.
+- `gestos.js`: reconhece 3 saltos, 3 palmas por cima da cabeça, mãos na cabeça e braços no ar. `tv.js` (`regras`, `passoGestos`) diz o que cada gesto faz em cada altura; manda o concorrente 1. Liga-se e desliga-se no telefone, em Mais opções.
