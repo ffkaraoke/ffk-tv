@@ -70,3 +70,6 @@ Enquanto o FF diz as frases de `GUIA` (`tv.js`), três personagens sorteadas mos
 `estorias.html` é o cantinho das estórias (botão no canto da página de abertura, no menu da TV sem telefone e no telefone). São seis, com «Ver» e «Ler». Cada `estorias/<id>.mp3` já traz vozes (feitas por computador), música e sons (sintetizados); `estorias-dados.js` tem o texto e os tempos das falas e `estorias.js` desenha as cenas a seguir o tempo do áudio.
 
 As poses do Pálankis (p), do Caçador Sombra (v), dos capangas (c) e as caras do caçador (f) estão em `elenco/` e desenham-se com `Elenco.pinta` (`elenco.js`). O filme da zona turística, a aterragem (`Palankis.chega`) e a despedida (`Palankis.parte`) usam as mesmas poses.
+
+## A entrada do Pálankis
+Quando o FF o chama, `entrada.js` mostra a entrada (14,6 s) antes do filme: o imbondeiro abre-se, planos das pernas, braço, capa, peito e rosto com zoom, e corpo inteiro com o nome. Imagens em `entrada/`, som em `musica/entrada.mp3` (é ele que marca o tempo). «Saltar a entrada» passa ao filme.

@@ -2,7 +2,7 @@
 <html lang="pt"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#12060c">
-<title>Estórias do Pálankis · FF JOGOS</title><link rel="icon" type="image/png" href="marca/icone-64.png?v=34"><link rel="apple-touch-icon" href="marca/icone-180.png?v=34">
+<title>Estórias do Pálankis · FF JOGOS</title><link rel="icon" type="image/png" href="marca/icone-64.png?v=35"><link rel="apple-touch-icon" href="marca/icone-180.png?v=35">
 <style>
 *{box-sizing:border-box}html,body{margin:0;background:#12060c;color:#fff;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;font-size:max(16px,1.35vw);line-height:1.4}
 button,a.bt{font:inherit;font-weight:800;border:0;border-radius:99px;min-height:46px;padding:.55em 1.3em;background:#331224;color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
@@ -26,7 +26,7 @@ h1{font-size:clamp(28px,4.3vw,74px);line-height:1.05;margin:0;color:#FFD400;font
 <div class="v on" id="vMenu"><div class="cab"><img src="palankis/forca.webp?v=1" alt="O Pálankis de braço no ar"><div><h1>Estórias do Pálankis</h1><p>O Guardião da Natureza Angolana</p><div class="ac"><button class="go" id="bTudo">Ver todas seguidas</button><a class="bt" id="bJogos" href="index.html">Voltar aos jogos</a></div></div></div><ol class="gr" id="gr"></ol></div>
 <div class="v" id="vVer"><div id="cx"><canvas id="tela"></canvas><div id="leg" aria-live="off"></div><div id="bar"></div></div><div class="ctl"><button id="bPausa">Pausa</button><button id="bSeg">Seguinte</button><button id="bSai">Sair</button></div><div id="fimE"><h2 id="fT"></h2><button class="go" id="fP"></button><button id="fR">Ver outra vez</button><button id="fM">Todas as estórias</button></div></div>
 <div class="v" id="vLer"><article id="art"></article></div>
-<script src="motor.js?v=34"></script><script src="cenarios.js?v=34"></script><script src="lugares.js?v=34"></script><script src="elenco.js?v=34"></script><script src="palankis.js?v=34"></script><script src="passam.js?v=34"></script><script src="estorias-dados.js?v=34"></script><script src="estorias.js?v=34"></script>
+<script src="motor.js?v=35"></script><script src="cenarios.js?v=35"></script><script src="lugares.js?v=35"></script><script src="elenco.js?v=35"></script><script src="palankis.js?v=35"></script><script src="passam.js?v=35"></script><script src="estorias-dados.js?v=35"></script><script src="estorias.js?v=35"></script>
 <script>
 (function () {
   'use strict'; var $ = function (i) { return document.getElementById(i); }, E = Estorias, l = E.lista, n = -1, som = new Audio(), tela = $('tela'), c = tela.getContext('2d'), ult = 0, u = 0, ta = 0, mexe = 0, leg = -2, vela = null; som.preload = 'auto'; Elenco.carrega(['p', 'v', 'c', 'f']);

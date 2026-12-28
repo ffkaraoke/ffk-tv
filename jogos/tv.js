@@ -92,7 +92,7 @@
       case 'passo': if ((E.fase === 'ligar' || E.fase === 'sala' || E.fase === 'fim' || E.fase === 'montar') && /^(num|foto|camara|contar)$/.test(v)) { d = Math.floor(Number(m.i)) || 0; monta(v, d >= 0 && d < E.max ? d : 0); } break;
       case 'limpa': if (E.fase === 'ligar' || E.fase === 'sala' || E.fase === 'fim' || E.fase === 'montar') { insc.forEach(function (o, i) { insc[i] = null; }); perfil = [null, null, null, null, null, null]; E.nomes = ['', '', '', '', '', '']; fatos = Fatos.baralha(); E.regOk = false; avisaInsc(); } break;
       case 'abertura': if (E.fase === 'sala' || E.fase === 'fim') abertura(); break;
-      case 'saltar': if (tb) { tb = null; S.calar(); arranca(false, false); } else if (ab && ab.f === 'voo') { if (ab.acaba) { var fv = ab.acaba; ab.acaba = null; fv(); } } else if (ab) fimAbertura(); else if (reg && !reg.pausa) proximoReg(); else if (exp) exp.fim = true; break;
+      case 'saltar': if (tb) { tb = null; S.calar(); arranca(false, false); } else if (ab && /^(voo|entra)$/.test(ab.f)) { if (ab.acaba) { var fv = ab.acaba; ab.acaba = null; fv(); } } else if (ab) fimAbertura(); else if (reg && !reg.pausa) proximoReg(); else if (exp) exp.fim = true; break;
       case 'fato': if (E.fase === 'ligar' || E.fase === 'sala' || E.fase === 'fim' || E.fase === 'montar') escolhe(Number(m.i), v); break;
       case 'cena': if (v === 'camara') { if (demo) { aviso('A demonstração não tem câmara.', 3); E.cena = 'auto'; } else if (camCon && camCon.relevo) { aviso('A câmara real só funciona com os dois aparelhos no mesmo Wi-Fi.', 5); } else E.real = true; } else if (CENAS.indexOf(v) >= 0) { E.real = false; E.cena = v; } vista(); break;
       case 'dur': if ([60, 120, 180].indexOf(v) >= 0) E.dur = v; break;
@@ -206,7 +206,9 @@
     var ajs = Fatos.lista.filter(function (k) { return k !== 'palankis'; }); eu = ab = { l: l, ch: Lugares.mar[l] || ch[E.nCh], pas: [], f: 'lugar', t0: agora(), i: -1, aj: ajs[Math.floor(Math.random() * ajs.length)] }; Fotos.carrega(l); $('bSalta').textContent = 'Saltar apresentação'; fase('abertura'); if (!E.minha) proxRoda(); musLugar();
     function musLugar() { S.tocar(E.minha ? E.mus : daCasa); }
     /* o filme do Pálankis: anda ao tempo da música dele; o botão Saltar passa logo para a chegada */
-    function filme() { if (!vivo()) return; ab.f = 'voo'; ab.t0 = ab.tu = agora(); ab.u = 0; $('bSalta').textContent = 'Saltar o filme'; enviar(); S.tocar(Palankis.musica); return new Promise(function (ok) { ab.acaba = function () { $('bSalta').textContent = 'Saltar apresentação'; enviar(); ok(); }; }); }
+    function filme() { return cinema('entra', Entrada).then(function () { return cinema('voo', Palankis); }); }
+    /* a entrada (o imbondeiro abre-se e a câmara mostra-o aos poucos) e depois o filme */
+    function cinema(f, F) { if (!vivo() || f === 'entra' && !Entrada.pronta()) return Promise.resolve(); ab.f = f; ab.t0 = ab.tu = agora(); ab.u = 0; $('bSalta').textContent = f === 'voo' ? 'Saltar o filme' : 'Saltar a entrada'; enviar(); S.tocar(F.musica); return new Promise(function (ok) { ab.acaba = function () { $('bSalta').textContent = 'Saltar apresentação'; enviar(); ok(); }; }); }
     function vivo() { return ab === eu; } function pausa(s) { return new Promise(function (ok) { setTimeout(ok, s * 1000); }); }
     function diz(t) { return vivo() ? S.falar(t, true) : null; }
     pausa(4.4).then(function () { if (!vivo()) return; ab.f = 'chega'; ab.t0 = agora(); if (ab.ch === 'paraquedas') S.vento(); else if (ab.ch === 'canoa') S.agua(); else S.motor(); return pausa(3); })
@@ -275,7 +277,7 @@
   }
 
   /* ---------- entre provas: tabela, "mantenham-se nos vossos lugares", logotipo e nome do próximo jogo ---------- */
-  var ENTRE = 5, tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=34';
+  var ENTRE = 5, tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=35';
   function mostraTabela(o, hp, topo, emp) {
     var cp = E.camp.p, g = o.slice().sort(function (a, b) { return cp[b.n] - cp[a.n]; }), lug = 0, ant = -1, eu;
     eu = tb = { f: 'tabela', cena: cenaAgora(agora()), t0: agora(), n: E.camp.i, h: colunas(E.camp.h), l: g.map(function (j, i) { if (cp[j.n] !== ant) { lug = i + 1; ant = cp[j.n]; } return { n: j.n, nome: j.nome, cor: j.cor, lug: lug, tot: cp[j.n], mais: hp[j.n] }; }) };
@@ -372,8 +374,8 @@
       if (Passam.antigo(ab.l, ab.n)) { ab.sep = Math.min(1, (ab.sep || 0) + .03); } else ab.sep = Math.max(0, (ab.sep || 0) - .03); if (ab.sep) { c.fillStyle = 'rgba(112,66,20,' + .38 * ab.sep + ')'; c.fillRect(0, 0, W, H); }
       var A = anda(ab.de, ab.x, q, Math.abs(ab.x - ab.de) * 3.7), dir = ab.x > .5, muda = Math.abs(ab.x - ab.de) > .3; e = Math.min(1, Math.max(0, q - (muda ? 1.5 : 0)) * 2.6); e = 1 - Math.pow(1 - e, 3); telaFoto(d.i[ab.n], q, t, dir, e); ab.pas = Passam.pinta(c, W, H, ab.pas, t);
       heroi(A[0], t, A[1], dir ? ['esquerda', 'abre', 'explica', 'conta'] : ['mostra', 'ali', 'aponta', 'explica']); if (e > 0) cartao(dir ? W * .05 : W * .41, dir ? H * .945 : H * .865, W * .54, d.i[ab.n], e, dir, N); if ($('rel').style.visibility !== 'hidden') $('rel').style.visibility = 'hidden';
-    } else { x = /^(voo|pousa|pal|adeus|parte)$/.test(ab.f) ? 'hidden' : ''; if ($('rel').style.visibility !== x) $('rel').style.visibility = x; } // sem logotipo enquanto o Pálankis apresenta: tapava os nomes dos sítios
-    if (ab.f === 'voo') { e = Math.min(.25, t - ab.tu); ab.tu = t; ab.u += e; x = S.tempo(Palankis.musica.k); if (x > .2 && Math.abs(x - ab.u) > .12) ab.u = x > ab.u ? x : Math.max(x, ab.u - e * .5); Palankis.filme(c, W, H, ab.u, t); if (ab.u >= Palankis.fim && ab.acaba) { x = ab.acaba; ab.acaba = null; x(); } return; }
+    } else { x = /^(entra|voo|pousa|pal|adeus|parte)$/.test(ab.f) ? 'hidden' : ''; if ($('rel').style.visibility !== x) $('rel').style.visibility = x; } // sem logotipo enquanto o Pálankis apresenta: tapava os nomes dos sítios
+    if (ab.f === 'voo' || ab.f === 'entra') { var FI = ab.f === 'voo' ? Palankis : Entrada; e = Math.min(.25, t - ab.tu); ab.tu = t; ab.u += e; x = S.tempo(FI.musica.k); if (x > .2 && Math.abs(x - ab.u) > .12) ab.u = x > ab.u ? x : Math.max(x, ab.u - e * .5); if (FI === Palankis) Palankis.filme(c, W, H, ab.u, t); else Entrada.entra(c, W, H, ab.u, t); if (ab.u >= FI.fim && ab.acaba) { x = ab.acaba; ab.acaba = null; x(); } return; }
     if (ab.f === 'pousa') { // chega a voar; o FF recebe-o e sai do ecrã
       F2 = q < 1.6 ? [.31, 0] : anda(.31, -.2, q - 1.6, 1.8); if (F2[0] > -.19) ffPe(W * F2[0], H * .885, H * .71, t, F2[1] ? null : 'entusiasmado', F2[1]);
       if (Palankis.chega(c, W * .62, H * .885, H * .74, W, H, q - .45, t)) heroi(.62, t, 0, ['forca']); Palankis.passa(c, W, H, q / .9 + .5);
@@ -682,7 +684,7 @@
   function pele(im) { try { var v = document.createElement('canvas'), x, d, R = [], Gg = [], B = [], i; v.width = v.height = 40; x = v.getContext('2d'); x.drawImage(im, 0, 0, 40, 40); d = x.getImageData(12, 18, 16, 8).data; for (i = 0; i < d.length; i += 4) { R.push(d[i]); Gg.push(d[i + 1]); B.push(d[i + 2]); } function m(l) { return l.sort(function (a, b) { return a - b; })[l.length >> 1]; } R = m(R); Gg = m(Gg); B = m(B); return R > B + 6 && R > 40 ? '#' + [R, Gg, B].map(function (n) { return ('0' + n.toString(16)).slice(-2); }).join('') : ''; } catch (e) { return ''; } }
   function avisaInsc() { ultEstado = ''; enviar(); }
   function enviar() {
-    var m = { t: 'st', fase: E.fase, voo: !!(ab && ab.f === 'voo'), jogo: E.jogo, estilo: E.estilo, cena: E.real ? 'camara' : E.cena, dur: E.dur, max: E.max, mus: nomeMus(), pl: E.lista.map(function (q) { return q.t; }), pi: E.li, mt: Musicas.doTelefone().map(function (q) { return [q.k, q.t]; }), nomes: [0, 1, 2, 3, 4, 5].map(function (i) { return insc[i] ? insc[i].nome : E.nomes[i]; }), insc: insc.map(function (o) { return o ? 1 : 0; }), cat: E.cat, nivel: E.nivel, expl: E.expl, reg: reg ? reg.n + 1 : 0, passo: E.passo, quem: E.quem, fatos: fatos.slice(0, 6), plano: E.plano, quais: E.quais, nc: nProvas(), pronto: E.regOk && ocupados() === E.max, camp: E.camp ? E.camp.i + 1 : 0, modo: E.modo, vez: foco && foco.um != null ? nome(foco.um) : '', adm: !!(adm && adm.open), n: jogs.length, cam: !!(camCon || local || demo), falta: !!foco && $('bAssim').style.display !== 'none', rank: E.fase === 'fim' && resultado ? resultado.map(function (j) { return [j.nome, j.pontos]; }) : null }, s = JSON.stringify(m);
+    var m = { t: 'st', fase: E.fase, voo: !!(ab && /^(voo|entra)$/.test(ab.f)), jogo: E.jogo, estilo: E.estilo, cena: E.real ? 'camara' : E.cena, dur: E.dur, max: E.max, mus: nomeMus(), pl: E.lista.map(function (q) { return q.t; }), pi: E.li, mt: Musicas.doTelefone().map(function (q) { return [q.k, q.t]; }), nomes: [0, 1, 2, 3, 4, 5].map(function (i) { return insc[i] ? insc[i].nome : E.nomes[i]; }), insc: insc.map(function (o) { return o ? 1 : 0; }), cat: E.cat, nivel: E.nivel, expl: E.expl, reg: reg ? reg.n + 1 : 0, passo: E.passo, quem: E.quem, fatos: fatos.slice(0, 6), plano: E.plano, quais: E.quais, nc: nProvas(), pronto: E.regOk && ocupados() === E.max, camp: E.camp ? E.camp.i + 1 : 0, modo: E.modo, vez: foco && foco.um != null ? nome(foco.um) : '', adm: !!(adm && adm.open), n: jogs.length, cam: !!(camCon || local || demo), falta: !!foco && $('bAssim').style.display !== 'none', rank: E.fase === 'fim' && resultado ? resultado.map(function (j) { return [j.nome, j.pontos]; }) : null }, s = JSON.stringify(m);
     if (s === ultEstado) return; ultEstado = s; ligs.forEach(function (x) { manda(x, m); });
   }
   setInterval(enviar, 500);
@@ -690,7 +692,7 @@
   /* câmara do próprio computador (ou webcam ligada à TV) */
   $('bLocal').onclick = function () {
     var er = $('erL'), b = this; b.disabled = true; er.textContent = 'A ligar a câmara…';
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=34'; s.onerror = function () { falha('mod'); };
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=35'; s.onerror = function () { falha('mod'); };
     function falha(e) { b.disabled = false; er.textContent = e && e.name === 'NotAllowedError' ? 'A câmara está bloqueada. Autorize-a no navegador e tente de novo.' : e && (e.name === 'NotFoundError' || e.message === 'sem-camara') ? 'Este aparelho não tem câmara. Use o telefone.' : 'Não foi possível usar a câmara aqui. Use o telefone.'; }
     function segue() { FFDet.abrirCamara('user').then(function (st) { var v = $('cam'); v.srcObject = st; return v.play().then(function () { er.textContent = 'A carregar o reconhecimento de pessoas… (só demora na primeira vez)'; return FFDet.criar({ video: v, max: E.max, motor: param('motor') || undefined, aoVer: aoPoses }); }); }).then(function (d) { local = d; window.__det = d; fase('sala'); pintaSala(); ola(); }).catch(falha); }
     if (window.FFDet) segue(); else { addEventListener('ffdet', segue, { once: true }); document.head.appendChild(s); }
