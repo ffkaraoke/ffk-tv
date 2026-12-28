@@ -77,3 +77,5 @@ Quando o FF o chama, `entrada.js` mostra a entrada (14,6 s) antes do filme: o im
 Cada estória abre com `estorias-abre.js`: a entrada do Pálankis no Morro do Môco com a música dele (`estorias/abre.mp3`, 12,6 s) e o resumo do capítulo anterior (`estorias/r_<id>.mp3`; na primeira é «Como tudo começou»). «Saltar a entrada» e «Saltar o resumo» passam à frente.
 
 Série «O Guardião do Rio Kwanza» (5 capítulos): `kwanza-gente.js` (personagens desenhadas: Kito, Bia, Zola, Vítor Malanga, guardas, Mama Nzinga e cria), `kwanza-cena.js` (cenários, bichos e efeitos) e um ficheiro por capítulo (`kwanza1.js`), com som em `estorias/kw1.mp3` e resumo em `estorias/r_kw1.mp3`.
+
+A estória 1 («A floresta chama») foi refeita em `estoria1.js`, com os cenários de `kwanza-cena.js`.
