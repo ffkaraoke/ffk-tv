@@ -73,3 +73,5 @@ As poses do Pálankis (p), do Caçador Sombra (v), dos capangas (c) e as caras d
 
 ## A entrada do Pálankis
 Quando o FF o chama, `entrada.js` mostra a entrada (14,6 s) antes do filme: o imbondeiro abre-se, planos das pernas, braço, capa, peito e rosto com zoom, e corpo inteiro com o nome. Imagens em `entrada/`, som em `musica/entrada.mp3` (é ele que marca o tempo). «Saltar a entrada» passa ao filme.
+
+Cada estória abre com `estorias-abre.js`: a entrada do Pálankis no Morro do Môco com a música dele (`estorias/abre.mp3`, 12,6 s) e o resumo do capítulo anterior (`estorias/r_<id>.mp3`; na primeira é «Como tudo começou»). «Saltar a entrada» e «Saltar o resumo» passam à frente.

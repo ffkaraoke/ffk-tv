@@ -94,5 +94,5 @@
     s = H * .085 * (u < 12.2 ? sv(u / .6) : 1 - sv((u - 12.2) / .4)); c.fillStyle = '#000'; c.fillRect(0, 0, W, s); c.fillRect(0, H - s, W, s);
     G.Palankis.passa(c, W, H, u / .9 + .5); G.Palankis.passa(c, W, H, (u - FIM) / .9 + .5); c.restore();
   }
-  G.Entrada = { entra: entra, arvore: arvore, fim: FIM, pronta: function () { return N.every(function (n) { return IM[n]; }); }, musica: { k: 'entrada', t: 'A entrada do Pálankis', u: 'musica/entrada.mp3?v=1', local: true }, limpa: function () { cac = {}; } };
+  G.Entrada = { entra: entra, arvore: arvore, arte: { plano: plano, brilho: brilho, raios: raios, faiscas: faiscas, sombras: sombras, vulto: vulto, tela: tela }, fim: FIM, pronta: function () { return N.every(function (n) { return IM[n]; }); }, musica: { k: 'entrada', t: 'A entrada do Pálankis', u: 'musica/entrada.mp3?v=1', local: true }, limpa: function () { cac = {}; } };
 })(this);
