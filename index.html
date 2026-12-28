@@ -53,8 +53,8 @@ button{font:inherit;font-weight:800;border:0;border-radius:99px;cursor:pointer}
 .it .n{font-size:3vmin;font-weight:900;color:#ff4f93;width:5vmin;flex:none}
 .it .tx{min-width:0}
 .vz{font-size:2.4vmin;color:#999;padding:2vmin 0}
-.qc{display:flex;align-items:center}
-.qc .qr{margin-right:2.4vmin;flex:none}
+.qc{display:flex;align-items:center;flex-direction:row-reverse;justify-content:flex-start;text-align:right}
+.qc .qr{margin-left:2.4vmin;margin-right:0;flex:none}
 .qc p{margin:0;font-size:2.2vmin;color:#ddd;line-height:1.35}
 
 /* painéis laterais sem moldura; fosco e pequeno durante o karaoke */
@@ -70,7 +70,7 @@ button{font:inherit;font-weight:800;border:0;border-radius:99px;cursor:pointer}
 .main.kar .qr canvas{width:12vmin;height:12vmin}.main.kar .qr{padding:.8vmin}
 #sSub:empty{display:none}
 /* cena: ecrã ao fundo, plateia e cantoras */
-#stIdle{position:relative;width:100%;height:100%;justify-content:center}
+#stIdle{position:relative;width:100%;height:100%;justify-content:center;box-sizing:border-box;padding-left:20vw}
 #cena{position:absolute;left:0;right:0;top:0;bottom:0;z-index:0;pointer-events:none;overflow:hidden}
 #tela{position:absolute;left:9%;right:9%;top:3%;height:54%;width:82%;border-radius:2vmin;box-shadow:0 0 4vmin rgba(255,79,147,.45);opacity:.9}
 #plat{display:none!important;position:absolute;left:0;right:0;bottom:0;height:15vmin;display:flex;justify-content:center;align-items:flex-end;z-index:1}
@@ -88,7 +88,8 @@ button{font:inherit;font-weight:800;border:0;border-radius:99px;cursor:pointer}
 #ffB:after{content:"";position:absolute;left:22%;bottom:-1.5vmin;border:1.2vmin solid transparent;border-top-color:#fff;border-bottom:0}
 #ffFx{position:fixed;left:0;top:0;width:100%;height:100%;z-index:4;pointer-events:none}
 
-#fundoPalco{position:fixed;left:0;top:0;right:0;bottom:0;z-index:-2;background-size:cover;background-position:center 50%;background-repeat:no-repeat}
+#fundoPalco{position:fixed;left:0;top:0;right:0;bottom:0;z-index:-2;background-color:#06030d;background-size:cover;background-position:center 50%;background-repeat:no-repeat}
+@media (min-aspect-ratio:1/1){#fundoPalco{background-size:auto 90%!important;background-position:center 40%!important;background-color:transparent;-webkit-mask-image:radial-gradient(ellipse 36% 41% at 50% 42%,#000 40%,rgba(0,0,0,0) 100%);mask-image:radial-gradient(ellipse 36% 41% at 50% 42%,#000 40%,rgba(0,0,0,0) 100%)}}
 #fundoPalco:after{content:'';position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(90deg,rgba(0,0,0,.18) 0,rgba(0,0,0,.28) 55%,rgba(0,0,0,.6) 100%)}
 #vMain .main.kar{position:static}
 .main.kar #stPlay{position:fixed;left:0;top:0;right:0;bottom:0;width:100%;height:100%;z-index:50;border:0;border-radius:0}
