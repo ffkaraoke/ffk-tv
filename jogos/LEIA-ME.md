@@ -91,3 +91,7 @@ Série «O Nelo e a Flor Dourada» (5 capítulos, Luanda): cenas em `escola.js`,
 - `angola-cena.js` (`AC`): aldeia, savana, Serra da Leba, Kalandula, Namibe, animais (macaco, pangolim, tartaruga, boi, girafa), Kianda, Fumacão, Tronco-Frio, tambor, marimba, lusona, jaula, jipe.
 - `estorias26.js`: as cenas das cinco estórias; substitui as antigas de `estorias.js`.
 - `estorias.html`: `ritmo()` baixa a resolução do desenho (até 800 px) se o aparelho for lento.
+
+## Kianda, a Princesa do Mar (v44)
+- `mar-cena.js` (`MC`): mar (dia, tarde, temporal, noite), recife, mangal, Mussulo, praia, barcos, convés, mercado, aquário, golfinho, baleia, pinguim, urso polar, raia, peixe dourado, escama, e `agua()` (a pessoa a virar água).
+- `kianda.js`: os quatro capítulos (`ki1`..`ki4`, `serie: 'kianda'`), com textos e tempos dentro de `DADOS`. Sons em `estorias/ki*.mp3` e `estorias/r_ki*.mp3`.
