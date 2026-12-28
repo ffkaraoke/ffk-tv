@@ -207,7 +207,7 @@ function pintaTvs(){var ids=Object.keys(D.regs).sort(function(a,b){return(D.regs
   if(fim.length){h+='<h3 style="margin:18px 0 6px;color:#ff9a9a">⏰ Tempo terminado – por renovar ('+fim.length+')</h3><div class="m" style="margin-bottom:6px">Clientes que gastaram o tempo e ainda não renovaram. Fale com eles no WhatsApp e dê horas; passam para «Com tempo» automaticamente.</div>';
     for(i=0;i<fim.length;i++)h+=tvCard(fim[i])}
   $('tTvs').innerHTML=h;liga($('tTvs'))}
-var PRECOSN={2:10000,4:15000},VT_OPEN=false;
+var PRECOSN={2:10000,4:10000},VT_OPEN=false;
 function kz(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kz'}
 function saldoOculto(){try{return localStorage.getItem('ffk_ocsaldo')==='1'}catch(e){return false}}
 function pintaTotal(){var c=$('vTot');if(!c)return;c.style.display='none';return;
@@ -221,7 +221,7 @@ function pintaTotal(){var c=$('vTot');if(!c)return;c.style.display='none';return
     h+='</div>'+(sem?'<div class="m" style="margin-top:6px;color:#ff9a9a">'+sem+' contrato(s) sem preço definido não entram na soma.</div>':'')+'<div class="hint" style="margin-top:6px">O dia é o do pedido do pacote. Só entram contratos aprovados (não as horas dadas com +2 h / +4 h). Contam os últimos 500 pedidos.</div></details>'}
   c.innerHTML=h;var b=$('vTotB');if(b)b.onclick=function(){try{localStorage.setItem('ffk_ocsaldo',saldoOculto()?'0':'1')}catch(e){}pintaTotal()};
   var dd=$('vTotD');if(dd)dd.ontoggle=function(){VT_OPEN=dd.open}}
-var PRECOS={2:'10 000 Kz',4:'15 000 Kz'};
+var PRECOS={2:'10 000 Kz',4:'10 000 Kz'};
 function ativaSeSusp(id){return setEstado(id,'ativo')}
 function darTempo(id,horas){return db('GET','tv/cred/'+id).then(function(c){return db('PUT','tv/cred/'+id,(+c||0)+Math.round(horas*3600))})}
 
