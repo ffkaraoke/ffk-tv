@@ -81,3 +81,5 @@ Série «O Guardião do Rio Kwanza» (5 capítulos): `kwanza-gente.js` (personag
 A estória 1 («A floresta chama») foi refeita em `estoria1.js`, com os cenários de `kwanza-cena.js`.
 
 Ao publicar: subir `?v=N` em todos os html/js, o `V=` do primeiro script de index/telefone/estorias e o número em `versao.txt` (todos iguais). As páginas antigas guardadas no aparelho recarregam sozinhas.
+
+Série «O Nelo e a Flor Dourada» (5 capítulos, Luanda): cenas em `escola.js`, cenários em `escola-cena.js`, personagens em `kwanza-gente.js`, som em `estorias/me1..5.mp3` e `estorias/r_me1..5.mp3`.

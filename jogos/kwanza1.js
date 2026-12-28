@@ -133,5 +133,5 @@
 
   var ROT = [[0, paraiso], [2, pesadelo], [3, fabricaRio], [5, morte], [6, nzinga], [7, criancas], [10, ajuda], [11, carinho], [12, investiga], [13, noite], [14, arvore], [15, gruta], [16, poder], [17, jura], [18, descobre], [19, sei], [20, malanga], [23, salta], [24, fim]];
   G.Estorias.cenas.kw1 = function (cx, uu, tt, LL) { c = cx; u = uu; t = tt; L = LL; Q.usa(c, t); for (var i = ROT.length - 1; i > 0 && u < L[ROT[i][0]][2] - .4; i--); c.save(); ROT[i][1](); c.restore(); };
-  G.Estorias.resumos_[DADOS.id] = DADOS.r; G.Estorias.todas.push(DADOS); (G.Estorias.filmes = G.Estorias.filmes || []).push(DADOS); DADOS.cap = 1; DADOS.serie = 'kwanza';
+  G.Estorias.resumos_[DADOS.id] = DADOS.r; G.Estorias.todas.push(DADOS); (G.Estorias.filmes = G.Estorias.filmes || []).push(DADOS); DADOS.cap = 1; DADOS.serie = 'kwanza'; DADOS.l1 = 'O GUARDIÃO'; DADOS.l2 = 'DO RIO KWANZA';
 })(this);
