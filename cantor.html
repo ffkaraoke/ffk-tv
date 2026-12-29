@@ -196,6 +196,8 @@ h1 .ffk{display:none}
 .rgA{position:absolute;left:25vw;right:2.4vw;top:6.2vw;display:flex;flex-direction:row;gap:1.6vw;z-index:2}
 .rgW{position:relative;display:inline-block;margin-top:1vw}
 #gFb{position:absolute;right:1vw;bottom:1vw;width:13vw;height:13vw;padding:0;margin:0;border-radius:50%;background:linear-gradient(180deg,#fafafc,#b8b8c4);color:#000;border:.8vw solid #0a0508;font-size:6.4vw;line-height:1;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 0 .5vw #FFD400,0 1vw 3vw rgba(0,0,0,.7)}
+#gFb2{position:absolute;left:1vw;bottom:1vw;width:13vw;height:13vw;padding:0;margin:0;border-radius:50%;background:linear-gradient(180deg,#fafafc,#b8b8c4);color:#000;border:.8vw solid #0a0508;font-size:6vw;line-height:1;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 0 .5vw #FFD400,0 1vw 3vw rgba(0,0,0,.7)}
+#gFb2[disabled]{opacity:.4}
 #gFb::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.9) 40%,rgba(255,255,255,0) 72%);opacity:0;animation:ffFl 5s infinite;pointer-events:none}
 @keyframes ffFl{0%,90%{opacity:0}93%{opacity:1}97%{opacity:.15}98.5%{opacity:.9}100%{opacity:0}}
 .ph .rgA .rb{flex:1 1 0;min-width:0;width:auto;margin:0;background:rgba(0,0,0,.55);color:#fff;border:.4vw solid #8a7a3a;border-radius:99px;font-size:2.6vw;padding:2vw .4vw;white-space:nowrap;font-weight:700}
@@ -402,12 +404,12 @@ body.kar2 #fundoPalco,body.kar2 #luzes{display:none!important}
 
 <!-- ===== TELEMÓVEL: CANTOR ===== -->
 <section class="v ph" id="vSg">
- <div class="rgH"><img class="rgL" src="logo.png" alt=""><div class="rgA"><button class="rb upd" id="gUpd" type="button" title="Actualizar" aria-label="Actualizar">🔄 Actualizar</button><button class="rb" id="gLm" type="button">🧹 Limpar dados</button><button class="rb sair" id="gSair" type="button">🚪 Sair</button></div><div class="rgC"><div class="rgO"><i></i>✦<i></i></div><div class="rgT">Peça a sua música</div><div id="gTv"></div><div class="rgW"><div class="ft rgF"><img id="gF" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div><button class="rb" id="gFb" type="button" title="Foto" aria-label="Foto">📷</button></div></div></div>
+ <div class="rgH"><img class="rgL" src="logo.png" alt=""><div class="rgA"><button class="rb upd" id="gUpd" type="button" title="Actualizar" aria-label="Actualizar">🔄 Actualizar</button><button class="rb" id="gLm" type="button">🧹 Limpar dados</button><button class="rb sair" id="gSair" type="button">🚪 Sair</button></div><div class="rgC"><div class="rgO"><i></i>✦<i></i></div><div class="rgT">Peça a sua música</div><div id="gTv"></div><div class="rgW"><div class="ft rgF"><img id="gF" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div><button class="rb" id="gFb" type="button" title="Tirar foto" aria-label="Tirar foto">📷</button><button class="rb" id="gFb2" type="button" title="Escolher da galeria" aria-label="Escolher da galeria">🖼️</button></div></div></div>
  <div id="gBn"></div>
  <div class="card" id="gC1">
   <label for="gN" style="margin-top:0">O seu nome</label><input id="gN" type="text" maxlength="40" autocomplete="name" placeholder="Como quer aparecer na TV">
-  <input id="gFi" type="file" accept="image/*" capture="user" style="display:none">
-  <div class="st" id="gPf" style="margin-top:3vw"></div>
+  <input id="gFi" type="file" accept="image/*" capture="user" style="display:none"><input id="gFi2" type="file" accept="image/*" style="display:none">
+  <div class="st" style="margin-top:2vw;opacity:.8">📷 tirar foto · 🖼️ escolher da galeria (use a galeria se a câmara der erro)</div><div class="st" id="gPf" style="margin-top:3vw"></div>
   <div class="st" id="gLh"></div>
  </div>
  <div class="card" id="gC2">
@@ -2945,11 +2947,11 @@ if(C&&okId(C)){
       for(k in L.ex)lite[k]={t:L.ex[k].t,a:L.ex[k].a,v:1};cat=monta(lite);
       try{sv(CK,JSON.stringify({ts:ag,d:lite}))}catch(e){}}).catch(function(){if(c&&c.d)cat=monta(c.d);else cat={}})}
   /* foto -> JPEG pequeno */
-  $('gFb').onclick=function(){$('gFi').click()};
-  $('gFi').onchange=function(){var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){
+  $('gFb').onclick=function(){$('gFi').click()};$('gFb2').onclick=function(){$('gFi2').click()};
+  $('gFi').onchange=$('gFi2').onchange=function(){var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){
       var s=Math.min(1,320/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);
       var q=.72,d=cv.toDataURL('image/jpeg',q);while(d.length>45000&&q>.3){q-=.1;d=cv.toDataURL('image/jpeg',q)}
-      if(d.length>55000){$('gEr').textContent='Foto muito grande. Tente outra.';return}foto=d;P[AT].foto=d;gravaP();$('gF').src=d;$('gEr').textContent=''};im.src=rd.result};rd.readAsDataURL(f)};
+      if(d.length>55000){$('gEr').textContent='Foto muito grande. Tente outra.';return}foto=d;P[AT].foto=d;gravaP();$('gF').src=d;$('gEr').textContent=''};im.onerror=function(){$('gEr').textContent='Não foi possível abrir essa foto. Tente outra.'};im.src=rd.result};rd.onerror=function(){$('gEr').textContent='Não foi possível ler a foto. Tente outra.'};rd.readAsDataURL(f);try{this.value=''}catch(e){}};
   function mostraRes(lista,txt){var h='',i,nv=0,L;
     for(i=0;i<lista.length;i++){L=lista[i];if(L.it.v)nv++;
       h+='<div class="rs"><div><b>'+esc(L.it.t)+'</b><span>'+esc(L.it.a||'')+(L.it.v?'':(L.it.a?' · ':'')+'ainda não está na nuvem')+'</span></div>'+'<button data-k="'+esc(L.k)+'"'+(L.it.v?'':' data-ff="1" style="background:#222;color:#fff;border:.4vw solid #FFD400"')+'>'+(L.it.v?'Cantar':'Pedir ao Grupo FF')+'</button></div>'}
@@ -3224,6 +3226,18 @@ var MC_AO={
  tempo:['Atenção, malta! Faltam cinco minutos. Fala com o Gestor do Grupo FF para a festa continuar!','Cinco minutos para acabar o tempo! Pede mais horas ao Gestor FF e a festa continua!']
 };
 var MC_T=(CFG.ESTILO==='ao')?MC_AO:MC_BR;
+MC_T.zero=['Ainda não há pedidos, malta! Aponte a câmara ao QR e peça a sua música.','O palco está livre! Leia o QR no ecrã e seja o primeiro a pedir.','Quem será o primeiro a pedir? É só ler o QR com o telemóvel!','Preciso de quatro músicas para abrir o karaoke. Peçam já a vossa!','Não sejam tímidos! Leiam o QR e escolham a vossa música preferida.','Aqueçam as vozes! Assim que houver quatro pedidos, a festa começa.','O microfone está pronto e eu também. Falta só a vossa primeira música!'];
+MC_T.faltam=['Já há pedidos, boa! Faltam só {n} para a festa começar. Peçam mais!','Faltam {n} para o karaoke arrancar. Quem é o próximo a pedir?','Estamos quase lá! Mais {n} e o palco acende.','Não deixem a festa parada: faltam {n}. Leiam o QR e peçam!','Quem já pediu, aguarde só mais um bocadinho. Faltam {n} para começarmos!','Eu já estou aquecido! Só faltam {n} para começar.','Chamem os amigos! Faltam {n} pedidos e começa o espectáculo.'];
+/* o FF fala de 5 em 5 a 10 segundos enquanto o karaoke não tem os pedidos mínimos */
+var ffGap=6000;
+function ffCala(){try{if(!R||$('vMain').className.indexOf('on')<0||$('stIdle').style.display==='none'||cur||MC.fala||MC.q.length||MC.fotoOn)return;
+ var g=window.__gate||{};if(g.on||g.forca)return;
+ if(Date.now()-MC.ult<ffGap)return;
+ var n=Object.keys(window.__fila||{}).length,min=g.min||4;ffGap=5000+Math.random()*5000;
+ if(n>=min)return;
+ try{ffa.ev('fala',5)}catch(e){}
+ mcDiz(n<=0?mcT('zero'):mcT('faltam',String(min-n)))}catch(e){}}
+setInterval(ffCala,1000);
 function mcPick(k,tx){var b=MC.bag[k],i,j,x;if(!b||!b.length){b=tx.slice();for(i=b.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));x=b[i];b[i]=b[j];b[j]=x}MC.bag[k]=b}return b.pop()}
 function mcT(k,n,t){return mcPick(k,MC_T[k]).replace(/\{n\}/g,n||'').replace(/\{t\}/g,t||'')}
 function mcVoz(){try{var vs=window.speechSynthesis.getVoices(),br=CFG.ESTILO!=='ao',pr=br?[/^pt[-_]BR/i,/^pt[-_]PT/i,/^pt[-_]AO/i,/^pt/i]:[/^pt[-_]AO/i,/^pt[-_]PT/i,/^pt[-_]BR/i,/^pt/i],h=/(masc|male|daniel|felipe|ricardo|ant[oô]nio|luciano|jorge|cl[aá]udio|diogo)/i,i,j;for(j=0;j<pr.length;j++){for(i=0;i<vs.length;i++)if(pr[j].test(vs[i].lang||'')&&h.test(vs[i].name||'')){MC.v=vs[i];return}for(i=0;i<vs.length;i++)if(pr[j].test(vs[i].lang||'')){MC.v=vs[i];return}}}catch(e){}}
@@ -3275,27 +3289,29 @@ setInterval(mcIdle2,6000);
 /* ===================== FF APRESENTADOR (imagens do dono, ff-img/) ===================== */
 var ffa=(function(){
 var MOT={on:false},root=null,img=null,S={n:'idle',t0:0},I={n:'',t0:0,d:0,last:''},run=false,lastF=0,FX=null,FXc=null,parts=[],fxOn=false,vozJ=null,bub=null,curSrc='',PRE={};
-var TALK={d01:1,d02:1,g00:1,g02:1,g04:1,d00:1,d06:1,d07:1,a00:1,a01:1,a02:1,a03:1,a10:1,a14:1,a04:1};
-var ALL=['d01','d02','d03','d00','d04','d05','d06','d07','g00','g01','g02','g03','g04','g05','g06','g07','a00','a01','a02','a03','a04','a05','a06','a07','a08','a09','a10','a11','a12','a13','a14','h00','h01','h02','h03'];
+var TALK={d04:1,d01:1,d02:1,g00:1,g02:1,g04:1,d00:1,d06:1,d07:1,a00:1,a01:1,a02:1,a03:1,a10:1,a14:1,a04:1};
+var ALL=['d01','d02','d03','d00','d04','d05','d06','d07','g00','g01','g02','g03','g04','g05','g06','g07','a00','a01','a02','a03','a04','a05','a06','a07','a08','a09','a10','a11','a12','a13','a14','h00','h01','h02','h03','m00','m01','m02','m03','m04','m05','m06','m07'];
 function preload(){var i,k;for(i=0;i<ALL.length;i++){PRE[ALL[i]]=new Image();PRE[ALL[i]].src='ff-img/'+ALL[i]+'.webp'}
  setTimeout(function(){for(i=0;i<ALL.length;i++)if(TALK[ALL[i]])for(k=0;k<5;k++){var m=new Image();m.src='ff-img/'+ALL[i]+'_v'+k+'.webp';PRE[ALL[i]+'_v'+k]=m}},1500)}
 function build(){if(root)return;root=document.createElement('div');root.id='ffA';
  bub=document.createElement('div');bub.id='ffB';root.appendChild(bub);
  img=document.createElement('img');img.id='ffI';img.alt='';root.appendChild(img);document.body.appendChild(root);
  FXc=document.createElement('canvas');FXc.id='ffFx';FXc.width=960;FXc.height=540;document.body.appendChild(FXc);FX=FXc.getContext('2d');preload()}
+function eyes(t){var u=t%6.2;return u<2.6?'m00':u<2.72?'m01':u<2.84?'m02':u<2.96?'m01':u<3.7?'m00':u<4.5?'m03':u<5.3?'m04':'m00'}
+var MV=[0,6,5,6,0,6,6,5];
 function cyc(l,per,t){return l[Math.floor(t/per)%l.length]}
 function sn(t,f){return Math.sin(t*f*6.2832)}
 /* cada estado devolve {f:frame, x:vh, y:vh, r:graus, sx, sy, mic:} */
 var POSE={
- idle:function(t){return {f:cyc(['d02','d01'],2.2,t),y:-.35*Math.abs(sn(t,.6))}},
- passeia:function(t){return {f:cyc(['d01','d02','d01','d02'],.7,t),x:2.2*sn(t,.22),y:-.7*Math.abs(sn(t,1.4)),r:1.2*sn(t,.7)}},
- pisca:function(t){return {f:cyc(['d02','d01'],.55,t),y:-.4*Math.abs(sn(t,1)),r:1.5*sn(t,.9)}},
+ idle:function(t){return {f:eyes(t),y:-.35*Math.abs(sn(t,.6))}},
+ passeia:function(t){return {f:eyes(t+1.7),x:2.2*sn(t,.22),y:-.7*Math.abs(sn(t,1.4)),r:1.2*sn(t,.7)}},
+ pisca:function(t){return {f:cyc(['m00','m01','m02','m01','m00','m03','m00','m04'],.3,t),y:-.4*Math.abs(sn(t,1)),r:1.5*sn(t,.9)}},
  ri:function(t){return {f:cyc(['a14','a09','a14','a07'],.34,t),y:-1.4*Math.abs(sn(t,2.6)),sy:1+.02*sn(t,5)}},
  danca:function(t){return {f:cyc(['d05','a09','a14','a05','a09','a08'],.36,t),x:2.6*sn(t,.45),y:-1.1*Math.abs(sn(t,2.6)),r:3*sn(t,1.3)}},
  salta:function(t){var u=t%1.35,f=u<.3?'a09':u<.62?'a07':u<.98?'a06':'a09',h=(u>.25&&u<1)?Math.sin((u-.25)/.75*3.1416)*7:0;return {f:f,y:-h}},
  foguete:function(t){return {f:cyc(['a10','a11','a12','a13','a12','a11'],.6,t),y:-.5*Math.abs(sn(t,1.6)),r:1.5*sn(t,.8)}},
  acena:function(t){return {f:cyc(['a04','a14','a04','a06'],.5,t),y:-1*Math.abs(sn(t,2)),r:2*sn(t,1)}},
- fala:function(t){return {f:cyc(['d02','d01'],1.6,t),y:-.35*Math.abs(sn(t,.8)),r:1.5*sn(t,.5)}},
+ fala:function(t){return {f:cyc(['m00','m00','m00','g02','m00','m00','g00','m00'],1.1,t),y:-.35*Math.abs(sn(t,.8)),r:1.5*sn(t,.5)}},
  repara:function(t){return {f:'d06',y:-.4*Math.abs(sn(t,1.6)),r:2*sn(t,.9)}},
  apresenta:function(t){return {f:cyc(['g02','g00','g02'],1.3,t),y:-.4*Math.abs(sn(t,.9)),r:1.5*sn(t,.6)}},
  chama:function(t){return {f:cyc(['g02','g00'],1,t),x:1.2*sn(t,.5),y:-.5*Math.abs(sn(t,1.2))}},
@@ -3319,6 +3335,7 @@ function ev(k,x){
  else if(k==='vez'){seq([['repara',1.4],['apresenta',3.5],['chama',3],['aponta',4],['apresenta',3],['aponta',60]])}
  else if(k==='fim'){seq([['elogia',2.5,aplausos],['palmas',4],['salta',2.7],['foguete',3.4],['ri',2.6]])}
  else if(k==='best'){seq([['best',5]])}
+ else if(k==='fala'){seq([['fala',x||5]])}
  else if(k==='lembra'){seq([['lembra',6],['fala',2]])}
  else if(k==='procura'){seq([['procura',6]])}
  else if(k==='para'){S.seq=null;S.n='idle';idleNext()}}catch(e){}}
@@ -3346,7 +3363,7 @@ function frame(){var now=Date.now(),vis=visivel(),g=guiaId();
  if(vis!==run){run=vis;if(root)root.style.display=vis?'block':'none';if(!vis){if(FXc)FX.clearRect(0,0,960,540);parts=[]}}
  if(vis){if(!root){build();root.style.display='block'}
   if(now-lastF>=33){var dt=Math.min(.1,(now-lastF)/1000);lastF=now;var o=cur(),f=o.f,fala=MC&&(MC.fala||(MC.cantaAte&&MC.cantaAte>now)),nm=f,k;
-   if(fala&&TALK[f]){k=VP[Math.floor(now/105)%VP.length];nm=f+'_v'+k}
+   if(fala&&f==='m00'){nm='m0'+MV[Math.floor(now/110)%MV.length]}else if(fala&&TALK[f]){k=VP[Math.floor(now/105)%VP.length];nm=f+'_v'+k}
    if(nm!==curSrc){curSrc=nm;img.src='ff-img/'+nm+'.webp'}
    img.style.transform='translate('+(o.x||0).toFixed(2)+'vh,'+(o.y||0).toFixed(2)+'vh) rotate('+(o.r||0).toFixed(2)+'deg) scale(1,'+(o.sy||1).toFixed(3)+')';
    if(fxOn)fxStep(dt)}}
