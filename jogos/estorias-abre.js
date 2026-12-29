@@ -49,12 +49,12 @@
   }
 
   /* ---------- o resumo ---------- */
-  function resumo(cx, w, h, id, u, rel) {
+  function resumo(cx, w, h, id, u, rel, tit) {
     var r = RES[id], v = r.v, i = v.length - 1, q, k, e; while (i > 0 && u < v[i][0]) i--; q = u - v[i][0]; c = cx; t = rel;
     if (v[i][1] === 'E') N.entra(c, w, h, Math.min(v[i][2] + q, N.fim - .6), t); else { e = G.Estorias.todas.filter(function (z) { return z.id === v[i][1]; })[0]; k = 1.04 + .018 * q; c.save(); c.translate(w / 2, h / 2); c.scale(k, k); c.translate(-w / 2, -h / 2); G.Estorias.pinta(c, w, h, e, v[i][2] + q, t); c.restore(); }
     c.save(); c.scale(w / W, h / H); c.fillStyle = 'rgba(112,62,18,.26)'; c.fillRect(0, 0, W, H); X.sombras(c, W, H); if (q < .28) { c.fillStyle = 'rgba(255,246,224,' + (1 - q / .28) + ')'; c.fillRect(0, 0, W, H); }
     c.fillStyle = '#0b0407'; c.fillRect(0, 0, W, 46); for (i = 0; i < 27; i++) { c.fillStyle = '#d9c7a8'; c.fillRect(((i * 50 - t * 60) % 1350 + 1350) % 1350 - 50, 13, 26, 20); } // fita de cinema
-    c.font = '900 34' + FT; c.textAlign = 'left'; c.textBaseline = 'middle'; k = sv(u / .4); q = c.measureText(r.t).width; c.fillStyle = '#FFD400'; c.fillRect(-20 - (1 - k) * 520, 70, q + 70, 58); c.fillStyle = '#12060c'; c.fillText(r.t, 28 - (1 - k) * 520, 100); if (u < .35) { c.fillStyle = 'rgba(0,0,0,' + (1 - u / .35) + ')'; c.fillRect(0, 0, W, H); } if (u > r.d - .4) { c.fillStyle = 'rgba(0,0,0,' + lim((u - r.d + .4) / .35, 0, 1) + ')'; c.fillRect(0, 0, W, H); } c.restore();
+    c.font = '900 34' + FT; c.textAlign = 'left'; c.textBaseline = 'middle'; k = sv(u / .4); q = c.measureText(r.t).width; c.fillStyle = '#FFD400'; c.fillRect(-20 - (1 - k) * 520, 70, q + 70, 58); c.fillStyle = '#12060c'; c.fillText(r.t, 28 - (1 - k) * 520, 100); if (tit) { q = c.measureText(tit).width; c.fillStyle = 'rgba(18,6,12,.88)'; c.fillRect(W - q * k - 50, 70, q + 70, 58); c.fillStyle = '#fff'; c.fillText(tit, W - q * k - 24, 100); } if (u < .35) { c.fillStyle = 'rgba(0,0,0,' + (1 - u / .35) + ')'; c.fillRect(0, 0, W, H); } if (u > r.d - .4) { c.fillStyle = 'rgba(0,0,0,' + lim((u - r.d + .4) / .35, 0, 1) + ')'; c.fillRect(0, 0, W, H); } c.restore();
   }
   G.Estorias.abre = { d: DA, f: LETRA.map(function (l) { return ['N', '♪ ' + l[2], l[0], l[1]]; }), pinta: abre }; G.Estorias.resumos = G.Estorias.resumos_ = RES; G.Estorias.resumo = resumo;
 })(this);

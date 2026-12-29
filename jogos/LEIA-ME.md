@@ -99,3 +99,6 @@ Série «O Nelo e a Flor Dourada» (5 capítulos, Luanda): cenas em `escola.js`,
 ## Registo por número e comandos com o corpo (v45)
 - `telefone.html`: passo `quem` (escolher o número do concorrente; os já registados saem dos números) e passo `foto` (foto, nome, personagem, «Próximo»). Botão «Virar a câmara» também com a câmara deitada.
 - `gestos.js`: reconhece 3 saltos, 3 palmas por cima da cabeça, mãos na cabeça e braços no ar. `tv.js` (`regras`, `passoGestos`) diz o que cada gesto faz em cada altura; manda o concorrente 1. Liga-se e desliga-se no telefone, em Mais opções.
+
+## Entrada do Pálankis nas estórias (v46)
+A entrada (`abre.mp3`) só passa no capítulo 1 de cada estória. Os outros capítulos começam no resumo, que mostra o número e o título do capítulo.
