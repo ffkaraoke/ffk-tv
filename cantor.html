@@ -87,8 +87,9 @@ button{font:inherit;font-weight:800;border:0;border-radius:99px;cursor:pointer}
 #ffA.guia #ffB{left:15vh;max-width:56vh;font-size:2.8vmin}
 #ffB .fR{visibility:hidden}
 /* registo e saída: caixa à direita, o FF e o balão ficam com a coluna da esquerda */
-@media (min-aspect-ratio:5/4){#vForm>.card,#vSai>.card{margin:0 0 0 auto!important;width:calc(100vw - 72vh)!important;max-width:104vh!important}#vForm>.card p.s{font-size:2.1vmin;margin-bottom:1.4vmin}}
+@media (min-aspect-ratio:1/1) and (max-aspect-ratio:3/2){#ffA.guia #ffB{max-width:34vh}}
 #ffB.on{opacity:1;transform:none}
+@media (min-aspect-ratio:1/1){.cardR{margin:0 4vw 0 auto!important;width:calc(100% - 40vh)!important;max-width:76vmin!important;padding:3vmin 3.4vmin!important}.cardR h2{font-size:4.2vmin!important}.cardR label{font-size:2.2vmin!important}.cardR input{font-size:2.6vmin!important;padding:1.4vmin 2vmin!important}.cardR p.s{font-size:2.3vmin!important}}
 #ffB:after{content:"";position:absolute;left:22%;bottom:-1.5vmin;border:1.2vmin solid transparent;border-top-color:#fff;border-bottom:0}
 #ffFx{position:fixed;left:0;top:0;width:100%;height:100%;z-index:4;pointer-events:none}
 
@@ -276,7 +277,7 @@ body.kar2 #fundoPalco,body.kar2 #luzes{display:none!important}
 <!-- ===== TV: SESSÃO TERMINADA ===== -->
 <section class="v" id="vSai">
  <div class="top"><img src="logo.png" alt=""><h1><span class="ffk">FF KARAOKE · TV</span><small>Sessão terminada</small></h1></div>
- <div class="card" style="max-width:120vmin;margin:0 auto;width:100%">
+ <div class="card cardR" style="max-width:120vmin;margin:0 auto;width:100%">
   <h2>Saiu desta TV</h2>
   <p class="s" id="sNm"></p>
   <label for="sT">Para voltar a entrar, escreva o número de telefone do registo</label><input id="sT" type="tel" maxlength="20" inputmode="tel" placeholder="Ex.: 923456789">
@@ -289,7 +290,7 @@ body.kar2 #fundoPalco,body.kar2 #luzes{display:none!important}
 <!-- ===== TV: REGISTO ===== -->
 <section class="v" id="vForm">
  <div class="top"><img src="logo.png" alt=""><h1><span class="ffk">FF KARAOKE · TV</span><small>Registo</small></h1><button class="upd" id="uReg" type="button">🔄 Actualizar</button></div>
- <div class="card" style="max-width:120vmin;margin:0 auto;width:100%">
+ <div class="card cardR" style="max-width:120vmin;margin:0 auto;width:100%">
    <h2>Registe-se para começar</h2>
    <p class="s">Ao registar, a TV abre já e tem <b style="color:#FFD400">30 minutos de uso grátis</b>. Depois pede um pacote ao Grupo FF.</p>
    <label for="fN">Nome</label><input id="fN" type="text" maxlength="60" autocomplete="name" placeholder="O seu nome ou do espaço">
