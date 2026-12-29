@@ -3232,12 +3232,14 @@ var MC_T=(CFG.ESTILO==='ao')?MC_AO:MC_BR;
 MC_T.zero=['Ainda não há pedidos, malta! Aponte a câmara ao QR e peça a sua música.','O palco está livre! Leia o QR no ecrã e seja o primeiro a pedir.','Quem será o primeiro a pedir? É só ler o QR com o telemóvel!','Preciso de quatro músicas para abrir o karaoke. Peçam já a vossa!','Não sejam tímidos! Leiam o QR e escolham a vossa música preferida.','Aqueçam as vozes! Assim que houver quatro pedidos, a festa começa.','O microfone está pronto e eu também. Falta só a vossa primeira música!'];
 MC_T.faltam=['Já há pedidos, boa! Faltam só {n} para a festa começar. Peçam mais!','Faltam {n} para o karaoke arrancar. Quem é o próximo a pedir?','Estamos quase lá! Mais {n} e o palco acende.','Não deixem a festa parada: faltam {n}. Leiam o QR e peçam!','Quem já pediu, aguarde só mais um bocadinho. Faltam {n} para começarmos!','Eu já estou aquecido! Só faltam {n} para começar.','Chamem os amigos! Faltam {n} pedidos e começa o espectáculo.'];
 /* o FF fala de 5 em 5 a 10 segundos enquanto o karaoke não tem os pedidos mínimos */
-var ffGap=6000;
+var ffGap=6000,ffNf=0; /* a cada 3 frases escritas, um convite com a voz gravada */
 function ffCala(){try{if(!R||$('vMain').className.indexOf('on')<0||$('stIdle').style.display==='none'||cur||MC.fala||MC.q.length||MC.fotoOn)return;
  var g=window.__gate||{};if(g.on||g.forca)return;
  if(Date.now()-MC.ult<ffGap)return;
  var n=Object.keys(window.__fila||{}).length,min=g.min||4;ffGap=5000+Math.random()*5000;
  if(n>=min)return;
+ var cv=ffNf>=3?ffClip('convida'):null;ffNf=ffNf>=3?0:ffNf+1;
+ if(cv){try{ffa.ev('fala',12)}catch(e){}ffDiz(cv,false);return}
  try{ffa.ev('fala',5)}catch(e){}
  mcDiz(n<=0?mcT('zero'):mcT('faltam',String(min-n)))}catch(e){}}
 setInterval(ffCala,1000);
