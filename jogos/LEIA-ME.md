@@ -44,7 +44,7 @@ Estão em `musica/`. `Musicas.abertura` toca em ciclo na página do QR, baixa en
 
 ## Voz
 
-A maior parte das frases em `voz/` foi feita com o Piper (voz "faber" para o FF, "cadu" para o Pálankis). As da página de abertura (`GUIA`), a chamada dos concorrentes ("vozes 1") e a chamada do Pálankis são gravações enviadas pelo dono. Na apresentação dos concorrentes o FF só se ri (`risos/`).
+Todas as falas do FF são recortes das gravações enviadas pelo dono (voz «Carlos»): ficheiros `f*.mp3` e `g*.mp3` em `voz/`. Os ficheiros só com números são do Pálankis. `lista.json` liga cada frase (sem acentos) ao ficheiro e à duração. Uma frase sem gravação passa calada, só com a legenda (`S.partes` em `som.js`); os nomes das pessoas são ditos pela gravação delas ou pela voz do aparelho. Ainda sem gravação: números e contas, explicações de Força e corrida, Verdade ou mentira, O que vem a seguir, e os avisos de posição (afaste-se, aproxime-se, um passo para…). Na apresentação dos concorrentes o FF só se ri (`risos/`).
 
 `risos/` tem 14 risadas curtas (`Som.risada`): ouvem-se nas quedas do puzzle, na dança dos concorrentes, quando o FF se ri e, às vezes, quando alguém perde pontos.
 

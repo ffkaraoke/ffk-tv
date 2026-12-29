@@ -70,22 +70,31 @@
   S.risada = function (quem, ja) {
     var t = performance.now() / 1000, l = sacoR[quem] || (quem = 'todos', sacoR.todos), n; if (!ctx() || c.state !== 'running' || (S.aFalar && !ja) || t - tRiso < (ja ? 2.5 : 9)) return false;
     if (!l.length) l = sacoR[quem] = RISO[quem].slice().sort(function () { return Math.random() - .5; }); n = l.pop(); tRiso = t;
-    if (!bRiso[n]) bRiso[n] = fetch('risos/' + (n < 10 ? '0' : '') + n + '.mp3?v=46').then(function (r) { return r.arrayBuffer(); }).then(descod).catch(function () { bRiso[n] = null; return null; });
+    if (!bRiso[n]) bRiso[n] = fetch('risos/' + (n < 10 ? '0' : '') + n + '.mp3?v=47').then(function (r) { return r.arrayBuffer(); }).then(descod).catch(function () { bRiso[n] = null; return null; });
     bRiso[n].then(function (b) { if (!b || performance.now() / 1000 - t > 1.5) return; var s = c.createBufferSource(), g = c.createGain(); g.gain.value = S.aFalar ? .3 : .8; s.buffer = b; s.connect(g); g.connect(mestre); s.start(); gRiso = g; s.onended = function () { if (gRiso === g) gRiso = null; }; if (S.aoRir) S.aoRir(n); }); return true;
   };
   /* voz do apresentador FF: junta frases gravadas (pasta voz/). O nome de cada pessoa é a gravação que ela fez;
-     sem gravação, usa a voz portuguesa do aparelho, se existir. */
+     sem gravação, só o nome é dito pela voz portuguesa do aparelho, se existir. */
   var mapa = null, bufs = {}, vezN = 0, tocando = [], fimFala = Promise.resolve();
   S.nomes = {}; // nome sem acentos -> AudioBuffer
   S.norma = function (s) { s = String(s).toLowerCase(); if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return s.replace(/[^a-z0-9 ]+/g, ' ').replace(/ +/g, ' ').trim(); };
-  fetch('voz/lista.json?v=46').then(function (r) { return r.json(); }).then(function (j) { mapa = j; }).catch(function () { mapa = {}; });
+  fetch('voz/lista.json?v=47').then(function (r) { return r.json(); }).then(function (j) { mapa = j; }).catch(function () { mapa = {}; });
   function descod(ab) { return new Promise(function (ok, mau) { ctx().decodeAudioData(ab, ok, mau); }); }
-  function clip(n) { if (!bufs[n]) bufs[n] = fetch('voz/' + n + '.mp3?v=46').then(function (r) { return r.arrayBuffer(); }).then(descod).catch(function () { bufs[n] = null; return null; }); return bufs[n]; }
+  function clip(n) { if (!bufs[n]) bufs[n] = fetch('voz/' + n + '.mp3?v=47').then(function (r) { return r.arrayBuffer(); }).then(descod).catch(function () { bufs[n] = null; return null; }); return bufs[n]; }
   S.gravarNome = function (nome, ab) { if (!ctx()) return Promise.resolve(); return descod(ab).then(function (b) { if (b.duration < 6) S.nomes[S.norma(nome)] = b; }).catch(function () { }); };
   function tem(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
-  S.partes = function (t) { // corta a frase nos pedaços gravados, sempre o maior possível
-    var w = S.norma(t).split(' '), out = [], solto = [], i = 0, n, k; function larga() { if (solto.length) { out.push({ txt: solto.join(' ') }); solto = []; } }
-    while (i < w.length) { for (n = Math.min(22, w.length - i); n > 0; n--) { k = w.slice(i, i + n).join(' '); if (tem(S.nomes, k) || (mapa && tem(mapa, k))) break; } if (n > 0) { larga(); out.push(tem(S.nomes, k) ? { buf: S.nomes[k], fr: k } : { clip: mapa[k][0], fr: k }); i += n; } else { solto.push(w[i]); i++; } } larga(); return out;
+  /* corta a fala nos pedaços gravados, sempre o maior possível. Uma frase a que falte uma gravação passa calada (só a legenda),
+     para não se ouvirem bocados soltos; os nomes das pessoas (S.pessoas) não contam como falta */
+  S.pessoas = null;
+  S.partes = function (t) {
+    var w = [], fr = [], out = [], mau = {}, gente = {}, i = 0, n, k, q; String(t).split(/[.!?:;\u2026]+/).forEach(function (x, f) { x = S.norma(x); if (x) x.split(' ').forEach(function (y) { w.push(y); fr.push(f); }); });
+    (S.pessoas ? S.pessoas() : []).forEach(function (x) { gente[S.norma(x)] = x; });
+    while (i < w.length) {
+      for (n = Math.min(26, w.length - i); n > 0; n--) { k = w.slice(i, i + n).join(' '); if (tem(S.nomes, k) || tem(gente, k) || mapa && tem(mapa, k)) break; }
+      if (n < 1) { mau[fr[i]] = 1; out.push({ mudo: w[i], f: fr[i], ate: fr[i] }); i++; continue; }
+      q = { fr: k, f: fr[i], ate: fr[i + n - 1] }; if (tem(S.nomes, k)) q.buf = S.nomes[k]; else if (tem(gente, k)) q.nome = gente[k]; else q.clip = mapa[k][0]; out.push(q); i += n;
+    }
+    return out.reduce(function (l, p) { var u = l[l.length - 1]; if (p.f === p.ate && mau[p.f]) { p = p.mudo || p.fr; if (u && u.mudo) u.mudo += ' ' + p; else l.push({ mudo: p }); } else l.push(p); return l; }, []);
   };
   S.voz = function () { var s = G.speechSynthesis, vs, i, v = null; if (!s || !G.SpeechSynthesisUtterance) return null; vs = s.getVoices(); for (i = 0; i < vs.length; i++) if (/^pt/i.test(vs[i].lang) && (!v || /PT$/i.test(vs[i].lang))) v = vs[i]; return v; };
   /* boca do FF: qual das 9 bocas mostrar agora. 0 fechada, 1 M/P/B, 2 E, 3 A, 4 O, 5 U, 6 F/V, 7 I/S, 8 riso */
@@ -103,14 +112,14 @@
   function diz(t, id) {
     if (id !== vezN) return Promise.resolve(false); if (S.aoFalar) S.aoFalar(t);
     if (!ctx() || c.state !== 'running') return espera(700 + t.length * 62); // sem som: dá tempo de ler
-    var ps = S.partes(t); S.aFalar = true; volume(atual && atual.baixo || .3); if (gRiso) gRiso.gain.setTargetAtTime(.25, c.currentTime, .12);
+    var ps = S.partes(t); S.aFalar = true; if (ps.some(function (p) { return !p.mudo; })) volume(atual && atual.baixo || .3); if (gRiso) gRiso.gain.setTargetAtTime(.25, c.currentTime, .12);
     return Promise.all(ps.map(function (p) { return p.clip ? clip(p.clip) : p.buf || null; })).then(function (bs) {
-      if (!bs.some(Boolean) && !S.voz()) { S.aFalar = false; volume(.8); return espera(700 + t.length * 62); }
       var i = 0; function seg() {
         if (id !== vezN) return false; if (i >= ps.length) { S.aFalar = false; trecho = null; volume(.8); return true; }
         var b = bs[i], p = ps[i++];
         if (b) { var s = c.createBufferSource(), g = c.createGain(); g.gain.value = 1.15; s.buffer = b; s.connect(g); g.connect(mestre); if (!vozAn) { vozAn = c.createAnalyser(); vozAn.fftSize = 512; vozD = new Uint8Array(512); } g.connect(vozAn); s.start(); tocando.push(s); trecho = { l: letras(p.fr || t), t0: c.currentTime + .02, d: b.duration }; return espera(b.duration * 1000 + 25).then(seg); }
-        if (p.txt) { var v = S.voz(); if (v) return new Promise(function (ok) { var u = new SpeechSynthesisUtterance(p.txt); u.voice = v; u.lang = v.lang; u.onend = u.onerror = ok; speechSynthesis.speak(u); setTimeout(ok, 4000); }).then(seg); }
+        if (p.mudo || p.clip) { trecho = null; return espera(500 + (p.mudo || p.fr).length * 52).then(seg); } // sem gravação: tempo para ler a legenda
+        if (p.nome && !/^jogador \d$/i.test(p.nome)) { var v = S.voz(); trecho = null; if (v) return new Promise(function (ok) { var u = new SpeechSynthesisUtterance(p.nome); u.voice = v; u.lang = v.lang; u.onend = u.onerror = ok; speechSynthesis.speak(u); setTimeout(ok, 4000); }).then(seg); }
         return seg();
       } return seg();
     });

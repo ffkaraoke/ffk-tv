@@ -35,7 +35,7 @@
       return {
         dica: function (j) { return K.jogs[v] === j ? 'danca' : 'parado'; }, vez: function () { return K.jogs[v]; },
         pose: function (j, t) { if (K.jogs[v] !== j) return; var g = j.pt.passo(j.corpo, t, S.batida(), true); j.pontos = Math.round(j.pt.total); if (g && j.pt.ult > .7) K.salta(j, 'Que show!', '#FFD400'); },
-        passo: function (dt, t) { var n = vez(t); if (n !== v) { v = n; K.diz(K.jogs[v].nome + '!', (v ? 'Agora dança ' : 'Primeiro, dança ') + K.jogs[v].nome + '!'); } if (t - K.t0 - v * cada > 2.5) K.diz(''); },
+        passo: function (dt, t) { var n = vez(t); if (n !== v) { v = n; K.diz(K.jogs[v].nome + '!', (v ? 'Agora é a vez de ' : 'Primeiro, ') + K.jogs[v].nome + '!'); } if (t - K.t0 - v * cada > 2.5) K.diz(''); },
         tras: function (c) { var j = K.jogs[v]; if (!j || !j.sx) return; c.fillStyle = 'rgba(0,0,0,.45)'; c.fillRect(0, 0, K.W, K.H); c.fillStyle = 'rgba(255,240,190,.4)'; C.poli(c, [[j.sx - 12, 0], [j.sx + 12, 0], [j.sx + K.H * .24, K.H * .93], [j.sx - K.H * .24, K.H * .93]]); }
       };
     }

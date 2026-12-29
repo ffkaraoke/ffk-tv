@@ -52,7 +52,7 @@
     nome: 'Salta a pedra', desc: 'As pedras vêm a rolar: saltem. Vem um tronco: baixem-se.', regra: 'Pedra: saltem! Tronco: baixem-se!', cena: 'pedreira', dur: 60, musica: true, corpo: true,
     cria: function (K) {
       var o = null, prox = K.t0 + 1;
-      function novo(t) { var f = (t - K.t0) / K.dur; o = { t0: t, chega: t + 2.5 - 1.1 * f, tipo: Math.random() < .3 ? 'tronco' : 'pedra', ok: {} }; if (o.tipo === 'tronco') K.diz('BAIXA!', 'Baixa!'); else K.diz('', ''); }
+      function novo(t) { var f = (t - K.t0) / K.dur; o = { t0: t, chega: t + 2.5 - 1.1 * f, tipo: Math.random() < .3 ? 'tronco' : 'pedra', ok: {} }; if (o.tipo === 'tronco') K.diz('BAIXA!', 'Baixem-se depressa!'); else K.diz('', ''); }
       return {
         get o() { return o; },
         passo: function (dt, t) {
