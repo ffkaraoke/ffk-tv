@@ -1,0 +1,441 @@
+{
+ "vez": [
+  {
+   "f": "30-chamada-animada.mp3",
+   "t": "Senhoras e senhores, chegou o momento! Quero uma salva de palmas bem forte para o próximo artista!",
+   "s": [
+    [
+     6.3,
+     "Prepara-te, porque o palco é teu!"
+    ],
+    [
+     8.4,
+     "Vamos receber com muita energia o nosso próximo cantor!"
+    ]
+   ]
+  },
+  {
+   "f": "31-chamada-suspense.mp3",
+   "t": "Atenção! O próximo nome da nossa lista já está preparado.",
+   "s": [
+    [
+     4.0,
+     "Será que temos aqui uma futura estrela?"
+    ],
+    [
+     6.2,
+     "Será que vamos descobrir uma nova voz?"
+    ],
+    [
+     8.7,
+     "Minha gente, quero ouvir esses aplausos! Vamos receber o nosso próximo artista!"
+    ]
+   ]
+  },
+  {
+   "f": "32-chamada-telemovel.mp3",
+   "t": "Atenção, artista! A tua vez chegou. Sim, é contigo!",
+   "s": [
+    [
+     4.1,
+     "Já recebeste o aviso no teu telemóvel?"
+    ],
+    [
+     6.3,
+     "Então prepara-te, porque chegou o momento de mostrares aquilo que sabes fazer!"
+    ],
+    [
+     10.4,
+     "O palco está à tua espera!"
+    ]
+   ]
+  }
+ ],
+ "naoaparece": [
+  {
+   "f": "33-cantor-atrasado.mp3",
+   "t": "Estamos à procura do nosso próximo artista! O telemóvel já avisou, a lista já chamou, só falta o cantor aparecer.",
+   "s": [
+    [
+     7.5,
+     "Meu amigo, não nos deixes cantar a tua música por ti! Estamos à tua espera."
+    ]
+   ]
+  }
+ ],
+ "fim": [
+  {
+   "f": "34-aplausos.mp3",
+   "t": "Uau, que espectáculo! Uma salva de palmas para o nosso artista!",
+   "s": [
+    [
+     5.0,
+     "É disso que estamos a falar! Aqui no Grupo FF Karaoke, todos têm o seu momento de brilhar!"
+    ]
+   ]
+  },
+  {
+   "f": "35-obrigado.mp3",
+   "t": "Muito obrigado pela tua participação! Foi um prazer ter-te no nosso palco.",
+   "s": [
+    [
+     4.7,
+     "Continua com essa energia, porque a tua presença tornou esta festa ainda mais especial!"
+    ]
+   ]
+  },
+  {
+   "f": "36-coragem.mp3",
+   "t": "Viram só? Afinal, a coragem estava escondida! Muitos parabéns!",
+   "s": [
+    [
+     4.6,
+     "O mais importante não é cantar perfeitamente. É ter coragem de subir ao palco e divertir-se. Uma salva de palmas!"
+    ]
+   ]
+  },
+  {
+   "f": "37-grande-actuacao.mp3",
+   "t": "Minha nossa! Temos estrela! Temos talento! Temos espectáculo!",
+   "s": [
+    [
+     4.6,
+     "Quero ouvir essa plateia! Mais uma grande salva de palmas para este artista!"
+    ]
+   ]
+  },
+  {
+   "f": "38-actuacao-engracada.mp3",
+   "t": "Minha gente, isto é que é diversão!",
+   "s": [
+    [
+     3.6,
+     "Pode não ter sido uma actuação de Grammy, mas foi uma actuação de alegria."
+    ],
+    [
+     7.2,
+     "E isso vale muito! Parabéns, artista!"
+    ]
+   ]
+  },
+  {
+   "f": "39-despedida-cantor.mp3",
+   "t": "Obrigado, campeão! Podes regressar ao teu lugar com a cabeça erguida.",
+   "s": [
+    [
+     4.0,
+     "Hoje já fizeste a tua parte e deixaste a tua marca no palco do Grupo FF Karaoke!"
+    ]
+   ],
+   "g": "m"
+  }
+ ],
+ "semvideo": [
+  {
+   "f": "27-musica-nao-encontrada.mp3",
+   "t": "Opa! Parece que essa música ainda não está disponível na nossa base de dados.",
+   "s": [
+    [
+     4.4,
+     "Mas não te preocupes: a equipa de gestão de karaoke do Grupo FF já recebeu o teu pedido e vai responder dentro de pouco tempo."
+    ],
+    [
+     11.5,
+     "Fica tranquilo e continua a aproveitar a festa!"
+    ]
+   ]
+  },
+  {
+   "f": "28-musica-dificil.mp3",
+   "t": "Eish… essa música está a fazer-se difícil!",
+   "s": [
+    [
+     3.3,
+     "Ainda não conseguimos encontrá-la na nossa biblioteca musical."
+    ],
+    [
+     6.4,
+     "Mas calma! A nossa equipa de gestão já recebeu o pedido e vai tratar disso o mais rápido possível."
+    ],
+    [
+     12.0,
+     "Aqui no Grupo FF não desistimos facilmente de um bom cantor!"
+    ]
+   ]
+  },
+  {
+   "f": "29-plano-b.mp3",
+   "t": "Não encontrámos a tua música? Sem stress! A equipa do Grupo FF Karaoke já está a analisar o teu pedido.",
+   "s": [
+    [
+     6.5,
+     "Enquanto isso, aproveita para escolher uma segunda opção. Um verdadeiro artista tem sempre um plano B!"
+    ]
+   ]
+  }
+ ],
+ "despedida": [
+  {
+   "f": "51-obrigado-a-todos.mp3",
+   "t": "Minha gente maravilhosa, o FF quer agradecer a todos pela presença, pela alegria e pela participação."
+  },
+  {
+   "f": "52-despedida.mp3",
+   "t": "Foi uma noite espectacular!"
+  },
+  {
+   "f": "53-volta.mp3",
+   "t": "Gostaste da experiência? Então volta!"
+  }
+ ],
+ "convida": [
+  {
+   "f": "26-piada-amigo.mp3",
+   "t": "Não tens coragem de cantar sozinho?",
+   "s": [
+    [
+     1.9,
+     "Então traz aquele amigo que canta mal, mas tem muita confiança. Pelo menos, a diversão está garantida!"
+    ]
+   ]
+  },
+  {
+   "f": "40-energia.mp3",
+   "t": "Minha gente, quero sentir essa energia! Palmas para cima!",
+   "s": [
+    [
+     3.7,
+     "Quem está feliz faz barulho! Quem está preparado para mais música grita bem alto!"
+    ],
+    [
+     8.6,
+     "Isso é Grupo FF Karaoke!"
+    ]
+   ]
+  },
+  {
+   "f": "43-plateia.mp3",
+   "t": "Tenho de confessar uma coisa: os cantores são bons, mas esta plateia está a roubar o espectáculo!",
+   "s": [
+    [
+     5.3,
+     "Que energia maravilhosa! Vocês são incríveis!"
+    ]
+   ]
+  },
+  {
+   "f": "45-cantar-mal.mp3",
+   "t": "Uma coisa é certa: aqui não fazemos testes de afinação!",
+   "s": [
+    [
+     3.7,
+     "Se a voz não acompanha, o coração acompanha. E se o coração também falhar…"
+    ],
+    [
+     8.3,
+     "Temos os aplausos!"
+    ]
+   ]
+  },
+  {
+   "f": "46-artistas.mp3",
+   "t": "Temos artistas que cantam tão bem que até o microfone fica emocionado.",
+   "s": [
+    [
+     4.4,
+     "E temos outros que fazem o microfone pedir transferência. Mas todos são bem-vindos!"
+    ]
+   ]
+  },
+  {
+   "f": "47-amigos.mp3",
+   "t": "Amigo verdadeiro é aquele que te incentiva a cantar, mesmo sabendo que depois vai precisar de dois dias para recuperar a audição!"
+  },
+  {
+   "f": "48-fama.mp3",
+   "t": "Não te preocupes se não tens seguidores nas redes sociais.",
+   "s": [
+    [
+     2.9,
+     "Hoje tens uma plateia inteira a olhar para ti. Aproveita os teus quinze minutos de fama!"
+    ]
+   ]
+  },
+  {
+   "f": "49-escolha.mp3",
+   "t": "Escolher música é fácil. Difícil é escolher uma que não te faça lembrar daquela pessoa que prometeu ligar e nunca ligou!"
+  },
+  {
+   "f": "50-nao-sai-do-lugar.mp3",
+   "t": "Há pessoas que já escolheram a música, já ensaiaram mentalmente, já fizeram o videoclipe na cabeça…",
+   "s": [
+    [
+     5.8,
+     "Só falta carregar no botão de enviar. Vamos lá!"
+    ]
+   ]
+  },
+  {
+   "f": "c01.mp3",
+   "t": "Eia! Quem é que vai partir este palco hoje?"
+  },
+  {
+   "f": "c02.mp3",
+   "t": "A música está à tua espera. Não a deixes triste!"
+  },
+  {
+   "f": "c03.mp3",
+   "t": "Escolhe, regista e vem cantar!"
+  },
+  {
+   "f": "c04.mp3",
+   "t": "Aqui, até os tímidos viram estrelas!"
+  },
+  {
+   "f": "c05.mp3",
+   "t": "Não deixes a tua voz presa dentro de ti!"
+  },
+  {
+   "f": "c06.mp3",
+   "t": "O palco está livre, mas não vai ficar assim por muito tempo!"
+  },
+  {
+   "f": "c07.mp3",
+   "t": "Atenção! Temos talento escondido nesta sala!"
+  },
+  {
+   "f": "c08.mp3",
+   "t": "Hoje é proibido ter vergonha!"
+  },
+  {
+   "f": "c09.mp3",
+   "t": "O microfone está pronto! E tu?"
+  },
+  {
+   "f": "c10.mp3",
+   "t": "Uma boa noite começa com uma boa música!"
+  },
+  {
+   "f": "c11.mp3",
+   "t": "Quem canta, seus males espanta!"
+  },
+  {
+   "f": "c12.mp3",
+   "t": "Não fiques só a filmar, vem cantar também!"
+  },
+  {
+   "f": "c13.mp3",
+   "t": "A próxima estrela pode estar sentada ao teu lado!"
+  }
+ ],
+ "entre": [
+  {
+   "f": "41-palmas.mp3",
+   "t": "Não poupem nas palmas! As mãos foram feitas para aplaudir, e os corações para sentir a música.",
+   "s": [
+    [
+     5.5,
+     "Vamos apoiar os nossos artistas!"
+    ]
+   ]
+  },
+  {
+   "f": "42-publico.mp3",
+   "t": "Não deixem o cantor sozinho! Quero ver toda a gente a acompanhar!",
+   "s": [
+    [
+     3.7,
+     "Cantem, dancem, batam palmas! Aqui ninguém é apenas espectador!"
+    ]
+   ]
+  },
+  {
+   "f": "43-plateia.mp3",
+   "t": "Tenho de confessar uma coisa: os cantores são bons, mas esta plateia está a roubar o espectáculo!",
+   "s": [
+    [
+     5.3,
+     "Que energia maravilhosa! Vocês são incríveis!"
+    ]
+   ]
+  },
+  {
+   "f": "44-entre-musicas.mp3",
+   "t": "Enquanto o próximo artista se prepara, não saiam daí! A diversão continua.",
+   "s": [
+    [
+     4.5,
+     "Aqui no Grupo FF Karaoke, a música nunca perde o ritmo!"
+    ]
+   ]
+  },
+  {
+   "f": "45-cantar-mal.mp3",
+   "t": "Uma coisa é certa: aqui não fazemos testes de afinação!",
+   "s": [
+    [
+     3.7,
+     "Se a voz não acompanha, o coração acompanha. E se o coração também falhar…"
+    ],
+    [
+     8.3,
+     "Temos os aplausos!"
+    ]
+   ]
+  },
+  {
+   "f": "46-artistas.mp3",
+   "t": "Temos artistas que cantam tão bem que até o microfone fica emocionado.",
+   "s": [
+    [
+     4.4,
+     "E temos outros que fazem o microfone pedir transferência. Mas todos são bem-vindos!"
+    ]
+   ]
+  },
+  {
+   "f": "47-amigos.mp3",
+   "t": "Amigo verdadeiro é aquele que te incentiva a cantar, mesmo sabendo que depois vai precisar de dois dias para recuperar a audição!"
+  },
+  {
+   "f": "c07.mp3",
+   "t": "Atenção! Temos talento escondido nesta sala!"
+  },
+  {
+   "f": "c11.mp3",
+   "t": "Quem canta, seus males espanta!"
+  },
+  {
+   "f": "c13.mp3",
+   "t": "A próxima estrela pode estar sentada ao teu lado!"
+  },
+  {
+   "f": "c14.mp3",
+   "t": "FF na área, e a animação não pode parar!"
+  }
+ ],
+ "anuncio": [
+  {
+   "f": "c14.mp3",
+   "t": "FF na área, e a animação não pode parar!"
+  },
+  {
+   "f": "c15.mp3",
+   "t": "Grupo FF Karaoke, onde todos têm voz!"
+  }
+ ],
+ "volta": [
+  {
+   "f": "c01.mp3",
+   "t": "Eia! Quem é que vai partir este palco hoje?"
+  },
+  {
+   "f": "c09.mp3",
+   "t": "O microfone está pronto! E tu?"
+  },
+  {
+   "f": "c10.mp3",
+   "t": "Uma boa noite começa com uma boa música!"
+  }
+ ]
+}
