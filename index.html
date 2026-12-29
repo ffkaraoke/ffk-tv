@@ -217,7 +217,9 @@ h1 .ffk{display:none}
 #avQ i{display:block;font-style:normal;color:#ff4f93;margin-top:.8vmin}
 @keyframes avP{from{transform:scale(1);box-shadow:0 0 1vmin rgba(255,212,0,.4)}to{transform:scale(1.07);box-shadow:0 0 5vmin rgba(255,212,0,1)}}
 #lst .avL{margin-top:1.4vmin;padding-top:1.2vmin;border-top:.2vmin solid rgba(255,212,0,.45);color:#FFD400;font:700 2.3vmin sans-serif;text-shadow:0 .3vmin .8vmin #000}
-#fReg{margin:2vw 0;padding:3vw;border-radius:3vw;background:rgba(255,212,0,.14);border:.4vw solid #FFD400;color:#fff;font:700 4vw sans-serif;text-align:center;text-shadow:0 .3vw .8vw #000}
+#fReg{margin:2vw 0;padding:3.4vw;border-radius:3vw;background:rgba(255,212,0,.18);border:.5vw solid #FFD400;color:#fff;font:700 4.2vw/1.35 sans-serif;text-align:center;text-shadow:0 .3vw .8vw #000;animation:rgp 1.8s ease-in-out infinite}
+#fReg b{color:#FFD400}#fReg .dt{display:block;font-size:6.4vw;letter-spacing:1.4vw;color:#FFD400;margin:1vw 0}
+@keyframes rgp{50%{box-shadow:0 0 0 1.4vw rgba(255,212,0,.28)}}
 #fVez{text-align:center;font-weight:800;font-size:4.6vw;color:#FFD400;margin:3vw 0}
 #fVez.pisca{text-shadow:none;background:none;padding:0;margin:3vw 0}
 #fVez .vzN{font:700 7vw Georgia,serif;color:#FFD400;margin-bottom:2.4vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -461,8 +463,8 @@ body.kar2 #fundoPalco,body.kar2 #luzes{display:none!important}
  <div class="top"><img src="logo.png" alt=""><h1><small id="fTv"></small></h1><button class="upd" id="fUpd" type="button" title="Actualizar" aria-label="Actualizar">🔄</button><button class="sair" id="fSair">🚪 Sair</button></div>
  <div class="st" id="fPf"></div>
  <div id="fAtt" style="display:none"><div class="atn">😔 <b>Lamentamos</b>, mas já não poderá usar este programa.<br>🎤 Pode <b>solicitar a instalação na sua TV</b>: entre em contacto com o <b>Grupo FF Karaoke</b> pelo WhatsApp <b>921 204 050</b>.</div><a class="go" id="fAttB" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center;margin:2vw 0 3vw">💬 Falar com o Grupo FF Karaoke</a></div>
- <div id="fVez">A minha vez</div>
  <div id="fReg" style="display:none"></div>
+ <div id="fVez">A minha vez</div>
  <div id="fLs"></div>
  <button class="go" id="fNovo" style="background:#222;color:#fff;border:.4vw solid #FFD400">➕ Pedir outra música</button>
  <button class="lm" id="fLm">🧹 Limpar dados (outro cantor neste telemóvel)</button>
@@ -3002,7 +3004,7 @@ if(C&&okId(C)){
   setInterval(function(){if($('vFila').className.indexOf('on')>=0)verContrato()},45000);
   function atualizaFila(){if($('vFila').className.indexOf('on')<0)return;if(!window.__vc||Date.now()-window.__vc>20000){window.__vc=Date.now();verContrato()}
     api('GET','tv/fila/'+C+'?orderBy=%22$key%22&limitToFirst=40').then(function(g){if(!g.ok)return;var f=g.j||{},ks=Object.keys(f).sort(),h='',i,m,p,restam=[],L=[];
-      if(!ks.length)window.__gOn=0;else{if(ks.length>=4)window.__gOn=1;for(i=0;i<ks.length;i++)if(f[ks[i]]&&f[ks[i]].go)window.__gOn=1}window.__gN=ks.length;
+      if(!ks.length)window.__gOn=0;else{if(ks.length>=4)window.__gOn=1;for(i=0;i<ks.length;i++)if(f[ks[i]]&&f[ks[i]].go)window.__gOn=1}window.__gN=ks.length;try{regBox()}catch(e){}
       for(i=0;i<meus.length;i++){m=meus[i];p=ks.indexOf(m.pid);if(p<0){if(!cancelados[m.pid])fimMsg=(vezV[m.pid]&&!comecou[m.pid])?{t:m.t,ts:Date.now(),exp:1,k:null,rep:9}:{t:m.t,ts:Date.now(),k:m.k,a:m.a,perfil:m.perfil,rep:m.rep||0};continue}restam.push(m);if(L2(m.pid,f[m.pid],p)){}L.push({m:m,p:p,d:f[m.pid]})}
       L.sort(function(a,b){return a.p-b.p});
       var sep=false;
@@ -3039,6 +3041,8 @@ if(C&&okId(C)){
         btn.textContent='⏹ '+rest;clearInterval(paT);paT=setInterval(function(){rest--;if(rest<=0){parar();btn.textContent='🔊 10 s'}else btn.textContent='⏹ '+rest},1000)};
       a.onerror=function(){if(pa===a)parar();btn.textContent='🔊 10 s'}}).catch(function(){carr=0;btn.textContent='🔊 10 s'})}
   $('kB').onclick=function(){$('gM').value='';$('gRs').innerHTML='';show('vSg')};
+  function regBox(){var r=$('fReg');if(!r)return;if(window.__gOn){r.style.display='none';return}var n=window.__gN|0,fa=Math.max(0,4-n),d='',q;for(q=0;q<4;q++)d+=(q<n?'●':'○');r.style.display='block';r.innerHTML='ℹ️ <b>O karaoke só começa com 4 músicas pedidas</b><span class="dt">'+d+'</span>já há '+n+' de 4'+(fa?' · faltam '+fa:'')}
+  setInterval(function(){try{regBox()}catch(e){}},1500);
   function ffLinhas(){var h='',i,m,pf;for(i=0;i<minhas.length;i++){m=minhas[i];if(!m.pronto)continue;pf=P[m.perfil]||{nome:m.nome||'',foto:''};
       h+='<div class="ln'+(m.pronto?' vez':'')+'"><span class="n">'+(m.pronto?'✔':'📩')+'</span><img alt="" src="'+(pf.foto||BL)+'"><span class="t"><b>'+esc(pf.nome||m.nome||'?')+'</b> — '+esc(m.t)+'</span>'+(m.pronto?'<button class="bg" data-a="ffc" data-p="'+esc(m.id)+'">Cantar</button>':'<span class="m" style="font-size:3.2vw;color:#FFD400;margin-left:1.4vw;flex:none">à espera do Grupo FF</span>')+'<button class="bx" data-a="ffx" data-p="'+esc(m.id)+'" title="Tirar">✖</button></div>'}
     return h?'<div class="sep">📩 Pedidos ao Grupo FF</div>'+h:''}
@@ -3195,7 +3199,6 @@ function gateTxt(){try{if(cur)return;var f=window.__fila||{},n=Object.keys(f).le
   if(!GATE.on&&n>0&&n<GATE.min){msg('⏳ A aguardar pedidos: '+n+' de '+GATE.min+' · faltam '+(GATE.min-n)+' para começar o karaoke');mcTitulo('⏳ Faltam '+(GATE.min-n)+' pedidos','O karaoke começa com '+GATE.min+' pedidos')}}catch(e){}}
 setInterval(gateTxt,1000);
 
-setInterval(function(){try{var r=$('fReg');if(!r)return;if(window.__gOn||!window.__gN&&window.__gN!==0){r.style.display='none';return}r.style.display='block';r.textContent='ℹ️ O karaoke só começa depois de ter 4 músicas pedidas · já há '+(window.__gN||0)+' de 4'}catch(e){}},1500);
 (function(){var b='';document.addEventListener('keydown',function(e){b=(b+(e.key||'')).slice(-3);if(b==='777'){GATE.forca=true;b='';try{msg('▶ Início forçado pelo comando');poll()}catch(x){}}})})();
 function seguePlayer(f){if(INTER.on)return;var ks=Object.keys(f).sort(),h=ks[0];try{pfAquece(f)}catch(e){}if(cur&&cur.wait&&f[cur.pid]&&f[cur.pid].go)inicia();
   if(!h){GATE.on=false;GATE.feitos=0;GATE.forca=false;GATE.pausa=0;if(cur&&!pvAvanca){cur=null;try{pv.pause()}catch(e){}palco(false);mcTitulo();if(!bloq)fundoPv()}else if(!cur)palco(false);return}
@@ -3369,6 +3372,7 @@ function frame(){var now=Date.now(),vis=visivel(),g=guiaId();
  if(vis!==run){run=vis;if(root)root.style.display=vis?'block':'none';if(!vis){if(FXc)FX.clearRect(0,0,960,540);parts=[]}}
  if(vis){if(!root){build();root.style.display='block'}
   if(now-lastF>=33){var dt=Math.min(.1,(now-lastF)/1000);lastF=now;var o=cur(),f=o.f,fala=MC&&(MC.fala||(MC.cantaAte&&MC.cantaAte>now)),nm=f,k;
+   if(MC&&MC.fala&&!GU){o={f:'m00'};f='m00'}
    if(fala&&f==='m00'){nm='m0'+MV[Math.floor(now/110)%MV.length]}else if(fala&&TALK[f]){k=VP[Math.floor(now/105)%VP.length];nm=f+'_v'+k}
    if(nm!==curSrc){curSrc=nm;img.src='ff-img/'+nm+'.webp'}
    img.style.transform='translate('+(o.x||0).toFixed(2)+'vh,'+(o.y||0).toFixed(2)+'vh) rotate('+(o.r||0).toFixed(2)+'deg) scale(1,'+(o.sy||1).toFixed(3)+')';
