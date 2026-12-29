@@ -1,4 +1,10 @@
 {
+ "saudacao": [
+  {
+   "f": "boasvindas-1.mp3",
+   "t": "Oláááá, minha gente bonita! Como estamos? Sejam todos muito bem-vindos ao maravilhoso mundo do Grupo FF Karaoke! Eu sou o F.F, o vosso apresentador, animador e especialista em descobrir estrelas escondidas! Hoje ninguém fica de fora. Preparem essas vozes, aqueçam essas gargantas e vamos transformar esta noite numa grande festa!"
+  }
+ ],
  "vez": [
   {
    "f": "30-chamada-animada.mp3",
@@ -326,6 +332,18 @@
   {
    "f": "c13.mp3",
    "t": "A próxima estrela pode estar sentada ao teu lado!"
+  },
+  {
+   "f": "boasvindas-2.mp3",
+   "t": "Alô, alô! Atenção, atenção! Está oficialmente aberta a temporada de grandes estrelas! Aqui não interessa se cantas bem ou mal, o importante é cantar com alegria! Porque no Grupo FF Karaoke até quem canta no banho pode brilhar no palco!"
+  },
+  {
+   "f": "boasvindas-3.mp3",
+   "t": "Minha gente, hoje é dia de esquecer os problemas! Deixar as preocupações lá fora e entrar no ritmo da música! Aqui temos uma regra: quem canta, encanta! E quem não canta... hoje vai perder a oportunidade de ser famoso pelo menos durante três minutos!"
+  },
+  {
+   "f": "boasvindas-4.mp3",
+   "t": "Quero ouvir essa energia! Quem veio para cantar levanta a mão! E quem veio só para assistir... cuidado! Porque o F.F está de olho em vocês! Hoje vamos transformar espectadores em cantores!"
   }
  ],
  "entre": [

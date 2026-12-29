@@ -3248,8 +3248,8 @@ function mcProx(){if(MC.fala||!MC.q.length)return;var it=MC.q.shift(),tok=++MC.t
   try{if(CFG.VOZ&&window.speechSynthesis&&MC.v&&typeof SpeechSynthesisUtterance!=='undefined'){var u=new SpeechSynthesisUtterance(it.t);u.voice=MC.v;u.lang=MC.v.lang||'pt-PT';u.rate=CFG.ESTILO==='ao'?1:1.08;u.pitch=CFG.ESTILO==='ao'?1.15:0.9;u.onend=fim;u.onerror=fim;window.speechSynthesis.speak(u);usou=true}}catch(e){}
   setTimeout(fim,Math.max(3500,it.t.length*75)+(it.a?45000:(usou?9000:0)))}
 function mcTitulo(a,b){var t=$('sTit'),s=$('sSub');if(!t||!s)return;if(a){t.textContent=a;s.textContent=b||'';t.className='dest';s.className='destS'}else{t.textContent='Bem-vindo, '+(R?R.nome:'');s.textContent='';t.className='';s.className=''}}
-function mcSaudacao(){if(MC.saudou)return;MC.saudou=true;try{ffa.ev('saudacao')}catch(e){}mcRoupa();var h=new Date().getHours(),s=h<12?'Bom dia':h<19?'Boa tarde':'Boa noite';
-  mcDiz(CFG.ESTILO==='ao'?s+', família '+(R?R.nome:'')+'! Bem-vindos ao FF Karaoke! Eu sou o FF, o vosso apresentador. Hoje o palco é vosso, malta, e vai ser bué de animação!':s+', minha gente do '+(R?R.nome:'')+'! Bem-vindos ao FF Karaoke! Eu sou o FF, o vosso apresentador. Hoje o palco é vosso, e vai ser uma festa!',true);if(!cur&&!Object.keys(window.__fila||{}).length){if(CFG.VOZ_FF)setTimeout(function(){if(!cur&&!MC.fala&&!MC.q.length&&!Object.keys(window.__fila||{}).length)ffIdle(null,0)},12000);else mcDiz(mcT('conv'))}}
+function mcSaudacao(){if(MC.saudou)return;MC.saudou=true;try{ffa.ev('saudacao')}catch(e){}mcRoupa();var h=new Date().getHours(),s=h<12?'Bom dia':h<19?'Boa tarde':'Boa noite',ffc=ffClip('saudacao');
+  if(ffc)ffDiz(ffc,true);else mcDiz(CFG.ESTILO==='ao'?s+', família '+(R?R.nome:'')+'! Bem-vindos ao FF Karaoke! Eu sou o FF, o vosso apresentador. Hoje o palco é vosso, malta, e vai ser bué de animação!':s+', minha gente do '+(R?R.nome:'')+'! Bem-vindos ao FF Karaoke! Eu sou o FF, o vosso apresentador. Hoje o palco é vosso, e vai ser uma festa!',true);if(!cur&&!Object.keys(window.__fila||{}).length){if(CFG.VOZ_FF)setTimeout(function(){if(!cur&&!MC.fala&&!MC.q.length&&!Object.keys(window.__fila||{}).length)ffIdle(null,0)},ffc?30000:12000);else mcDiz(mcT('conv'))}}
 function mcFim(nome,foto){palco(false);try{mcMatch(nome,foto)}catch(e){}mcRoupa();if(foto)mcFoto(foto,nome);cantorDest(nome,'👏 Uma salva de palmas!');MC.keep=Date.now()+20000;MC.ft=setTimeout(mcFotoOff,22000);ffFim(nome)}
 function mcChama(nome,t){try{cantorDest(nome,'🎤 Vem cantar: '+t);if(cur&&fotos[cur.pid])mcFoto(fotos[cur.pid],nome);clearTimeout(MC.ft);MC.ft=setTimeout(mcFotoOff,60000)}catch(e){}ffVez(nome,t)}
 function mcIdle(){if(!R||$('vMain').className.indexOf('on')<0||$('stIdle').style.display==='none'||cur||MC.fala||MC.q.length||Date.now()-MC.ult<55000)return;
@@ -3351,7 +3351,7 @@ function frame(){var now=Date.now(),vis=visivel(),g=guiaId();
    img.style.transform='translate('+(o.x||0).toFixed(2)+'vh,'+(o.y||0).toFixed(2)+'vh) rotate('+(o.r||0).toFixed(2)+'deg) scale(1,'+(o.sy||1).toFixed(3)+')';
    if(fxOn)fxStep(dt)}}
  setTimeout(frame,vis?16:400)}
-function bolha(t){try{if(!bub)build();bub.textContent=t||'';bub.className=t?'on':''}catch(e){}}
+function bolha(t){try{if(!bub)build();bub.textContent=t||'';bub.style.fontSize=(t&&t.length>150)?'2.05vmin':'';bub.className=t?'on':''}catch(e){}}
 /* ---------- vozes gravadas (ff-voz/voz.json) ---------- */
 function carrega(){try{api0('ff-voz/voz.json').then(function(j){if(j&&typeof j==='object')vozJ=j}).catch(function(){})}catch(e){}}
 function clip(cat,gen){if(CFG&&CFG.VOZ_FF===false)return null;var l=vozJ&&vozJ[cat];if(!l||!l.length)return null;var key=cat+'|'+(gen||''),B=(clip.b=clip.b||{}),i,j,x,c;
