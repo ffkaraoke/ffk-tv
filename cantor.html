@@ -2954,10 +2954,15 @@ if(C&&okId(C)){
       try{sv(CK,JSON.stringify({ts:ag,d:lite}))}catch(e){}}).catch(function(){if(c&&c.d)cat=monta(c.d);else cat={}})}
   /* foto -> JPEG pequeno */
   $('gFb').onclick=function(){$('gFi').click()};$('gFb2').onclick=function(){$('gFi2').click()};
-  $('gFi').onchange=$('gFi2').onchange=function(){var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){
-      var s=Math.min(1,320/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);
+  $('gFi').onchange=$('gFi2').onchange=function(){var inp=this,f=inp.files&&inp.files[0];if(!f)return;
+    var fim=function(){setTimeout(function(){try{inp.value=''}catch(e){}},1500)};
+    var usa=function(im){var s=Math.min(1,320/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);
       var q=.72,d=cv.toDataURL('image/jpeg',q);while(d.length>45000&&q>.3){q-=.1;d=cv.toDataURL('image/jpeg',q)}
-      if(d.length>55000){$('gEr').textContent='Foto muito grande. Tente outra.';return}foto=d;P[AT].foto=d;gravaP();$('gF').src=d;$('gEr').textContent=''};im.onerror=function(){$('gEr').textContent='Não foi possível abrir essa foto. Tente outra.'};im.src=rd.result};rd.onerror=function(){$('gEr').textContent='Não foi possível ler a foto. Tente outra.'};rd.readAsDataURL(f);try{this.value=''}catch(e){}};
+      if(d.length>55000){$('gEr').textContent='Foto muito grande. Tente outra.';fim();return}foto=d;P[AT].foto=d;gravaP();$('gF').src=d;$('gEr').textContent='';fim()};
+    var viaFR=function(){var rd=new FileReader();rd.onload=function(){var i2=new Image();i2.onload=function(){usa(i2)};i2.onerror=function(){$('gEr').textContent='Não foi possível abrir essa foto. Tente outra.';fim()};i2.src=rd.result};rd.onerror=function(){$('gEr').textContent='Não foi possível ler a foto. Tente outra.';fim()};rd.readAsDataURL(f)};
+    var ou='';try{ou=URL.createObjectURL(f)}catch(e){}
+    if(!ou){viaFR();return}
+    var im=new Image();im.onload=function(){try{URL.revokeObjectURL(ou)}catch(e){}usa(im)};im.onerror=function(){try{URL.revokeObjectURL(ou)}catch(e){}viaFR()};im.src=ou};
   function mostraRes(lista,txt){var h='',i,nv=0,L;
     for(i=0;i<lista.length;i++){L=lista[i];if(L.it.v)nv++;
       h+='<div class="rs"><div><b>'+esc(L.it.t)+'</b><span>'+esc(L.it.a||'')+(L.it.v?'':(L.it.a?' · ':'')+'ainda não está na nuvem')+'</span></div>'+'<button data-k="'+esc(L.k)+'"'+(L.it.v?'':' data-ff="1" style="background:#222;color:#fff;border:.4vw solid #FFD400"')+'>'+(L.it.v?'Cantar':'Pedir ao Grupo FF')+'</button></div>'}
@@ -3199,6 +3204,10 @@ function interFim(){if(!INTER.on)return;INTER.on=false;clearTimeout(INTER.t);try
 pv.addEventListener('error',function(){if(INTER.on){INTER.falhou++;interFim()}});
 /* se o vídeo falhar com CORS ligado, tenta outra vez sem CORS (a música tem de abrir sempre) */
 pv.addEventListener('error',function(){try{if(!pv.crossOrigin||FB.pvBg||INTER.on)return;var su=pv.getAttribute('src'),t=pv.currentTime||0,rod=cur&&!cur.wait;if(!su)return;window.__cors=false;pv.removeAttribute('crossorigin');pv.src=su;pv.load();pv.addEventListener('loadedmetadata',function f(){pv.removeEventListener('loadedmetadata',f);try{if(t>1)pv.currentTime=t}catch(e){}if(rod){var q=pv.play();if(q&&q.catch)q.catch(function(){})}})}catch(e){}});
+/* painel de diagnóstico: abrir a TV com ?diag=1 mostra o estado do vídeo */
+(function(){if(!/[?&]diag=1/.test(location.search))return;var d=document.createElement('div');d.style.cssText='position:fixed;top:0;right:0;z-index:99999;background:rgba(0,0,0,.85);color:#0f0;font:13px/1.35 monospace;padding:8px;max-width:50vw;word-break:break-all;white-space:pre-wrap';document.body.appendChild(d);
+ var ev=[];['error','stalled','waiting','loadstart','loadedmetadata','canplay','playing','abort','emptied'].forEach(function(n){pv.addEventListener(n,function(){ev.push(n);if(ev.length>8)ev.shift()})});
+ setInterval(function(){try{var e=pv.error;d.textContent=['DIAGNOSTICO VIDEO','src='+(pv.currentSrc||pv.getAttribute('src')||'-').slice(0,180),'crossOrigin='+pv.crossOrigin+'  __cors='+window.__cors,'networkState='+pv.networkState+'  readyState='+pv.readyState,'erro='+(e?e.code+' '+(e.message||''):'-'),'t='+(pv.currentTime||0).toFixed(1)+'  pausado='+pv.paused,'musica='+(cur?(cur.it.t+' | espera='+cur.wait+' | rodou='+cur.rodou):'-'),'eventos='+ev.join(',')].join('\n')}catch(x){d.textContent='diag erro '+x}},700)})();
 var GATE={on:false,feitos:0,pausa:0,forca:false,min:4,pt:0};window.__gate=GATE;
 function gateTxt(){try{if(cur)return;var f=window.__fila||{},n=Object.keys(f).length,r=GATE.pausa-Date.now();
   if(r>0){var q=Math.ceil(r/1000),k=Object.keys(f).sort()[0];msg('⏸ Pausa de 30 segundos · próximo: '+(k&&f[k]?f[k].nome:'')+' · '+q+' s');mcTitulo('⏸ Pausa','Próximo cantor daqui a '+q+' s');return}
