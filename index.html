@@ -293,8 +293,12 @@ body.kar2 #fundoPalco,body.kar2 #luzes{display:none!important}
 <section class="v" id="vForm">
  <div class="top"><img src="logo.png" alt=""><h1><span class="ffk">FF KARAOKE · TV</span><small>Registo</small></h1><button class="upd" id="uReg" type="button">🔄 Actualizar</button></div>
  <div class="card cardR" style="max-width:120vmin;margin:0 auto;width:100%">
-   <h2>Registe-se para começar</h2>
-   <p class="s">Ao registar, a TV abre já e tem <b style="color:#FFD400">30 minutos de uso grátis</b>. Depois pede um pacote ao Grupo FF.</p>
+   <h2>Registe-se pelo telemóvel</h2>
+   <p class="s">Aponte a câmara do telemóvel para o código, preencha o nome, o telefone e o email. A TV abre sozinha e tem <b style="color:#FFD400">30 minutos de uso grátis</b>. Depois pede um pacote ao Grupo FF.</p>
+   <div style="text-align:center;margin:1vmin 0"><canvas id="rgQr" width="300" height="300" style="width:30vmin;height:30vmin;border-radius:1.6vmin;background:#fff"></canvas></div>
+   <div class="er" id="rgSt" style="color:#FFD400;text-align:center">À espera do registo no telemóvel…</div>
+   <div style="text-align:center"><button class="go" id="fMan" type="button" style="background:#222;color:#fff;font-size:2.2vmin;padding:1.1vmin 2.6vmin">Sem telemóvel? Registar aqui na TV</button></div>
+   <div id="fForm" style="display:none">
    <label for="fN">Nome</label><input id="fN" type="text" maxlength="60" autocomplete="name" placeholder="O seu nome ou do espaço">
    <label for="fT">Número de telefone (WhatsApp)</label><input id="fT" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="Ex.: 923456789">
    <label for="fE">Email</label><input id="fE" type="email" maxlength="80" autocomplete="email" autocapitalize="off" placeholder="nome@exemplo.com">
@@ -302,7 +306,20 @@ body.kar2 #fundoPalco,body.kar2 #luzes{display:none!important}
    <button class="go" id="fGo">Registar e abrir</button>
    <button class="go" id="fTs" style="background:#222;color:#fff;font-size:2.4vmin;padding:1.2vmin 3vmin;margin-left:2vmin">Testar ligação</button>
    <div class="er" id="fDg" style="color:#ddd"></div>
+   </div>
  </div>
+</section>
+
+<!-- ===== TELEMÓVEL: REGISTO DA TV ===== -->
+<section class="v ph" id="vReg">
+ <div class="top"><img src="logo.png" alt=""><h1>Registar a TV<small id="rgTv"></small></h1></div>
+ <div class="card" id="rgS1"><p class="s">Preencha os dados. Quando carregar em <b>Registar</b>, a TV abre sozinha e tem <b style="color:#FFD400">30 minutos de uso grátis</b>.</p>
+  <label for="pN">Nome</label><input id="pN" type="text" maxlength="60" autocomplete="name" placeholder="O seu nome ou do espaço">
+  <label for="pT">Número de telefone (WhatsApp)</label><input id="pT" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="Ex.: 923456789">
+  <label for="pE">Email</label><input id="pE" type="email" maxlength="80" autocomplete="email" autocapitalize="off" placeholder="nome@exemplo.com">
+  <div class="er" id="pEr"></div>
+  <button class="go" id="pGo" style="margin-top:3vw;width:100%">Registar</button></div>
+ <div class="card" id="rgS2" style="display:none"><h2 style="font-size:6vw">✅ Registo feito!</h2><p class="s">Olhe para a TV: ela abre sozinha. Para pedir músicas, aponte a câmara ao código QR que aparece no ecrã da TV.</p></div>
 </section>
 
 <!-- ===== TV: PRINCIPAL ===== -->
@@ -2854,8 +2871,24 @@ function vqrInit(){try{var E=$('qrcErr'),F=$('qrcFile');function ir(t){var m=/[?
 var RNV=param('renova');
 (function(){try{var st=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
   var ua0=navigator.userAgent,fone=(/Android|iPhone|iPod|Mobile/i.test(ua0)&&(navigator.maxTouchPoints>0||'ontouchstart' in window)&&Math.min(screen.width,screen.height)<=820&&!/[?&]tv=1/.test(location.search))||/cantor\.html$/i.test(location.pathname);
-  if(!param('c')&&!param('renova')&&!param('pac')&&((st&&!/; wv\)/.test(ua0)&&/Android|iPhone|iPad|iPod|Mobile/i.test(ua0))||fone)){window.__soQr=1;var u=sv('ffk_ultima_tv');if(u&&okId(u)){location.replace(location.pathname+'?c='+encodeURIComponent(u));window.__soQr=2}}}catch(e){}})();
+  if(!param('c')&&!param('reg')&&!param('renova')&&!param('pac')&&((st&&!/; wv\)/.test(ua0)&&/Android|iPhone|iPad|iPod|Mobile/i.test(ua0))||fone)){window.__soQr=1;var u=sv('ffk_ultima_tv');if(u&&okId(u)){location.replace(location.pathname+'?c='+encodeURIComponent(u));window.__soQr=2}}}catch(e){}})();
 if(window.__soQr){if(window.__soQr===1){show('vQr');vqrInit()}return}
+var RGP=param('reg');
+if(RGP&&okId(RGP)){
+  function pEr(t){$('pEr').textContent=t}
+  function pFeito(){$('rgS1').style.display='none';$('rgS2').style.display='block'}
+  show('vReg');
+  api('GET','tv/regs/'+RGP).then(function(g){if(g.ok&&g.j)pFeito()}).catch(function(){});
+  $('pGo').onclick=function(){var v=valida($('pN').value,$('pT').value,$('pE').value);if(v.er){pEr(v.er);return}var d=v.d,b=this;b.disabled=true;pEr('A registar…');
+    api('GET','tv/regs/'+RGP).then(function(p){
+      if(!p.ok)throw{m:'O servidor ainda não está configurado. Avise o Grupo FF.'};
+      if(p.j)return p;
+      return api('PUT','tv/tels/'+d.tel,RGP).then(function(t){
+        if(!t.ok)throw{m:'Este telefone já tem registo. Fale com o Grupo FF pelo WhatsApp '+CFG.WA_TXT+'.'};
+        return api('PUT','tv/regs/'+RGP,d).then(function(r){if(!r.ok)throw{m:'Não foi possível registar ('+r.st+'). Tente outra vez.'};return{ok:true,j:d}})})})
+    .then(function(){b.disabled=false;pEr('');pFeito()})
+    .catch(function(e){b.disabled=false;pEr(e&&e.m?e.m:'Sem ligação ao servidor. Verifique a internet e tente outra vez.')})};
+  return}
 if(RNV&&okId(RNV)){
   var rnReg=null,rnCod=RNV.slice(0,6).toUpperCase();function rnEr(t){$('rnEr').textContent=t}
   api('GET','tv/regs/'+RNV).then(function(g){if(!g.ok||!g.j){$('rnS1').style.display='none';rnEr('TV não encontrada. Confirme se o QR é o da TV certa.');show('vRen');return}rnReg=g.j;$('rnTv').textContent=rnReg.nome;show('vRen')}).catch(function(){rnEr('Sem ligação ao servidor.');show('vRen')});
@@ -3384,7 +3417,7 @@ function guiaId(){try{return $('vSai').className.indexOf('on')>=0?1:$('vForm').c
 function visivel(){try{if(guiaId())return true;if(MOT.on&&!INTER.on&&cur&&!cur.wait)return true;return !!R&&$('vMain').className.indexOf('on')>=0&&$('stIdle').style.display!=='none'&&!FV.on&&!INTER.on}catch(e){return false}}
 var VP=[0,1,2,1,3,1,4,2,0,3,1,2];
 function frame(){var now=Date.now(),vis=visivel(),g=guiaId();
- if(g!==GU){GU=g;if(root)root.className=g?'guia':'';if(g){build();root.className='guia';S.seq=null;S.n='aponta';S.t0=now;bolha(g===1?'Quer entrar com outro utilizador? Carregue aqui em "Registar outro utilizador"!':'Preencha o nome, o telefone e o email e carregue em "Registar e abrir"!')}else{bolha('');S.n='idle';idleNext()}}
+ if(g!==GU){GU=g;if(root)root.className=g?'guia':'';if(g){build();root.className='guia';S.seq=null;S.n='aponta';S.t0=now;bolha(g===1?'Quer entrar com outro utilizador? Carregue aqui em "Registar outro utilizador"!':'Aponte a câmara do telemóvel para o código QR e registe-se por lá!')}else{bolha('');S.n='idle';idleNext()}}
  if(vis!==run){run=vis;if(root)root.style.display=vis?'block':'none';if(!vis){if(FXc)FX.clearRect(0,0,960,540);parts=[]}}
  if(vis){if(!root){build();root.style.display='block'}
   if(now-lastF>=33){var dt=Math.min(.1,(now-lastF)/1000);lastF=now;var o=cur(),f=o.f,fala=MC&&(MC.fala||(MC.cantaAte&&MC.cantaAte>now)),nm=f,k;
@@ -3649,7 +3682,12 @@ $('sOk').onclick=function(){var v=$('sT').value.replace(/\D/g,'').replace(/^244/
     sv('ffktv_out',null);$('sEr').textContent='';entra(g.j)}).catch(function(){$('sEr').textContent='Sem ligação ao servidor.'})};
 $('sNv').onclick=function(){if(!this._c){this._c=1;var t=this.textContent,b=this;this.textContent='❓ Confirmar? Perde o utilizador antigo nesta TV';setTimeout(function(){b._c=0;b.textContent=t},6000);return}
   sv('ffktv_out',null);sv('ffktv_id',null);sv('ffktv_pac',null);location.reload()};
-if(sv('ffktv_out')==='1'){mostraSai()}else{show('vForm');setTimeout(function(){try{$('fN').focus()}catch(e){}},200);
+/* registo na própria TV: esconde o QR para o formulário caber no ecrã */
+$('fMan').addEventListener('click',function(){$('rgQr').parentNode.style.display='none';$('rgSt').style.display='none'});
+(function(){var cv=$('rgQr'),dentro=false;try{desenhaQR(cv,CFG.SITE+'?reg='+ID+'&v='+BUILD)}catch(e){}
+  $('fMan').onclick=function(){var f=$('fForm');f.style.display=f.style.display==='none'?'block':'none';this.style.display='none';try{$('fN').focus()}catch(e){}};
+  setInterval(function(){try{if(dentro||!/\bon\b/.test($('vForm').className))return;api('GET','tv/regs/'+ID).then(function(g){if(g.ok&&g.j&&!dentro&&/\bon\b/.test($('vForm').className)){dentro=true;entra(g.j)}}).catch(function(){})}catch(e){}},2500)})();
+if(sv('ffktv_out')==='1'){mostraSai()}else{show('vForm');
 api('GET','tv/regs/'+ID).then(function(g){if(g.ok&&g.j)entra(g.j)}).catch(function(){})}
 window.__tv={get uso(){return uso},set uso(v){uso=v},get cred(){return cred}};
 })();
