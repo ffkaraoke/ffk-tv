@@ -3167,7 +3167,11 @@ setInterval(function(){try{
  if(n<ref*.3&&ref>25)LY.low++;else if(n>ref*.5)LY.low=0;
  if(!LY.on){if(LY.low>=10&&now-LY.last>25000&&(!du||du-t>12)){LY.on=true;LY.t0=now;ffa.motiva(true)}}
  else if(now-LY.t0>5200||n>ref*.5)lyOff()}catch(e){if(String(e).indexOf('ecurity')>=0)window.__cors=false}},250);
-function inicia(){if(!cur||!cur.wait)return;cur.wait=false;clearTimeout(skipT);var c30=cur;clearTimeout(window.__stT);window.__stT=setTimeout(function(){try{if(cur===c30&&!c30.rodou){msg('O vídeo não respondeu em 30 s. A passar à seguinte…');avanca()}}catch(e){}},30000);msg('');mcLimpa();mcTitulo();palco(true);fundoPvOff();var su=pfUrl(cur.u);if(pv.getAttribute('src')!==su){pv.src=su;pv.load()}tentaPlay();repinta()}
+function inicia(){if(!cur||!cur.wait)return;var c=cur;c.wait=false;clearTimeout(skipT);
+ /* o FF anuncia o cantor e acaba de falar antes de a música entrar */
+ try{if(!MC.fala&&!MC.q.length)mcDiz(mcT('anuncio',c.it.nome,c.it.t),true)}catch(e){}
+ var t0=Date.now();(function w(){if(cur!==c)return;if((MC.fala||MC.q.length)&&Date.now()-t0<22000){setTimeout(w,300);return}setTimeout(function(){if(cur===c)inicia2(c)},600)})()}
+function inicia2(c){if(cur!==c)return;var c30=cur;clearTimeout(window.__stT);window.__stT=setTimeout(function(){try{if(cur===c30&&!c30.rodou){msg('O vídeo não respondeu em 30 s. A passar à seguinte…');avanca()}}catch(e){}},30000);msg('');mcLimpa();mcTitulo();palco(true);fundoPvOff();var su=pfUrl(cur.u);if(pv.getAttribute('src')!==su){pv.src=su;pv.load()}tentaPlay();repinta()}
 function espera(){var n=CFG.ESPERA,c=cur;(function t(){if(!cur||cur!==c||!cur.wait)return;if(MC.fimV&&MC.fala){setTimeout(t,400);return}if(n<=0){msg(cur.it.nome+' não começou a tempo. A passar à seguinte…');mcTitulo(cur.it.nome+' não começou a tempo','A passar à seguinte…');ffProximo();var lim=Date.now()+9000;skipT=setTimeout(function w(){if(MC.fala&&Date.now()<lim){skipT=setTimeout(w,300);return}avanca()},2800);return}
     if(n===CFG.ESPERA-7||(n===CFG.ESPERA-21&&n>3))ffNaoAp();msg('🎤 '+cur.it.nome+', é a sua vez! Carregue em ▶ Começar no telemóvel (ou OK na TV) · '+n+' s');mcTitulo('🎤 '+cur.it.nome+', é a sua vez!','Carregue em ▶ Começar no telemóvel (ou OK na TV) · '+n+' s');try{if(fotos[cur.pid])mcFoto(fotos[cur.pid],cur.it.nome)}catch(e){}n--;skipT=setTimeout(t,1000)})();repinta()}
 function avanca(){if(!cur||pvAvanca)return;pvAvanca=true;var c=cur;cur=null;if(c.rodou&&Object.keys(window.__fila||{}).length>1){GATE.feitos++;if(GATE.feitos%4===0)GATE.pausa=Date.now()+30000}clearTimeout(skipT);mcTitulo();try{pv.pause();pv.removeAttribute('src');pv.load()}catch(e){}if(!bloq&&!pvBgBloq())fundoPv();msg('');
@@ -3193,6 +3197,8 @@ function interToca(){INTER.on=true;
       tentaPlay();msg('');clearTimeout(INTER.t);INTER.t=setTimeout(function(){if(INTER.on&&pv.currentTime<0.5){INTER.falhou++;interFim()}},25000)})()})}
 function interFim(){if(!INTER.on)return;INTER.on=false;clearTimeout(INTER.t);try{pv.pause();pv.removeAttribute('src');if(INTER.pp)pv.setAttribute('poster',INTER.pp);else pv.removeAttribute('poster');pv.load()}catch(e){}palco(false);try{if(!bloq&&!pvBgBloq())fundoPv()}catch(e){}try{poll()}catch(e){}try{repinta()}catch(e){}}
 pv.addEventListener('error',function(){if(INTER.on){INTER.falhou++;interFim()}});
+/* se o vídeo falhar com CORS ligado, tenta outra vez sem CORS (a música tem de abrir sempre) */
+pv.addEventListener('error',function(){try{if(!pv.crossOrigin||FB.pvBg||INTER.on)return;var su=pv.getAttribute('src'),t=pv.currentTime||0,rod=cur&&!cur.wait;if(!su)return;window.__cors=false;pv.removeAttribute('crossorigin');pv.src=su;pv.load();pv.addEventListener('loadedmetadata',function f(){pv.removeEventListener('loadedmetadata',f);try{if(t>1)pv.currentTime=t}catch(e){}if(rod){var q=pv.play();if(q&&q.catch)q.catch(function(){})}})}catch(e){}});
 var GATE={on:false,feitos:0,pausa:0,forca:false,min:4,pt:0};window.__gate=GATE;
 function gateTxt(){try{if(cur)return;var f=window.__fila||{},n=Object.keys(f).length,r=GATE.pausa-Date.now();
   if(r>0){var q=Math.ceil(r/1000),k=Object.keys(f).sort()[0];msg('⏸ Pausa de 30 segundos · próximo: '+(k&&f[k]?f[k].nome:'')+' · '+q+' s');mcTitulo('⏸ Pausa','Próximo cantor daqui a '+q+' s');return}
@@ -3233,6 +3239,7 @@ var MC_AO={
  tempo:['Atenção, malta! Faltam cinco minutos. Fala com o Gestor do Grupo FF para a festa continuar!','Cinco minutos para acabar o tempo! Pede mais horas ao Gestor FF e a festa continua!']
 };
 var MC_T=(CFG.ESTILO==='ao')?MC_AO:MC_BR;
+MC_T.anuncio=['Palmas para {n}! Música, maestro!','Agora é com {n}! Podem aplaudir!','É a vez de {n}! Preparem as palmas!','Atenção, atenção! {n} vai subir ao palco!','Luzes, câmara, acção! {n} vai cantar!','Muito bem! Aplausos para {n}!'];
 MC_T.zero=['Ainda não há pedidos, malta! Aponte a câmara ao QR e peça a sua música.','O palco está livre! Leia o QR no ecrã e seja o primeiro a pedir.','Quem será o primeiro a pedir? É só ler o QR com o telemóvel!','Preciso de quatro músicas para abrir o karaoke. Peçam já a vossa!','Não sejam tímidos! Leiam o QR e escolham a vossa música preferida.','Aqueçam as vozes! Assim que houver quatro pedidos, a festa começa.','O microfone está pronto e eu também. Falta só a vossa primeira música!'];
 MC_T.faltam=['Já há pedidos, boa! Faltam só {n} para a festa começar. Peçam mais!','Faltam {n} para o karaoke arrancar. Quem é o próximo a pedir?','Estamos quase lá! Mais {n} e o palco acende.','Não deixem a festa parada: faltam {n}. Leiam o QR e peçam!','Quem já pediu, aguarde só mais um bocadinho. Faltam {n} para começarmos!','Eu já estou aquecido! Só faltam {n} para começar.','Chamem os amigos! Faltam {n} pedidos e começa o espectáculo.'];
 /* o FF fala de 5 em 5 a 10 segundos enquanto o karaoke não tem os pedidos mínimos */
