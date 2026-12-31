@@ -111,3 +111,4 @@ Plataforma à parte: `fight.html` na TV e `fight-telefone.html` em cada telemóv
 
 ## Página de entrada
 `index.html` é a entrada: Jogos das Câmaras (`camaras.html`, antes `index.html`), Jogos FF FIGHT (`fight.html`) e Estórias do Pálankis (`estorias.html`). Todas voltam a ela.
+- Aplicação do concorrente: `android-fight/` (janela que mostra `fight-telefone.html`, com câmara e botão de virar). O GitHub monta o APK em `.github/workflows/apk-fight.yml` e publica-o em Releases, `fight-apk`. Só é preciso montar de novo se mudar `android-fight/`; o jogo actualiza-se pela página. `fight-app.html` ensina a instalar (Android e iPhone).
