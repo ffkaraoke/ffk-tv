@@ -108,3 +108,6 @@ Plataforma à parte: `fight.html` na TV e `fight-telefone.html` em cada telemóv
 - `fight-base.js`: ligação, sala, regras, pódio, robôs que completam a mesa, desenho comum. Cada jogo faz `Fight.jogos.push({k, t, sub, min, mesa, joga})`.
 - `fight-tabuleiro.js` (dado, boxe, esquiva bombas, perguntas, castigos), `fight-bidom.js`, `fight-stop.js`, `fight-garrafinha.js`.
 - `fight-dados.js`: perguntas (a primeira resposta é a certa), castigos, sortes e as listas de palavras do STOP. Palavra fora das listas vai a votos.
+
+## Página de entrada
+`index.html` é a entrada: Jogos das Câmaras (`camaras.html`, antes `index.html`), Jogos FF FIGHT (`fight.html`) e Estórias do Pálankis (`estorias.html`). Todas voltam a ela.

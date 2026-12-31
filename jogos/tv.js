@@ -279,7 +279,7 @@
   }
 
   /* ---------- entre provas: tabela, "mantenham-se nos vossos lugares", logotipo e nome do próximo jogo ---------- */
-  var ENTRE = 5, tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=48';
+  var ENTRE = 5, tb = null, LOGO = new Image(); LOGO.src = 'marca/logo.webp?v=49';
   function mostraTabela(o, hp, topo, emp) {
     var cp = E.camp.p, g = o.slice().sort(function (a, b) { return cp[b.n] - cp[a.n]; }), lug = 0, ant = -1, eu;
     eu = tb = { f: 'tabela', cena: cenaAgora(agora()), t0: agora(), n: E.camp.i, h: colunas(E.camp.h), l: g.map(function (j, i) { if (cp[j.n] !== ant) { lug = i + 1; ant = cp[j.n]; } return { n: j.n, nome: j.nome, cor: j.cor, lug: lug, tot: cp[j.n], mais: hp[j.n] }; }) };
@@ -739,7 +739,7 @@
   /* câmara do próprio computador (ou webcam ligada à TV) */
   $('bLocal').onclick = function () {
     var er = $('erL'), b = this; b.disabled = true; er.textContent = 'A ligar a câmara…';
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=48'; s.onerror = function () { falha('mod'); };
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'detetor.js?v=49'; s.onerror = function () { falha('mod'); };
     function falha(e) { b.disabled = false; er.textContent = e && e.name === 'NotAllowedError' ? 'A câmara está bloqueada. Autorize-a no navegador e tente de novo.' : e && (e.name === 'NotFoundError' || e.message === 'sem-camara') ? 'Este aparelho não tem câmara. Use o telefone.' : 'Não foi possível usar a câmara aqui. Use o telefone.'; }
     function segue() { FFDet.abrirCamara('user').then(function (st) { var v = $('cam'); v.srcObject = st; return v.play().then(function () { er.textContent = 'A carregar o reconhecimento de pessoas… (só demora na primeira vez)'; return FFDet.criar({ video: v, max: E.max, motor: param('motor') || undefined, aoVer: aoPoses }); }); }).then(function (d) { local = d; window.__det = d; fase('sala'); pintaSala(); ola(); }).catch(falha); }
     if (window.FFDet) segue(); else { addEventListener('ffdet', segue, { once: true }); document.head.appendChild(s); }
@@ -784,7 +784,7 @@
   /* comando da TV: setas saltam para o botão mais próximo nessa direcção; Voltar pára */
   addEventListener('keydown', function (e) {
     S.desperta(); var k = e.keyCode, d = { 37: [-1, 0], 38: [0, -1], 39: [1, 0], 40: [0, 1] }[k], a = document.activeElement, txt = a && a.id === 'mq';
-    if (k === 10009 || k === 461 || k === 27) { e.preventDefault(); if ($('vMus').className === 'v on') fechaMus(); else if (E.fase !== 'ligar' && E.fase !== 'sala') cmd({ a: 'sala' }); return; }
+    if (k === 10009 || k === 461 || k === 27) { e.preventDefault(); if ($('vMus').className === 'v on') fechaMus(); else if (E.fase === 'ligar') location.href = 'index.html'; else if (E.fase !== 'sala') cmd({ a: 'sala' }); return; }
     if (!d || (txt && d[0])) return; e.preventDefault();
     var raiz = $('vMus').className === 'v on' ? $('vMus') : document.querySelector('.v.on'), l = raiz.querySelectorAll('button,a,input:not([type=file])'), r = a && raiz.contains(a) ? a.getBoundingClientRect() : null, m = 1e9, b = null, i, q, dx, dy, s;
     for (i = 0; i < l.length; i++) { if (l[i] === a) continue; q = l[i].getBoundingClientRect(); if (!q.width) continue; if (!r) { b = l[i]; break; } dx = q.left + q.width / 2 - r.left - r.width / 2; dy = q.top + q.height / 2 - r.top - r.height / 2; s = d[0] ? dx * d[0] : dy * d[1]; if (s < 6) continue; if (d[0] && Math.abs(dy) > (q.height + r.height) / 2) continue; s += Math.abs(d[0] ? dy : dx) * (d[0] ? 2 : .5); if (s < m) { m = s; b = l[i]; } }
