@@ -11,3 +11,4 @@ Bibliotecas usadas pelos FF JOGOS
 
 fight-palavras.js: OpenWordnet-PT (CC BY-SA 3.0, https://github.com/own-pt/openWordnet-PT), Princeton WordNet 3.0 (WordNet License), datasets-br/prenomes (dados do IBGE), filippofilip95/car-logos-dataset e matthlavacka/car-list.
 jsqr.js: jsQR 1.4.0, Apache License 2.0, https://github.com/cozmo/jsQR
+facemesh/: MediaPipe Face Mesh 0.4 (Google), Apache License 2.0, https://github.com/google/mediapipe

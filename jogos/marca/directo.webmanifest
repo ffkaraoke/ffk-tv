@@ -1,0 +1,17 @@
+{
+ "name": "TV Directo",
+ "short_name": "TV Directo",
+ "description": "Entrevistas em directo com máscaras, roupas e vozes engraçadas",
+ "id": "directo-telefone",
+ "start_url": "../directo-telefone.html",
+ "scope": "../",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0b1030",
+ "theme_color": "#0b1030",
+ "icons": [
+  {"src": "directo-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "directo-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "directo-mascara.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}

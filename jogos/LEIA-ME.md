@@ -112,3 +112,9 @@ Plataforma à parte: `fight.html` na TV e `fight-telefone.html` em cada telemóv
 ## Página de entrada
 `index.html` é a entrada: Jogos das Câmaras (`camaras.html`, antes `index.html`), Jogos FF FIGHT (`fight.html`) e Estórias do Pálankis (`estorias.html`). Todas voltam a ela.
 - Aplicação do concorrente: `android-fight/` (janela que mostra `fight-telefone.html`, com câmara e botão de virar). O GitHub monta o APK em `.github/workflows/apk-fight.yml` e publica-o em Releases, `fight-apk`. Só é preciso montar de novo se mudar `android-fight/`; o jogo actualiza-se pela página. `fight-app.html` ensina a instalar (Android e iPhone).
+
+## TV Directo
+`directo.html` na TV, `directo-telefone.html` no telemóvel (aplicação em `android-directo/`, APK em Releases `directo-apk`, instalação em `directo-app.html`).
+- Dois telemóveis (jornalista e entrevistado: tela dividida, manda o jornalista) ou um só a filmar os dois. Vídeo por WebRTC, já com os efeitos feitos no telemóvel; nada é gravado.
+- `directo-efeitos.js`: caras, caricaturas (WebGL), máscaras e roupas (`corpos/`). `directo-voz.js`: vozes. `directo-temas.js`: notícias inventadas, com perguntas e ideias.
+- `directo-tv.js`: lugares j/e, legendas, som só de quem fala, e segunda tela para o público (outra janela do mesmo computador, `?janela=1`, ou outra TV, `?tela=CODIGO`).
