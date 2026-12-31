@@ -107,7 +107,7 @@ A entrada (`abre.mp3`) só passa no capítulo 1 de cada estória. Os outros cap�
 Plataforma à parte: `fight.html` na TV e `fight-telefone.html` em cada telemóvel. O primeiro a entrar é o ADM.
 - `fight-base.js`: ligação, sala, regras, pódio, robôs que completam a mesa, desenho comum. Cada jogo faz `Fight.jogos.push({k, t, sub, min, mesa, joga})`.
 - `fight-tabuleiro.js` (dado, boxe, esquiva bombas, perguntas, castigos), `fight-bidom.js`, `fight-stop.js`, `fight-garrafinha.js`.
-- `fight-dados.js`: perguntas (a primeira resposta é a certa), castigos, sortes e as listas de palavras do STOP. Palavra fora das listas vai a votos.
+- `fight-dados.js`: perguntas (a primeira resposta é a certa), castigos, sortes, listas do STOP e a correcção. `fight-palavras.js`: listas grandes, só para corrigir. Letras ao calhas, palavra de outra categoria e país que não existe valem 0; palavra desconhecida só vale com mais votos a favor do que contra.
 
 ## Página de entrada
 `index.html` é a entrada: Jogos das Câmaras (`camaras.html`, antes `index.html`), Jogos FF FIGHT (`fight.html`) e Estórias do Pálankis (`estorias.html`). Todas voltam a ela.

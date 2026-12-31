@@ -3,19 +3,26 @@
   'use strict';
   var F = G.Fight, C = G.Cen, S = G.Som, D = G.FightDados, W = F.W, H = F.H, lim = F.lim, agora = F.agora;
   var EST = { baia: ['Baía de Luanda', 'P'], kalandula: ['Quedas de Kalandula', 'E'], namibe: ['Deserto do Namibe', 'B'], pungo: ['Pedras Negras', 'C'], leba: ['Serra da Leba', 'P'], espaco: ['Espaço', 'E'] };
-  var TIPO = { P: ['Pergunta', '#3db7ff'], B: ['Boxe', '#ff4040'], E: ['Esquiva bombas', '#ff8a3c'], C: ['Castigo', '#b98cff'], S: ['Sorte', '#53d06a'], X: ['Prisão', '#8b97a6'], I: ['Partida', '#fff'], M: ['META', '#FFD400'] };
-  var FIM = 27, POS = [];
-  (function () { var i, r, k, e, xs = [1, .88, .77, .68], ys = [592, 484, 388, 304]; for (i = 0; i <= FIM; i++) { r = Math.floor(i / 7); k = i % 7; e = xs[r]; POS.push({ x: 640 + (r % 2 ? 3 - k : k - 3) * 172 * e, y: ys[r], e: e }); } })();
-  function casas(fav) { var b = F.baralha('PPPPPPBBBBEEEECCCCSSSSXX'.split('').concat([fav, fav])), i, j; for (j = 0; j < 40; j++) for (i = 1; i < b.length; i++) if (b[i] === b[i - 1]) { var q = Math.floor(Math.random() * b.length), t = b[i]; b[i] = b[q]; b[q] = t; } return ['I'].concat(b, ['M']); }
+  var TIPO = { P: ['Pergunta', '#3db7ff'], B: ['Boxe', '#ff4040'], E: ['Esquiva bombas', '#ff8a3c'], C: ['Castigo', '#b98cff'], S: ['Sorte', '#53d06a'], X: ['Prisão', '#8b97a6'], A: ['Atalho', '#00b8a9'], I: ['Partida', '#fff'], M: ['META', '#FFD400'] };
+  var NL = 6, NC = 8, FIM = NL * NC - 1, POS = [];
+  /* ziguezague: cada linha sobe inclinada e a seguinte volta para o outro lado */
+  (function () { var i, r, k, e, q; for (i = 0; i <= FIM; i++) { r = Math.floor(i / NC); k = i % NC; q = (r + k / NC * .5) / NL; e = 1 - q * .26; POS.push({ x: 640 + (r % 2 ? 3.5 - k : k - 3.5) * 154 * e, y: 630 - r * 73 - k * 4.4, e: e }); } })();
+  function casas(fav) {
+    var b = F.baralha('PPPPPPPPPPPPBBBBBBBEEEEEEECCCCCCCCSSSSSSXX'.split('').concat([fav, fav])), i, j; for (j = 0; j < 60; j++) for (i = 1; i < b.length; i++) if (b[i] === b[i - 1]) { var q = Math.floor(Math.random() * b.length), t = b[i]; b[i] = b[q]; b[q] = t; }
+    /* dois atalhos: escadas para a linha de cima, nunca na última linha nem junto da curva */
+    [NC * F.sorteia([0, 1]) + F.sorteia([2, 3, 4]), NC * F.sorteia([2, 3]) + F.sorteia([2, 3, 4])].forEach(function (p) { b.splice(p - 1, 0, 'A'); }); return ['I'].concat(b, ['M']);
+  }
+  function topo(i) { return (Math.floor(i / NC) + 1) * NC + NC - 1 - i % NC; }
   function icone(c, k, x, y, r, t) {
     if (k === 'P') F.txt(c, '?', x, y + r * .62, r * 1.9, '#fff', { borda: r * .3 }); else if (k === 'C') F.txt(c, '!', x, y + r * .62, r * 1.9, '#fff', { borda: r * .3 }); else if (k === 'E') F.bomba(c, x, y + r * .25, r * .72, t); else if (k === 'S') C.estrela(c, x, y, r * .95, '#FFD400', -Math.PI / 2);
+    else if (k === 'A') { F.traco(c, [[x, y + r * .75], [x, y - r * .5]], r * .5, '#fff'); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x - r * .85, y - r * .1); c.lineTo(x, y - r * 1.05); c.lineTo(x + r * .85, y - r * .1); c.fill(); }
     else if (k === 'B') luva(c, x, y, r * .85, '#d3202f', 1); else if (k === 'X') { F.placa(c, x - r * .9, y - r * .75, r * 1.8, r * 1.5, r * .15, '#2c3440', '#dfe4ea', r * .16); for (var i = -1; i < 2; i++) F.traco(c, [[x + i * r * .45, y - r * .7], [x + i * r * .45, y + r * .7]], r * .15, '#dfe4ea'); }
   }
   function luva(c, x, y, r, cor, d) { c.save(); c.translate(x, y); c.scale(d, 1); F.oval(c, 0, 0, r * 1.12, r * 1.02, '#12060c'); F.placa(c, -r * 1.45, -r * .55, r * .8, r * 1.1, r * .2, '#fff', '#12060c', r * .12); F.oval(c, 0, 0, r, r * .9, cor); F.oval(c, -r * .05, r * .52, r * .5, r * .32, cor); c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = r * .12; c.beginPath(); c.arc(-r * .05, r * .42, r * .5, 3.5, 6); c.stroke(); F.oval(c, r * .3, -r * .38, r * .34, r * .17, 'rgba(255,255,255,.5)', .4); c.restore(); }
   F.luva = luva;
 
   async function joga(l) {
-    await F.regras(l, 'Tabuleiro', ['Cada um lança o dado no telemóvel e o boneco anda.', 'Cada casa tem um desafio: boxe, bombas ou perguntas.', 'Resposta certa avança 2. Resposta errada dá castigo!', 'A prisão faz perder a vez, a não ser que saia um 6.', 'Ganha quem chegar primeiro à META.'], 'palco');
+    await F.regras(l, 'Tabuleiro', ['Cada um lança o dado no telemóvel e o boneco anda.', 'Cada casa tem um desafio: boxe, bombas ou perguntas.', 'Resposta certa avança 2. Resposta errada dá castigo!', 'A prisão faz perder a vez, a não ser que saia um 6.', 'A escada é um atalho. Ganha quem chegar primeiro à META.'], 'palco');
     var est = await escolheEst(l), T = casas(EST[est][1]), js = l.map(function (p, i) { return { p: p, i: i, c: 0, v: 0, preso: 0, escudo: 0 }; }), q = { dado: null, carta: null, vez: null }, vence = null, n = 0;
     function cena() { F.legY = 0; F.cena = { d: function (c, t) { pintaTab(c, t, est, T, js, q); } }; }
     async function anda(j, n) { var d = n < 0 ? -1 : 1; for (n = Math.abs(n); n > 0 && !vence; n--) { if (d < 0 && !j.c) break; j.c += d; j.pulo = agora(); S.tique(); await F.dorme(.34); if (j.c >= FIM) { j.c = FIM; vence = j; } } }
@@ -37,6 +44,7 @@
 
     async function casa(j, k) {
       var o = TIPO[k]; if (k === 'P') return pergunta(j); if (k === 'C') return castigo(j); if (k === 'S') return sorte(j); if (k === 'X') { S.mau(); j.preso = 1; await carta(j.p.nome + ' foi parar à prisão!', o[1], 'PRISÃO', 2.6); return false; }
+      if (k === 'A') { S.bom(); F.diz('Atalho! ' + j.p.nome + ' sobe a escada!', 3); j.c = topo(j.c); j.pulo = agora(); S.passa(); await F.dorme(1.5); return false; }
       if (k === 'E') { await carta('Todos em campo! O último de pé avança 3 casas. O primeiro a cair recua 2.', o[1], 'ESQUIVA BOMBAS', 3.2); var r = await bombas(l); cena(); await F.dorme(.4); if (r.ult) { F.diz(r.ult.nome + ' avança 3 casas!', 3); await anda(de(r.ult), 3); } if (r.prim && !vence && l.length > 1) { F.diz(r.prim.nome + ' recua 2 casas.', 3); await anda(de(r.prim), -2); } return false; }
       if (k === 'B') {
         var outros = js.filter(function (z) { return z !== j; }), a = F.pede(j.p, F.ordem('Boxe! Escolhe o adversário', '', outros.map(function (z) { return { v: z.p.id, tx: z.p.nome, cor: z.p.cor }; })), 12, function () { return F.sorteia(outros).p.id; }); q.carta = { t: j.p.nome + ' escolhe o adversário no telemóvel.', cor: o[1], tit: 'BOXE', em: agora() }; var id = await a, b = outros.filter(function (z) { return z.p.id === id; })[0]; q.carta = null;
@@ -84,12 +92,13 @@
   function dado(c, x, y, s, v, a, e) { c.save(); c.translate(x, y); c.rotate(a); c.scale(e, e); F.placa(c, -s + 7, -s + 12, s * 2, s * 2, s * .4, 'rgba(0,0,0,.4)'); var g = c.createLinearGradient(-s, -s, s, s); g.addColorStop(0, '#fff'); g.addColorStop(1, '#ffc9de'); F.placa(c, -s, -s, s * 2, s * 2, s * .4, g, '#ff4f93', s * .1); var p = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] }[v]; p.forEach(function (z) { F.bola(c, z[0] * s * .52, z[1] * s * .52, s * .18, '#12060c'); }); c.restore(); }
   function pintaTab(c, t, est, T, js, q) {
     var i, p, r; F.fundo(c, est, t, .28);
-    F.traco(c, POS.map(function (z) { return [z.x, z.y + 12]; }), 62, 'rgba(18,6,12,.55)'); F.traco(c, POS.map(function (z) { return [z.x, z.y + 4]; }), 50, '#f3d9a4'); 
-    for (i = FIM; i >= 0; i--) { p = POS[i]; r = p.e; var o = TIPO[T[i]], w = 124 * r, h = 58 * r; F.placa(c, p.x - w / 2, p.y - h / 2 + 11 * r, w, h, 20 * r, '#12060c'); F.placa(c, p.x - w / 2, p.y - h / 2, w, h, 20 * r, o[1], '#fff', 4 * r); if (T[i] === 'I') F.txt(c, 'PARTIDA', p.x, p.y + 8 * r, 24 * r, '#12060c'); else if (T[i] === 'M') { F.txt(c, 'META', p.x, p.y + 11 * r, 32 * r, '#12060c'); } else icone(c, T[i], p.x, p.y, 21 * r, t); }
+    F.traco(c, POS.map(function (z) { return [z.x, z.y + 9]; }), 48, 'rgba(18,6,12,.55)'); F.traco(c, POS.map(function (z) { return [z.x, z.y + 3]; }), 38, '#f3d9a4');
+    T.forEach(function (k, i) { if (k !== 'A') return; var a = POS[i], b = POS[topo(i)], n; [-13, 13].forEach(function (d) { F.traco(c, [[a.x + d, a.y - 16], [b.x + d, b.y + 16]], 6, '#fff'); }); for (n = 1; n < 4; n++) F.traco(c, [[a.x + (b.x - a.x) * n / 4 - 13, a.y - 16 + (b.y - a.y + 32) * n / 4], [a.x + (b.x - a.x) * n / 4 + 13, a.y - 16 + (b.y - a.y + 32) * n / 4]], 5, '#fff'); });
+    for (i = FIM; i >= 0; i--) { p = POS[i]; r = p.e; var o = TIPO[T[i]], w = 116 * r, h = 45 * r; F.placa(c, p.x - w / 2, p.y - h / 2 + 8 * r, w, h, 16 * r, '#12060c'); F.placa(c, p.x - w / 2, p.y - h / 2, w, h, 16 * r, o[1], '#fff', 3.5 * r); if (T[i] === 'I') F.txt(c, 'PARTIDA', p.x, p.y + 8 * r, 24 * r, '#12060c'); else if (T[i] === 'M') { F.txt(c, 'META', p.x, p.y + 10 * r, 29 * r, '#12060c'); } else icone(c, T[i], p.x, p.y, 17 * r, t); }
     p = POS[FIM]; F.traco(c, [[p.x - 34, p.y - 14], [p.x - 34, p.y - 96]], 6, '#fff'); for (i = 0; i < 12; i++) { c.fillStyle = (i + Math.floor(i / 4)) % 2 ? '#fff' : '#12060c'; c.fillRect(p.x - 31 + (i % 4) * 14, p.y - 96 + Math.floor(i / 4) * 12 + Math.sin(t * 4 + i % 4) * 2, 14, 12); }
     js.slice().sort(function (a, b) { return a.y - b.y; }).forEach(function (j) {
-      var o = POS[j.c], jun = js.filter(function (z) { return z.c === j.c; }), k = jun.indexOf(j), n = jun.length, ax = o.x + (k - (n - 1) / 2) * Math.min(38, 110 / n) * o.e, ay = o.y - 2 + (k % 2) * 9; if (j.x == null) { j.x = ax; j.y = ay; } j.x += (ax - j.x) * .2; j.y += (ay - j.y) * .2; var g = j.pulo ? lim((t - j.pulo) / .32, 0, 1) : 1, s = (q.vez === j ? 31 : 24) * o.e;
-      F.gente(c, j.p, j.x, j.y - Math.sin(g * Math.PI) * 38, s, g < 1 ? 'salta' : q.vez === j ? 'cima' : 'parado', { t: t, i: j.i }); if (j.preso) for (i = -1; i < 2; i++) F.traco(c, [[j.x + i * 13, j.y - 92 * o.e], [j.x + i * 13, j.y]], 5, '#dfe4ea'); if (j.escudo) { c.strokeStyle = '#7dff9a'; c.lineWidth = 4; c.beginPath(); c.ellipse(j.x, j.y - s * 1.8, s * 1.2, s * 2.2, 0, 0, 7); c.stroke(); }
+      var o = POS[j.c], jun = js.filter(function (z) { return z.c === j.c; }), k = jun.indexOf(j), n = jun.length, ax = o.x + (k - (n - 1) / 2) * Math.min(32, 96 / n) * o.e, ay = o.y - 2 + (k % 2) * 9; if (j.x == null) { j.x = ax; j.y = ay; } j.x += (ax - j.x) * .2; j.y += (ay - j.y) * .2; var g = j.pulo ? lim((t - j.pulo) / .32, 0, 1) : 1, s = (q.vez === j ? 28 : 20) * o.e;
+      F.gente(c, j.p, j.x, j.y - Math.sin(g * Math.PI) * 38, s, g < 1 ? 'salta' : q.vez === j ? 'cima' : 'parado', { t: t, i: j.i }); if (j.preso) for (i = -1; i < 2; i++) F.traco(c, [[j.x + i * 13, j.y - 76 * o.e], [j.x + i * 13, j.y]], 5, '#dfe4ea'); if (j.escudo) { c.strokeStyle = '#7dff9a'; c.lineWidth = 4; c.beginPath(); c.ellipse(j.x, j.y - s * 1.8, s * 1.2, s * 2.2, 0, 0, 7); c.stroke(); }
       if (q.vez === j) { var yb = j.y - s * 3.9 - 22 + Math.sin(t * 6) * 5; c.fillStyle = '#FFD400'; c.beginPath(); c.moveTo(j.x - 15, yb); c.lineTo(j.x + 15, yb); c.lineTo(j.x, yb + 18); c.fill(); }
     });
     js.forEach(function (j, i) { var w = Math.min(196, 1230 / js.length), x = 14 + i * w, v = q.vez === j; F.placa(c, x, 12, w - 8, 60, 16, v ? '#FFD400' : 'rgba(18,6,12,.88)', j.p.cor); F.cara(c, j.p, x + 32, 42, 21); F.txt(c, j.p.nome, x + 60, 38, 20, v ? '#12060c' : '#fff', { al: 'left', max: w - 76 }); F.txt(c, 'casa ' + j.c + ' de ' + FIM, x + 60, 60, 16, v ? '#12060c' : '#e4cfd8', { al: 'left', max: w - 76 }); });
@@ -136,7 +145,7 @@
 
   /* ---------- esquiva bombas: todos ao mesmo tempo ---------- */
   async function bombas(l) {
-    var js = l.map(function (p, i) { return { p: p, x: W * (i + .5) / l.length, v: 2, dor: 0, dir: 0 }; }), bs = [], ini = 0, fim = false, prox = 0, cai = [], YC = 640, ch = [];
+    var js = l.map(function (p, i) { return { p: p, x: W * (i + .5) / l.length, v: 2, dor: 0, dir: 0 }; }), bs = [], ini = 0, fim = false, prox = 0, cai = [], YC = 616, ch = [];
     js.forEach(function (o) { F.comando(o.p, { k: 'lados', tit: 'Foge das bombas!', vidas: 2 }); });
     F.cena = { d: function (c, t, dt) {
       F.fundo(c, 'pedreira', t, .12); if (ini && !fim) passo(t, dt);

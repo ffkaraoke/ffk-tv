@@ -8,3 +8,5 @@ Bibliotecas usadas pelos FF JOGOS
 - Firebase JS SDK (Google): Apache 2.0
 - BlazeFace (Google): Apache 2.0. Copia convertida por vladmandic/human-models (MIT).
 - Imagens dos corpos: fornecidas pelo dono do projecto; ampliadas com Real-ESRGAN (BSD 3-Clause).
+
+fight-palavras.js: OpenWordnet-PT (CC BY-SA 3.0, https://github.com/own-pt/openWordnet-PT), Princeton WordNet 3.0 (WordNet License), datasets-br/prenomes (dados do IBGE), filippofilip95/car-logos-dataset e matthlavacka/car-list.
