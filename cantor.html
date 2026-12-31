@@ -2829,16 +2829,18 @@ function param(n){var m=new RegExp('[?&]'+n+'=([^&#]*)').exec(location.search);r
 function api(met,path,body){var o={method:met};if(body!==undefined){o.body=JSON.stringify(body)}
   var pp=path.split('?');return fetch(CFG.DB+'/'+pp[0]+'.json'+(pp[1]?'?'+pp[1]:''),o).then(function(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok&&window.__dbg){try{window.__dbg('FIREBASE '+met+' '+pp[0].replace(/[a-zA-Z0-9]{18,}/g,'…')+' → '+r.status+' '+String(t).slice(0,50))}catch(e){}}return{ok:r.ok,st:r.status,j:j}})},function(e){if(window.__dbg){try{window.__dbg('REDE '+met+' '+pp[0].replace(/[a-zA-Z0-9]{18,}/g,'…')+' falhou')}catch(x){}}throw e})}
 var _L=null,_Lt=0;
+var KFR=/karafun|\.kfn(\?|#|$)/i;
 function lerLista(){var n=Date.now();if(_L&&n-_Lt<60000)return Promise.resolve(_L);
   var pj=fetch(CFG.LISTA+'?t='+Math.floor(n/60000)).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
       pf=fetch(CFG.DB+'/tv/disponiveis.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null});
-  return Promise.all([pj,pf]).then(function(R){var j=R[0],fb=R[1],set={},ex={},i,m,u,b=(j&&typeof j.base==='string'&&/^https:\/\//.test(j.base))?j.base:'',k,e;
+  return Promise.all([pj,pf]).then(function(R){var j=R[0],fb=R[1],set={},ex={},kf={},i,m,u,b=(j&&typeof j.base==='string'&&/^https:\/\//.test(j.base))?j.base:'',k,e;
     if(j&&j.musicas&&j.musicas.length){for(i=0;i<j.musicas.length;i++){m=j.musicas[i];u='';
+      if(typeof m==='string'?KFR.test(m):(m&&(KFR.test(m.f||'')||KFR.test(m.u||'')))){kf[typeof m==='string'?m:m.k]=1;continue}
       if(typeof m==='string'){if(b)set[m]=b+m+'.mp4'}
       else if(m&&typeof m.k==='string'){if(typeof m.u==='string'&&/^https:\/\//.test(m.u))u=m.u;else if(b&&typeof m.f==='string')u=b+encodeURIComponent(m.f).replace(/%20/g,'+');
         if(u){set[m.k]=u;if(typeof m.t==='string')ex[m.k]={t:m.t,a:typeof m.a==='string'?m.a:''}}}}}
-    if(fb&&typeof fb==='object'&&b){for(k in fb){e=fb[k];if(e&&typeof e.f==='string'){set[k]=b+encodeURIComponent(e.f).replace(/%20/g,'+');if(typeof e.t==='string')ex[k]={t:e.t,a:typeof e.a==='string'?e.a:''}}}}
-    _L={base:b,set:set,ex:ex};_Lt=n;return _L}).catch(function(){return _L||{base:'',set:{},ex:{}}})}
+    if(fb&&typeof fb==='object'&&b){for(k in fb){e=fb[k];if(e&&typeof e.f==='string'){if(KFR.test(e.f)){kf[k]=1;continue}set[k]=b+encodeURIComponent(e.f).replace(/%20/g,'+');if(typeof e.t==='string')ex[k]={t:e.t,a:typeof e.a==='string'?e.a:''}}}}
+    _L={base:b,set:set,ex:ex,kf:kf};_Lt=n;return _L}).catch(function(){return _L||{base:'',set:{},ex:{},kf:{}}})}
 function limpaTel(t){t=String(t).replace(/[^\d]/g,'');if(t.length===12&&t.indexOf('244')===0)t=t.slice(3);return t}
 function desenhaQR(cv,texto){var q=qrcode(0,'M');q.addData(texto);q.make();var n=q.getModuleCount(),m=2,s=Math.max(2,Math.floor(300/(n+m*2))),w=s*(n+m*2),x,r,c;
   cv.width=cv.height=w;x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,w);x.fillStyle='#000';
@@ -2982,7 +2984,7 @@ if(C&&okId(C)){
     try{c=JSON.parse(sv(CK)||'null')}catch(e){c=null}
     if(c&&c.ts&&ag-c.ts<90*1000&&c.d&&!/[?&](limpa|_v)=/.test(location.search)){cat=monta(c.d);return Promise.resolve()}
     return Promise.all([api('GET','tv/catalogo'),lerLista()]).then(function(R){var r=R[0],L=R[1],out={},k,lite={};if(r.ok&&r.j)achata(r.j,'',out,0);
-      for(k in out)lite[k]={t:out[k].t,a:out[k].a||'',v:((typeof out[k].u==='string'&&out[k].u.length>8)||L.set[k])?1:0};
+      for(k in out){if((L.kf&&L.kf[k])||(typeof out[k].u==='string'&&KFR.test(out[k].u)))continue;lite[k]={t:out[k].t,a:out[k].a||'',v:((typeof out[k].u==='string'&&out[k].u.length>8)||L.set[k])?1:0}}
       for(k in L.ex)lite[k]={t:L.ex[k].t,a:L.ex[k].a,v:1};cat=monta(lite);
       try{sv(CK,JSON.stringify({ts:ag,d:lite}))}catch(e){}}).catch(function(){if(c&&c.d)cat=monta(c.d);else cat={}})}
   /* foto -> JPEG pequeno */
@@ -3262,7 +3264,7 @@ function seguePlayer(f){if(INTER.on)return;var ks=Object.keys(f).sort(),h=ks[0];
       if(GATE.pausa>agora){gateTxt();clearTimeout(GATE.pt);GATE.pt=setTimeout(function(){try{poll()}catch(e){}},GATE.pausa-agora+300);return}
       if(!GATE.on){if(ks.length>=GATE.min||GATE.forca){GATE.on=true;msg('');mcTitulo()}else{gateTxt();return}}}
     comeca(h,f[h])}}
-pv.onended=function(){if(INTER.on){interFim();return}var c=cur;if(c&&c.it&&!c.wait)mcFim(c.it.nome,fotos[c.pid]);avanca()};
+pv.onended=function(){if(INTER.on){interFim();return}var c=cur;if(c&&c.it&&!c.wait){if(Object.keys(window.__fila||{}).length>1){palco(false);try{mcFotoOff()}catch(e){}}else mcFim(c.it.nome,fotos[c.pid])}avanca()};
 /* ---------- MESTRE FF · apresentador do karaoke ---------- */
 var MC={fala:false,q:[],bag:{},ult:Date.now(),avisou:false,saudou:false,v:null,tok:0,t0:Date.now(),beatBoost:0,cantaAte:0};
 var MC_BR={
