@@ -1,0 +1,58 @@
+name: Criar instalador FF JOGOS (Windows)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'jogos/pc-windows/**'
+      - '.github/workflows/setup-jogos.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: jogos/pc-windows
+      - run: npm run dist
+        working-directory: jogos/pc-windows
+      - name: Instalar e abrir, como num computador a sério
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Start-Process -Wait 'jogos\pc-windows\saida\FF-JOGOS-Setup.exe' -ArgumentList '/S'
+          $w = New-Object -ComObject WScript.Shell
+          $d = [Environment]::GetFolderPath('Desktop')
+          foreach ($n in 'FF JOGOS', 'TV Directo') {
+            $f = Join-Path $d "$n.lnk"
+            if (!(Test-Path $f)) { throw "Falta o atalho $n" }
+            $l = $w.CreateShortcut($f)
+            if (!(Test-Path $l.TargetPath)) { throw "O atalho $n aponta para nada: $($l.TargetPath)" }
+            Write-Host "$n -> $($l.TargetPath) $($l.Arguments) | $($l.IconLocation)"
+          }
+          $exe = $w.CreateShortcut((Join-Path $d 'TV Directo.lnk')).TargetPath
+          foreach ($c in @(@('--directo', 'directo.html'), @('', 'index.html'))) {
+            $a = @('--remote-debugging-port=9333'); if ($c[0]) { $a += $c[0] }
+            $p = Start-Process $exe -ArgumentList $a -PassThru
+            $ok = $false
+            foreach ($i in 1..30) {
+              Start-Sleep 2
+              try { $t = (Invoke-RestMethod 'http://127.0.0.1:9333/json') | Where-Object { $_.type -eq 'page' -and $_.url -like "*$($c[1])*" -and $_.title } | Select-Object -First 1 } catch { $t = $null }
+              if ($t) { Write-Host "Abriu: $($t.title) $($t.url)"; $ok = $true; break }
+            }
+            taskkill /PID $p.Id /T /F | Out-Null
+            Start-Sleep 3
+            if (!$ok) { throw "Não abriu $($c[1])" }
+          }
+          $global:LASTEXITCODE = 0
+      - name: Publicar o instalador numa Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete jogos-pc --yes --cleanup-tag -R "${{ github.repository }}" || true
+          gh release create jogos-pc jogos/pc-windows/saida/FF-JOGOS-Setup.exe -R "${{ github.repository }}" --latest=false --title "FF JOGOS e TV Directo para PC (Windows)" --notes "Descarregue o FF-JOGOS-Setup.exe e instale."

@@ -84,7 +84,7 @@
   function espera(t) { $('jp').textContent = t; classe('lig', true); }
   /* outra janela do mesmo computador (projector): usa directamente o vídeo que já chegou à principal */
   function segundaJanela() {
-    espera('A entrevista vai aparecer aqui'); $('fs').style.display = 'block'; $('fs').onclick = function () { inteiro(); $('fs').style.display = 'none'; };
+    espera('A entrevista vai aparecer aqui'); setInterval(function () { $('fs').style.display = document.fullscreenElement || innerHeight >= screen.height - 2 ? 'none' : 'block'; }, 700); $('fs').onclick = function () { inteiro(); };
     setInterval(function () { var o = null; try { o = G.opener && !G.opener.closed && G.opener.__tv; } catch (e) { } if (!o) { if (E.ar) mostraEst({ ar: false, so: '', rod: '', j: {}, e: {} }); espera('A tela principal foi fechada'); return; } var nova = false; ['j', 'e'].forEach(function (k) { var s = o.V[k].srcObject; if (V[k].srcObject !== s) { V[k].srcObject = s; nova = true; } V[k].volume = o.V[k].volume; V[k].style.objectPosition = o.V[k].style.objectPosition; }); if (JSON.stringify(o.E) !== JSON.stringify(E)) mostraEst(JSON.parse(JSON.stringify(o.E))); if (nova) toca(); }, 200);
   }
   /* outra TV: apresenta-se à principal e recebe o vídeo directamente dos telemóveis */

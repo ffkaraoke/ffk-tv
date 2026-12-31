@@ -1,0 +1,56 @@
+{
+ "name": "ff-jogos",
+ "productName": "FF JOGOS",
+ "version": "1.0.0",
+ "description": "FF JOGOS e TV Directo",
+ "author": "FF Karaoke",
+ "private": true,
+ "main": "main.js",
+ "scripts": {
+  "start": "electron .",
+  "dist": "electron-builder --win --x64 --publish never"
+ },
+ "build": {
+  "appId": "ao.ffkaraoke.jogos",
+  "productName": "FF JOGOS",
+  "electronLanguages": [
+   "pt-PT",
+   "pt-BR",
+   "en-US"
+  ],
+  "files": [
+   "main.js",
+   "erro.html",
+   "recursos/icone.png"
+  ],
+  "extraResources": [
+   {
+    "from": "recursos/directo.ico",
+    "to": "directo.ico"
+   }
+  ],
+  "directories": {
+   "output": "saida"
+  },
+  "win": {
+   "target": "nsis",
+   "icon": "recursos/icone.ico"
+  },
+  "nsis": {
+   "oneClick": true,
+   "perMachine": false,
+   "artifactName": "FF-JOGOS-Setup.exe",
+   "shortcutName": "FF JOGOS",
+   "createDesktopShortcut": "always",
+   "include": "instalador.nsh",
+   "installerLanguages": [
+    "pt_PT"
+   ],
+   "language": "2070"
+  }
+ },
+ "devDependencies": {
+  "electron": "^45.8.3",
+  "electron-builder": "^26.18.0"
+ }
+}
