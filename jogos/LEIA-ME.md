@@ -102,3 +102,9 @@ Série «O Nelo e a Flor Dourada» (5 capítulos, Luanda): cenas em `escola.js`,
 
 ## Entrada do Pálankis nas estórias (v46)
 A entrada (`abre.mp3`) só passa no capítulo 1 de cada estória. Os outros capítulos começam no resumo, que mostra o número e o título do capítulo.
+
+## FF FIGHT (até 6 telemóveis)
+Plataforma à parte: `fight.html` na TV e `fight-telefone.html` em cada telemóvel. O primeiro a entrar é o ADM.
+- `fight-base.js`: ligação, sala, regras, pódio, robôs que completam a mesa, desenho comum. Cada jogo faz `Fight.jogos.push({k, t, sub, min, mesa, joga})`.
+- `fight-tabuleiro.js` (dado, boxe, esquiva bombas, perguntas, castigos), `fight-bidom.js`, `fight-stop.js`, `fight-garrafinha.js`.
+- `fight-dados.js`: perguntas (a primeira resposta é a certa), castigos, sortes e as listas de palavras do STOP. Palavra fora das listas vai a votos.
