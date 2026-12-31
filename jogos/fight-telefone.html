@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt"><head><meta charset="utf-8">
 <script>/* página guardada pelo aparelho e já ultrapassada: abre logo a versão nova */
-(function(){var V='53';try{fetch('versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(n){n=n.trim();if(!/^\d+$/.test(n)||+n<=+V||location.search.indexOf('nv='+n)>=0)return;var q=location.search.replace(/[?&]nv=\d+/,'');location.replace(location.pathname+(q?q.replace(/^&/,'?')+'&':'?')+'nv='+n+location.hash)}).catch(function(){})}catch(e){}})();</script>
+(function(){var V='54';try{fetch('versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(n){n=n.trim();if(!/^\d+$/.test(n)||+n<=+V||location.search.indexOf('nv='+n)>=0)return;var q=location.search.replace(/[?&]nv=\d+/,'');location.replace(location.pathname+(q?q.replace(/^&/,'?')+'&':'?')+'nv='+n+location.hash)}).catch(function(){})}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#12060c">
-<title>FF FIGHT · Telemóvel</title><link rel="icon" type="image/png" href="marca/fight-192.png?v=53"><link rel="apple-touch-icon" href="marca/fight-180.png?v=53"><link rel="manifest" href="marca/fight.webmanifest?v=53"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="FF FIGHT">
+<title>FF FIGHT · Telemóvel</title><link rel="icon" type="image/png" href="marca/fight-192.png?v=54"><link rel="apple-touch-icon" href="marca/fight-180.png?v=54"><link rel="manifest" href="marca/fight.webmanifest?v=54"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="FF FIGHT">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:#12060c;color:#fff;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;font-size:17px;line-height:1.35}
@@ -65,8 +65,8 @@ h1{font-size:23px}p{font-size:16px;margin-bottom:8px}.bar{margin-bottom:8px}#avi
 <div class="dois"><button id="iT">Tirar a selfie</button><button id="iL">Virar a câmara</button></div><input id="iF" type="file" accept="image/*" style="display:none"></div><div class="pb">
 <label class="rot" for="iN">O teu nome</label><input id="iN" maxlength="12" autocomplete="off" placeholder="Nome">
 <div class="rot">A tua personagem</div><div class="pers" id="iP"></div><div class="er" id="er" role="status"></div><button class="go" id="iE">Entrar no jogo</button></div></div></template>
-<script src="lib/peerjs.min.js"></script><script src="lib/firebase-db.min.js"></script><script src="relevo.js?v=53"></script>
-<script>window.Cen={poli(){}}</script><script src="fatos.js?v=53"></script>
+<script src="lib/peerjs.min.js"></script><script src="lib/firebase-db.min.js"></script><script src="relevo.js?v=54"></script>
+<script>window.Cen={poli(){}}</script><script src="fatos.js?v=54"></script>
 <script>
 (function(){'use strict';
 const $=i=>document.getElementById(i),P=new URLSearchParams(location.search),M=$('m');
@@ -120,7 +120,7 @@ function instalar(){if(naApp())return;const a=el('a','ins','Instalar a aplicaç�
 function pedeCod(e){novo();M.append(el('h1','','Ligar à TV'),el('p','','Na TV, abre os Jogos FF FIGHT. Aparece um código QR.'));const q=el('button','go','Ler o código QR da TV'),i=el('input');q.onclick=lerQR;i.id='iCod';i.maxLength=6;i.autocomplete='off';i.placeholder='······';i.setAttribute('aria-label','Código da TV');i.value=cod;const b=el('button','','Continuar'),r=el('div','er',e||'');b.style.width='100%';b.onclick=()=>{const v=i.value.toUpperCase().replace(/[^A-Z2-9]/g,'');if(v.length!==6){r.textContent='O código tem 6 letras ou números.';return}usaCod(v)};i.onkeydown=k=>{if(k.key==='Enter')b.click()};M.append(q,r,el('div','ou','ou escreve o código de 6 letras'),i,b);instalar()}
 function usaCod(v){cod=v;ligar();formPerfil()}
 /* leitor do código QR, para não ser preciso sair da aplicação */
-let jsqrP=null;function comJsqr(){if(!jsqrP)jsqrP=new Promise((ok,mau)=>{const s=document.createElement('script');s.src='lib/jsqr.js?v=53';s.onload=ok;s.onerror=()=>{jsqrP=null;mau()};document.head.appendChild(s)});return jsqrP}
+let jsqrP=null;function comJsqr(){if(!jsqrP)jsqrP=new Promise((ok,mau)=>{const s=document.createElement('script');s.src='lib/jsqr.js?v=54';s.onload=ok;s.onerror=()=>{jsqrP=null;mau()};document.head.appendChild(s)});return jsqrP}
 async function lerQR(){novo();let st=null,iv=0,fim=false;limpa=()=>{fim=true;clearInterval(iv);if(st)st.getTracks().forEach(t=>t.stop())};
   const d=el('div','ler'),v=el('video'),x=el('button','','Voltar');v.muted=true;v.setAttribute('playsinline','');d.append(v,el('i'));x.style.width='100%';x.onclick=()=>pedeCod('');M.append(el('h1','','Aponta ao código QR da TV'),d,x);
   try{const [,f]=await Promise.all([comJsqr(),navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}},audio:false})]);if(fim){f.getTracks().forEach(t=>t.stop());return}st=f;v.srcObject=f;await v.play()}catch(e){if(!fim)pedeCod(e&&e.name==='NotAllowedError'?'A câmara está bloqueada. Autoriza-a nas definições, ou escreve o código.':'Não consegui abrir a câmara. Escreve o código.');return}
@@ -133,7 +133,7 @@ function larga(){vezS++;if(sf)sf.getTracks().forEach(t=>t.stop());sf=null}
 function mostraFoto(){const c=$('iC');if(!c)return;if(!foto){c.style.display='none';return}const m=new Image();m.onload=()=>{c.getContext('2d').drawImage(m,0,0,200,200);c.style.display='block'};m.src=foto;$('iT').textContent='Tirar outra'}
 async function selfie(){larga();const eu=vezS;foto='';$('iC').style.display='none';$('iT').textContent='Tirar a selfie';
   try{const f=await navigator.mediaDevices.getUserMedia({video:{facingMode:lado,width:{ideal:720},height:{ideal:720}},audio:false});if(eu!==vezS||!$('iV')){f.getTracks().forEach(t=>t.stop());return}sf=f;$('iV').style.transform=$('iC').style.transform=lado==='user'?'':'none';$('iV').srcObject=f;await $('iV').play()}catch(e){if(eu===vezS&&!sf&&$('iT'))$('iT').textContent='Escolher ou tirar foto'}}
-function comRosto(){if(!rostoP)rostoP=new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='rosto.js?v=53';s.onerror=()=>{rostoP=null;mau()};addEventListener('ffrosto',()=>FFRosto.preparar().then(ok,mau),{once:true});document.head.appendChild(s)});return rostoP}
+function comRosto(){if(!rostoP)rostoP=new Promise((ok,mau)=>{const s=document.createElement('script');s.type='module';s.src='rosto.js?v=54';s.onerror=()=>{rostoP=null;mau()};addEventListener('ffrosto',()=>FFRosto.preparar().then(ok,mau),{once:true});document.head.appendChild(s)});return rostoP}
 async function guarda(src,w,h){const c=$('iC'),x=c.getContext('2d'),l=Math.min(w,h),k=Math.min(1,900/Math.max(w,h)),f=el('canvas');f.width=Math.round(w*k);f.height=Math.round(h*k);f.getContext('2d').drawImage(src,0,0,f.width,f.height);
   x.drawImage(src,(w-l)/2,(h-l)/2,l,l,0,0,200,200);c.style.display='block';const T=$('iT'),E=$('iE');T.disabled=E.disabled=true;T.textContent='A procurar a cara…';let r=null,sem=false;
   try{await Promise.race([comRosto(),new Promise((_,m)=>setTimeout(m,25000))]);r=await FFRosto.recortar(f);sem=!r}catch(e){}
