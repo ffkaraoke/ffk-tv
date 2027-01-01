@@ -2967,7 +2967,7 @@ if(C&&okId(C)){
     var ids=['gPf','fPf'],hs=['gLh','fLh'],bs=['gLm','fLm'],i;for(i=0;i<2;i++){$(ids[i]).textContent=t;$(hs[i]).textContent=h;$(bs[i]).disabled=!(ok&&n<4)}}
   function carregaPerfil(){var q=P[AT];try{$('gFi').value=''}catch(e){}$('gN').value=q.nome||'';foto=q.foto||'';$('gF').src=foto||BL;atualizaPf()}
   function limpar(){if(!(pend(AT)>0)||nPerfis()>=4)return;if(!confirm('Limpar dados? O seu pedido continua na lista (fica em espera) e o próximo cantor preenche o seu nome e a sua foto.'))return;
-    AT='p'+rid(6);P[AT]={nome:'',foto:''};gravaP();carregaPerfil();$('gM').value='';$('gRs').innerHTML='';$('gEr').textContent='';show('vSg')}
+    AT='p'+rid(6);P[AT]={nome:'',foto:''};gravaP();carregaPerfil();$('gM').value='';$('gRs').innerHTML='';$('gEr').textContent='';abreSg()}
   $('gLm').onclick=limpar;$('fLm').onclick=limpar;
   function sair(){var tem=meus.length||minhas.length;if(!confirm(tem?'Sair? Os seus pedidos na lista são anulados e os dados deste telemóvel para esta TV (nome e foto) são apagados.':'Sair? Os seus dados (nome e foto) para esta TV são apagados deste telemóvel.'))return;
     var ps=[],i;for(i=0;i<meus.length;i++){ps.push(api('DELETE','tv/fila/'+C+'/'+meus[i].pid));ps.push(api('DELETE','tv/fotos/'+C+'/'+meus[i].pid))}
@@ -3033,7 +3033,11 @@ if(C&&okId(C)){
   function semLista(){if(catOk)return false;for(var k in cat)if(cat[k].v)return false;return true}
   function avisaLista(){$('gRs').innerHTML='<p class="s" style="margin-top:3vw">A lista de músicas não chegou ao telefone. Veja a internet e tente de novo.</p><button class="go" id="gTn">↻ Tentar de novo</button>';
     $('gTn').onclick=function(){if($('gM').value.trim().length>1)pesquisar();else mostraNuvem(30)}}
-  function mostraNuvem(n,refresca){var go=function(){if(semLista()){avisaLista();return}var ks=Object.keys(cat).filter(function(k){return cat[k].v}).sort(function(a,b){return cat[a].t.toLowerCase()<cat[b].t.toLowerCase()?-1:1}),h='<p class="s" style="margin-top:3vw"><b>'+ks.length+'</b> '+(ks.length===1?'música já está':'músicas já estão')+' na nuvem. Escolha e cante.</p>',i;
+  /* a lista por ordem alfabetica aparece logo, sem pesquisar; volta quando se apaga o texto da pesquisa */
+  function abreSg(){show('vSg');mostraNuvem(30)}
+  $('gM').addEventListener('input',function(){if(!this.value.trim())mostraNuvem(30)});
+  var pdL=0;
+  function mostraNuvem(n,refresca){var vz=++pdL,go=function(){if(vz!==pdL)return;if(semLista()){avisaLista();return}var ks=Object.keys(cat).filter(function(k){return cat[k].v}).sort(function(a,b){var x=cat[a].nm,y=cat[b].nm,p=/^[a-z]/.test(x)?0:1,q=/^[a-z]/.test(y)?0:1;return p-q||(x<y?-1:x>y?1:0)}),h='<p class="s" style="margin-top:3vw"><b>'+ks.length+'</b> '+(ks.length===1?'música já está':'músicas já estão')+' na nuvem. Escolha e cante.</p>',i;
       for(i=0;i<Math.min(n,ks.length);i++)h+='<div class="rs"><div><b>'+esc(cat[ks[i]].t)+'</b><span>'+esc(cat[ks[i]].a||'')+'</span></div><button data-k="'+esc(ks[i])+'">Cantar</button></div>';
       if(!ks.length)h+='<p class="s">Ainda não há músicas na nuvem. Use a pesquisa e carregue em «Pedir ao Grupo FF».</p>';
       if(ks.length>n)h+='<button class="sec" id="gMais">Ver mais ('+(ks.length-n)+')</button>';
@@ -3041,14 +3045,14 @@ if(C&&okId(C)){
       var pvs=$('gRs').querySelectorAll('button[data-pv]'),q;for(q=0;q<pvs.length;q++)pvs[q].onclick=function(){ouve(this.getAttribute('data-pv'),this)};
       var bs=$('gRs').querySelectorAll('button[data-k]'),j;for(j=0;j<bs.length;j++)bs[j].onclick=function(){parar();canta(this.getAttribute('data-k'))};
       if($('gMais'))$('gMais').onclick=function(){mostraNuvem(n+30)};$('gAct').onclick=function(){parar();_Lt=0;mostraNuvem(30,true)}};
-    $('gEr').textContent='';if(cat&&catOk&&!refresca)go();else{$('gEr').textContent='A carregar a lista…';carregaCat(refresca).then(function(){$('gEr').textContent='';go()})}}
-  function pesquisar(){$('gEr').textContent='';var n=nomeOk();if(!n)return;if(!fotoOk())return;var t=$('gM').value.trim();if(t.length<2){$('gEr').textContent='Escreva a música que quer cantar.';return}
+    $('gEr').textContent='';if(cat&&catOk&&!refresca)go();else{$('gEr').textContent='A carregar a lista…';carregaCat(refresca).then(function(){if(vz!==pdL)return;$('gEr').textContent='';go()})}}
+  function pesquisar(){pdL++;$('gEr').textContent='';var n=nomeOk();if(!n)return;if(!fotoOk())return;var t=$('gM').value.trim();if(t.length<2){$('gEr').textContent='Escreva a música que quer cantar.';return}
     P[AT].nome=n;gravaP();$('gGo').disabled=true;$('gEr').textContent='A procurar…';
     (cat&&catOk?Promise.resolve():carregaCat()).then(function(){$('gGo').disabled=false;$('gEr').textContent='';if(semLista()){avisaLista();return}mostraRes(procura(t),t)})}
   $('gGo').onclick=pesquisar;
-  $('gLv').onclick=function(){var n=$('gN').value.trim();if(n.length<2){$('gEr').textContent='Escreva o seu nome.';return}mostraNuvem(30)};
+  $('gLv').onclick=function(){mostraNuvem(30)};
   function pidJusto(){var G=4*60*1000,mx=0,i,t;for(i=0;i<meus.length;i++){t=parseInt(String(meus[i].pid).slice(0,9),36);if(t>mx)mx=t}var s=Math.max(Date.now(),mx?mx+G:0).toString(36);while(s.length<9)s='0'+s;return s+rid(12)}
-  function canta(k){var it=cat&&cat[k];if(!it||!it.v)return;var id=pidJusto(),n=$('gN').value.trim();
+  function canta(k){var it=cat&&cat[k];if(!it||!it.v)return;var n=nomeOk();if(!n){try{$('gN').scrollIntoView({block:'center'});$('gN').focus()}catch(e){}return}P[AT].nome=n;gravaP();var id=pidJusto();
     Promise.all([foto?api('PUT','tv/fotos/'+C+'/'+id,foto):Promise.resolve({ok:true}),api('PUT','tv/fila/'+C+'/'+id,{nome:n,t:it.t,a:it.a||'',k:k,ts:Date.now()})]).then(function(r){
       if(r[0].ok&&r[1].ok){meus.push({pid:id,t:it.t,k:k,a:it.a||'',rep:0,ts:Date.now(),perfil:AT});gravaMeus();atualizaPf();show('vFila');atualizaFila()}
       else{$('gEr').textContent='Não foi possível pôr na lista ('+(r[1].st||r[0].st)+'). Tente outra vez.'}}).catch(function(){$('gEr').textContent='Sem ligação à internet.'})}
@@ -3094,7 +3098,7 @@ if(C&&okId(C)){
     if(a==='go'){btn.disabled=true;api('PUT','tv/fila/'+C+'/'+pidv+'/go',Date.now()).then(function(){atualizaFila()});return}
     if(a==='x'){if(!confirm('Anular esta música? Não pode voltar atrás.'))return;cancelados[pidv]=1;btn.disabled=true;
       Promise.all([api('DELETE','tv/fila/'+C+'/'+pidv),api('DELETE','tv/fotos/'+C+'/'+pidv)]).then(function(){meus=meus.filter(function(m){return m.pid!==pidv});gravaMeus();atualizaFila()})}}
-  $('fNovo').onclick=function(){$('gM').value='';$('gRs').innerHTML='';show('vSg')};
+  $('fNovo').onclick=function(){$('gM').value='';$('gRs').innerHTML='';abreSg()};
   setInterval(atualizaFila,4000);
   function parar(){var a=pa;pa=null;clearInterval(paT);try{if(a){a.onloadedmetadata=null;a.onerror=null;a.oncanplay=null;a.pause();a.removeAttribute('src');a.load()}}catch(e){}try{var o=document.querySelectorAll('.rs .pv'),z;for(z=0;z<o.length;z++)o[z].textContent='🔊 10 s'}catch(e){}}
   document.addEventListener('visibilitychange',function(){if(document.hidden)parar()});window.addEventListener('pagehide',parar);
@@ -3105,7 +3109,7 @@ if(C&&okId(C)){
       a.onloadedmetadata=function(){if(pa!==a)return;try{a.currentTime=Math.max(0,(a.duration||60)/2-5)}catch(e){}var p=a.play();if(p&&p.catch)p.catch(function(){btn.textContent='🔊 10 s';pa=null});
         btn.textContent='⏹ '+rest;clearInterval(paT);paT=setInterval(function(){rest--;if(rest<=0){parar();btn.textContent='🔊 10 s'}else btn.textContent='⏹ '+rest},1000)};
       a.onerror=function(){if(pa===a)parar();btn.textContent='🔊 10 s'}}).catch(function(){carr=0;btn.textContent='🔊 10 s'})}
-  $('kB').onclick=function(){$('gM').value='';$('gRs').innerHTML='';show('vSg')};
+  $('kB').onclick=function(){$('gM').value='';$('gRs').innerHTML='';abreSg()};
   function regBox(){var r=$('fReg');if(!r)return;if(window.__gOn){r.style.display='none';return}var n=window.__gN|0,fa=Math.max(0,4-n),d='',q;for(q=0;q<4;q++)d+=(q<n?'●':'○');r.style.display='block';r.innerHTML='ℹ️ <b>O karaoke só começa com 4 músicas pedidas</b><span class="dt">'+d+'</span>já há '+n+' de 4'+(fa?' · faltam '+fa:'')}
   setInterval(function(){try{regBox()}catch(e){}},1500);
   function ffLinhas(){var h='',i,m,pf;for(i=0;i<minhas.length;i++){m=minhas[i];if(!m.pronto)continue;pf=P[m.perfil]||{nome:m.nome||'',foto:''};
@@ -3116,7 +3120,7 @@ if(C&&okId(C)){
   function avisos(){var i;for(i=0;i<minhas.length;i++)(function(m){if(m.pronto)return;api('GET','tv/pedidos/'+m.id).then(function(g){
       if(g.ok&&g.j&&g.j.estado==='pronto'){m.pronto=1;sv(KT('ffktv_ped'),JSON.stringify(minhas));try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}avisoPronto(m.t);atualizaFila()}}).catch(function(){})})(minhas[i])}
   carregaPerfil();
-  carrega().then(function(ok){if(ok){if(meus.length||minhas.length){show('vFila');atualizaFila()}else show('vSg');carregaCat();avisos();setInterval(avisos,8000)}});
+  carrega().then(function(ok){if(ok){if(meus.length||minhas.length){show('vFila');atualizaFila();carregaCat()}else abreSg();avisos();setInterval(avisos,8000)}});
   return}
 
 /* ============ TV ============ */
