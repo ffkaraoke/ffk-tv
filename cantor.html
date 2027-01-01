@@ -3216,7 +3216,7 @@ function tentaPlay(){try{pv.muted=false}catch(e){}var p=pv.play();if(p&&p.catch)
 function comeca(pid,it){try{if(window.__dbg)window.__dbg('COMECA «'+String(it.t).slice(0,30)+'» k='+it.k)}catch(e){}if(!FB.pvBg){try{pv.pause()}catch(e){}}try{mcMatch(it.nome,fotos[pid]);[1200,3500,8000].forEach(function(d){setTimeout(function(){try{if(cur&&cur.pid===pid&&fotos[pid]&&!MC.look)mcMatch(it.nome,fotos[pid])}catch(e){}},d)})}catch(e){}cur={pid:pid,it:it};clearTimeout(skipT);esperaGesto=false;msg('');pOver('🎤 '+it.nome+' — '+it.t,it.a||'');palco(!!it.go);
   api('GET','tv/catalogo/'+it.k).then(function(g){var u=g.ok&&g.j&&g.j.u;if(videoOk(u))return u;
     return lerLista().then(function(l){return l.set[it.k]||''})}).then(function(u){return corsProbe(u).then(function(){return u})}).then(function(u){if(!cur||cur.pid!==pid)return;
-    if(videoOk(u)){cur.u=u;cur.wait=true;if(it.go)inicia();else{try{var su=pfUrl(u);if(!FB.pvBg&&pv.getAttribute('src')!==su){pv.muted=false;pv.src=su;pv.load()}}catch(e){}mcChama(it.nome,it.t);espera()}}
+    if(videoOk(u)){cur.u=u;cur.wait=true;if(it.go)inicia(true);else{try{var su=pfUrl(u);if(!FB.pvBg&&pv.getAttribute('src')!==su){pv.muted=false;pv.src=su;pv.load()}}catch(e){}mcChama(it.nome,it.t);espera()}}
     else{pv.removeAttribute('src');msg('Ainda não temos o vídeo desta música. A passar à seguinte…');palco(false);mcTitulo('😕 '+it.t,'Ainda não temos o vídeo desta música. A passar à seguinte…');{var _sv=ffClip('semvideo');if(_sv)ffDiz(_sv,true);else mcDiz(mcT('semvideo'),true)}{var _c=cur,_lim=Date.now()+20000;skipT=setTimeout(function w(){if(cur===_c&&MC.fala&&Date.now()<_lim){skipT=setTimeout(w,400);return}avanca()},10000)}}}).catch(function(){msg('Sem ligação. A tentar outra vez…');skipT=setTimeout(function(){if(cur&&cur.pid===pid)comeca(pid,it)},6000)})}
 /* ---- FF motiva o cantor quando a letra desaparece (precisa de CORS no Backblaze) ---- */
 window.__cors=undefined;
@@ -3237,7 +3237,12 @@ setInterval(function(){try{
  if(n<ref*.3&&ref>25)LY.low++;else if(n>ref*.5)LY.low=0;
  if(!LY.on){if(LY.low>=10&&now-LY.last>25000&&(!du||du-t>12)){LY.on=true;LY.t0=now;ffa.motiva(true)}}
  else if(now-LY.t0>5200||n>ref*.5)lyOff()}catch(e){if(String(e).indexOf('ecurity')>=0)window.__cors=false}},250);
-function inicia(){if(!cur||!cur.wait)return;var c=cur;c.wait=false;clearTimeout(skipT);
+/* o FF abre a cortina, sai do palco e só volta quando a música acabar; escondido, o vídeo dele fica em pausa */
+function ffFora(){return !!(cur&&cur.it&&typeof cur.wait==='boolean')}
+setInterval(function(){try{var v=$('ffV'),r=$('ffA');if(v&&r&&r.style.display==='none'&&!v.paused)v.pause()}catch(e){}},500);
+function inicia(auto){if(!cur||!cur.wait)return;var c=cur;c.wait=false;clearTimeout(skipT);
+ /* carregou em Começar: a música abre logo, sem anúncio */
+ if(!auto){inicia2(c);return}
  /* o FF anuncia o cantor e acaba de falar antes de a música entrar */
  try{if(!MC.fala&&!MC.q.length)mcDiz(mcT('anuncio',c.it.nome,c.it.t),true)}catch(e){}
  var t0=Date.now();(function w(){if(cur!==c)return;if((MC.fala||MC.q.length)&&Date.now()-t0<22000){setTimeout(w,300);return}setTimeout(function(){if(cur===c)inicia2(c)},600)})()}
@@ -3453,7 +3458,7 @@ function fxStep(dt){if(!FX)return;FX.clearRect(0,0,960,540);if(!parts.length){fx
 /* ---------- laço principal ---------- */
 var GU=0;
 function guiaId(){try{return $('vSai').className.indexOf('on')>=0?1:$('vForm').className.indexOf('on')>=0?2:0}catch(e){return 0}}
-function visivel(){try{if(guiaId())return true;if(MOT.on&&!INTER.on&&cur&&!cur.wait)return true;return !!R&&$('vMain').className.indexOf('on')>=0&&$('stIdle').style.display!=='none'&&!FV.on&&!INTER.on}catch(e){return false}}
+function visivel(){try{if(guiaId())return true;if(ffFora())return false;if(MOT.on&&!INTER.on&&cur&&!cur.wait)return true;return !!R&&$('vMain').className.indexOf('on')>=0&&$('stIdle').style.display!=='none'&&!FV.on&&!INTER.on}catch(e){return false}}
 var VP=[0,1,2,1,3,1,4,2,0,3,1,2];
 function frame(){var now=Date.now(),vis=visivel(),g=guiaId();
  if(g!==GU){GU=g;if(root)root.className=g?'guia':'';if(g){build();root.className='guia';S.seq=null;S.n='aponta';S.t0=now;bolha(g===1?'Quer entrar com outro utilizador? Carregue aqui em "Registar outro utilizador"!':'Aponte a câmara do telemóvel para o código QR e registe-se por lá!')}else{bolha('');S.n='idle';idleNext()}}
