@@ -115,7 +115,8 @@ Plataforma à parte: `fight.html` na TV e `fight-telefone.html` em cada telemóv
 
 ## TV Directo
 `directo.html` na TV, `directo-telefone.html` no telemóvel (aplicação em `android-directo/`, APK em Releases `directo-apk`, instalação em `directo-app.html`).
-- Dois telemóveis (jornalista e entrevistado: tela dividida, manda o jornalista) ou um só a filmar os dois. Vídeo por WebRTC, já com os efeitos feitos no telemóvel; nada é gravado.
+- Dois telemóveis (jornalista e entrevistado, ou dois jornalistas, em que o segundo ocupa o lugar da direita: tela dividida, manda o jornalista) ou um só a filmar os dois. Vídeo por WebRTC, já com os efeitos feitos no telemóvel. `directo-grava.js`: botão Gravar. No telemóvel grava a imagem dele; no computador (`directo-tv.js`, `gravar()`) grava a emissão inteira. Fica tudo no aparelho, até 30 minutos por vídeo; a aplicação Android guarda pela ponte `AppFF.guarda*` (versão 1.1).
+- O código do programa fica guardado no computador (`localStorage ffprograma`), por isso o link `directo-telefone.html?c=CODIGO` é sempre o mesmo e serve para entrar em directo da rua; o telemóvel lembra-se do último programa. «Mudar o link» cria outro código.
 - `directo-efeitos.js`: caras, caricaturas (WebGL), máscaras e roupas (`corpos/`). `directo-voz.js`: vozes. `directo-temas.js`: notícias inventadas, com perguntas e ideias.
 - `directo-tv.js`: lugares j/e, legendas, som só de quem fala, e segunda tela para o público (outra janela do mesmo computador, `?janela=1`, ou outra TV, `?tela=CODIGO`).
 

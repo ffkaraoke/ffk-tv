@@ -15,7 +15,8 @@ async function abrirCamara(lado, deviceId) {
   // pede a imagem inteira da lente, sem o navegador a cortar para caber noutro formato
   const alto = innerHeight > innerWidth, v = { width: { ideal: alto ? 540 : 960 }, height: { ideal: alto ? 960 : 540 }, frameRate: { ideal: 30 }, resizeMode: { ideal: 'none' } };
   if (deviceId) v.deviceId = { exact: deviceId }; else v.facingMode = { ideal: lado || 'environment' };
-  const st = await navigator.mediaDevices.getUserMedia({ video: v, audio: false });
+  let st; for (let i = 0; ; i++) try { st = await navigator.mediaDevices.getUserMedia({ video: v, audio: false }); break; } catch (e) { // a câmara antiga pode demorar a ser largada
+    if (i > 2 || !/NotReadable|Abort|TrackStart/.test(e.name)) throw e; await new Promise(r => setTimeout(r, 350 + i * 350)); }
   try { // afasta o zoom ao máximo, para caber mais gente
     const f = st.getVideoTracks()[0], z = f.getCapabilities && f.getCapabilities().zoom, s = f.getSettings();
     if (z && s.zoom > z.min) await f.applyConstraints({ advanced: [{ zoom: z.min }] });

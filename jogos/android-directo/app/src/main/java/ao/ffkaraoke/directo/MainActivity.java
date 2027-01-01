@@ -2,14 +2,19 @@ package ao.ffkaraoke.directo;
 
 import android.Manifest;
 import android.app.Activity;
+import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Color;
+import android.media.MediaScannerConnection;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.util.Base64;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
@@ -23,6 +28,9 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,7 +38,7 @@ import java.util.List;
 public class MainActivity extends Activity {
     private static final String HOST = "ffkaraoke.github.io";
     private static final String CASA = "https://" + HOST + "/ffk-tv/jogos/directo-telefone.html";
-    private static final int PEDIDO_CAMARA = 1, PEDIDO_FOTO = 2;
+    private static final int PEDIDO_CAMARA = 1, PEDIDO_FOTO = 2, PEDIDO_GUARDAR = 3;
     private WebView wv;
     private PermissionRequest pedido;
     private ValueCallback<Uri[]> foto;
@@ -117,6 +125,79 @@ public class MainActivity extends Activity {
         public void virar(String lado) {
             final int o = "landscape".equals(lado) ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT;
             runOnUiThread(() -> setRequestedOrientation(o));
+        }
+
+        /* guardar o vídeo gravado na Galeria, às partes (base64). Devolvem "" se correu bem */
+        private OutputStream sai;
+        private Uri destino;
+        private File fich;
+        private volatile Uri ultimo;
+
+        @JavascriptInterface
+        public synchronized String guardaAbre(String nome, String tipo) {
+            guardaCancela();
+            String n = nome.replaceAll("[^A-Za-z0-9._-]", "_"), t = "video/webm".equals(tipo) ? "video/webm" : "video/mp4";
+            try {
+                if (Build.VERSION.SDK_INT >= 29) {
+                    ContentValues v = new ContentValues();
+                    v.put(MediaStore.MediaColumns.DISPLAY_NAME, n);
+                    v.put(MediaStore.MediaColumns.MIME_TYPE, t);
+                    v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/TV Directo");
+                    v.put(MediaStore.MediaColumns.IS_PENDING, 1);
+                    destino = getContentResolver().insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, v);
+                    sai = destino == null ? null : getContentResolver().openOutputStream(destino);
+                } else {
+                    if (checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                        runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, PEDIDO_GUARDAR));
+                        return "licenca";
+                    }
+                    File p = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "TV Directo");
+                    p.mkdirs();
+                    fich = new File(p, n);
+                    sai = new FileOutputStream(fich);
+                }
+            } catch (Exception e) { sai = null; }
+            if (sai != null) return "";
+            guardaCancela();
+            return "Não consegui guardar neste telemóvel.";
+        }
+        @JavascriptInterface
+        public synchronized boolean guardaParte(String b64) {
+            try { sai.write(Base64.decode(b64, Base64.DEFAULT)); return true; } catch (Exception e) { return false; }
+        }
+        @JavascriptInterface
+        public synchronized String guardaFecha() {
+            try {
+                sai.close();
+                sai = null;
+                if (destino != null) {
+                    ContentValues v = new ContentValues();
+                    v.put(MediaStore.MediaColumns.IS_PENDING, 0);
+                    getContentResolver().update(destino, v, null, null);
+                    ultimo = destino;
+                } else MediaScannerConnection.scanFile(MainActivity.this, new String[]{fich.getPath()}, null, (c, u) -> ultimo = u);
+                destino = null;
+                fich = null;
+                return "";
+            } catch (Exception e) { guardaCancela(); return "Não consegui guardar. Vê se há espaço no telemóvel."; }
+        }
+        @JavascriptInterface
+        public synchronized void guardaCancela() {
+            try { if (sai != null) sai.close(); } catch (Exception e) { }
+            try { if (destino != null) getContentResolver().delete(destino, null, null); } catch (Exception e) { }
+            if (fich != null) fich.delete();
+            sai = null;
+            destino = null;
+            fich = null;
+        }
+        @JavascriptInterface
+        public void partilha() {
+            final Uri u = ultimo;
+            if (u == null) return;
+            runOnUiThread(() -> {
+                Intent i = new Intent(Intent.ACTION_SEND).setType("video/*").putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                try { startActivity(Intent.createChooser(i, "Partilhar o vídeo")); } catch (Exception e) { }
+            });
         }
     }
 
