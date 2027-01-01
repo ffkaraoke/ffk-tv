@@ -28,7 +28,7 @@
   }
   /* a câmara da última vez; na primeira, a da frente para um e a de trás para filmar os dois */
   function ladoDe() { try { const x = localStorage.getItem('ffcam-' + papel); if (x === 'user' || x === 'environment') return x; } catch (e) { } return papel === 'a' ? 'environment' : 'user'; }
-  let jq = null; function comJsqr() { if (!jq) jq = new Promise((ok, mau) => { const s = document.createElement('script'); s.src = 'lib/jsqr.js?v=62'; s.onload = ok; s.onerror = () => { jq = null; mau(); }; document.head.appendChild(s); }); return jq; }
+  let jq = null; function comJsqr() { if (!jq) jq = new Promise((ok, mau) => { const s = document.createElement('script'); s.src = 'lib/jsqr.js?v=63'; s.onload = ok; s.onerror = () => { jq = null; mau(); }; document.head.appendChild(s); }); return jq; }
   async function lerQR() {
     novo(); let f = null, iv = 0, fim = false; limpa = () => { fim = true; clearInterval(iv); if (f) f.getTracks().forEach(t => t.stop()); }; const c = el('div', 'ini'), d = el('div', 'ler'), v = el('video'), x = el('button', '', 'Voltar'); v.muted = true; v.setAttribute('playsinline', ''); d.append(v, el('i')); x.style.width = '100%'; x.onclick = () => pedeCod(''); c.append(el('h1', '', 'Aponta ao código QR da TV'), d, x); M.append(c);
     try { const [, s] = await Promise.all([comJsqr(), navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false })]); if (fim) { s.getTracks().forEach(t => t.stop()); return; } f = s; v.srcObject = s; await v.play(); } catch (e) { if (!fim) pedeCod(e && e.name === 'NotAllowedError' ? 'A câmara está bloqueada. Autoriza-a nas definições, ou escreve o código.' : 'Não consegui abrir a câmara. Escreve o código.'); return; }
@@ -73,8 +73,11 @@
     for (const d of certas.concat(outras)) try { return await pede({ deviceId: { exact: d.deviceId } }); } catch (e) { erro = e; }
     if (antes) throw erro; return pede({ facingMode: lado });
   }
+  let lant = false; function pintaLuz() { const b = $('bLuz'); if (b) { b.className = lant ? 'on' : ''; b.textContent = lant ? 'Apagar lanterna' : 'Lanterna'; b.setAttribute('aria-pressed', lant); } }
+  async function lanterna(q) { const f = cam && cam.getVideoTracks()[0], b = $('bLuz'); if (b) b.disabled = true; const m = await FFLanterna(f, q); if (b) b.disabled = false; if (m) aviso(m, 5); else if (cam && cam.getVideoTracks()[0] === f) lant = q; pintaLuz(); }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && lant) setTimeout(() => { if (lant) lanterna(true); }, 800); });
   async function abreCam(comSom, virar) {
-    const velha = cam && cam.getVideoTracks()[0], antes = virar && velha ? (velha.getSettings() || {}).deviceId || '-' : ''; if (cam) cam.getVideoTracks().forEach(t => { t.stop(); cam.removeTrack(t); }); v.srcObject = null; const eu = corre, s = await pedeCam(comSom, antes); if (eu !== corre) { s.getTracks().forEach(t => t.stop()); return; }
+    const velha = cam && cam.getVideoTracks()[0], antes = virar && velha ? (velha.getSettings() || {}).deviceId || '-' : ''; if (cam) cam.getVideoTracks().forEach(t => { t.stop(); cam.removeTrack(t); }); v.srcObject = null; lant = false; pintaLuz(); const eu = corre, s = await pedeCam(comSom, antes); if (eu !== corre) { s.getTracks().forEach(t => t.stop()); return; }
     const som = cam && !comSom ? cam.getAudioTracks() : []; cam = s; som.forEach(t => cam.addTrack(t)); v.srcObject = new MediaStream(s.getVideoTracks()); await v.play(); $('saida').className = (ladoReal(s) || lado) === 'user' ? 'esp' : '';
   }
   async function estudio() {
@@ -100,6 +103,7 @@
     $('bCam').onclick = async () => {
       const b = $('bCam'), eu = corre; lado = lado === 'user' ? 'environment' : 'user'; b.disabled = true; b.textContent = 'A virar…'; try { await abreCam(false, true); try { localStorage.setItem('ffcam-' + papel, lado); } catch (e) { } } catch (e) { lado = lado === 'user' ? 'environment' : 'user'; if (eu === corre) { aviso(/Overconstrained|NotFound/.test(e && e.name) ? 'Este aparelho só tem uma câmara.' : 'A outra câmara não abriu. Fecha outras aplicações que usem a câmara e tenta de novo.', 5); try { await abreCam(false); } catch (x) { aviso('A câmara parou. Carrega em Sair e entra outra vez.', 6); } } } b.disabled = false; b.textContent = 'Virar a câmara';
     };
+    $('bLuz').onclick = () => lanterna(!lant);
     $('bGra').style.display = window.GravaDirecto && GravaDirecto.pode() ? '' : 'none'; $('bGra').onclick = () => { if (grav) grav.para(); else gravar(); };
     [['tem', 'Tema'], ['mas', 'Máscara'], ['rou', 'Roupa'], ['car', 'Caricatura'], ['voz', 'Voz'], ['leg', 'Legenda']].forEach(z => { const b = el('button', aba === z[0] ? 'on' : '', z[1]); b.onclick = () => { aba = z[0];[...$('abas').children].forEach(y => { y.className = y === b ? 'on' : ''; }); painel(); }; b.dataset.k = z[0]; $('abas').append(b); });
   }

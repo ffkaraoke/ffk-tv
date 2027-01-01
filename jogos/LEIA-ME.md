@@ -125,3 +125,6 @@ Plataforma à parte: `fight.html` na TV e `fight-telefone.html` em cada telemóv
 
 ## Botão Actualizar
 `actualiza.js` compara a versão da página com `versao.txt` (de 3 em 3 minutos e quando se carrega) e a do programa instalado com `programas.json` (`pc` = versão em `pc-windows/package.json`; `directo` e `fight` = `versionCode` dos APK). Ao publicar um programa novo, subir o número em `programas.json` só depois de a Release estar pronta; a partir daí os APK têm de ter `AppFF.versao()`.
+
+## Lanterna
+`lanterna.js` acende a luz da câmara de trás (`applyConstraints({advanced:[{torch}]})`). Usada em `directo-telefone` e `telefone.html`. Apaga-se sozinha ao virar a câmara ou mudar de lente.
