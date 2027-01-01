@@ -45,7 +45,7 @@
   Object.keys(D).forEach(function (k) { var o = {}; D[k].forEach(function (x) { x = norma(x); if (x) o[x] = 1; }); D[k] = o; });
   /* listas grandes de fight-palavras.js: servem para corrigir, mas os robôs só usam as de cima */
   var MAIS = {}, TUDO = { nome: 1, cor: 1, pais: 1, comida: 1, fruta: 1, objecto: 1, marca: 1, animal: 1, bebida: 1 };
-  /* pares em que a palavra pode valer nas duas colunas: aí não se anula, vai a votos */
+  /* pares em que a palavra pode valer nas duas colunas: aí não se anula, fica como dúvida para o ADM */
   var ACEITA = { nome: TUDO, marca: { nome: 1, animal: 1 }, comida: { animal: 1, fruta: 1, nome: 1 }, fruta: { comida: 1, nome: 1 }, animal: { comida: 1, nome: 1 }, cor: { fruta: 1, comida: 1, nome: 1, bebida: 1 }, objecto: { nome: 1, marca: 1, comida: 1, bebida: 1 }, bebida: { nome: 1, marca: 1 } };
   function junta(o) { Object.keys(o).forEach(function (k) { var m = MAIS[k] = MAIS[k] || {}; o[k].split(',').forEach(function (x) { if (x) m[x] = 1; }); }); }
   function perto(a, b) { // uma letra a mais, a menos ou trocada
