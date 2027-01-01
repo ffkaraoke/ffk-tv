@@ -2833,7 +2833,7 @@ var CFG={DB:'https://pedidosdemusicas-5bbe6-default-rtdb.europe-west1.firebaseda
   TESTE:1800,                 /* segundos de teste ao registar (30 minutos) */
   PACOTES:[4],PRECOS:{2:'10 000 Kz',4:'10 000 Kz'},          /* horas dos pacotes que a pessoa pode pedir */
   SYNC:30,POLL:6,ESPERA:30,ESTILO:'br',FUNDO:'fundo/musica-fundo.mp3',INTERVALOS:'intervalos/',INTERVALO_CADA:0,VOZ_FF:true,FUNDO_VIDEO_CADA:2,VOZ:false,FUNDO_VOL:0.8,FUNDO_DUCK:0.25,
-  LISTA:'https://ffkaraoke.github.io/ffk-musicas/disponiveis.json',
+  LISTA:'https://ffkaraoke.github.io/ffk-musicas/disponiveis.json',LISTA2:'https://raw.githubusercontent.com/ffkaraoke/ffk-musicas/main/disponiveis.json',
   PAGAMENTO:'Pague por Express para o número 921204050. Depois escolha o ficheiro do comprovativo e envie.'};
 var _e=+(/[?&]espera=(\d+)/.exec(location.search)||[])[1];if(_e>=3&&_e<=120)CFG.ESPERA=_e;
 function $(i){return document.getElementById(i)}
@@ -2849,7 +2849,8 @@ function api(met,path,body){var o={method:met};if(body!==undefined){o.body=JSON.
 var _L=null,_Lt=0;
 var KFR=/karafun|\.kfn(\?|#|$)/i;
 function lerLista(){var n=Date.now();if(_L&&n-_Lt<60000)return Promise.resolve(_L);
-  var pj=fetch(CFG.LISTA+'?t='+Math.floor(n/60000)).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
+  var le=function(u){return fetch(u+'?t='+Math.floor(n/60000)).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.musicas&&j.musicas.length?j:null}).catch(function(){return null})},
+      pj=le(CFG.LISTA).then(function(j){return j||le(CFG.LISTA2)}),
       pf=fetch(CFG.DB+'/tv/disponiveis.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null});
   return Promise.all([pj,pf]).then(function(R){var j=R[0],fb=R[1],set={},ex={},kf={},i,m,u,b=(j&&typeof j.base==='string'&&/^https:\/\//.test(j.base))?j.base:'',k,e;
     if(j&&j.musicas&&j.musicas.length){for(i=0;i<j.musicas.length;i++){m=j.musicas[i];u='';
@@ -2858,7 +2859,8 @@ function lerLista(){var n=Date.now();if(_L&&n-_Lt<60000)return Promise.resolve(_
       else if(m&&typeof m.k==='string'){if(typeof m.u==='string'&&/^https:\/\//.test(m.u))u=m.u;else if(b&&typeof m.f==='string')u=b+encodeURIComponent(m.f).replace(/%20/g,'+');
         if(u){set[m.k]=u;if(typeof m.t==='string')ex[m.k]={t:m.t,a:typeof m.a==='string'?m.a:''}}}}}
     if(fb&&typeof fb==='object'&&b){for(k in fb){e=fb[k];if(e&&typeof e.f==='string'){if(KFR.test(e.f)){kf[k]=1;continue}set[k]=b+encodeURIComponent(e.f).replace(/%20/g,'+');if(typeof e.t==='string')ex[k]={t:e.t,a:typeof e.a==='string'?e.a:''}}}}
-    _L={base:b,set:set,ex:ex,kf:kf};_Lt=n;return _L}).catch(function(){return _L||{base:'',set:{},ex:{},kf:{}}})}
+    if(!j){if(_L&&_L.ok)return _L;return{base:b,set:set,ex:ex,kf:kf,ok:0}}   /* a lista nao chegou: fica a anterior e tenta-se outra vez */
+    _L={base:b,set:set,ex:ex,kf:kf,ok:1};_Lt=n;return _L}).catch(function(){return _L||{base:'',set:{},ex:{},kf:{}}})}
 function limpaTel(t){t=String(t).replace(/[^\d]/g,'');if(t.length===12&&t.indexOf('244')===0)t=t.slice(3);return t}
 function desenhaQR(cv,texto){var q=qrcode(0,'M');q.addData(texto);q.make();var n=q.getModuleCount(),m=2,s=Math.max(2,Math.floor(300/(n+m*2))),w=s*(n+m*2),x,r,c;
   cv.width=cv.height=w;x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,w);x.fillStyle='#000';
@@ -2998,13 +3000,15 @@ if(C&&okId(C)){
         $('gTv').textContent=reg.nome;return true})}).catch(function(e){bad('Sem ligação ao servidor','Verifique a internet e tente outra vez. Detalhe: '+String(e&&e.message?e.message:e).slice(0,80));return false})}
   function achata(o,k,out,d){if(!o||typeof o!=='object'||d>3)return;if(typeof o.t==='string'){out[k]=o;return}var c;for(c in o)achata(o[c],k?k+'_'+c:c,out,d+1)}
   function monta(raw){var out={},k,it,n;for(k in raw){it=raw[k];n=norm(it.t+' '+(it.a||''));out[k]={t:it.t,a:it.a||'',v:it.v?1:0,nm:n,tk:n.split(' ')}}return out}
-  function carregaCat(){var CK='ffktv_cat5',ag=Date.now(),c=null;
+  /* catOk: a lista chegou inteira. Se falhou, nunca se guarda vazia e tenta-se de novo no toque seguinte */
+  var catOk=false;
+  function carregaCat(forca){var CK='ffktv_cat5',ag=Date.now(),c=null;
     try{c=JSON.parse(sv(CK)||'null')}catch(e){c=null}
-    if(c&&c.ts&&ag-c.ts<90*1000&&c.d&&!/[?&](limpa|_v)=/.test(location.search)){cat=monta(c.d);return Promise.resolve()}
-    return Promise.all([api('GET','tv/catalogo'),lerLista()]).then(function(R){var r=R[0],L=R[1],out={},k,lite={};if(r.ok&&r.j)achata(r.j,'',out,0);
+    if(forca!==true&&c&&c.ts&&ag-c.ts<90*1000&&c.d&&!/[?&](limpa|_v)=/.test(location.search)){cat=monta(c.d);catOk=true;return Promise.resolve()}
+    return Promise.all([api('GET','tv/catalogo').catch(function(){return{ok:false}}),lerLista()]).then(function(R){var r=R[0],L=R[1],out={},k,lite={};if(r.ok&&r.j)achata(r.j,'',out,0);
       for(k in out){if((L.kf&&L.kf[k])||(typeof out[k].u==='string'&&KFR.test(out[k].u)))continue;lite[k]={t:out[k].t,a:out[k].a||'',v:((typeof out[k].u==='string'&&out[k].u.length>8)||L.set[k])?1:0}}
-      for(k in L.ex)lite[k]={t:L.ex[k].t,a:L.ex[k].a,v:1};cat=monta(lite);
-      try{sv(CK,JSON.stringify({ts:ag,d:lite}))}catch(e){}}).catch(function(){if(c&&c.d)cat=monta(c.d);else cat={}})}
+      for(k in L.ex)lite[k]={t:L.ex[k].t,a:L.ex[k].a,v:1};catOk=!!L.ok;if(!catOk){cat=monta(c&&c.d?c.d:lite);return}cat=monta(lite);
+      try{sv(CK,JSON.stringify({ts:ag,d:lite}))}catch(e){}}).catch(function(){catOk=false;cat=c&&c.d?monta(c.d):{}})}
   /* foto -> JPEG pequeno */
   $('gFb').onclick=function(){$('gFi').click()};$('gFb2').onclick=function(){$('gFi2').click()};
   $('gFi').onchange=$('gFi2').onchange=function(){var inp=this,f=inp.files&&inp.files[0];if(!f)return;
@@ -3026,18 +3030,21 @@ if(C&&okId(C)){
     var pvs=$('gRs').querySelectorAll('button[data-pv]'),q;for(q=0;q<pvs.length;q++)pvs[q].onclick=function(){ouve(this.getAttribute('data-pv'),this)};
     var bs=$('gRs').querySelectorAll('button[data-k]'),j;for(j=0;j<bs.length;j++)bs[j].onclick=function(){parar();var k=this.getAttribute('data-k');if(this.getAttribute('data-ff')){var it=cat&&cat[k];pedeFF(it?(it.t+(it.a?' - '+it.a:'')).slice(0,100):txt)}else canta(k)};
     $('gFF').onclick=function(){pedeFF(txt)}}
-  function mostraNuvem(n,refresca){var go=function(){var ks=Object.keys(cat).filter(function(k){return cat[k].v}).sort(function(a,b){return cat[a].t.toLowerCase()<cat[b].t.toLowerCase()?-1:1}),h='<p class="s" style="margin-top:3vw"><b>'+ks.length+'</b> '+(ks.length===1?'música já está':'músicas já estão')+' na nuvem. Escolha e cante.</p>',i;
+  function semLista(){if(catOk)return false;for(var k in cat)if(cat[k].v)return false;return true}
+  function avisaLista(){$('gRs').innerHTML='<p class="s" style="margin-top:3vw">A lista de músicas não chegou ao telefone. Veja a internet e tente de novo.</p><button class="go" id="gTn">↻ Tentar de novo</button>';
+    $('gTn').onclick=function(){if($('gM').value.trim().length>1)pesquisar();else mostraNuvem(30)}}
+  function mostraNuvem(n,refresca){var go=function(){if(semLista()){avisaLista();return}var ks=Object.keys(cat).filter(function(k){return cat[k].v}).sort(function(a,b){return cat[a].t.toLowerCase()<cat[b].t.toLowerCase()?-1:1}),h='<p class="s" style="margin-top:3vw"><b>'+ks.length+'</b> '+(ks.length===1?'música já está':'músicas já estão')+' na nuvem. Escolha e cante.</p>',i;
       for(i=0;i<Math.min(n,ks.length);i++)h+='<div class="rs"><div><b>'+esc(cat[ks[i]].t)+'</b><span>'+esc(cat[ks[i]].a||'')+'</span></div><button data-k="'+esc(ks[i])+'">Cantar</button></div>';
       if(!ks.length)h+='<p class="s">Ainda não há músicas na nuvem. Use a pesquisa e carregue em «Pedir ao Grupo FF».</p>';
       if(ks.length>n)h+='<button class="sec" id="gMais">Ver mais ('+(ks.length-n)+')</button>';
       h+='<button class="sec" id="gAct" style="font-size:3.6vw">↻ Actualizar a lista</button>';$('gRs').innerHTML=h;
       var pvs=$('gRs').querySelectorAll('button[data-pv]'),q;for(q=0;q<pvs.length;q++)pvs[q].onclick=function(){ouve(this.getAttribute('data-pv'),this)};
       var bs=$('gRs').querySelectorAll('button[data-k]'),j;for(j=0;j<bs.length;j++)bs[j].onclick=function(){parar();canta(this.getAttribute('data-k'))};
-      if($('gMais'))$('gMais').onclick=function(){mostraNuvem(n+30)};$('gAct').onclick=function(){parar();sv('ffktv_cat5',null);cat=null;_Lt=0;mostraNuvem(30)}};
-    $('gEr').textContent='';if(cat&&!refresca)go();else{$('gEr').textContent='A carregar a lista…';carregaCat().then(function(){$('gEr').textContent='';go()})}}
+      if($('gMais'))$('gMais').onclick=function(){mostraNuvem(n+30)};$('gAct').onclick=function(){parar();_Lt=0;mostraNuvem(30,true)}};
+    $('gEr').textContent='';if(cat&&catOk&&!refresca)go();else{$('gEr').textContent='A carregar a lista…';carregaCat(refresca).then(function(){$('gEr').textContent='';go()})}}
   function pesquisar(){$('gEr').textContent='';var n=nomeOk();if(!n)return;if(!fotoOk())return;var t=$('gM').value.trim();if(t.length<2){$('gEr').textContent='Escreva a música que quer cantar.';return}
     P[AT].nome=n;gravaP();$('gGo').disabled=true;$('gEr').textContent='A procurar…';
-    (cat?Promise.resolve():carregaCat()).then(function(){$('gGo').disabled=false;$('gEr').textContent='';mostraRes(procura(t),t)})}
+    (cat&&catOk?Promise.resolve():carregaCat()).then(function(){$('gGo').disabled=false;$('gEr').textContent='';if(semLista()){avisaLista();return}mostraRes(procura(t),t)})}
   $('gGo').onclick=pesquisar;
   $('gLv').onclick=function(){var n=$('gN').value.trim();if(n.length<2){$('gEr').textContent='Escreva o seu nome.';return}mostraNuvem(30)};
   function pidJusto(){var G=4*60*1000,mx=0,i,t;for(i=0;i<meus.length;i++){t=parseInt(String(meus[i].pid).slice(0,9),36);if(t>mx)mx=t}var s=Math.max(Date.now(),mx?mx+G:0).toString(36);while(s.length<9)s='0'+s;return s+rid(12)}
