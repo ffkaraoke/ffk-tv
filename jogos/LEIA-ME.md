@@ -107,7 +107,7 @@ A entrada (`abre.mp3`) só passa no capítulo 1 de cada estória. Os outros cap�
 Plataforma à parte: `fight.html` na TV e `fight-telefone.html` em cada telemóvel. O primeiro a entrar é o ADM.
 - `fight-base.js`: ligação, sala, regras, pódio, robôs que completam a mesa, desenho comum. Cada jogo faz `Fight.jogos.push({k, t, sub, min, mesa, joga})`.
 - `fight-tabuleiro.js` (dado, boxe, esquiva bombas, perguntas, castigos), `fight-bidom.js`, `fight-stop.js`, `fight-garrafinha.js`.
-- `fight-dados.js`: perguntas (a primeira resposta é a certa), castigos, sortes, listas do STOP e a correcção. `fight-palavras.js`: listas grandes, só para corrigir. Letras ao calhas, palavra de outra categoria e país que não existe valem 0; palavra desconhecida fica em dúvida. Só o ADM confirma os erros e as dúvidas, no telemóvel dele (sem resposta em 2 minutos, valem 0). O STOP tem nove colunas. Uma palavra certa vale 10; se vários escreverem a mesma, dividem os 10 (2 → 5, 3 → 3, 4 ou 5 → 2, 6 → 1).
+- `fight-dados.js`: perguntas (a primeira resposta é a certa), castigos, sortes, listas do STOP e a correcção. `fight-palavras.js`: listas grandes, só para corrigir. Letras ao calhas, palavra de outra categoria e país que não existe valem 0; palavra desconhecida fica em dúvida. Só o ADM confirma os erros e as dúvidas, no telemóvel dele (2 minutos; o que ele não marcar como certo vale 0). Cada decisão aparece logo na TV e nos telemóveis dos outros. O STOP tem nove colunas. Uma palavra certa vale 10; se vários escreverem a mesma, dividem os 10 (2 → 5, 3 → 3, 4 ou 5 → 2, 6 → 1).
 
 ## Página de entrada
 `index.html` é a entrada: Jogos das Câmaras (`camaras.html`, antes `index.html`), Jogos FF FIGHT (`fight.html`) e Estórias do Pálankis (`estorias.html`). Todas voltam a ela.
