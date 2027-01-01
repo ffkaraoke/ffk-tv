@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt"><head><meta charset="utf-8">
 <script>/* página guardada pelo aparelho e já ultrapassada: abre logo a versão nova */
-(function(){var V='58';try{fetch('versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(n){n=n.trim();if(!/^\d+$/.test(n)||+n<=+V||location.search.indexOf('nv='+n)>=0)return;var q=location.search.replace(/[?&]nv=\d+/,'');location.replace(location.pathname+(q?q.replace(/^&/,'?')+'&':'?')+'nv='+n+location.hash)}).catch(function(){})}catch(e){}})();</script>
+(function(){var V='59';try{fetch('versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(n){n=n.trim();if(!/^\d+$/.test(n)||+n<=+V||location.search.indexOf('nv='+n)>=0)return;var q=location.search.replace(/[?&]nv=\d+/,'');location.replace(location.pathname+(q?q.replace(/^&/,'?')+'&':'?')+'nv='+n+location.hash)}).catch(function(){})}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#12060c">
 <title>FF JOGOS</title><meta name="description" content="Jogos das Câmaras, Jogos FF FIGHT, Estórias do Pálankis e TV Directo: tudo numa só diversão.">
-<link rel="icon" type="image/png" href="marca/icone-64.png?v=58"><link rel="apple-touch-icon" href="marca/icone-180.png?v=58">
+<link rel="icon" type="image/png" href="marca/icone-64.png?v=59"><link rel="apple-touch-icon" href="marca/icone-180.png?v=59">
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#12060c;color:#fff;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif}
 /* medidas em --u: 1% da altura numa TV, proporcional à largura num telemóvel */
@@ -20,17 +20,18 @@ h2{margin:0;font-size:calc(var(--u)*5.2);line-height:1.1;font-weight:900}.c p{ma
 .p{display:flex;align-items:center;margin-top:calc(var(--u)*3);height:calc(var(--u)*14);border-radius:calc(var(--u)*3);background:#7d1420;overflow:hidden;flex:none}
 .p img{height:calc(var(--u)*30);margin:calc(var(--u)*13) calc(var(--u)*2) 0 calc(var(--u)*1)}.p h2{font-size:calc(var(--u)*4.2);color:#FFD400}.p p{margin:calc(var(--u)*.4) 0 0;font-size:calc(var(--u)*2.6);font-weight:600}
 .b{display:flex;margin-top:calc(var(--u)*3);flex:none}.b .p{flex:1;margin-top:0;min-width:0}.b .p+.p{margin-left:calc(var(--u)*3)}.p.d{background:#1c2a78}.p.d img{height:calc(var(--u)*11);margin:0 calc(var(--u)*2)}
-.t{display:none}#pc{display:none;margin-left:auto;border:2px solid #FFD400;border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.6) calc(var(--u)*2.6);font-size:calc(var(--u)*2.7);font-weight:800;color:#FFD400}
+.t{display:none}#act{margin-left:auto;font-family:inherit;background:transparent;cursor:pointer;flex:none}#pc{display:none;margin-left:calc(var(--u)*2);flex:none}#act:focus{outline:calc(var(--u)*.9) solid #FFD400;outline-offset:calc(var(--u)*.5)}#pc,#act{border:2px solid #FFD400;border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.6) calc(var(--u)*2.6);font-size:calc(var(--u)*2.7);font-weight:800;color:#FFD400}
 @media (max-aspect-ratio:1/1){.b{display:block}.b .p+.p{margin:calc(var(--u)*3) 0 0}body{--u:1.55vw;height:auto;min-height:100vh;overflow:auto}.g{display:block;flex:none}.c{height:auto}.c i{flex:none;height:calc(var(--u)*30)}h1{font-size:calc(var(--u)*7)}.p{height:calc(var(--u)*17)}.p img{margin-right:var(--u)}.c+.c{margin:calc(var(--u)*3) 0 0}
-.t{display:block;margin-top:calc(var(--u)*4);font-size:17px;line-height:1.4}.t a{display:block;border:2px solid #6b4658;border-radius:16px;padding:14px 18px;margin-top:10px;font-weight:800}}
+header{flex-wrap:wrap}header div{flex:1;min-width:0}#act{margin:calc(var(--u)*2) 0 0;width:100%;min-height:48px;font-size:17px}.t{display:block;margin-top:calc(var(--u)*4);font-size:17px;line-height:1.4}.t a{display:block;border:2px solid #6b4658;border-radius:16px;padding:14px 18px;margin-top:10px;font-weight:800}}
 </style></head><body>
-<header><img src="marca/logo-p.webp?v=58" alt=""><div><h1>FF JOGOS</h1><p>Tudo numa só diversão. O que vamos jogar?</p></div><a id="pc" href="instalar-pc.html">Instalar no computador</a></header>
+<header><img src="marca/logo-p.webp?v=59" alt=""><div><h1>FF JOGOS</h1><p>Tudo numa só diversão. O que vamos jogar?</p></div><button id="act" data-act>Actualizar</button><a id="pc" href="instalar-pc.html">Instalar no computador</a></header>
 <main class="g">
-<a class="c" id="cam" href="camaras.html"><i style="background-image:url(marca/capa-camaras.webp?v=58)"></i><div><h2>Jogos das Câmaras</h2><p>Um telefone filma toda a gente. Dança, salta e mexe o corpo!</p></div></a>
-<a class="c f" href="fight.html"><i style="background-image:url(marca/capa-fight.webp?v=58)"></i><div><h2>Jogos FF FIGHT</h2><p>Cada um com o seu telemóvel. Tabuleiro, Bica Bidom, STOP e Garrafinha.</p></div></a>
+<a class="c" id="cam" href="camaras.html"><i style="background-image:url(marca/capa-camaras.webp?v=59)"></i><div><h2>Jogos das Câmaras</h2><p>Um telefone filma toda a gente. Dança, salta e mexe o corpo!</p></div></a>
+<a class="c f" href="fight.html"><i style="background-image:url(marca/capa-fight.webp?v=59)"></i><div><h2>Jogos FF FIGHT</h2><p>Cada um com o seu telemóvel. Tabuleiro, Bica Bidom, STOP e Garrafinha.</p></div></a>
 </main>
-<div class="b"><a class="p" href="estorias.html"><img src="palankis/aceno.webp?v=1" alt=""><div><h2>Estórias do Pálankis</h2><p>O guardião da natureza angolana</p></div></a><a class="p d" href="directo.html"><img src="marca/directo-512.png?v=58" alt=""><div><h2>TV Directo</h2><p>Entrevistas com máscaras e vozes engraçadas</p></div></a></div>
+<div class="b"><a class="p" href="estorias.html"><img src="palankis/aceno.webp?v=1" alt=""><div><h2>Estórias do Pálankis</h2><p>O guardião da natureza angolana</p></div></a><a class="p d" href="directo.html"><img src="marca/directo-512.png?v=59" alt=""><div><h2>TV Directo</h2><p>Entrevistas com máscaras e vozes engraçadas</p></div></a></div>
 <div class="t">Abre esta página na TV ou no computador. Se já está aberta lá, entra por aqui com o código que aparece no ecrã:<a href="telefone.html">Este telemóvel é a câmara</a><a href="fight-telefone.html">Entrar no FF FIGHT</a><a href="directo-telefone.html">Entrar na TV Directo</a><a href="fight-app.html">Instalar a aplicação FF FIGHT</a><a href="directo-app.html">Instalar a aplicação TV Directo</a><a href="instalar-pc.html">Instalar no computador</a></div>
+<script src="actualiza.js?v=59"></script>
 <script>
 if(/Windows NT/.test(navigator.userAgent)&&!/FFJogosPC|Xbox/.test(navigator.userAgent))document.getElementById('pc').style.display='block';
 /* comando da TV: as setas passam de cartão em cartão */

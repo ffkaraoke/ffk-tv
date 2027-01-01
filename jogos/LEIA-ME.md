@@ -122,3 +122,6 @@ Plataforma à parte: `fight.html` na TV e `fight-telefone.html` em cada telemóv
 
 ## Programa para PC (Windows)
 `pc-windows/` é uma janela Electron que mostra o site (`index.html`; com `--directo`, a TV Directo) e põe a segunda tela no outro ecrã em ecrã inteiro. `.github/workflows/setup-jogos.yml` monta o instalador, instala-o, abre-o e só depois o publica em Releases, `jogos-pc`. Os jogos actualizam-se pelo site; só é preciso montar de novo se mudar `pc-windows/` (subir a versão em `package.json`). `instalar-pc.html` ensina a instalar. O programa não está assinado, por isso o Windows avisa.
+
+## Botão Actualizar
+`actualiza.js` compara a versão da página com `versao.txt` (de 3 em 3 minutos e quando se carrega) e a do programa instalado com `programas.json` (`pc` = versão em `pc-windows/package.json`; `directo` e `fight` = `versionCode` dos APK). Ao publicar um programa novo, subir o número em `programas.json` só depois de a Release estar pronta; a partir daí os APK têm de ter `AppFF.versao()`.
