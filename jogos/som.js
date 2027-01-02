@@ -70,7 +70,7 @@
   S.risada = function (quem, ja) {
     var t = performance.now() / 1000, l = sacoR[quem] || (quem = 'todos', sacoR.todos), n; if (!ctx() || c.state !== 'running' || (S.aFalar && !ja) || t - tRiso < (ja ? 2.5 : 9)) return false;
     if (!l.length) l = sacoR[quem] = RISO[quem].slice().sort(function () { return Math.random() - .5; }); n = l.pop(); tRiso = t;
-    if (!bRiso[n]) bRiso[n] = fetch('risos/' + (n < 10 ? '0' : '') + n + '.mp3?v=63').then(function (r) { return r.arrayBuffer(); }).then(descod).catch(function () { bRiso[n] = null; return null; });
+    if (!bRiso[n]) bRiso[n] = fetch('risos/' + (n < 10 ? '0' : '') + n + '.mp3?v=64').then(function (r) { return r.arrayBuffer(); }).then(descod).catch(function () { bRiso[n] = null; return null; });
     bRiso[n].then(function (b) { if (!b || performance.now() / 1000 - t > 1.5) return; var s = c.createBufferSource(), g = c.createGain(); g.gain.value = S.aFalar ? .3 : .8; s.buffer = b; s.connect(g); g.connect(mestre); s.start(); gRiso = g; s.onended = function () { if (gRiso === g) gRiso = null; }; if (S.aoRir) S.aoRir(n); }); return true;
   };
   /* voz do apresentador FF: junta frases gravadas (pasta voz/). O nome de cada pessoa é a gravação que ela fez;
@@ -78,9 +78,9 @@
   var mapa = null, bufs = {}, vezN = 0, tocando = [], fimFala = Promise.resolve();
   S.nomes = {}; // nome sem acentos -> AudioBuffer
   S.norma = function (s) { s = String(s).toLowerCase(); if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return s.replace(/[^a-z0-9 ]+/g, ' ').replace(/ +/g, ' ').trim(); };
-  fetch('voz/lista.json?v=63').then(function (r) { return r.json(); }).then(function (j) { mapa = j; }).catch(function () { mapa = {}; });
+  fetch('voz/lista.json?v=64').then(function (r) { return r.json(); }).then(function (j) { mapa = j; }).catch(function () { mapa = {}; });
   function descod(ab) { return new Promise(function (ok, mau) { ctx().decodeAudioData(ab, ok, mau); }); }
-  function clip(n) { if (!bufs[n]) bufs[n] = fetch('voz/' + n + '.mp3?v=63').then(function (r) { return r.arrayBuffer(); }).then(descod).catch(function () { bufs[n] = null; return null; }); return bufs[n]; }
+  function clip(n) { if (!bufs[n]) bufs[n] = fetch('voz/' + n + '.mp3?v=64').then(function (r) { return r.arrayBuffer(); }).then(descod).catch(function () { bufs[n] = null; return null; }); return bufs[n]; }
   S.gravarNome = function (nome, ab) { if (!ctx()) return Promise.resolve(); return descod(ab).then(function (b) { if (b.duration < 6) S.nomes[S.norma(nome)] = b; }).catch(function () { }); };
   function tem(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   /* corta a fala nos pedaços gravados, sempre o maior possível. Uma frase a que falte uma gravação passa calada (só a legenda),

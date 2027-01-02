@@ -1,17 +1,37 @@
-/* FF JOGOS · o apresentador FF: 12 gestos. O gesto é escolhido pelo que ele está a dizer. */
+/* FF JOGOS · o apresentador FF, animado. O gesto é escolhido pelo que ele está a dizer. */
 (function (G) {
   'use strict';
-  var N = 'saudacao explicando apresentando ouvindo pensativo entusiasmado surpreso convidando silencio contando duvida agradecimento falar aponta risinho ri_mao ri ri_aponta ri_barriga gargalhada ri_joelho anda0 anda1 anda2 anda3'.split(' '), IM = {}, CARAS = {}, AT = {}, pisca = 0, olhar = -1, tOlhar = 0, atual = 'falar', antes = '', tM = -9;
-  N.forEach(function (n) { var i = new Image(); i.onload = function () { IM[n] = i; }; i.src = 'apresentador/' + n + '.webp?v=63'; });
-  /* cara falante: 9 bocas e 6 pares de olhos, já encaixados em cada gesto (c_geral.webp serve os gestos que têm a cabeça no mesmo sítio) */
-  fetch('apresentador/caras.json?v=63').then(function (r) { return r.json(); }).then(function (j) { CARAS = j; ['geral', 'ouvindo', 'surpreso', 'contando', 'anda0', 'anda1', 'anda2', 'anda3'].forEach(function (n) { var i = new Image(); i.onload = function () { AT[n] = i; }; i.src = 'apresentador/c_' + n + '.webp?v=63'; }); }).catch(function () { });
-  function cara(c, n, w, h, t, o) {
-    var d = CARAS[n], im = d && AT[d.a], k = h / 480, b = o.fala ? G.Som.boca(o.texto, t - o.em) : o.ri ? 8 : -1, e = -1, B, O; if (!d || !im) return; B = d.b; O = d.o;
-    if (t > pisca) pisca = t + 2.2 + Math.random() * 2.8; var f = pisca - t; if (f < .19) e = f > .14 || f < .05 ? 0 : 1; // piscar
-    else if (/^anda/.test(n)) e = -1; else if (n === 'surpreso') e = 4; else if (o.ri || (n === 'entusiasmado' && o.fala)) e = 5;
-    else if (n === 'falar') { if (t > tOlhar) { tOlhar = t + 1.6 + Math.random() * 3; olhar = Math.random() < .3 ? 2 + Math.floor(Math.random() * 2) : -1; } if (!o.fala) e = olhar; }
-    function p(q, i, y0) { c.drawImage(im, i * q[2], y0, q[2], q[3], -w / 2 + q[0] * k, -h + q[1] * k, q[2] * k * d.s, q[3] * k * d.s); }
-    if (b >= 0) p(B, b, 0); if (e >= 0) p(O, e, B[3]);
+  /* O FF vem de um vídeo animado: um corpo parado, a que se trocam por cima a boca (11), os olhos (6) e o braço livre (movimentos quadro a quadro), e um ciclo de 16 quadros a andar.
+     Cada troca apaga a zona com uma máscara esfumada e soma o recorte, por isso não há emendas. Medidas: 640 × 740, cintura em 480, pés em 718. */
+  var N = 'saudacao explicando apresentando ouvindo pensativo entusiasmado surpreso convidando silencio contando duvida agradecimento falar aponta risinho ri_mao ri ri_aponta ri_barriga gargalhada ri_joelho anda0 anda1 anda2 anda3'.split(' '), IM = {}, J = null, V = '?v=64', pisca = 0, olhar = -1, tOlhar = 0, atual = 'falar', tM = -9;
+  ['corpo', 'cara', 'braco', 'anda'].forEach(function (n) { var i = new Image(); i.onload = function () { IM[n] = i; }; i.src = 'apresentador/' + n + '.webp' + V; });
+  fetch('apresentador/ff.json' + V).then(function (r) { return r.json(); }).then(function (j) { J = j; }).catch(function () { });
+  function pronto() { return J && IM.corpo && IM.cara && IM.braco && IM.anda; }
+  /* braço de cada gesto: P mostra com a mão, U dedo no ar, A aponta para o lado, W acena, T fixe; sem nada, braço em baixo */
+  var BRACO = { saudacao: 'W', apresentando: 'P', explicando: 'P', convidando: 'P', aponta: 'A', silencio: 'U', contando: 'U', entusiasmado: 'T', agradecimento: 'T', ri_mao: 'W', ri_aponta: 'A', ri: 'T' };
+  var br = { c: '', i: 0, l: 0, t: 0 }, bo = { a: 0, d: 0, t: -9 }, TELA = [0, 1].map(function () { var x = document.createElement('canvas'); x.width = 640; x.height = 740; return x; }), cx = TELA[0].getContext('2d'), troca = -9, andava = false;
+  function peca(im, r, x, y) { cx.drawImage(im, r[0], r[1], r[2], r[3], r[4] + x, r[5] + y, r[2], r[3]); }
+  function poe(im, m, r, x, y) { cx.globalCompositeOperation = 'destination-out'; peca(im, m, x, y); cx.globalCompositeOperation = 'lighter'; peca(im, r, x, y); cx.globalCompositeOperation = 'source-over'; }
+  /* o braço percorre os quadros do gesto; para mudar de gesto, desce primeiro */
+  function braco(q, t) {
+    var d = Math.max(0, Math.min(.1, t - br.t)), C; br.t = t; if (br.c !== q) { br.i = Math.min(br.i, br.c ? J.clip[br.c].length - 1 : 0) - d * 42; if (br.i <= 0 || !br.c) { br.c = q; br.i = 0; br.l = 0; } } else if (q) { C = J.clip[q].length - 1; if (br.i < C) br.i = Math.min(C, br.i + d * 27); else if (q === 'W') br.l += d * 19; }
+    if (!br.c) return -1; C = J.clip[br.c]; if (br.c === q && q === 'W' && br.i >= C.length - 1) { C = J.clip.L; return C[Math.floor(br.l) % C.length]; } return br.i < .5 ? -1 : C[Math.floor(br.i)];
+  }
+  /* boca pelo que ele está a dizer; olhos pelo gesto, a piscar e a olhar em volta */
+  function cara(n, t, o, x, y) {
+    var ri = /^(ri|garg)/.test(n) && !o.fala, b = o.fala ? G.Som.boca(o.texto, t - o.em) : ri || o.ri ? 8 : n === 'surpreso' ? 4 : n === 'duvida' || n === 'pensativo' ? 1 : 0, e = -1, f;
+    if (o.fala && n === 'surpreso' && b === 3) b = 9; if (ri && Math.sin(t * 10.5) > .55) b = 10; if (!(b >= 0)) b = 0;
+    if (b !== bo.a) { bo.d = bo.a; bo.a = b; bo.t = t; } if (t - bo.t < .045) b = b === 4 || bo.d === 4 ? 5 : b === 3 || b === 9 || bo.d === 3 || bo.d === 9 ? 10 : b; /* meia boca na passagem para as mais abertas */ poe(IM.cara, J.mBoca, J.boca[b], x, y);
+    if (t > pisca) pisca = t + 2.2 + Math.random() * 2.8; f = pisca - t; if (t > tOlhar) { tOlhar = t + 1.6 + Math.random() * 3; olhar = Math.random() < .3 ? 2 : -1; }
+    if (n === 'surpreso') e = 3; else if (ri) e = Math.sin(t * 1.7) > -.2 ? 4 : -1; else if (n === 'duvida' && !o.fala) e = 5; else if (/^(aponta|ri_aponta|apresentando|ouvindo|pensativo)$/.test(n)) e = Math.sin(t * 1.3) > -.1 ? 2 : -1; else if (!o.fala && !o.anda) e = olhar;
+    if (f < .17 && e !== 4) e = f > .13 || f < .04 ? 1 : 0; if (e >= 0) poe(IM.cara, J.mOlhos, J.olhos[e], x, y);
+  }
+  /* compõe o FF deste instante em TELA[0] */
+  function compoe(n, t, o) {
+    var and = !!o.anda, k, r, c; if (and !== andava) { c = TELA[1].getContext('2d'); c.clearRect(0, 0, 640, 740); c.drawImage(TELA[0], 0, 0); troca = t; andava = and; }
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1; cx.clearRect(0, 0, 640, 740);
+    if (and) { br.c = ''; br.i = 0; br.t = t; k = J.anda.length; k = ((Math.floor(o.passo / 6.2832 * k) % k) + k) % k; peca(IM.anda, J.anda[k], 0, 0); cara(n, t, o, J.cara[k][0], J.cara[k][1]); return; }
+    cx.drawImage(IM.corpo, 0, 0); r = braco(BRACO[n] || '', t); if (r >= 0) poe(IM.braco, J.mBraco, J.braco[r], 0, 0); cara(n, t, o, 0, 0);
   }
   /* da regra mais específica para a mais geral; o texto chega sem acentos nem pontuação */
   var R = [
@@ -29,7 +49,7 @@
   ];
   function gesto(t) { var s = G.Som.norma(t), i; for (i = 0; i < R.length; i++) if (R[i][0].test(s)) return R[i][1]; return 'explicando'; }
   var vezA = 0, riso = 0, riAte = -9, riQ = 'ri';
-  function muda(n, t) { if (n === atual) return; antes = atual; atual = n; tM = t; }
+  function muda(n, t) { if (n === atual) return; atual = n; tM = t; }
   /* em frases compridas vai variando o gesto, para não ficar parado */
   function escolhe(o, t) {
     var g; if (o.anda) { if (!/^anda/.test(atual) || (o.anda > 0) !== /[23]$/.test(atual)) { vezA++; muda('anda' + (o.anda > 0 ? 2 + vezA % 2 : vezA % 2), t); } return; }
@@ -40,23 +60,12 @@
     else { var ps = o.texto.split(/[.!?:]\s+/).filter(Boolean), k = 0, n = 0, tot = o.texto.length, em = (t - o.em) * 14; for (; k < ps.length - 1; k++) { n += ps[k].length + 2; if (em < n) break; } g = gesto(ps[Math.min(k, ps.length - 1)] || o.texto); if (t - o.em > 1.3 && (g === 'silencio' || g === 'pensativo')) g = 'falar'; else { k = Math.floor((t - o.em) / 2.2) % 3; if (g === 'entusiasmado' && k) g = k === 1 ? 'ri_mao' : 'ri_aponta'; if (g === 'explicando' && k) g = k === 1 ? 'aponta' : 'convidando'; } }
     muda(g, t); return g;
   }
-  /* pernas a caminhar: d = 1 para a direita, -1 para a esquerda; f = fase do passo.
-     A perna dobra na anca, no joelho e no tornozelo; caminha() devolve quanto o corpo desce para o pé de apoio tocar no chão */
-  var PER = new Image(); PER.src = 'apresentador/pernas.webp?v=63';
-  function passo(f) { var a = Math.sin(f) * .42, co = Math.cos(f), si = Math.sin(f), s = a - Math.max(0, co) * .85 - .05, z = co < 0 ? .2 * Math.pow(Math.max(0, si), 3) - .27 * Math.pow(Math.max(0, -si), 3) : s * .6, y = 427 + 124 * Math.cos(a) + 107 * Math.cos(s); return { a: a, s: s, z: z, y: y + Math.max(-86 * -Math.sin(z) * -1 + 50 * Math.cos(z), 12 * Math.sin(z) + 55 * Math.cos(z)) }; }
-  function perna(c, q, longe) {
-    var y0 = longe ? 290 : 0; c.save(); c.translate(320 + (longe ? -10 : 8), 427); c.rotate(q.a); c.save(); c.translate(0, 124); c.rotate(q.s - q.a);
-    c.save(); c.translate(0, 107); c.rotate(q.z - q.s); c.drawImage(PER, 130, y0, 140, 90, -100, -20, 140, 90); c.restore();
-    c.fillStyle = longe ? '#171818' : '#232425'; c.beginPath(); c.arc(-3, 0, 30, 0, 6.2832); c.fill(); c.drawImage(PER, 0, y0 + 147, 130, 143, -65, -2, 130, 143); c.restore();
-    c.drawImage(PER, 0, y0 + 8, 130, 144, -65, -17, 130, 144); c.restore();
-  }
-  function caminha(c, d, f) { var p = passo(f), l = passo(f + Math.PI), de = 716 - Math.max(p.y, l.y); c.translate(0, de); c.save(); if (d > 0) { c.translate(640, 0); c.scale(-1, 1); } c.fillStyle = '#1d1e1f'; c.beginPath(); c.moveTo(272, 416); c.lineTo(368, 416); c.lineTo(360, 462); c.lineTo(280, 462); c.fill(); perna(c, l, true); perna(c, p, false); c.restore(); }
   /* o FF a dançar: a imagem é cortada em tiras; os pés ficam no chão, os joelhos dobram, a anca vai para um lado e os ombros e a cabeça respondem para o outro.
      (x, y) são os pés, h a altura toda. Muda de braços a cada dois tempos e de passo a cada oito */
-  var DZ = document.createElement('canvas'), dz = null, BR = ['entusiasmado', 'apresentando', 'saudacao', 'ri_mao', 'aponta', 'ri_barriga', 'entusiasmado', 'explicando', 'ri_aponta', 'convidando', 'saudacao', 'ri'];
+  var DZ = TELA[0], BR = ['entusiasmado', 'apresentando', 'saudacao', 'ri_mao', 'aponta', 'ri_barriga', 'entusiasmado', 'explicando', 'ri_aponta', 'convidando', 'saudacao', 'ri'];
   function danca(c, x, y, h, t, o) {
-    var bpm = o.bpm || 116, bt = t * bpm / 60, fi = bt * Math.PI, s = Math.sin(fi), passoD = Math.floor(bt / 8) % 4, n = BR[Math.floor(bt / 2) % BR.length], im = IM[n] || IM.falar, k = h / 710, i, a = Math.abs(s); if (!im) return false; if (!dz) { DZ.width = 640; DZ.height = 740; dz = DZ.getContext('2d'); }
-    if (n !== atual) { antes = atual; atual = n; tM = t; } dz.setTransform(1, 0, 0, 1, 0, 0); dz.clearRect(0, 0, 640, 740); dz.drawImage(im, 0, 0); dz.translate(320, 480); cara(dz, n, 640, 480, t, { fala: o.fala, texto: o.texto || '', em: o.em || 0, ri: !o.fala }); dz.setTransform(1, 0, 0, 1, 0, 0);
+    var bpm = o.bpm || 116, bt = t * bpm / 60, fi = bt * Math.PI, s = Math.sin(fi), passoD = Math.floor(bt / 8) % 4, n = BR[Math.floor(bt / 2) % BR.length], k = h / 710, a = Math.abs(s); if (!pronto()) return false;
+    if (n !== atual) { atual = n; tM = t; } compoe(n, t, { fala: o.fala, texto: o.texto || '', em: o.em || 0, ri: !o.fala });
     var anca = [30, 20, 44, 16][passoD], dob = [.1, .17, .07, .2][passoD], ombro = [-20, 14, -30, -8][passoD], cab = [16, 24, 22, 6][passoD], gira = [.03, .06, .02, .09][passoD], lado = passoD === 1 ? Math.sin(fi / 2) * 46 : passoD === 3 ? Math.sin(fi / 4) * 30 : 0;
     /* desvio para o lado conforme a altura na imagem: cabeça, ombros, anca, joelho, pé */
     var P = [[0, cab + 6], [120, cab], [250, ombro], [490, anca], [600, anca * .62], [700, 0], [740, 0]];
@@ -72,10 +81,10 @@
   }
   /* desenha com a cintura em y; h é a altura do boné à cintura; as pernas ficam por baixo (até y + PE*h). o.busto: sem pernas; o.anda: a caminhar (1 direita, -1 esquerda), o.passo: fase do passo */
   function desenha(c, x, y, h, t, o) {
-    escolhe(o, t); var q = Math.min(1, (t - tM) / .22), w = h * 4 / 3, b = o.fala ? Math.abs(Math.sin(t * 7.5)) * .012 : Math.sin(t * 1.6) * .004, im = IM[atual], ia = IM[antes], and = o.anda && PER.width ? o.anda : 0, ri = /^(ri|garg)/.test(atual) && !o.fala; if (!im) return false;
+    if (!pronto()) return false; escolhe(o, t); var w = h * 4 / 3, b = o.fala ? Math.abs(Math.sin(t * 7.5)) * .007 : Math.sin(t * 1.6) * .004, and = o.anda || 0, ri = /^(ri|garg)/.test(atual) && !o.fala, q, alt = o.busto ? 480 : 740; compoe(atual, t, o); q = (t - troca) / .2;
     if (!o.busto && !o.ar) { c.fillStyle = 'rgba(0,0,0,.28)'; c.beginPath(); c.ellipse(x, y + h * PE, h * .32, h * .04, 0, 0, 6.2832); c.fill(); }
-    function p(i, a, k) { c.save(); c.globalAlpha = a; c.translate(x, y + h * PE - (ri ? Math.abs(Math.sin(t * 10.5)) * h * .022 : 0)); c.rotate(and * .025 + (ri ? Math.sin(t * 5.2) * .022 : 0) + (o.fala ? Math.sin(t * 3.1) * .01 : 0)); c.translate(0, -h * PE); c.scale(k, k * (1 + b)); if (and && i === im) { c.translate(-w / 2, -h); c.scale(h / 480, h / 480); caminha(c, and, o.passo); c.scale(480 / h, 480 / h); c.translate(w / 2, h); } var alt = o.busto ? 480 : i.height; c.drawImage(i, 0, 0, 640, alt, -w / 2, -h, w, h * alt / 480); if (i === im && a > .5) cara(c, atual, w, h, t, o); c.restore(); }
-    if (ia && q < 1) { p(ia, 1 - q, 1); p(im, q, 1 + Math.sin(q * Math.PI) * .035); } else p(im, 1, 1); return true;
+    function p(i, a) { c.save(); c.globalAlpha = a; c.translate(x, y + h * PE - (ri ? Math.abs(Math.sin(t * 10.5)) * h * .022 : 0)); c.rotate(and * .03 + (ri ? Math.sin(t * 5.2) * .022 : 0) + (o.fala && !and ? Math.sin(t * 3.1) * .01 : 0)); c.translate(0, -h * PE); c.scale(1, 1 + b); c.drawImage(i, 0, 0, 640, alt, -w / 2, -h, w, h * alt / 480); c.restore(); }
+    if (q >= 0 && q < 1) { p(TELA[1], Math.min(1, 2 - q * 2)); p(TELA[0], Math.min(1, q * 2)); } else p(TELA[0], 1); return true;
   }
   var PE = 238 / 480;
   G.Apresentador = { PE: PE, danca: danca, desenha: desenha, gesto: gesto, get atual() { return atual; }, nomes: N };

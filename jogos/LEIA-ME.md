@@ -12,7 +12,7 @@ Ligação TV-telefone: primeiro directa (PeerJS). Se não abrir em 4 s, por `rel
 A câmara precisa de https (o GitHub Pages já tem) ou localhost.
 
 - `corpos/` e `corpos.js`: os 15 corpos feitos com imagens, cortados em partes. `corpos.json` guarda as articulações (quadrículas de 64 px).
-- `apresentador/` e `apresentador.js`: os 12 gestos do FF e as regras que escolhem o gesto pelo texto que ele diz.
+- `apresentador/` e `apresentador.js`: o FF animado, recortado de um vídeo em fundo verde com quatro FF (boca, olhos, braço, pernas), e as regras que escolhem o gesto pelo texto que ele diz. `corpo.webp` é a base; `cara.webp` tem 11 bocas e 6 pares de olhos; `braco.webp` os movimentos do braço livre; `anda.webp` um ciclo de 16 quadros a andar; `ff.json` diz onde está cada recorte. `aponta.webp` é a imagem fixa usada no telefone.
 
 ## Preparação (um só telefone)
 
@@ -22,9 +22,9 @@ Só o ADM lê o QR; um segundo telefone é avisado de que já há um. No telefon
 
 `lugares.js` tem seis lugares de Angola e as três chegadas do FF (paraquedas, candongueiro, carro de mão). A abertura começa sozinha quando acaba o registo dos corpos: lugar, chegada, apresentação do FF, concorrentes e primeira prova. Também há o botão "Apresentação do FF".
 
-Boca e olhos do FF: `apresentador/c_geral.webp` e mais três folhas (9 bocas e 6 pares de olhos) e `caras.json` (onde encaixam). A boca é escolhida em `Som.boca`, pela letra que está a ser dita e pelo volume da voz.
+A boca do FF é escolhida em `Som.boca`, pela letra que está a ser dita e pelo volume da voz.
 
-Cada lugar tem em `i` a lista de factos `[frase, título]` (mais de 30 segundos de voz por lugar). Frases novas têm de ser gravadas em `voz/`. O FF muda de lado de dois em dois factos, a andar (`pernas.webp`, `caminha` em `apresentador.js`).
+Cada lugar tem em `i` a lista de factos `[frase, título]` (mais de 30 segundos de voz por lugar). Frases novas têm de ser gravadas em `voz/`. O FF muda de lado de dois em dois factos, a andar.
 
 ## Entre provas
 
