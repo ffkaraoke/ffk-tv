@@ -1,12 +1,12 @@
 /* FF JOGOS · o apresentador FF, animado. O gesto é escolhido pelo que ele está a dizer. */
 (function (G) {
   'use strict';
-  /* O FF vem de um vídeo animado: um corpo parado, a que se trocam por cima a boca (11), os olhos (6) e o braço livre (movimentos quadro a quadro), e um ciclo de 16 quadros a andar.
+  /* O FF vem de um vídeo animado: um corpo parado, a que se trocam por cima a boca (11), os olhos (6) e o braço livre (movimentos quadro a quadro), e um passo completo (30 quadros) para cada lado.
      Cada troca apaga a zona com uma máscara esfumada e soma o recorte, por isso não há emendas. Medidas: 640 × 740, cintura em 480, pés em 718. */
-  var N = 'saudacao explicando apresentando ouvindo pensativo entusiasmado surpreso convidando silencio contando duvida agradecimento falar aponta risinho ri_mao ri ri_aponta ri_barriga gargalhada ri_joelho anda0 anda1 anda2 anda3'.split(' '), IM = {}, J = null, V = '?v=64', pisca = 0, olhar = -1, tOlhar = 0, atual = 'falar', tM = -9;
-  ['corpo', 'cara', 'braco', 'anda'].forEach(function (n) { var i = new Image(); i.onload = function () { IM[n] = i; }; i.src = 'apresentador/' + n + '.webp' + V; });
+  var N = 'saudacao explicando apresentando ouvindo pensativo entusiasmado surpreso convidando silencio contando duvida agradecimento falar aponta risinho ri_mao ri ri_aponta ri_barriga gargalhada ri_joelho anda0 anda1 anda2 anda3'.split(' '), IM = {}, J = null, V = '?v=65', pisca = 0, olhar = -1, tOlhar = 0, atual = 'falar', tM = -9;
+  ['corpo', 'cara', 'braco', 'andaE', 'andaD'].forEach(function (n) { var i = new Image(); i.onload = function () { IM[n] = i; }; i.src = 'apresentador/' + n + '.webp' + V; });
   fetch('apresentador/ff.json' + V).then(function (r) { return r.json(); }).then(function (j) { J = j; }).catch(function () { });
-  function pronto() { return J && IM.corpo && IM.cara && IM.braco && IM.anda; }
+  function pronto() { return J && IM.corpo && IM.cara && IM.braco && IM.andaE && IM.andaD; }
   /* braço de cada gesto: P mostra com a mão, U dedo no ar, A aponta para o lado, W acena, T fixe; sem nada, braço em baixo */
   var BRACO = { saudacao: 'W', apresentando: 'P', explicando: 'P', convidando: 'P', aponta: 'A', silencio: 'U', contando: 'U', entusiasmado: 'T', agradecimento: 'T', ri_mao: 'W', ri_aponta: 'A', ri: 'T' };
   var br = { c: '', i: 0, l: 0, t: 0 }, bo = { a: 0, d: 0, t: -9 }, TELA = [0, 1].map(function () { var x = document.createElement('canvas'); x.width = 640; x.height = 740; return x; }), cx = TELA[0].getContext('2d'), troca = -9, andava = false;
@@ -26,11 +26,17 @@
     if (n === 'surpreso') e = 3; else if (ri) e = Math.sin(t * 1.7) > -.2 ? 4 : -1; else if (n === 'duvida' && !o.fala) e = 5; else if (/^(aponta|ri_aponta|apresentando|ouvindo|pensativo)$/.test(n)) e = Math.sin(t * 1.3) > -.1 ? 2 : -1; else if (!o.fala && !o.anda) e = olhar;
     if (f < .17 && e !== 4) e = f > .13 || f < .04 ? 1 : 0; if (e >= 0) poe(IM.cara, J.mOlhos, J.olhos[e], x, y);
   }
+  /* a andar: o quadro é escolhido pela distância percorrida, para os pés não escorregarem. Aqui há três bocas: fechada, meia e aberta */
+  var pa = { f: 0, x: 0, t: -9, d: '' };
+  function passeia(d, t, o) {
+    var A = J[d], im = IM[d], n = A.q.length, dx = Math.abs(o.x - pa.x) / (o.h * J.passo), dt = t - pa.t, k = n - 1, b, m; if (pa.d !== d || dt > .5 || dt < 0) { pa.d = d; pa.f = J.u[n - 7]; } else pa.f += dx > 1e-4 && dx < .5 ? dx : dt > 0 ? dt * .8 : 0; pa.f %= 1; pa.x = o.x; pa.t = t;
+    while (k > 0 && J.u[k] > pa.f) k--; cx.scale(1 / J.e, 1 / J.e); peca(im, A.q[k], 0, 0); b = o.fala ? G.Som.boca(o.texto, t - o.em) : 0; b = b === 3 || b === 4 || b === 8 ? 2 : b > 1 ? 1 : 0; m = A.cara[k]; poe(im, A.m, A.boca[b], m[0] * J.e, m[1] * J.e); cx.setTransform(1, 0, 0, 1, 0, 0);
+  }
   /* compõe o FF deste instante em TELA[0] */
   function compoe(n, t, o) {
-    var and = !!o.anda, k, r, c; if (and !== andava) { c = TELA[1].getContext('2d'); c.clearRect(0, 0, 640, 740); c.drawImage(TELA[0], 0, 0); troca = t; andava = and; }
+    var and = !!o.anda, r, c; if (and !== andava) { c = TELA[1].getContext('2d'); c.clearRect(0, 0, 640, 740); c.drawImage(TELA[0], 0, 0); troca = t; andava = and; }
     cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1; cx.clearRect(0, 0, 640, 740);
-    if (and) { br.c = ''; br.i = 0; br.t = t; k = J.anda.length; k = ((Math.floor(o.passo / 6.2832 * k) % k) + k) % k; peca(IM.anda, J.anda[k], 0, 0); cara(n, t, o, J.cara[k][0], J.cara[k][1]); return; }
+    if (and) { br.c = ''; br.i = 0; br.t = t; passeia(o.anda < 0 ? 'andaE' : 'andaD', t, o); return; }
     cx.drawImage(IM.corpo, 0, 0); r = braco(BRACO[n] || '', t); if (r >= 0) poe(IM.braco, J.mBraco, J.braco[r], 0, 0); cara(n, t, o, 0, 0);
   }
   /* da regra mais específica para a mais geral; o texto chega sem acentos nem pontuação */
@@ -79,11 +85,11 @@
     var za = (L0 + a * -4) / L0; for (v = 0; v < L0; v += 10) tira(0, 640, v, 10, cintura - (L0 - v) * za, za);
     c.restore(); return true;
   }
-  /* desenha com a cintura em y; h é a altura do boné à cintura; as pernas ficam por baixo (até y + PE*h). o.busto: sem pernas; o.anda: a caminhar (1 direita, -1 esquerda), o.passo: fase do passo */
+  /* desenha com a cintura em y; h é a altura do boné à cintura; as pernas ficam por baixo (até y + PE*h). o.busto: sem pernas; o.anda: a caminhar (1 direita, -1 esquerda) */
   function desenha(c, x, y, h, t, o) {
-    if (!pronto()) return false; escolhe(o, t); var w = h * 4 / 3, b = o.fala ? Math.abs(Math.sin(t * 7.5)) * .007 : Math.sin(t * 1.6) * .004, and = o.anda || 0, ri = /^(ri|garg)/.test(atual) && !o.fala, q, alt = o.busto ? 480 : 740; compoe(atual, t, o); q = (t - troca) / .2;
+    if (!pronto()) return false; escolhe(o, t); var w = h * 4 / 3, b = o.fala ? Math.abs(Math.sin(t * 7.5)) * .007 : Math.sin(t * 1.6) * .004, and = o.anda || 0, ri = /^(ri|garg)/.test(atual) && !o.fala, q, alt = o.busto ? 480 : 740; o.x = x; o.h = h; compoe(atual, t, o); q = (t - troca) / .14;
     if (!o.busto && !o.ar) { c.fillStyle = 'rgba(0,0,0,.28)'; c.beginPath(); c.ellipse(x, y + h * PE, h * .32, h * .04, 0, 0, 6.2832); c.fill(); }
-    function p(i, a) { c.save(); c.globalAlpha = a; c.translate(x, y + h * PE - (ri ? Math.abs(Math.sin(t * 10.5)) * h * .022 : 0)); c.rotate(and * .03 + (ri ? Math.sin(t * 5.2) * .022 : 0) + (o.fala && !and ? Math.sin(t * 3.1) * .01 : 0)); c.translate(0, -h * PE); c.scale(1, 1 + b); c.drawImage(i, 0, 0, 640, alt, -w / 2, -h, w, h * alt / 480); c.restore(); }
+    function p(i, a) { c.save(); c.globalAlpha = a; c.translate(x, y + h * PE - (ri ? Math.abs(Math.sin(t * 10.5)) * h * .022 : 0)); c.rotate((ri ? Math.sin(t * 5.2) * .022 : 0) + (o.fala && !and ? Math.sin(t * 3.1) * .01 : 0)); c.translate(0, -h * PE); c.scale(1, 1 + b); c.drawImage(i, 0, 0, 640, alt, -w / 2, -h, w, h * alt / 480); c.restore(); }
     if (q >= 0 && q < 1) { p(TELA[1], Math.min(1, 2 - q * 2)); p(TELA[0], Math.min(1, q * 2)); } else p(TELA[0], 1); return true;
   }
   var PE = 238 / 480;

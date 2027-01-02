@@ -12,7 +12,7 @@ Ligação TV-telefone: primeiro directa (PeerJS). Se não abrir em 4 s, por `rel
 A câmara precisa de https (o GitHub Pages já tem) ou localhost.
 
 - `corpos/` e `corpos.js`: os 15 corpos feitos com imagens, cortados em partes. `corpos.json` guarda as articulações (quadrículas de 64 px).
-- `apresentador/` e `apresentador.js`: o FF animado, recortado de um vídeo em fundo verde com quatro FF (boca, olhos, braço, pernas), e as regras que escolhem o gesto pelo texto que ele diz. `corpo.webp` é a base; `cara.webp` tem 11 bocas e 6 pares de olhos; `braco.webp` os movimentos do braço livre; `anda.webp` um ciclo de 16 quadros a andar; `ff.json` diz onde está cada recorte. `aponta.webp` é a imagem fixa usada no telefone.
+- `apresentador/` e `apresentador.js`: o FF animado, recortado de um vídeo em fundo verde com quatro FF (boca, olhos, braço, pernas), e as regras que escolhem o gesto pelo texto que ele diz. `corpo.webp` é a base; `cara.webp` tem 11 bocas e 6 pares de olhos; `braco.webp` os movimentos do braço livre; `andaE.webp` e `andaD.webp` um passo completo (30 quadros) para a esquerda e para a direita, com três bocas; `ff.json` diz onde está cada recorte. `aponta.webp` é a imagem fixa usada no telefone.
 
 ## Preparação (um só telefone)
 
